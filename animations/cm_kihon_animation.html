@@ -41,8 +41,22 @@
   .hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:calc((100vh - 190px) * 16 / 9);margin-left:auto;margin-right:auto}
   .hs-player:fullscreen .hs-chips,.hs-player:fullscreen .hs-text,.hs-player.hs-full .hs-chips,.hs-player.hs-full .hs-text{display:none}
   .hs-player:fullscreen .hs-time,.hs-player.hs-full .hs-time{color:#cfd6e4}
-.lesson-nav{max-width:960px;margin:20px auto;display:flex;gap:24px;flex-wrap:wrap;padding:0 12px;font:600 16px/1.6 Inter,"Yu Gothic UI",Meiryo,sans-serif}.lesson-nav a{color:#96e8d5;text-underline-offset:4px}body{margin:0;padding:0 16px;background:#0a1220}.hs-player{--hs-ink:#edf4ff;--hs-sub:#b6c6da;--hs-line:#35475f}.hs-chip{color:#1f2430}.hs-voice-label{color:#b6c6da;font-size:14px}.hs-voice{max-width:240px;height:40px;border-radius:20px;border:1px solid #d9dee7;background:#fff;color:#1f2430;font:14px "Yu Gothic UI",sans-serif;padding:0 8px}.hs-cap{font-size:16px}.hs-text{font-size:16px}.hs-src{font-size:14px}.hs-player:fullscreen,.hs-player.hs-full{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.hs-player:fullscreen .hs-stage,.hs-player.hs-full .hs-stage{flex:1;min-height:0;display:grid;place-items:center;width:100%;box-shadow:none}.hs-player:fullscreen canvas,.hs-player.hs-full canvas{width:100%;height:100%;object-fit:contain}.hs-player:fullscreen .hs-cap,.hs-player.hs-full .hs-cap{flex:none;min-height:0;margin-top:8px}.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-bar{flex:none;margin-top:8px}.hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:1280px;width:100%}@media(max-width:600px){.lesson-nav{gap:16px}.hs-player{margin:12px auto}.hs-voice{max-width:190px}.hs-cap{font-size:15px}.hs-bar{gap:8px}}.hs-snd,.hs-bgm,.hs-fs,.hs-rate{color:#1f2430}.hs-chip[aria-current="true"]{background:#c4eadf;border-color:#81c8b7;color:#16392f}</style>
-</head>
+.lesson-nav{max-width:960px;margin:20px auto;display:flex;gap:24px;flex-wrap:wrap;padding:0 12px;font:600 16px/1.6 Inter,"Yu Gothic UI",Meiryo,sans-serif}.lesson-nav a{color:#96e8d5;text-underline-offset:4px}body{margin:0;padding:0 16px;background:#0a1220}.hs-player{--hs-ink:#edf4ff;--hs-sub:#b6c6da;--hs-line:#35475f}.hs-chip{color:#1f2430}.hs-voice-label{color:#b6c6da;font-size:14px}.hs-voice{max-width:240px;height:40px;border-radius:20px;border:1px solid #d9dee7;background:#fff;color:#1f2430;font:14px "Yu Gothic UI",sans-serif;padding:0 8px}.hs-cap{font-size:16px}.hs-text{font-size:16px}.hs-src{font-size:14px}.hs-player:fullscreen,.hs-player.hs-full{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.hs-player:fullscreen .hs-stage,.hs-player.hs-full .hs-stage{flex:1;min-height:0;display:grid;place-items:center;width:100%;box-shadow:none}.hs-player:fullscreen canvas,.hs-player.hs-full canvas{width:100%;height:100%;object-fit:contain}.hs-player:fullscreen .hs-cap,.hs-player.hs-full .hs-cap{flex:none;min-height:0;margin-top:8px}.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-bar{flex:none;margin-top:8px}.hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:1280px;width:100%}@media(max-width:600px){.lesson-nav{gap:16px}.hs-player{margin:12px auto}.hs-voice{max-width:190px}.hs-cap{font-size:15px}.hs-bar{gap:8px}}.hs-snd,.hs-bgm,.hs-fs,.hs-rate{color:#1f2430}.hs-chip[aria-current="true"]{background:#c4eadf;border-color:#81c8b7;color:#16392f}
+/* hud-up v1 */
+body{background:#02060d!important;color:#e4f6ff}
+.lesson-nav a{color:#9ff4ff}
+.hs-player{--hs-ink:#e4f6ff;--hs-sub:#8fb4c9;--hs-line:rgba(57,215,255,.35);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;color:#e4f6ff}
+.hs-stage{background:#02060d;box-shadow:0 0 0 1px rgba(57,215,255,.35),0 0 40px rgba(57,215,255,.18)!important;border:0;border-radius:6px}
+.hs-cap{background:rgba(6,22,38,.95)!important;color:#e4f6ff!important;border:1px solid rgba(57,215,255,.35);border-left:4px solid #39d7ff;border-radius:4px;font-size:18px}
+.hs-btn{background:linear-gradient(90deg,#39d7ff,#9ff4ff)!important;color:#02121f!important;border:0}
+.hs-snd,.hs-fs,.hs-voice,.hs-rate,.hs-bgm,.hs-captions{background:#061626!important;color:#e4f6ff!important;border:1px solid rgba(57,215,255,.4)!important;border-radius:8px!important}
+.hs-bgm.hs-off{color:#8fb4c9!important}
+.hs-voice-label,.hs-time{color:#8fb4c9!important}
+.hs-track{background:rgba(57,215,255,.15)!important}.hs-fill{background:linear-gradient(90deg,#39d7ff,#9ff4ff)!important;box-shadow:0 0 10px rgba(57,215,255,.7)}
+.hs-chip{background:#061626!important;color:#bfe9f7!important;border:1px solid rgba(57,215,255,.35)!important}.hs-chip[aria-current="true"]{background:#39d7ff!important;border-color:#39d7ff!important;color:#02121f!important}
+.hs-text summary{color:#9ff4ff}.hs-text,.hs-src{color:#8fb4c9}.hs-text a,.hs-src a{color:#9ff4ff}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Noto+Sans+JP:wght@500;600;700;800;900&display=swap" rel="stylesheet"></head>
 <body>
 <nav class="lesson-nav" aria-label="教材の移動"><a href="../index.html">CM知識一覧</a><a href="../cm-basics-report.html">詳細レポートを読む</a></nav>
 
@@ -54,11 +68,11 @@
   <div class="hs-bar">
     <button class="hs-btn" type="button" aria-label="再生">▶</button>
     <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
-    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="ナレーションの声"><option>音声を確認中</option></select></label>
+    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="読み上げの声（女性・男性）"><option>音声を確認中</option></select></label>
     <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
     <div class="hs-time">0:00 / 0:00</div>
     <button class="hs-bgm" type="button" aria-pressed="true" aria-label="BGMのオン・オフ">BGM オン</button>
-    <select class="hs-rate" aria-label="再生速度"><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select>
+    <select class="hs-rate" aria-label="再生速度" title="再生速度"><option value="0.8">0.8倍</option><option value="0.9">0.9倍</option><option value="1" selected>1.0倍</option><option value="1.1">1.1倍</option><option value="1.25">1.25倍</option></select>
     <button class="hs-fs" type="button" aria-label="全画面">⛶</button>
   </div>
   <ul class="hs-chips"></ul>
@@ -67,6 +81,7 @@
     <summary>テキストで読む</summary>
     <ol>
       <li><b>タイトル：</b>CMとは何か。コンストラクション・マネジメントの考え方と、PM、FM、BMとの関係を解説します。CM方式の定義、CMRの役割、ピュア型とアットリスク型、段階ごとの業務、使いどころまで見ていきましょう。</li>
+      <li><b>ヒヤリハット：</b>まず架空のヒヤリハットです。ホテルの客室改装の会議で、運営担当、設計者、施工者がそれぞれ「決まった」と思い込み、仕様が3回変わりました。発注者側の決定権者と、CMが助言や確認をする範囲が、書面で決まっていなかったのです。手戻りで工期が1か月延び、追加費用の負担をめぐる協議も長引きました。最初に何を決めておけばよかったのか、考えながら見ていきましょう。</li>
       <li><b>なぜCMが必要か：</b>建物をつくる発注者は、企画、設計、発注、施工、そして維持管理まで、多くの判断をしなければなりません。しかし、専門知識や人手が足りないことも多くあります。国のガイドラインでも、技術職員の減少などで、発注者を支えるCMへのニーズが高まっているとしています。</li>
       <li><b>CM方式の定義：</b>国土交通省のガイドラインでは、CM方式を次のように説明しています。コンストラクションマネージャー、CMRが、技術的な中立性を保ちつつ発注者の側に立って、設計、発注、施工の各段階で、設計の検討や発注方式の検討、工程管理、品質管理、コスト管理などのマネジメント業務を行うものです。</li>
       <li><b>関係者の位置：</b>関係者の位置を見てみましょう。ピュア型のCMでは、CMRは発注者と業務契約を結び、補助者、代行者として支えます。設計者や施工者とは、発注者が直接契約します。最終的な判断と責任は、発注者が負います。</li>
@@ -81,12 +96,243 @@
       <li><b>CMが役立つ場面：</b>CMが役立つのは、発注者に技術職員が少ない場合、庁舎や病院、営業しながらのホテル改修のような、大規模で複雑な事業、そして分離発注や技術提案型など、発注方式を工夫したい場合です。</li>
       <li><b>CMRを選ぶとき：</b>CMRを選ぶときは、業務の範囲と段階を決め、設計者や施工者と業務が重ならないように整理します。実績や技術者の資格、利害関係のない中立性を確認し、報酬の考え方と業務委託契約の内容を明確にしましょう。</li>
       <li><b>このサイトとの関係：</b>このサイトのほかのテーマは、CMRが発注者に説明し、確認する法令と実務のポイントをまとめたものです。防火や避難、手続き、土地、維持管理など、必要なテーマから学んでください。</li>
-      <li><b>まとめ：</b>まとめです。CMは、中立な立場で発注者の側に立ち、建設を管理すること。ピュア型とアットリスク型の2つの型がある。PMは事業全体、CMは建設の段階、運用はFMとBM。そして情報を次の段階へ確実につなぐ。最終判断は発注者、CMRは支援と助言と確認で支えます。以上、CMの基本でした。</li>
+      <li><b>ホテル・店舗改修での注意：</b>ホテルと店舗の改修での注意点です。ホテルでは、客室や宴会の売上と、設備の更新時期を、別の部署が持っています。CMは両方の条件を同じ表に並べて、判断の材料にします。商業施設の店舗では、オーナーとテナントの工事区分と費用負担を先に決めます。区分があいまいだと、追加費用の火種になります。そしてCMとして、誰が何を決めるかを体制表に書き、決まったことは議事録と変更記録で残します。最終判断は発注者です。</li>
+      <li><b>確認クイズ①：</b>クイズです。ピュア型CMでは、CMRが工事の請負契約を結び、施工の結果に責任を負う。　まるか、ばつか、考えてみましょう。</li>
+      <li><b>確認クイズ①（答え）：</b>正解はばつです。ピュア型のCMRは発注者の側に立って助言・確認をする立場で、工事の請負はしません。施工のリスクを負うのはアットリスク型です。</li>
+      <li><b>確認クイズ②：</b>クイズです。CMRは発注者に代わって最終判断をするのではなく、判断の材料をそろえて支援する。　まるか、ばつか、考えてみましょう。</li>
+      <li><b>確認クイズ②（答え）：</b>正解はまるです。最終判断は発注者が行います。CMRは比較・助言・確認で、その判断を支えます。</li>
+      <li><b>まとめ：</b>まとめです。要点は3つ。CMは中立な専門家として発注者の側に立ち、建設の段階を管理すること。PM、CM、FM、BMの役割をつなぎ、情報を次の段階へ渡すこと。そして、誰が決めるかを明確にし、体制表と議事録と変更記録で残すことです。</li>
     </ol>
     <p class="hs-src">音声は端末のMicrosoft日本語女性音声から選択できます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：国土交通省「地方公共団体におけるピュア型CM方式活用ガイドライン」（令和2年9月）。※解説用に要点を簡略化しています。個別の判断は所管行政庁・指定確認検査機関に確認してください。※イラストはイメージです。</p>
   <p class="hs-src"><a href="https://www.mlit.go.jp/report/press/content/001362388.pdf" target="_blank" rel="noopener">国土交通省 ピュア型CM方式活用ガイドライン</a></p></details>
 </section>
 
+<script>
+/* CM知識 HUD共通シーン（ヒヤリハット・注意点・確認クイズ・要点3つ・暗色化）
+   使い方: const HX = CMHUD(ctx, 1280, 720, '防火・避難｜排煙設備'); S.push(HX.hiyari(cfg.hiyari)); … */
+function CMHUD(ctx, W, H, SERIES) {
+  'use strict';
+  const JP = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif', HF = '"Orbitron","Noto Sans JP",sans-serif';
+  const F = (w, s) => `${w} ${s}px ${JP}`;
+  const CY = '#39d7ff', CY2 = '#9ff4ff', AM = '#ffb547', TX = '#e4f6ff', SB = '#8fb4c9', OK = '#5dffb0', NG = '#ff5a5a', PAPER = 'rgba(8,28,46,.92)';
+  const TAGC = {'ホテル': CY, '店舗': AM, '共通': OK, 'CM': '#c792ff'};
+  const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), lerp = (a, b, k) => a + (b - a) * k;
+  let ms = 7; const mr = () => (ms = (ms * 16807) % 2147483647) / 2147483647;
+  const STARS = Array.from({length: 80}, () => [mr() * W, mr() * H, .4 + mr() * 1.4, mr() * 6.28, (mr() - .5) * 8, (mr() - .5) * 8]);
+  let clock = 0;
+  function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+  function wrap(text, maxW, font) {
+    ctx.font = font; const out = [];
+    for (const para of String(text).split('\n')) {
+      let line = '';
+      for (const ch of para) { if (ctx.measureText(line + ch).width > maxW && line) { if ('、。）」』'.includes(ch)) { line += ch; continue; } out.push(line); line = ch; } else line += ch; }
+      out.push(line);
+    }
+    return out;
+  }
+  function textBox(text, x, y, maxW, size, col, wt = 600, lh = 1.5, align = 'left') {
+    const ls = wrap(text, maxW, F(wt, size)); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'top';
+    ls.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh)); return ls.length * size * lh;
+  }
+  function brackets(x, y, w, h, c = CY, L = 16) {
+    ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.moveTo(x, y + L); ctx.lineTo(x, y); ctx.lineTo(x + L, y); ctx.moveTo(x + w - L, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - L); ctx.stroke();
+  }
+  function panel(x, y, w, h, c = 'rgba(57,215,255,.35)') {
+    ctx.save(); ctx.fillStyle = PAPER; ctx.shadowColor = 'rgba(57,215,255,.18)'; ctx.shadowBlur = 20; rr(x, y, w, h, 4); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = c; ctx.lineWidth = 1.2; rr(x, y, w, h, 4); ctx.stroke();
+  }
+  function bg(t) {
+    clock = t;
+    ctx.fillStyle = '#02060d'; ctx.fillRect(0, 0, W, H);
+    const rg = ctx.createRadialGradient(W * .7, H * .2, 0, W * .7, H * .2, W * .6); rg.addColorStop(0, 'rgba(57,215,255,.13)'); rg.addColorStop(1, 'rgba(57,215,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(57,215,255,.06)'; ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (const [x, y, r, p, vx, vy] of STARS) { const xx = (x + vx * t + W * 9) % W, yy = (y + vy * t + H * 9) % H; ctx.fillStyle = `rgba(150,235,255,${.25 + .25 * Math.sin(t * 1.3 + p)})`; ctx.fillRect(xx, yy, r, r); }
+    overlay(t);
+  }
+  // 全場面共通の枠（四隅のブラケット・走査線・シリーズ名）
+  function overlay(t) {
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const sx = ctx.canvas.width / W; ctx.scale(sx, sx);
+    const sy = ((t || 0) * 60) % (H + 200) - 100, sg = ctx.createLinearGradient(0, sy - 60, 0, sy + 60);
+    sg.addColorStop(0, 'rgba(57,215,255,0)'); sg.addColorStop(.5, 'rgba(57,215,255,.045)'); sg.addColorStop(1, 'rgba(57,215,255,0)'); ctx.fillStyle = sg; ctx.fillRect(0, sy - 60, W, 120);
+    ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.lineWidth = 2;
+    [[16, 16, 1, 1], [W - 16, 16, -1, 1], [16, H - 16, 1, -1], [W - 16, H - 16, -1, -1]].forEach(([x, y, a, b]) => { ctx.beginPath(); ctx.moveTo(x, y + 28 * b); ctx.lineTo(x, y); ctx.lineTo(x + 28 * a, y); ctx.stroke(); });
+    ctx.font = `600 11px ${HF}`; ctx.fillStyle = 'rgba(143,180,201,.75)'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('CMIS ▸ ' + (SERIES || ''), W - 30, H - 26);
+    ctx.restore();
+  }
+  // 明るい図解を暗いHUD調に反転（色相は保つ）
+  let scratch = null; const canFilter = 'filter' in ctx;
+  const lumCache = {}; let tiny = null;
+  function isLight(key) {
+    if (key in lumCache && lumCache[key].n > 2) return lumCache[key].v;
+    if (!tiny) { tiny = document.createElement('canvas'); tiny.width = 16; tiny.height = 9; }
+    const tc = tiny.getContext('2d', {willReadFrequently: true}); tc.drawImage(ctx.canvas, 0, 0, 16, 9);
+    const d = tc.getImageData(0, 0, 16, 9).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+    const v = s / (d.length / 4) / 255 > .42; const c = lumCache[key] || (lumCache[key] = {n: 0, v}); c.n++; c.v = v; return v;
+  }
+  function darken(key) {
+    if (key !== undefined && !isLight(key)) return;
+    const cv = ctx.canvas; if (!scratch) { scratch = document.createElement('canvas'); }
+    if (scratch.width !== cv.width) { scratch.width = cv.width; scratch.height = cv.height; }
+    const s2 = scratch.getContext('2d'); s2.globalCompositeOperation = 'copy'; s2.drawImage(cv, 0, 0);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (canFilter) { ctx.globalCompositeOperation = 'copy'; ctx.filter = 'invert(1) hue-rotate(180deg) saturate(1.25)'; ctx.drawImage(scratch, 0, 0); ctx.filter = 'none'; }
+    else { ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); }
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#9fc6dc'; ctx.fillRect(0, 0, cv.width, cv.height);   // 青みを足して背景をさらに暗く
+    ctx.globalCompositeOperation = 'screen'; ctx.strokeStyle = 'rgba(57,215,255,.07)'; ctx.lineWidth = 1; const k = cv.width / W;
+    for (let x = 0; x <= cv.width; x += 40 * k) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cv.height); ctx.stroke(); }
+    for (let y = 0; y <= cv.height; y += 40 * k) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cv.width, y); ctx.stroke(); }
+    ctx.restore();
+  }
+  function headline(text, t, y = 64, size = 34, col = TX) {
+    ctx.save(); ctx.globalAlpha = cl(t / .8); ctx.font = F(800, size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const yy = y + (1 - eo(t)) * 10; ctx.shadowColor = 'rgba(57,215,255,.6)'; ctx.shadowBlur = 12; ctx.fillStyle = col; ctx.fillText(text, W / 2, yy); ctx.shadowBlur = 0;
+    const tw = ctx.measureText(text).width, lw = (tw / 2 + 40) * eo(t / 1.2);
+    ctx.strokeStyle = CY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - lw, yy + size * .8); ctx.lineTo(W / 2 + lw, yy + size * .8); ctx.stroke();
+    ctx.fillStyle = CY; ctx.fillRect(W / 2 - lw - 8, yy + size * .8 - 3, 6, 6); ctx.fillRect(W / 2 + lw + 2, yy + size * .8 - 3, 6, 6);
+    ctx.restore();
+  }
+  function chip(text, x, y, col, a = 1, size = 16) {
+    if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = F(800, size); const w = ctx.measureText(text).width + 22, h = size + 12;
+    ctx.fillStyle = col; rr(x, y, w, h, 3); ctx.fill(); ctx.fillStyle = '#02121f'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, x + 11, y + h / 2 + 1); ctx.restore(); return w;
+  }
+  // 建物のアイコン（ホテル＝高層、店舗＝商業施設の店先）
+  function building(kind, x, y, s, t) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 2 / s;
+    if (kind === 'store') {
+      ctx.strokeStyle = AM; ctx.fillStyle = 'rgba(255,181,71,.08)'; ctx.fillRect(-170, -150, 340, 150); ctx.strokeRect(-170, -150, 340, 150);
+      for (let k = 0; k < 3; k++) { const x0 = -160 + k * 110; ctx.strokeStyle = 'rgba(255,181,71,.7)'; ctx.strokeRect(x0, -120, 100, 110);
+        ctx.fillStyle = k === 1 ? 'rgba(255,90,90,.35)' : 'rgba(57,215,255,.12)'; ctx.fillRect(x0 + 6, -90, 88, 74);
+        for (let j = 0; j < 5; j++) { ctx.fillStyle = j % 2 ? 'rgba(255,181,71,.55)' : 'rgba(255,181,71,.25)'; ctx.fillRect(x0 + j * 20, -120, 20, 22); } }
+      ctx.fillStyle = 'rgba(57,215,255,.18)'; ctx.fillRect(-190, 0, 380, 8);
+      ctx.font = F(800, 16); ctx.fillStyle = AM; ctx.textAlign = 'center'; ctx.fillText('商業施設・店舗', 0, 34);
+    } else {
+      ctx.strokeStyle = CY; ctx.fillStyle = 'rgba(57,215,255,.07)'; ctx.fillRect(-90, -300, 180, 300); ctx.strokeRect(-90, -300, 180, 300);
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const lit = (r * 7 + c * 3) % 5 !== 0, warn = r === 5 && c === 2;
+        ctx.fillStyle = warn ? `rgba(255,90,90,${.5 + .4 * Math.sin(t * 6)})` : lit ? 'rgba(159,244,255,.35)' : 'rgba(57,215,255,.1)'; ctx.fillRect(-74 + c * 40, -284 + r * 30, 26, 16); }
+      ctx.fillStyle = 'rgba(57,215,255,.25)'; ctx.fillRect(-130, -40, 260, 40); ctx.strokeRect(-130, -40, 260, 40);
+      ctx.font = F(800, 16); ctx.fillStyle = CY2; ctx.textAlign = 'center'; ctx.fillText('ホテル', 0, 26);
+    }
+    ctx.restore();
+  }
+  function warnSign(x, y, r, t) {
+    const p = .6 + .4 * Math.sin(t * 5); ctx.save(); ctx.globalAlpha = p; ctx.strokeStyle = NG; ctx.lineWidth = 4; ctx.beginPath();
+    ctx.moveTo(x, y - r); ctx.lineTo(x + r * .9, y + r * .6); ctx.lineTo(x - r * .9, y + r * .6); ctx.closePath(); ctx.stroke();
+    ctx.font = F(900, r * .9); ctx.fillStyle = NG; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', x, y + r * .12); ctx.restore();
+    ctx.save(); ctx.globalAlpha = .25 * (1 - ((t * .8) % 1)); ctx.strokeStyle = NG; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r * (1.2 + ((t * .8) % 1)), 0, 7); ctx.stroke(); ctx.restore();
+  }
+  // ---------- 場面 ----------
+  function hiyari(c) {
+    const kind = c.place === 'store' ? 'store' : 'hotel';
+    return {name: 'ヒヤリハット', d: 24, raw: true, draw(t) {
+      bg(t); headline('ヒヤリハット：' + c.title, t);
+      ctx.save(); ctx.globalAlpha = cl(t / .8); building(kind, 250, kind === 'store' ? 520 : 560, 1.15, t); ctx.restore();
+      if (t > 2) warnSign(kind === 'store' ? 250 : 400, kind === 'store' ? 290 : 220, 34, t);
+      chip('架空の事例', 90, 120, AM, cl((t - .5) / .6));
+      c.steps.forEach(([lab, body], i) => {
+        const tt = t - 2.5 - i * 3.2; if (tt <= 0) return; const a = eo(tt / .7), y = 130 + i * 150, x = 520 + (1 - a) * 30;
+        ctx.save(); ctx.globalAlpha = a; const col = i === 0 ? AM : i === 1 ? NG : CY;
+        panel(x, y, 680, 128, col); ctx.fillStyle = col; ctx.fillRect(x, y, 5, 128);
+        ctx.font = `800 14px ${HF}`; ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(String(i + 1).padStart(2, '0'), x + 22, y + 16);
+        ctx.font = F(800, 20); ctx.fillText(lab, x + 60, y + 13);
+        textBox(body, x + 22, y + 48, 636, 19, TX, 600, 1.45);
+        if (i < c.steps.length - 1) { ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.beginPath(); ctx.moveTo(x + 340, y + 128); ctx.lineTo(x + 340, y + 150); ctx.stroke(); }
+        ctx.restore(); });
+      if (c.ask) { const a = cl((t - 13) / .8); if (a > 0) { ctx.save(); ctx.globalAlpha = a; panel(90, 610, 1100, 56, AM); ctx.font = F(800, 20); ctx.fillStyle = AM; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('問いかけ ▸ ' + c.ask, 116, 638); ctx.restore(); } }
+    }};
+  }
+  function points(c) {
+    const items = c.items, n = items.length;
+    return {name: c.head || 'ホテル・店舗改修での注意', d: 26, raw: true, draw(t) {
+      bg(t); headline(c.head || 'ホテル・店舗改修での注意', t);
+      const gap = 24, w = (1100 - gap * (n - 1)) / n, x0 = 90;
+      items.forEach(([tag, title, body], i) => {
+        const tt = t - 1.2 - i * 2.4; if (tt <= 0) return; const a = eo(tt / .7), x = x0 + i * (w + gap), y = 140 + (1 - a) * 24, col = TAGC[tag] || CY;
+        ctx.save(); ctx.globalAlpha = a; panel(x, y, w, 470, col); brackets(x - 1, y - 1, w + 2, 472, col);
+        // アイコン
+        ctx.save(); ctx.translate(x + w / 2, y + 100); if (tag === '店舗') building('store', 0, 40, .42, t); else if (tag === 'ホテル') building('hotel', 0, 60, .3, t);
+        else { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.stroke(); ctx.font = `800 26px ${HF}`; ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tag === 'CM' ? 'CM' : '✓', 0, 2); }
+        ctx.restore();
+        chip(tag, x + 20, y + 186, col, 1, 15);
+        const hh = textBox(title, x + 20, y + 226, w - 40, 23, TX, 800, 1.35);
+        textBox(body, x + 20, y + 236 + hh, w - 40, 18, SB, 600, 1.55);
+        ctx.restore(); });
+    }};
+  }
+  function quiz(head, q, ok, reason, reveal) {
+    return {name: head, d: reveal ? 12 : 12, raw: true, draw(t) {
+      bg(t); headline(head, t);
+      panel(110, 130, 1060, 200); chip('確認クイズ ○×', 110, 112, CY, 1, 15);
+      textBox(q, 150, 168, 980, 27, TX, 700, 1.55);
+      if (!reveal) {
+        const k = cl(t / 8); ctx.fillStyle = 'rgba(57,215,255,.15)'; rr(240, 420, 800, 10, 5); ctx.fill(); ctx.fillStyle = AM; rr(240, 420, 800 * (1 - k), 10, 5); ctx.fill();
+        ctx.font = F(800, 30); ctx.fillStyle = TX; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('○ か × か、考えてみましょう', W / 2, 500);
+        ['○', '×'].forEach((m, j) => { const x = W / 2 + (j ? 1 : -1) * 260, p = .5 + .5 * Math.sin(t * 3 + j * 3); ctx.save(); ctx.globalAlpha = .35 + .3 * p; ctx.font = F(900, 90); ctx.fillStyle = j ? NG : OK; ctx.fillText(m, x, 590); ctx.restore(); });
+      } else {
+        const a = eo(t / .6), col = ok ? OK : NG;
+        ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 12;
+        if (ok) { ctx.beginPath(); ctx.arc(230, 500, 62 * a, 0, 7); ctx.stroke(); } else { ctx.beginPath(); ctx.moveTo(180, 450); ctx.lineTo(180 + 100 * a, 450 + 100 * a); ctx.moveTo(280, 450); ctx.lineTo(280 - 100 * a, 450 + 100 * a); ctx.stroke(); }
+        panel(340, 380, 830, 230, col); ctx.font = F(800, 26); ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('正解は ' + (ok ? '○' : '×'), 370, 402);
+        textBox(reason, 370, 450, 770, 21, TX, 600, 1.55); ctx.restore();
+      }
+    }};
+  }
+  function summary(items, src) {
+    return {name: 'まとめ', d: 22, raw: true, draw(t) {
+      bg(t); headline('要点は3つ', t, 70, 38);
+      items.forEach(([title, body], i) => {
+        const tt = t - 1 - i * 1.8; if (tt <= 0) return; const a = eo(tt / .7), x = 110 + i * 366, y = 150 + (1 - a) * 24;
+        ctx.save(); ctx.globalAlpha = a; panel(x, y, 330, 380); brackets(x - 1, y - 1, 332, 382);
+        ctx.strokeStyle = CY; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 165, y + 64, 32, 0, 7); ctx.stroke();
+        ctx.font = `800 28px ${HF}`; ctx.fillStyle = CY2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x + 165, y + 66);
+        const ls = wrap(title, 290, F(800, 26)); ctx.font = F(800, 26); ctx.fillStyle = TX; ls.forEach((l, k) => ctx.fillText(l, x + 165, y + 135 + k * 34));
+        const bl = wrap(body, 286, F(600, 19)); ctx.font = F(600, 19); ctx.fillStyle = SB; bl.forEach((l, k) => ctx.fillText(l, x + 165, y + 150 + ls.length * 34 + k * 30));
+        ctx.restore(); });
+      if (src) { ctx.save(); ctx.globalAlpha = cl((t - 6) / 1); ctx.font = F(500, 13); ctx.fillStyle = SB; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; String(src).split('\n').forEach((l, k) => ctx.fillText(l, W / 2, 580 + k * 20)); ctx.restore(); }
+    }};
+  }
+  function title(main, sub, list) {
+    return {name: 'タイトル', d: 10, raw: true, draw(t) {
+      bg(t); const a = eo(t / .8);
+      ctx.save(); ctx.globalAlpha = a; ctx.font = `600 13px ${HF}`; ctx.fillStyle = CY; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('CM KNOWLEDGE ▸ ' + (SERIES || ''), 90, 150);
+      ctx.font = F(900, 64); ctx.fillStyle = TX; ctx.shadowColor = 'rgba(57,215,255,.7)'; ctx.shadowBlur = 18; ctx.fillText(main, 90, 230); ctx.shadowBlur = 0;
+      ctx.strokeStyle = CY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(90, 280); ctx.lineTo(90 + 380 * eo(t / 1.2), 280); ctx.stroke();
+      ctx.font = F(800, 26); ctx.fillStyle = CY2; ctx.fillText(sub || '', 90, 322);
+      if (list) textBox(list, 90, 380, 600, 17, SB, 600, 1.6);
+      ctx.restore();
+      const cx = 960, cy = 360; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 170, t * .4, t * .4 + 4.8); ctx.stroke();
+      ctx.strokeStyle = AM; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, 150, -t * .7, -t * .7 + .9); ctx.stroke();
+      for (let k = 0; k < 60; k++) { const an = k / 60 * 6.283; ctx.strokeStyle = k % 5 ? 'rgba(57,215,255,.25)' : CY; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * 120, cy + Math.sin(an) * 120); ctx.lineTo(cx + Math.cos(an) * (k % 5 ? 126 : 132), cy + Math.sin(an) * (k % 5 ? 126 : 132)); ctx.stroke(); }
+      ctx.restore();
+    }};
+  }
+  // 台本からナレーション文を作る
+  function caps(c) {
+    const out = {};
+    if (c.hiyari) out.hiyari = c.hiyari.cap;
+    if (c.points) out.points = c.points.cap;
+    if (c.quiz) out.quiz = c.quiz.map(z => ['クイズです。' + z.q + '　まるか、ばつか、考えてみましょう。', (z.ok ? '正解はまるです。' : '正解はばつです。') + z.reason]);
+    if (c.summary) out.summary = c.summary.cap;
+    return out;
+  }
+  // 台本から場面の並びを作る：[ヒヤリハット], [注意点, クイズ…, まとめ]
+  function build(c) {
+    const head = [], tail = [], ch = caps(c), hc = [], tc = [];
+    if (c.hiyari) { head.push(hiyari(c.hiyari)); hc.push(ch.hiyari); }
+    if (c.points) { tail.push(points(c.points)); tc.push(ch.points); }
+    (c.quiz || []).forEach((z, i) => { const hd = '確認クイズ' + '①②③'[i]; tail.push(quiz(hd, z.q, z.ok, z.reason, false), quiz(hd, z.q, z.ok, z.reason, true)); tc.push(...ch.quiz[i]); });
+    if (c.summary) { tail.push(summary(c.summary.items, c.summary.src || '')); tc.push(ch.summary); }
+    [[head, hc], [tail, tc]].forEach(([s, cp]) => s.forEach((x, i) => { x.d = Math.max(x.d, cp[i].length / 6.5 + 2.5); }));
+    return {head, tail, headCaps: hc, tailCaps: tc};
+  }
+  return {bg, overlay, darken, headline, panel, hiyari, points, quiz, summary, title, build, caps, wrap};
+}
+if (typeof module !== 'undefined') module.exports = CMHUD;
+
+</script>
 <script>
 (() => {
   const root = document.getElementById('hs-cm');
@@ -649,6 +895,10 @@
       ['範囲を知る', 'PM＞CM\n運用はFM・BM', '#f08a24'], ['つなぐ', '情報を次の段階へ\n確実に引き継ぐ', RED]],
       '最終判断は発注者。CMRは支援・助言・確認で支える', '国土交通省「地方公共団体におけるピュア型CM方式活用ガイドライン」（令和2年9月）ほか');
   }});
+  const HX = CMHUD(ctx, W, H, "CMの基本｜CMとは");
+  const HB = HX.build({"series": "CMの基本｜CMとは", "hiyari": {"place": "hotel", "title": "誰が決めるのかが曖昧だった", "steps": [["発生", "客室改装の会議で、運営担当・設計者・施工者がそれぞれ「決まった」と思い込み、仕様が3回変わった。"], ["原因", "発注者の決定権者と、CMの助言・確認の範囲が書面で決まっていなかった。"], ["結果", "手戻りで工期が1か月延び、追加費用の負担をめぐって協議が長引いた。"]], "ask": "最初に何を決めておけばよかったか？", "cap": "まず架空のヒヤリハットです。ホテルの客室改装の会議で、運営担当、設計者、施工者がそれぞれ「決まった」と思い込み、仕様が3回変わりました。発注者側の決定権者と、CMが助言や確認をする範囲が、書面で決まっていなかったのです。手戻りで工期が1か月延び、追加費用の負担をめぐる協議も長引きました。最初に何を決めておけばよかったのか、考えながら見ていきましょう。"}, "points": {"head": "ホテル・店舗改修での注意", "items": [["ホテル", "営業部門と施設部門をつなぐ", "客室・宴会の売上と、設備の更新時期は別の部署が持つ。CMは両方の条件を同じ表に並べて判断材料にする。"], ["店舗", "オーナーとテナントの工事区分", "商業施設ではA・B・C工事の区分と費用負担を先に決める。区分のあいまいさが追加費用の火種になる。"], ["CM", "決定権と記録", "誰が何を決めるかを体制表に書き、決定事項は議事録と変更記録で残す。最終判断は発注者。"]], "cap": "ホテルと店舗の改修での注意点です。ホテルでは、客室や宴会の売上と、設備の更新時期を、別の部署が持っています。CMは両方の条件を同じ表に並べて、判断の材料にします。商業施設の店舗では、オーナーとテナントの工事区分と費用負担を先に決めます。区分があいまいだと、追加費用の火種になります。そしてCMとして、誰が何を決めるかを体制表に書き、決まったことは議事録と変更記録で残します。最終判断は発注者です。"}, "quiz": [{"q": "ピュア型CMでは、CMRが工事の請負契約を結び、施工の結果に責任を負う。", "ok": false, "reason": "ピュア型のCMRは発注者の側に立って助言・確認をする立場で、工事の請負はしません。施工のリスクを負うのはアットリスク型です。"}, {"q": "CMRは発注者に代わって最終判断をするのではなく、判断の材料をそろえて支援する。", "ok": true, "reason": "最終判断は発注者が行います。CMRは比較・助言・確認で、その判断を支えます。"}], "summary": {"items": [["発注者の側に立つ", "中立な専門家として、建設の段階を管理する"], ["役割をつなぐ", "PMは事業、CMは建設、FM・BMは運用"], ["決める人を明確に", "体制表・議事録・変更記録で残す"]], "cap": "まとめです。要点は3つ。CMは中立な専門家として発注者の側に立ち、建設の段階を管理すること。PM、CM、FM、BMの役割をつなぎ、情報を次の段階へ渡すこと。そして、誰が決めるかを明確にし、体制表と議事録と変更記録で残すことです。"}});
+  S.splice(1, 0, ...HB.head);
+  S.splice(S.length - 1, 1, ...HB.tail);
   const MECH = -1;
 
   // ---------- narration ----------
@@ -671,6 +921,7 @@
     "まとめです。CMは、中立な立場で発注者の側に立ち、建設を管理すること。ピュア型とアットリスク型の2つの型がある。PMは事業全体、CMは建設の段階、運用はFMとBM。そして情報を次の段階へ確実につなぐ。最終判断は発注者、CMRは支援と助言と確認で支えます。以上、CMの基本でした。"];
   const tts = s => s.replace(/CMR/g, 'シーエムアール').replace(/CM/g, 'シーエム').replace(/PM/g, 'ピーエム').replace(/FM/g, 'エフエム').replace(/BM/g, 'ビーエム')
     .replace(/2つ/g, 'ふたつ').replace(/竣工/g, 'しゅんこう').replace(/台帳/g, 'だいちょう').replace(/補助者/g, 'ほじょしゃ');
+  CAP.splice(1, 0, ...HB.headCaps); CAP.splice(CAP.length - 1, 1, ...HB.tailCaps);
   const NARR = CAP.map(tts);
 
   // ---------- player ----------
@@ -694,16 +945,19 @@
   let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
   const voiceSelect = root.querySelector('.hs-voice');
   const savedVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
+  const MALE_RE = /(Keita|Ichiro|Daichi|Naoki|Otoya|Hattori|Kenji|Takumi|Shota|Hiroshi|男性|\bMale\b)/i;
+  const FEM_ORDER = ['Haruka', 'Nanami', 'Ayumi', 'Sayaka', 'Mayu', 'Aoi', 'Shiori', 'Kyoko', 'O-ren', 'Google'];
+  function voiceLabel(v) { const n = v.name.replace(/^Microsoft\s*/, '').replace(/\s*(Online|Desktop).*$/, '').replace(/\s*-\s*Japanese.*$/, '').replace(/\s*\(.*\)$/, ''); return (MALE_RE.test(v.name) ? '男性｜' : '女性｜') + n; }
   function pickVoice() {
-    const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|$)/i.test(v.lang)) : [];
-    const voices = japanese.filter(v => /Microsoft/i.test(v.name) && /Haruka|Sayaka|Ayumi|Nanami/i.test(v.name))
-      .sort((a, b) => Number(!/Haruka/i.test(a.name)) - Number(!/Haruka/i.test(b.name)));
+    const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|_|$)/i.test(v.lang)) : [];
+    const rank = v => { if (MALE_RE.test(v.name)) return 100; const i = FEM_ORDER.findIndex(p => v.name.includes(p)); return i < 0 ? 50 : i; };
+    const voices = japanese.slice().sort((a, b) => rank(a) - rank(b));
     const preferred = voiceSelect.value || savedVoice;
     voiceSelect.replaceChildren();
-    for (const voice of voices) voiceSelect.add(new Option(voice.name, voice.voiceURI));
+    for (const voice of voices) voiceSelect.add(new Option(voiceLabel(voice), voice.voiceURI));
     jaVoice = voices.find(v => v.voiceURI === preferred) || voices[0] || null;
     if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
-    else voiceSelect.add(new Option('Microsoft日本語女性音声を利用できません', ''));
+    else voiceSelect.add(new Option('日本語の音声を利用できません', ''));
     voiceSelect.disabled = !jaVoice;
   }
   voiceSelect.addEventListener('change', () => {
@@ -726,31 +980,41 @@
   function mute() { soundOn = false; setSnd(); stopSpeech(); stopBgm(); fan(false); }
   function setSnd() { snd.textContent = soundOn ? '🔊' : '🔇'; snd.setAttribute('aria-label', soundOn ? '音声をオフ' : '音声をオン'); snd.setAttribute('aria-pressed', soundOn); }
 
-  // BGM：やわらかいアルペジオ（C–G–Am–F）
-  const CH = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]];
+  // BGM：静かなシンセパッドと低いパルス（控えめ）
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
-  function pluck(t, freq, dur, vol, dest) {
-    const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
-    o.type = 'triangle'; o.frequency.value = freq; o2.type = 'sine'; o2.frequency.value = freq * 2;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); o2.connect(g); g.connect(dest); o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
+  const CH = [[50, 57, 62, 69], [46, 53, 58, 65], [48, 55, 60, 67], [45, 52, 57, 64]];   // Dm – Bb – C – Am
+  let rev = null;
+  function makeRev() {
+    if (rev) return rev;
+    const len = AC.sampleRate * 3, ir = AC.createBuffer(2, len, AC.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    rev = AC.createConvolver(); rev.buffer = ir; const g = AC.createGain(); g.gain.value = .6; rev.connect(g); g.connect(bgmGain); return rev;
   }
-  const BEAT = 60 / 92 / 2;                  // 8分音符
+  function padv(t, notes, dur) {
+    notes.forEach(n => { const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+      o.type = 'sawtooth'; o2.type = 'sawtooth'; o.frequency.value = hz(n); o2.frequency.value = hz(n) * 1.004;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.010, t + 1.6); g.gain.linearRampToValueAtTime(.008, t + dur - 1); g.gain.linearRampToValueAtTime(0, t + dur);
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(bgmGain); g.connect(makeRev()); o.start(t); o2.start(t); o.stop(t + dur + .1); o2.stop(t + dur + .1); });
+  }
+  function pulse(t, freq, v) { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .35); o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + .4); }
+  const STEP = 0.5;
   function sched() {
-    while (nextBeat < AC.currentTime + 0.3) {
+    while (nextBeat < AC.currentTime + 0.6) {
       const bar = Math.floor(beatIdx / 8), k = beatIdx % 8, ch = CH[bar % 4];
-      if (k === 0) pluck(nextBeat, hz(ch[0] - 12), 1.8, .5, bgmGain);
-      pluck(nextBeat, hz(ch[[0, 1, 2, 1, 0, 2, 1, 2][k]] + 12), .7, .22, bgmGain);
-      nextBeat += BEAT; beatIdx++;
+      if (k === 0) padv(nextBeat, ch, STEP * 8 + .5);
+      if (k % 2 === 0) pulse(nextBeat, hz(ch[0] - 12), .035);
+      if (k === 3 || k === 7) pulse(nextBeat, hz(ch[3] + 12), .012);
+      nextBeat += STEP; beatIdx++;
     }
   }
   function startBgm() {
     if (!AC || !soundOn || !bgmOn || schedTimer) return;
-    nextBeat = AC.currentTime + .05; sched(); schedTimer = setInterval(sched, 100);
+    makeRev(); nextBeat = AC.currentTime + .05; beatIdx = 0; sched(); schedTimer = setInterval(sched, 120);
     duck();
   }
-  function stopBgm() { if (schedTimer) { clearInterval(schedTimer); schedTimer = null; } if (bgmGain) bgmGain.gain.setTargetAtTime(0, AC.currentTime, .05); }
-  function duck() { if (bgmGain && soundOn) bgmGain.gain.setTargetAtTime(speaking ? 0.05 : 0.12, AC.currentTime, .25); }
+  function stopBgm() { if (schedTimer) { clearInterval(schedTimer); schedTimer = null; } if (bgmGain) bgmGain.gain.setTargetAtTime(0, AC.currentTime, .3); }
+  function duck() { if (bgmGain && soundOn) bgmGain.gain.setTargetAtTime(speaking ? 0.07 : 0.16, AC.currentTime, .6); }
 
   // 効果音
   function pop() {
@@ -790,8 +1054,8 @@
   // ---------- render & loop ----------
   function frame(T) {
     const i = sceneAt(T);
-    ctx.save(); ctx.clearRect(0, 0, W, H); S[i].draw(Math.min(T - starts[i], S[i].d)); ctx.restore();
-    for (let k = 0; k < S.length; k++) { ctx.fillStyle = k <= i ? 'rgba(232,67,47,.95)' : 'rgba(255,255,255,.55)';
+    ctx.save(); ctx.clearRect(0, 0, W, H); S[i].draw(Math.min(T - starts[i], S[i].d)); ctx.restore(); if (!S[i].raw) HX.darken(i); HX.overlay(T);
+    for (let k = 0; k < S.length; k++) { ctx.fillStyle = k <= i ? 'rgba(57,215,255,.95)' : 'rgba(57,215,255,.2)';
       ctx.beginPath(); ctx.roundRect(W - 30 - (S.length - k) * 34, 18, 26, 8, 4); ctx.fill(); }
     if (!soundOn) {                          // 音声オフ時のヒント
       ctx.font = f(700, 20); const tx = '🔇 タップで音声つき再生'; const w = ctx.measureText(tx).width + 28;
@@ -843,12 +1107,13 @@
   track.addEventListener('pointerup', () => track.onpointermove = null);
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
+  window.__cmHud = {get total() { return total; }, starts, frame: t => { T = t; scene = sceneAt(T); frame(T); }};
   // 再生は利用者の操作で開始します。
   /* hs-ext v1 */
   const bgmBtn = root.querySelector('.hs-bgm'), rateSel = root.querySelector('.hs-rate');
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
   bgmOn = store('hs-bgm') !== 'off';
-  const r0 = parseFloat(store('hs-rate')); if (r0 >= .5 && r0 <= 2) RATE = r0; rateSel.value = String(RATE);
+  const r0 = parseFloat(store('hs-rate')); if (r0 >= .8 && r0 <= 1.25) RATE = r0; rateSel.value = String(RATE);
   function setBgmBtn() { bgmBtn.textContent = bgmOn ? 'BGM オン' : 'BGM オフ'; bgmBtn.setAttribute('aria-pressed', bgmOn); bgmBtn.classList.toggle('hs-off', !bgmOn); }
   bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing && soundOn) startBgm(); };
   rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); };
