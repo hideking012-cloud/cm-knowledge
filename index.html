@@ -242,7 +242,7 @@ const boot=$('boot');let started=false;
 function start(){if(started)return;started=true;boot.classList.add('done');try{sessionStorage.setItem('cmisBoot','1')}catch(e){}setTimeout(()=>{countUp();greet()},250)}
 const seen=(()=>{try{return sessionStorage.getItem('cmisBoot')}catch(e){return null}})();
 if(reduce||seen){boot.style.display='none';started=true;countUp();greet()}else{
- const L=['INITIALIZING CMIS v2.6 ...','LOADING KNOWLEDGE BASE ... <em>61 TOPICS</em>','INDEXING CATEGORIES ... <em>9 OK</em>','SYNCING VIDEO + REPORT MODULES ... <em>OK</em>','CALIBRATING HUD ... <em>OK</em>','ALL SYSTEMS NOMINAL.'];
+ const L=['INITIALIZING CMIS v2.6 ...','LOADING KNOWLEDGE BASE ... <em>'+document.querySelectorAll('article.topic').length+' TOPICS</em>','INDEXING CATEGORIES ... <em>9 OK</em>','SYNCING VIDEO + REPORT MODULES ... <em>OK</em>','CALIBRATING HUD ... <em>OK</em>','ALL SYSTEMS NOMINAL.'];
  const box=$('boot-lines'),bar=$('boot-bar');L.forEach((l,i)=>setTimeout(()=>{const s=document.createElement('span');s.innerHTML='&gt; '+l;box.appendChild(s);bar.style.width=((i+1)/L.length*100)+'%';if(i===L.length-1)setTimeout(start,450)},250+i*260));
  boot.addEventListener('click',start);addEventListener('keydown',e=>{if(e.key==='Escape')start()},{once:true});}
 /* コアのノード → カテゴリ絞り込み */
