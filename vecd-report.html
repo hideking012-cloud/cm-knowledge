@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VE・CD（バリューエンジニアリングとコストダウン）｜詳細レポート</title>
+<meta name="description" content="VEとCDの違い、機能の定義、効く段階、LCC、施工者提案の審査をホテル・店舗改修のCMの立場で整理します。">
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#142237;--panel2:#0f1b2e;--ink:#edf4ff;--sub:#adbed4;--line:#304159;--accent:#8ee1d0;--warn:#ff8a7a;--law:#6aa6ff;--spec:#8ee1d0;--case:#b79cff;--yel:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Inter,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px 10px;z-index:9}
+header.top{border-bottom:1px solid var(--line);padding:14px 22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1160px;margin:auto}
+header.top a{font-weight:700;font-size:15px}
+header.top .nav{display:flex;gap:20px;flex-wrap:wrap}
+main{max-width:1160px;margin:0 auto;padding:24px 22px 60px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;margin:10px 0 8px}
+.kicker{display:inline-block;background:var(--accent);color:#0a1220;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
+.lead{color:var(--sub);font-size:1.05rem}
+.meta{font-size:13px;color:var(--sub)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0}
+nav.toc ol{list-style:none;margin:6px 0 0;padding-left:0;columns:2;column-gap:28px;font-size:14.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 24px 20px;margin:20px 0}
+h2{font-size:1.35rem;border-left:6px solid var(--accent);padding-left:12px;margin:18px 0 10px}
+h3{font-size:1.08rem;margin:18px 0 6px;color:var(--accent)}
+p,li{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;background:var(--panel2)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#1c2f4d;color:var(--accent);white-space:nowrap}
+.tw{overflow-x:auto}
+.note{background:#1d2b1f;border:1px solid #3f6b47;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.warn{background:#3a1f22;border:1px solid #8a3b33;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.case{background:#231d3d;border:1px solid #5c4d99;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+.flow li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;flex:1 1 150px}
+.flow li b{display:block;color:var(--yel)}
+.k{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;color:#0a1220;margin:0 3px;vertical-align:1px}
+.k.law{background:var(--law)}.k.spec{background:var(--spec)}.k.case{background:var(--case)}
+figure{margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.src li{margin:4px 0;font-size:14.5px}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+a:focus-visible{outline:3px solid #efbe77;outline-offset:3px}
+@media (max-width:640px){nav.toc ol{columns:1}section{padding:4px 14px 16px}}
+@media print{body{background:#fff;color:#000}section,nav.toc{background:#fff;color:#000}header.top,nav.toc{display:none}}
+table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{font-size:14px}td,th{font-size:16px}.meta,footer{font-size:16px}.k.pub{background:#5fd39a}
+:root{color-scheme:dark;--ink:#edf4ff;--sub:#b7c7dd;--line:#34465f;--accent:#ffac82;--bg:#0a1220;--blue:#8ed6ff;--green:#8ee1c4}header.top{background:#142237}nav.toc,section{background:#142237}th,.flow li{background:#223550}.note{background:#352e1d;border-color:#756137}.warn{background:#3e2529;border-color:#87505a}.case{background:#28253f;border-color:#5c568c}.meta,footer{font-size:14px}table,.note,.warn,.case,.src li{font-size:16px}.flow li{font-size:15px}.skip:focus{background:#223550;color:#fff}@media print{:root{color-scheme:light;--ink:#172133;--sub:#45546a;--line:#b5c2d2;--bg:white;--blue:#155ba1}body,section,nav.toc{background:white}.note,.warn,.case,th,.flow li{background:#eef2f7}}body{background:var(--bg);color:var(--ink)}h2,h3,nav.toc a,.key b{color:#a9d8ff}h2{border-left-color:#82bdf2}.key{background:#223550;color:var(--ink)}.legend,.st{color:var(--sub)}.fail{background:#3e2529;color:#fff0f0}.fail b{color:#ffb7ac}section p b[style*="color:#13294b"]{color:#a9d8ff!important}section p b[style*="color:#7b1fa2"]{color:#dab4ff!important}tr:nth-child(even) td{background:#1c2e46}figure{background:#fbfcfe;color:#1d2433}figure figcaption{color:#455a64}figure figcaption b{color:#13294b}a{color:#a9d8ff}nav.report-home{display:flex;gap:24px;flex-wrap:wrap;padding:18px 0}nav.report-home a{font-weight:700}@media print{body{color:#172133}h2,h3,nav.toc a,.key b{color:#13294b}.key,tr:nth-child(even) td{background:#eef2f7;color:#172133}}.bd{font-size:14px;white-space:normal}</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><a href="index.html">CM知識一覧 ｜ VE・CD</a>
+<div class="nav"><a href="index.html">CM知識一覧へ戻る</a><a href="animations/vecd_animation.html">動画解説</a></div></header>
+<main id="main"><nav class="report-home" aria-label="教材の移動"><a href="index.html">CM知識一覧</a><a href="animations/vecd_animation.html">動画を見る</a></nav>
+<span class="kicker">詳細レポート</span>
+<h1>VE・CD ― 価値を上げる、削る前に機能を見る</h1>
+<p class="lead">予算が合わないとき、何を削り、何を守るのか。VE（バリューエンジニアリング）とCD（コストダウン）の違い、機能の定義、効く段階、LCC、施工者提案の審査を、ホテル・店舗改修のCMの立場で整理します。</p>
+<p class="meta">最終確認：2026年11月30日。登場するホテル・店舗と数値は説明用の架空の例です。VEの考え方と段階別の効果は国土技術政策総合研究所の資料で、契約後VEの定義は国土交通省の通知で確認しました。公共工事の制度（入札時VE・契約後VE）は民間工事には直接適用されないため、民間の改修では契約書で取り扱いを決めます。<br>値の区別：<span class="k law">公的資料</span>国の通知・研究機関の資料　<span class="k spec">実務</span>実務での進め方　<span class="k case">架空例</span>説明用の架空の数値</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol><li><a href="#scope">範囲と結論</a></li><li><a href="#def">VEとCDの違い</a></li><li><a href="#type">価値を上げる4つの型</a></li><li><a href="#func">機能を定義する</a></li><li><a href="#timing">効くのは早い段階</a></li><li><a href="#lcc">LCCで比べる</a></li><li><a href="#public">公共工事のVE方式</a></li><li><a href="#review">提案の審査（8つの目）</a></li><li><a href="#hotel">ホテル・店舗改修での注意</a></li><li><a href="#ideas">改修でのVE・CDの例</a></li><li><a href="#flow">CMの確認の流れ</a></li><li><a href="#sources">一次資料（出典）</a></li></ol></nav>
+
+<section id="scope"><h2>範囲と結論</h2>
+<div class="note"><b>結論（3つ）</b><ol><li>VEは必要な機能を保つか高めながら価値を上げる方法。CDは範囲・グレード・数量を下げる減額で、下がる機能を説明して発注者の承認を得る。</li><li>削る前に機能を「名詞＋動詞」で書き出し、防煙・感知器・法令などの隠れた機能を落とさない。</li><li>企画・設計の早い段階で回し、維持費や営業の損失まで含めたLCCで比べる。</li></ol></div></section>
+
+<section id="def"><h2>VEとCDの違い</h2>
+<p>VEは、価値（機能・品質とコスト）を最適化するための手法で、イニシャルコストの縮減だけがVEではない、とされています（国総研資料）。実務では価値を <b>V＝F／C</b>（機能÷コスト）で考えます。</p>
+<div class="tw"><table><tr><th></th><th>VE（バリューエンジニアリング）</th><th>CD（コストダウン）</th></tr>
+<tr><td>目的</td><td>価値（F/C）を上げる</td><td>金額を予算に合わせる</td></tr>
+<tr><td>機能</td><td>必要な機能を保つ・高める</td><td>下がることがある</td></tr>
+<tr><td>方法</td><td>機能を分析し、代わりの材料・工法・仕組みを探す</td><td>範囲・グレード・数量を下げる、工事区分を見直す</td></tr>
+<tr><td>比べ方</td><td>イニシャル＋維持費（LCC）</td><td>主にイニシャル</td></tr>
+<tr><td>必要な手続き</td><td>機能が同等以上であることの確認・承認</td><td>下がる機能の説明と発注者の承認</td></tr></table></div>
+<p>CDが悪いのではありません。「何の機能が下がるか」を見える化して、発注者が選べるようにすることがCMの役割です。</p></section>
+
+<section id="type"><h2>価値を上げる4つの型</h2>
+<div class="tw"><table><tr><th>型</th><th>機能（F）</th><th>コスト（C）</th><th>例（ホテル・店舗）</th></tr>
+<tr><td>1</td><td>そのまま</td><td>下げる</td><td>同等性能の別メーカー品、施工手順の合理化</td></tr>
+<tr><td>2</td><td>上げる</td><td>そのまま</td><td>同じ費用で遮音・清掃性の良い仕上げに</td></tr>
+<tr><td>3</td><td>上げる</td><td>下げる</td><td>高効率機器で器具数を減らし電気代も下げる</td></tr>
+<tr><td>4</td><td>大きく上げる</td><td>少し上げる</td><td>客室単価が上がる改修内容に少し投資</td></tr></table></div>
+<div class="warn">機能を下げて大きく減額する（F↓C↓↓）のは、VEではなくCDとして扱います。</div></section>
+
+<section id="func"><h2>機能を定義する</h2>
+<p>機能は「名詞＋動詞」で短く書きます。天井を例にすると、次のように見える機能と隠れた機能があります。</p>
+<div class="tw"><table><tr><th>機能</th><th>種類</th><th>削ったときの影響</th></tr>
+<tr><td>見た目を整える／設備を隠す</td><td>見える</td><td>意匠の変更（発注者の判断）</td></tr>
+<tr><td>音を吸う</td><td>見える</td><td>宴会場・客室の音環境が悪化</td></tr>
+<tr><td>煙をためる（防煙垂れ壁の前提）</td><td>隠れた</td><td>排煙・防煙区画が成り立たず、垂れ壁の新設が必要</td></tr>
+<tr><td>感知器・スプリンクラーの位置を決める</td><td>隠れた</td><td>移設・増設が必要</td></tr>
+<tr><td>内装制限の材料になる</td><td>隠れた</td><td>露出する下地・配管の材料の確認が必要</td></tr>
+<tr><td>空調の容積を小さくする</td><td>隠れた</td><td>空調能力・電気代が増える</td></tr></table></div>
+<div class="case"><span class="k case">架空例</span>商業施設のテナント改装で「天井を張らずに現しにする」CD案を採用。垂れ壁の新設、感知器とSPヘッドの移設、空調能力の見直しが追加になり、減額より増額が大きくなった。</div></section>
+
+<section id="timing"><h2>効くのは早い段階</h2>
+<p>事業の上流段階（企画・計画・設計）でVE検討を行う設計VEは、入札時VE・契約後VEに比べてコスト縮減効果が高いことが示されています（国総研資料）。施工が進むほど変えられる余地は小さく、手戻りの費用は大きくなります。</p></section>
+
+<section id="lcc"><h2>LCCで比べる</h2>
+<p><span class="k case">架空例</span>照明器具の比較（累計費用、万円）：案A＝400＋70×年、案B＝550＋45×年 → 6年で逆転。</p>
+<ul><li>工事費＋電気・水道・ガス＋保守・点検・交換＋営業を止める損失で比べる。</li><li>年数・単価・稼働時間などの前提を必ず書く。前提が違う比較は比較にならない。</li></ul></section>
+
+<section id="public"><h2>公共工事のVE方式（参考）</h2>
+<div class="tw"><table><tr><th>方式</th><th>内容（国土交通省の説明より要約）</th></tr>
+<tr><td>設計VE</td><td>企画・設計段階でVE検討を行う</td></tr>
+<tr><td>入札時VE</td><td>入札段階で、設計図書で限定していない部分の施工方法などの技術提案を受け付け、審査したうえで価格競争を行う</td></tr>
+<tr><td>契約後VE</td><td>契約締結後に、目的物の機能・性能などを低下させずに請負代金額を低減できる材料・施工方法などの変更提案を受け付ける</td></tr></table></div>
+<p class="meta">民間の改修工事ではこれらの制度は直接適用されません。施工者からの提案の受け付け方、縮減額の扱い、責任の所在は契約書で決めておきます。</p></section>
+
+<section id="review"><h2>提案の審査（8つの目）</h2>
+<div class="tw"><table><tr><th>#</th><th>確認すること</th><th>資料</th></tr>
+<tr><td>1</td><td>変更前と後の仕様・数量・範囲</td><td>比較表・図面</td></tr><tr><td>2</td><td>減額の根拠（数量×単価）</td><td>内訳明細</td></tr>
+<tr><td>3</td><td>下がる機能・上がる機能</td><td>機能比較表</td></tr><tr><td>4</td><td>法令・認定（内装制限・防火・排煙・認定品）</td><td>認定書・法令チェック</td></tr>
+<tr><td>5</td><td>保守とLCC</td><td>LCC試算（前提つき）</td></tr><tr><td>6</td><td>工期と営業（停止期間・納期・夜間作業）</td><td>工程表</td></tr>
+<tr><td>7</td><td>責任と保証（設計変更の責任・保証の範囲）</td><td>契約・保証書</td></tr><tr><td>8</td><td>記録と承認</td><td>承認記録・変更記録</td></tr></table></div></section>
+
+<section id="hotel"><h2>ホテル・店舗改修での注意</h2>
+<div class="tw"><table><tr><th>立場</th><th>ポイント</th></tr>
+<tr><td>ホテル</td><td>客室改修は同じ仕様が何十室も並ぶ。1室の差×室数で効く。モックアップ1室で機能と見た目を確かめてから展開する。</td></tr>
+<tr><td>店舗</td><td>A・B・C工事の区分、テナントの開店日、夜間作業の割増は金額に直結。区分の見直しや工程の組み替えもVEの対象。</td></tr>
+<tr><td>CM</td><td>施工者の提案を、減額の根拠・下がる機能・法令・LCCの表にして発注者の判断材料にする。承認と変更記録を残す。</td></tr></table></div></section>
+
+<section id="ideas"><h2>改修でのVE・CDの例（検討の切り口）</h2>
+<div class="tw"><table><tr><th>切り口</th><th>例</th><th>確認すること</th></tr>
+<tr><td>既存を活かす</td><td>既存建具・家具の再利用、既存下地を残すかぶせ工法</td><td>残す部分の劣化・保証</td></tr>
+<tr><td>標準化</td><td>客室の仕様・部材をそろえて数量をまとめる</td><td>納期・予備品</td></tr>
+<tr><td>工程</td><td>工区割り・夜間作業の見直し</td><td>営業への影響</td></tr>
+<tr><td>工事区分</td><td>オーナー・テナント負担の整理</td><td>契約・費用負担</td></tr>
+<tr><td>運用費</td><td>高効率機器・節水器具</td><td>LCCの前提</td></tr></table></div></section>
+
+<section id="flow"><h2>CMの確認の流れ</h2>
+<ol class="flow"><li><b>企画</b>営業条件と仕様の優先順位</li><li><b>設計</b>機能を書き出しVEを回す</li><li><b>見積もり</b>提案を同じ前提で比べる</li><li><b>審査</b>根拠・機能・法令・LCCの表</li><li><b>承認</b>権限者の判断と変更記録</li><li><b>検証</b>引渡し後に効果を確かめる</li></ol></section>
+
+<section id="sources"><h2>一次資料（出典）</h2><ul class="src">
+<li><a href="https://www.nilim.go.jp/lab/peg/img/file224.pdf" target="_blank" rel="noopener">VEのねらい（国土技術政策総合研究所 資料）</a></li>
+<li><a href="https://www.nilim.go.jp/lab/peg/img/file226.pdf" target="_blank" rel="noopener">設計VEについて（国土技術政策総合研究所 資料）</a></li>
+<li><a href="https://www.mlit.go.jp/notice/noticedata/sgml/008/74000222/74000222.html" target="_blank" rel="noopener">契約後VE方式の試行に係る手続について（国土交通省 通知）</a></li>
+<li><a href="https://www.mlit.go.jp/tec/nyuusatu/keiyaku/ve/newnyukei.htm" target="_blank" rel="noopener">民間の技術力を活用する新たな入札・契約方式について（国土交通省）</a></li></ul>
+<p class="meta">制度・資料は改正・更新されることがあるため、利用時は最新版を確認してください。</p></section>
+</main>
+<footer>※解説用に要点を簡略化しています。個別の判断は、契約書・設計図書・関係法令と、発注者の決裁ルールを優先してください。<br><a href="index.html">CM知識一覧へ戻る</a> ｜ <a href="animations/vecd_animation.html">動画解説</a></footer>
+</body>
+</html>
