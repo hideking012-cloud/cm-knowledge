@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>実践型プロジェクトマネジメント｜詳細レポート</title>
+<meta name="description" content="未来視点の目標設定・段階的計画・マヌーバリング（実行・修正）の3ステージと、ビジョンシート・憲章・WBS・ガント＋RACI・コスト・リスク管理を、ホテル・店舗改修のCMの立場で整理します。">
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#142237;--panel2:#0f1b2e;--ink:#edf4ff;--sub:#adbed4;--line:#304159;--accent:#8ee1d0;--warn:#ff8a7a;--law:#6aa6ff;--spec:#8ee1d0;--case:#b79cff;--yel:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Inter,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px 10px;z-index:9}
+header.top{border-bottom:1px solid var(--line);padding:14px 22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1160px;margin:auto}
+header.top a{font-weight:700;font-size:15px}
+header.top .nav{display:flex;gap:20px;flex-wrap:wrap}
+main{max-width:1160px;margin:0 auto;padding:24px 22px 60px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;margin:10px 0 8px}
+.kicker{display:inline-block;background:var(--accent);color:#0a1220;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
+.lead{color:var(--sub);font-size:1.05rem}
+.meta{font-size:13px;color:var(--sub)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0}
+nav.toc ol{list-style:none;margin:6px 0 0;padding-left:0;columns:2;column-gap:28px;font-size:14.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 24px 20px;margin:20px 0}
+h2{font-size:1.35rem;border-left:6px solid var(--accent);padding-left:12px;margin:18px 0 10px}
+h3{font-size:1.08rem;margin:18px 0 6px;color:var(--accent)}
+p,li{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;background:var(--panel2)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#1c2f4d;color:var(--accent);white-space:nowrap}
+.tw{overflow-x:auto}
+.note{background:#1d2b1f;border:1px solid #3f6b47;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.warn{background:#3a1f22;border:1px solid #8a3b33;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.case{background:#231d3d;border:1px solid #5c4d99;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+.flow li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;flex:1 1 150px}
+.flow li b{display:block;color:var(--yel)}
+.k{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;color:#0a1220;margin:0 3px;vertical-align:1px}
+.k.law{background:var(--law)}.k.spec{background:var(--spec)}.k.case{background:var(--case)}
+figure{margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.src li{margin:4px 0;font-size:14.5px}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+a:focus-visible{outline:3px solid #efbe77;outline-offset:3px}
+@media (max-width:640px){nav.toc ol{columns:1}section{padding:4px 14px 16px}}
+@media print{body{background:#fff;color:#000}section,nav.toc{background:#fff;color:#000}header.top,nav.toc{display:none}}
+table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{font-size:14px}td,th{font-size:16px}.meta,footer{font-size:16px}.k.pub{background:#5fd39a}
+:root{color-scheme:dark;--ink:#edf4ff;--sub:#b7c7dd;--line:#34465f;--accent:#ffac82;--bg:#0a1220;--blue:#8ed6ff;--green:#8ee1c4}header.top{background:#142237}nav.toc,section{background:#142237}th,.flow li{background:#223550}.note{background:#352e1d;border-color:#756137}.warn{background:#3e2529;border-color:#87505a}.case{background:#28253f;border-color:#5c568c}.meta,footer{font-size:14px}table,.note,.warn,.case,.src li{font-size:16px}.flow li{font-size:15px}.skip:focus{background:#223550;color:#fff}@media print{:root{color-scheme:light;--ink:#172133;--sub:#45546a;--line:#b5c2d2;--bg:white;--blue:#155ba1}body,section,nav.toc{background:white}.note,.warn,.case,th,.flow li{background:#eef2f7}}body{background:var(--bg);color:var(--ink)}h2,h3,nav.toc a,.key b{color:#a9d8ff}h2{border-left-color:#82bdf2}.key{background:#223550;color:var(--ink)}.legend,.st{color:var(--sub)}.fail{background:#3e2529;color:#fff0f0}.fail b{color:#ffb7ac}section p b[style*="color:#13294b"]{color:#a9d8ff!important}section p b[style*="color:#7b1fa2"]{color:#dab4ff!important}tr:nth-child(even) td{background:#1c2e46}figure{background:#fbfcfe;color:#1d2433}figure figcaption{color:#455a64}figure figcaption b{color:#13294b}a{color:#a9d8ff}nav.report-home{display:flex;gap:24px;flex-wrap:wrap;padding:18px 0}nav.report-home a{font-weight:700}@media print{body{color:#172133}h2,h3,nav.toc a,.key b{color:#13294b}.key,tr:nth-child(even) td{background:#eef2f7;color:#172133}}.bd{font-size:14px;white-space:normal}</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><a href="index.html">CM知識一覧 ｜ 実践型プロジェクトマネジメント</a>
+<div class="nav"><a href="index.html">CM知識一覧へ戻る</a><a href="animations/pm_jissen_animation.html">動画解説</a></div></header>
+<main id="main"><nav class="report-home" aria-label="教材の移動"><a href="index.html">CM知識一覧</a><a href="animations/pm_jissen_animation.html">動画を見る</a></nav>
+<span class="kicker">詳細レポート</span>
+<h1>実践型プロジェクトマネジメント ― 未来から決め、見える化し、直しながら進む</h1>
+<p class="lead">受講したプロジェクトマネジメント研修の内容を、NotebookLMで要約し、ホテル・店舗改修のCMの立場で再構成しました。3つのステージ（目標設定・段階的計画・マヌーバリング）と、それぞれの道具を順に整理します。</p>
+<p class="meta">最終確認：2026年12月2日。研修テキストの記述をもとに自分の言葉でまとめたもので、テキストの転載ではありません。ホテル・店舗の例と数値は説明用の架空のものです。<br>値の区別：<span class="k law">研修内容</span>研修テキストの考え方　<span class="k spec">実務</span>改修CMでの使い方　<span class="k case">架空例</span>説明用の架空の例</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol><li><a href="#scope">結論</a></li><li><a href="#def">プロジェクトとは</a></li><li><a href="#stage">3つのステージ</a></li><li><a href="#s1">STAGE1 未来視点の目標設定</a></li><li><a href="#s2">STAGE2 段階的計画</a></li><li><a href="#s3">STAGE3 マヌーバリング</a></li><li><a href="#team">チームとコミュニケーション</a></li><li><a href="#hotel">ホテル・店舗改修での使い方</a></li><li><a href="#check">チェックリスト</a></li><li><a href="#src">出典</a></li></ol></nav>
+
+<section id="scope"><h2>結論</h2>
+<div class="note"><b>要点（3つ）</b><ol><li><b>未来から決める</b>：ゴールから逆算し、ビジョンシートと憲章で「なぜ」と判断の基準を共有する。憲章はオーナーの承認をもらう。</li><li><b>見える化する</b>：WBS → ガント＋RACI → コスト管理表 → リスク管理表の4つで計画を形にする。</li><li><b>直しながら進む</b>：ギャップ分析で差と原因を見て、小さなずれは微調整、基準を超えるずれは変更会議で承認。終結の教訓を次のサイクルへ。</li></ol></div>
+<p>研修では、価値を生む力を「目標設定力（想像する力）×計画力（見える化する力）×実行力（動いて直す力）」の掛け算で表していました。どれか1つでも欠けると価値は生まれません。</p></section>
+
+<section id="def"><h2>プロジェクトとは</h2>
+<div class="tw"><table><tr><th></th><th>プロジェクト</th><th>定常業務（継続業務）</th></tr>
+<tr><td>特徴</td><td>独自の目標と期限がある（独自性・有期性）</td><td>同じことを正しく繰り返す（継続性）</td></tr>
+<tr><td>志向</td><td>目標達成志向</td><td>安定志向</td></tr>
+<tr><td>視座</td><td>未来視点</td><td>現在視点</td></tr>
+<tr><td>会社での役割</td><td>発展を担う</td><td>日々の運営を担う</td></tr></table></div>
+<p>プロジェクトマネジメントは「目標を期限までに達成するために、決めた基準から外れないよう、活動全体を管理・統制すること」と整理されます。PMBOKガイドでいう5つのプロセス群（立上げ・計画・実行・監視コントロール・終結）や10の知識エリアも紹介されていましたが、研修ではそれを現場で使いやすい3ステージにまとめていました。</p></section>
+
+<section id="stage"><h2>3つのステージ</h2>
+<div class="tw"><table><tr><th>ステージ</th><th>視点</th><th>つくるもの・やること</th></tr>
+<tr><td>STAGE1 目標設定</td><td>未来視点</td><td>プロジェクトビジョンシート、プロジェクト憲章</td></tr>
+<tr><td>STAGE2 段階的計画</td><td>途中経過</td><td>WBS、ガント＋RACIチャート、コスト管理表、リスク管理表</td></tr>
+<tr><td>STAGE3 マヌーバリング（実行・修正）</td><td>現在視点</td><td>キックオフ、進捗管理、ギャップ分析、変更会議、終結報告書</td></tr></table></div>
+<p>一周で終わらず、定期的に回し直します。外部環境の変化が速いものは短い周期、大規模な工事は比較的長い周期で回します。</p></section>
+
+<section id="s1"><h2>STAGE1 未来視点の目標設定</h2>
+<h3>逆算思考（未来⇒現在）</h3>
+<p>今から積み上げる考え方（AができたらB…）は部分最適になりやすく、途中で想定がずれるとゴールから外れます。ゴールから「何が必要か」を考える逆算思考には、次の3つの強みがあります。</p>
+<ul><li>仮説と現実がずれても、ゴールが見えているので修正しやすい</li><li>メンバーの意識が同じゴールに集中する</li><li>目標をはっきり持つと関連情報が集まりやすい（カクテルパーティー効果）</li></ul>
+<h3>ビジョンを伝える</h3>
+<p>見たことのない物は誰も描けません。リーダーの頭の中の完成形を、具体的にメンバーの頭へ「転送」することが成功率を左右します。プロジェクトビジョンシートでは次の5つに答えます。</p>
+<ol><li>何を達成したいか</li><li>なぜ達成したいか</li><li>達成すると会社と自分はどうなるか</li><li>起きてほしくないことは何か</li><li>達成したときのイメージ（写真・図）</li></ol>
+<h3>プロジェクト憲章（10項目）</h3>
+<div class="tw"><table><tr><th>項目</th><th>書き方のポイント</th><th><span class="k case">架空例</span>客室改修</th></tr>
+<tr><td>プロジェクト名</td><td>簡潔に</td><td>客室リニューアル2027</td></tr>
+<tr><td>背景</td><td>ビジョンシートの「なぜ」から</td><td>客室の老朽化で評価が下がっている</td></tr>
+<tr><td>最終目的</td><td>目標の先にある目的</td><td>客室単価と満足度を上げる</td></tr>
+<tr><td>最終成果物</td><td>何を納めれば成功・終了か。複数なら全部</td><td>改修済み客室120室・取扱説明</td></tr>
+<tr><td>最終成果物の納期</td><td>成果物ごとに明確に</td><td>2027年3月末に販売再開</td></tr>
+<tr><td>予算</td><td>割り当てられた予算</td><td>〇億円（予備費を含む）</td></tr>
+<tr><td>終了条件</td><td>納品・受領に加え、中止の条件も</td><td>全室の引渡し受領／中止条件</td></tr>
+<tr><td>PMの責任と権限</td><td>責任と、果たすための社内権限</td><td>納期内の納品／発注先との調整権限</td></tr>
+<tr><td>目標・計画変更の協議基準</td><td>どこを超えたら協議するか</td><td>予算±5%・工期±2週超で変更会議</td></tr>
+<tr><td>組織とメンバー</td><td>未定なら役割・部署名で</td><td>運営・施設・CM・設計・施工</td></tr></table></div>
+<p>必要に応じて「会議体の種類と頻度」なども追加します。憲章はプロジェクトオーナー（スポンサー）の承認・署名をもらい、会社の正式な仕事として宣言します。</p></section>
+
+<section id="s2"><h2>STAGE2 段階的計画</h2>
+<p>「段取り八分」。大きなステーキを一口サイズに切るように、目標を行動できる大きさに分け、見える化して不確実さを下げます。計画づくりでは、時間制限を設ける・有識者やメンバーと考える・定期的に見直す、の3点を守ります。</p>
+<h3>① WBS（作業分解）</h3>
+<div class="tw"><table><tr><th>階層</th><th>書くもの</th><th><span class="k case">架空例</span></th></tr>
+<tr><td>LEVEL1</td><td>プロジェクト名</td><td>客室改修プロジェクト</td></tr>
+<tr><td>LEVEL2</td><td>成果物（形のある名詞）</td><td>改修済みの客室／工事の契約／運営の準備</td></tr>
+<tr><td>LEVEL3</td><td>要素成果物（形のある名詞）</td><td>設計図／仕上げ見本／見積もり査定書／契約書</td></tr>
+<tr><td>LEVEL4</td><td>活動・作業（動詞）</td><td>図面を確認する／金額を査定する</td></tr></table></div>
+<p>作り方：有識者を集める → 目的を伝えて必要な物を全部出してもらう → 付箋で階層に並べる → 時間をかけすぎずに清書する。</p>
+<h3>② ガント＋RACIチャート</h3>
+<ul><li>WBSを90度回してガントの土台にし、開始日・終了日・マイルストーンを入れる。</li><li>RACI：R＝担当者、A＝説明責任者、C＝相談者、I＝情報を受ける人。</li><li>進捗は50%-50%ルール：未着手0%・着手50%・完了100%。主観的な「80%」をなくす。</li></ul>
+<h3>③ コスト管理表と見積もりの3つの方法</h3>
+<div class="tw"><table><tr><th>方法</th><th>やり方</th><th>特徴</th><th>使う場面</th></tr>
+<tr><td>類似見積もり</td><td>似た過去案件の実績から</td><td>早いが精度は粗い</td><td>構想・概算</td></tr>
+<tr><td>係数見積もり</td><td>実績単価×数量</td><td>単価の確からしさ次第</td><td>数量に比例する作業（例：1室あたり×室数）</td></tr>
+<tr><td>積算見積もり</td><td>細かく分けて全部足す</td><td>手間がかかるが精度が高い</td><td>詳細設計・最終確定</td></tr></table></div>
+<p>WBSの項目ごとに計画・実績・差を月別に記録し、グラフで推移を見ます。</p>
+<h3>④ リスク管理表</h3>
+<ul><li>リスクを付箋に出し、発生確率×影響度の表に貼る（定性分析）。</li><li>高3・中2・低1点の掛け算で点数化（1〜9点）し、高・中・低のゾーンに分ける（定量分析）。対策費とのバランスを見て、点数の高いものから対策する。</li></ul>
+<div class="tw"><table><tr><th>区分</th><th>対応</th></tr>
+<tr><td>脅威</td><td>回避（やめる）／転嫁（保険・契約で移す）／軽減（小さくする）／受容（能動的＝予備を確保、受動的＝何もしない）</td></tr>
+<tr><td>好機</td><td>活用／共有（得意な相手と組む）／強化（確率を上げる）／受容</td></tr>
+<tr><td>あわせて書く</td><td>残存リスク（対策後も残る）、二次リスク（対策で新たに生じる）、コンティンジェンシー計画（受容したリスクが起きたときの行動）</td></tr></table></div>
+<p>計画資料は、過去の版を残しつつ最新版を一元管理する「プロジェクトファイル」に保管します。</p></section>
+
+<section id="s3"><h2>STAGE3 マヌーバリング（実行・修正）</h2>
+<p>飛行機が姿勢を直しながら高度を保つように、計画と現実のずれをこまめに直して進みます。</p>
+<ol class="flow"><li><b>キックオフ</b>ビジョン・目的・目標を共有し、各人の役割と期待を伝える。細かい計画の話は避け、理解を確認</li><li><b>進捗管理</b>50%-50%ルールとガントで状況を見る</li><li><b>ギャップ分析</b>要素成果物・作業・日程・コスト・リスクの差と原因を見る</li><li><b>微調整／変更会議</b>小さなずれはPM判断で修正し記録。基準超えは変更会議でオーナーの承認</li><li><b>終結報告書</b>納品受領、聞き取り、教訓、オーナーの署名で正式終了</li></ol>
+<p>変更会議では、成果物・作業範囲（RACI）・リスク・コスト・日程・チームが連動していることを踏まえ、「なぜずれたか」「どう変えると何が変わるか」を説明します。承認後は憲章や計画書を改訂し、全員に周知します。</p></section>
+
+<section id="team"><h2>チームとコミュニケーション</h2>
+<div class="tw"><table><tr><th>段階（タックマンモデル）</th><th>状態</th><th>リーダーの関わり方</th></tr>
+<tr><td>成立期</td><td>顔合わせ。まだ心を開いていない</td><td>キックオフで目的と期待を共有</td></tr>
+<tr><td>動乱期</td><td>やり方の主張で衝突が起きる</td><td>衝突は前提。対話で鎮め、相互尊重を促す</td></tr>
+<tr><td>安定期</td><td>協力し始める</td><td>ルールと進捗の仕組みを定着</td></tr>
+<tr><td>遂行期</td><td>相互理解でチームが機能</td><td>任せて支える</td></tr>
+<tr><td>解散期</td><td>作業完了</td><td>ねぎらい・教訓・次の仕事の調整</td></tr></table></div>
+<p>PMの仕事の約9割はコミュニケーション（文書・電話・会議・非公式な会話）とされ、プロジェクトを動かす「燃料」と表現されていました。研修では、成功の5大要素として知識と技術・モチベーション・リーダーシップ・チームビルディング・コミュニケーションが挙げられていました。</p></section>
+
+<section id="hotel"><h2>ホテル・店舗改修での使い方</h2>
+<div class="tw"><table><tr><th>立場</th><th>使い方</th></tr>
+<tr><td>ホテル</td><td>販売再開日を最終成果物の納期に置き、逆算で家具・設備の発注と休止室を決める。完成客室の写真・モックアップでビジョンを共有。</td></tr>
+<tr><td>店舗</td><td>工事区分・開店日・営業制限・終了条件をオーナーとテナントで憲章として合意。リスク表に夜間工事・近隣苦情も入れる。</td></tr>
+<tr><td>CM</td><td>変更協議の基準（予算・工期の閾値）を憲章に書く。ギャップ分析・変更会議の記録を、査定と稟議の根拠にする。</td></tr></table></div>
+<div class="case"><span class="k case">架空例</span>「とにかくきれいに」の合意だけで客室改修を開始。要望が増え続け、憲章もオーナー承認もないまま変更を重ね、予算2割超過・販売再開1か月遅れ。→ 最終成果物・納期・予算・終了条件・変更基準を憲章にまとめ、承認を得てから着手していれば防げた。</div></section>
+
+<section id="check"><h2>チェックリスト</h2>
+<div class="tw"><table><tr><th>段階</th><th>確認すること</th></tr>
+<tr><td>目標設定</td><td>ビジョンシートの5つの問いに答えたか／憲章10項目がそろい、オーナーの承認があるか</td></tr>
+<tr><td>計画</td><td>WBSの成果物は名詞か／ガントにRACIとマイルストーンがあるか／見積もり方法は段階に合っているか／リスクを点数化し対応を決めたか</td></tr>
+<tr><td>実行</td><td>50%-50%で進捗を付けているか／定期的にギャップ分析しているか／基準超えを変更会議に上げているか</td></tr>
+<tr><td>終結</td><td>受領確認・教訓・署名がそろったか／教訓を次の目標設定に回したか</td></tr></table></div></section>
+
+<section id="src"><h2>出典</h2>
+<ul class="src"><li>受講した「プロジェクトマネジメント研修」テキスト（社外研修の受講資料。NotebookLMで要約し、自分の言葉で再構成）</li><li>プロセス群・知識エリアなどの用語：PMBOKガイド（第6版）</li></ul></section>
+</main>
+<footer>※研修内容の要点を学習用にまとめたものです。<br><a href="index.html">CM知識一覧へ戻る</a> ｜ <a href="animations/pm_jissen_animation.html">動画解説</a></footer>
+</body>
+</html>
