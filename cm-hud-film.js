@@ -10,6 +10,10 @@
   const btn = root.querySelector('.hs-btn'), snd = root.querySelector('.hs-snd'), voiceSel = root.querySelector('.hs-voice');
   const track = root.querySelector('.hs-track'), fill = root.querySelector('.hs-fill'), time = root.querySelector('.hs-time');
   const cap = root.querySelector('.hs-cap'), chipsEl = root.querySelector('.hs-chips'), bgmBtn = root.querySelector('.hs-bgm');
+  voiceSel.setAttribute('aria-label', '音源と声（収録音声／端末の読み上げ）');
+  const cueTrack = video.textTracks[0];
+  if (cueTrack) cueTrack.mode = 'hidden';
+  cap.style.fontSize = 'clamp(17px, 1.55vw, 25px)';
   const rateSel = root.querySelector('.hs-rate'), fsBtn = root.querySelector('.hs-fs'), ccBtn = root.querySelector('.hs-captions');
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
   const cl = x => Math.max(0, Math.min(1, x));
@@ -39,24 +43,23 @@
   const FEM = ['Haruka', 'Nanami', 'Ayumi', 'Sayaka', 'Mayu', 'Aoi', 'Shiori', 'Kyoko', 'O-ren', 'Google'];
   let ttsVoices = [], femVoice = null, mode = 'rec', recKey = 'haruka', ttsVoice = null;
   const vlabel = v => v.name.replace(/^Microsoft\s*/, '').replace(/\s*(Online|Desktop).*$/, '').replace(/\s*-\s*Japanese.*$/, '').replace(/\s*\(.*\)$/, '');
+  let preferredVoice = store('cmFilmVoice') || 'rec:haruka';
   function fillVoices() {
     ttsVoices = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|_|$)/i.test(v.lang)) : [];
     const rank = v => { if (MALE_RE.test(v.name)) return 100; const i = FEM.findIndex(p => v.name.includes(p)); return i < 0 ? 50 : i; };
     ttsVoices.sort((a, b) => rank(a) - rank(b));
     femVoice = ttsVoices.find(v => !MALE_RE.test(v.name)) || ttsVoices[0] || null;
-    const cur = voiceSel.value || store('cmFilmVoice') || 'rec:haruka';
+    const cur = preferredVoice;
     voiceSel.replaceChildren();
     const g1 = document.createElement('optgroup'); g1.label = '収録音声（女性）';
     Object.keys(D.film.src).forEach(k => g1.appendChild(new Option('女性｜' + k[0].toUpperCase() + k.slice(1) + '（収録）', 'rec:' + k)));
     voiceSel.appendChild(g1);
-    const males = ttsVoices.filter(v => MALE_RE.test(v.name)), fems = ttsVoices.filter(v => !MALE_RE.test(v.name));
-    if (males.length) { const g = document.createElement('optgroup'); g.label = '読み上げ（男性）'; males.forEach(v => g.appendChild(new Option('男性｜' + vlabel(v), 'tts:' + v.voiceURI))); voiceSel.appendChild(g); }
-    if (fems.length) { const g = document.createElement('optgroup'); g.label = '読み上げ（女性）'; fems.forEach(v => g.appendChild(new Option('女性｜' + vlabel(v), 'tts:' + v.voiceURI))); voiceSel.appendChild(g); }
+    if (ttsVoices.length) { const g = document.createElement('optgroup'); g.label = 'ブラウザ読み上げ（端末の音声）'; ttsVoices.forEach(v => g.appendChild(new Option(vlabel(v), 'tts:' + v.voiceURI))); voiceSel.appendChild(g); }
     voiceSel.value = [...voiceSel.options].some(o => o.value === cur) ? cur : 'rec:haruka';
     applyVoice(false);
   }
   function applyVoice(user) {
-    const v = voiceSel.value; store('cmFilmVoice', v);
+    const v = voiceSel.value; if (user) { preferredVoice = v; store('cmFilmVoice', v); }
     if (v.startsWith('rec:')) { mode = 'rec'; const k = v.slice(4); if (k !== recKey) { recKey = k; swapSrc(D.film.src[k]); } }
     else { mode = 'tts'; ttsVoice = ttsVoices.find(x => x.voiceURI === v.slice(4)) || null; }
     video.muted = !(soundOn && mode === 'rec');
@@ -122,7 +125,10 @@
       if (!soundOn) { ctx.font = '700 20px "Noto Sans JP",sans-serif'; const tx = '🔇 タップで音声つき再生', w = ctx.measureText(tx).width + 28; ctx.fillStyle = 'rgba(2,6,13,.8)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(18, 14, w, 36, 18) : ctx.rect(18, 14, w, 36); ctx.fill(); ctx.fillStyle = '#e4f6ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tx, 32, 33); } }
     const tot = TOTAL(); fill.style.width = (T / tot * 100) + '%'; track.setAttribute('aria-valuenow', Math.round(T / tot * 100)); time.textContent = `${fmt(T)} / ${fmt(tot)}`;
     let txt = '';
-    if (ph === 'film') txt = SEGS.length ? SEGS[segAt(T - A())].text : ''; else txt = sceneOf(T)[4];
+    if (ph === 'film') {
+      const exact = mode === 'rec' && !!cueTrack && video.querySelector('track')?.readyState === 2;
+      txt = exact ? Array.from(cueTrack.activeCues || [], cue => cue.text).join(' ') : (SEGS.length ? SEGS[segAt(T - A())].text : '');
+    } else txt = sceneOf(T)[4];
     if (cap.dataset.t !== txt) { cap.dataset.t = txt; cap.textContent = txt; }
     cap.hidden = !showCC;
     const ci = chipIndex(); chipEls.forEach((c, k) => c.setAttribute('aria-current', k === ci ? 'true' : 'false'));
@@ -153,9 +159,10 @@
   function play() { if (T >= TOTAL() - .01) { T = 0; lastScene = -1; } playing = true; last = performance.now(); lastScene = -1; lastSeg = -1; if (phase() === 'film') enterPhaseFilm(); startBgm(); setBtn(); requestAnimationFrame(loop); }
   function pause() { playing = false; video.pause(); filmHold = false; stopSpeech(); stopBgm(); setBtn(); draw(); }
   function seekTo(t) { T = Math.max(0, Math.min(TOTAL() - .01, t)); stopSpeech(); lastScene = -1; lastSeg = -1; filmHold = false; if (phase() === 'film') enterPhaseFilm(); else video.pause(); draw(); }
-  btn.onclick = () => { unlock(); playing ? pause() : play(); };
-  cv.onclick = video.onclick = () => { if (!soundOn) { unlock(); if (!playing) play(); else { lastScene = -1; lastSeg = -1; startBgm(); } return; } playing ? pause() : play(); };
-  snd.onclick = () => { if (soundOn) { mute(); draw(); return; } unlock(); lastScene = -1; lastSeg = -1; if (playing) { startBgm(); if (phase() === 'film') video.muted = mode !== 'rec'; } };
+  let manuallyMuted = false;
+  btn.onclick = () => { if (!manuallyMuted) unlock(); playing ? pause() : play(); };
+  cv.onclick = video.onclick = () => { if (!soundOn && !manuallyMuted) { unlock(); if (!playing) play(); else { lastScene = -1; lastSeg = -1; startBgm(); } return; } playing ? pause() : play(); };
+  snd.onclick = () => { if (soundOn) { manuallyMuted = true; mute(); draw(); return; } manuallyMuted = false; unlock(); lastScene = -1; lastSeg = -1; if (playing) { startBgm(); if (phase() === 'film') video.muted = mode !== 'rec'; } };
   ccBtn.onclick = () => { showCC = !showCC; ccBtn.textContent = showCC ? '字幕 ON' : '字幕 OFF'; ccBtn.setAttribute('aria-pressed', showCC); draw(); };
   const seek = e => { const r = track.getBoundingClientRect(); seekTo(cl((e.clientX - r.left) / r.width) * TOTAL()); };
   track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
@@ -170,7 +177,7 @@
   D.chapters.forEach((c, i) => chips.push({label: i === 0 ? '図解動画' : (i === D.chapters.length - 1 && c.label === 'まとめ' ? '動画のまとめ' : c.label), at: () => A() + c.start, film: true}));
   outro.forEach((s, i) => chips.push({label: s.name, at: () => A() + FD + sum(outro.slice(0, i))}));
   const chipEls = chips.map((c, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${c.label}`;
-    b.onclick = () => { unlock(); seekTo(c.at() + .01); if (!playing) play(); }; li.appendChild(b); chipsEl.appendChild(li); return b; });
+    b.onclick = () => { if (!manuallyMuted) unlock(); seekTo(c.at() + .01); if (!playing) play(); }; li.appendChild(b); chipsEl.appendChild(li); return b; });
   function chipIndex() { let k = 0; chips.forEach((c, i) => { if (c.at() <= T + .02) k = i; }); return k; }
   // テキストで読む
   const ol = root.querySelector('.hs-text ol');
@@ -184,6 +191,7 @@
     const req = root.requestFullscreen || root.webkitRequestFullscreen; if (!req) { root.classList.add('hs-full'); setFs(); return; } try { const p = req.call(root); if (p && p.catch) p.catch(() => { root.classList.add('hs-full'); setFs(); }); } catch (e) { root.classList.add('hs-full'); setFs(); } };
   document.addEventListener('fullscreenchange', setFs); document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('hs-full')) { root.classList.remove('hs-full'); setFs(); } });
 
+  cueTrack?.addEventListener('cuechange', draw);
   video.addEventListener('loadedmetadata', () => { if (isFinite(video.duration) && video.duration > 1) FD = video.duration; video.playbackRate = SPEED; draw(); });
   video.addEventListener('ended', () => { if (playing) { T = A() + FD; lastScene = -1; } });
   video.muted = true; video.controls = false; setSnd(); setBgmBtn(); setBtn();

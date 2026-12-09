@@ -13,6 +13,7 @@
     try{localStorage.setItem(key,value)}catch(e){}
   }
   var capOn=readPreference('cmKnowledgeCaptions')!=='off';
+  cap.style.fontSize='clamp(17px,1.65vw,26px)';
   cap.removeAttribute('role');
   cap.setAttribute('aria-live','off');
   cap.setAttribute('aria-label','ナレーション字幕');
@@ -88,12 +89,13 @@
         else{setPlaying(false);}
         return;
       }
-      var u=new SpeechSynthesisUtterance(CMY(list[n]));
+      var displayText=list[n];
+      var u=new SpeechSynthesisUtterance(CMY(displayText));
       u.lang='ja-JP';u.rate=Number(rate.value);
       var selected=voices.find(function(v){return v.voiceURI===preferredVoice})||voices.find(function(v){return v.default})||voices[0];if(selected)u.voice=selected;
       u.onend=function(){n++;next()};
       u.onerror=function(){if(my!==token)return;setPlaying(false);startSilentCaptions(idx);$('voiceNote').textContent='再生できませんでした。端末の音声設定を確認してください。'};
-      u.onstart=function(){if(my===token){currentCaption=u.text;renderCaption()}};
+      u.onstart=function(){if(my===token){currentCaption=displayText;renderCaption()}};
       synth.speak(u);
     }
     next();
@@ -173,8 +175,8 @@
   $('prev').addEventListener('click',function(){show(idx-1)});
   $('next').addEventListener('click',function(){show(idx+1)});
   document.addEventListener('keydown',function(e){
-    if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.classList.contains('diagram'))return;
     if(e.key==='Escape'&&document.body.classList.contains('cm-fullscreen')&&!document.fullscreenElement){setFullscreen(false);return;}
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||document.body.classList.contains('list')||(e.target instanceof Element&&e.target.closest('input,select,textarea,button,a,summary,video,audio,[contenteditable],.diagram')))return;
     if(e.key==='ArrowRight'||e.key==='PageDown'){show(idx+1);e.preventDefault()}
     if(e.key==='ArrowLeft'||e.key==='PageUp'){show(idx-1);e.preventDefault()}
   });
