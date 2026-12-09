@@ -1,5 +1,5 @@
 /* CM知識 HUD動画プレーヤー：導入（ヒヤリハット）→ 図解動画 → 注意点・確認クイズ・要点3つ を1本の流れで再生
-   声：女性（収録音声）／ブラウザの読み上げ（女性・男性）を選べる。速度 0.8〜1.25倍。 */
+   声：女性（収録音声）／ブラウザの読み上げ（女性・男性）を選べる。速度 0.75〜2倍。 */
 (() => {
   'use strict';
   const root = document.querySelector('.hs-player');
@@ -54,7 +54,7 @@
     const g1 = document.createElement('optgroup'); g1.label = '収録音声（女性）';
     Object.keys(D.film.src).forEach(k => g1.appendChild(new Option('女性｜' + k[0].toUpperCase() + k.slice(1) + '（収録）', 'rec:' + k)));
     voiceSel.appendChild(g1);
-    if (ttsVoices.length) { const g = document.createElement('optgroup'); g.label = 'ブラウザ読み上げ（端末の音声）'; ttsVoices.forEach(v => g.appendChild(new Option(vlabel(v), 'tts:' + v.voiceURI))); voiceSel.appendChild(g); }
+    if (ttsVoices.length) { const g = document.createElement('optgroup'); g.label = 'ブラウザ読み上げ（端末の音声）'; ttsVoices.forEach(v => { const gender = MALE_RE.test(v.name) ? '男性｜' : FEM.slice(0, -1).some(name => v.name.includes(name)) ? '女性｜' : ''; g.appendChild(new Option(gender + vlabel(v) + '（端末）', 'tts:' + v.voiceURI)); }); voiceSel.appendChild(g); }
     voiceSel.value = [...voiceSel.options].some(o => o.value === cur) ? cur : 'rec:haruka';
     applyVoice(false);
   }
@@ -106,7 +106,12 @@
   bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing) startBgm(); };
 
   // ---------- 速度 ----------
-  let SPEED = parseFloat(store('cmRate')) || 1; if (!(SPEED >= .8 && SPEED <= 1.25)) SPEED = 1; rateSel.value = String(SPEED);
+  let SPEED = parseFloat(store('cmRate')) || 1; if (!(SPEED >= .75 && SPEED <= 2)) SPEED = 1;
+  const rates = [.75, 1, 1.25, 1.5, 1.75, 2];
+  if (!rates.includes(SPEED)) rates.push(SPEED);
+  rates.sort((a, b) => a - b);
+  rateSel.replaceChildren(...rates.map(rate => new Option(rate + '倍', String(rate))));
+  rateSel.value = String(SPEED);
   rateSel.onchange = () => { SPEED = parseFloat(rateSel.value) || 1; store('cmRate', SPEED); video.playbackRate = SPEED; };
 
   // ---------- 時間軸 ----------
@@ -122,7 +127,7 @@
     const ph = phase();
     cv.style.opacity = ph === 'film' ? 0 : 1; video.style.opacity = ph === 'film' ? 1 : 0;
     if (ph !== 'film') { const [arr, i, lt] = sceneOf(T); ctx.save(); ctx.clearRect(0, 0, W, H); arr[i].draw(Math.min(lt, arr[i].d)); ctx.restore();
-      if (!soundOn) { ctx.font = '700 20px "Noto Sans JP",sans-serif'; const tx = '🔇 タップで音声つき再生', w = ctx.measureText(tx).width + 28; ctx.fillStyle = 'rgba(2,6,13,.8)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(18, 14, w, 36, 18) : ctx.rect(18, 14, w, 36); ctx.fill(); ctx.fillStyle = '#e4f6ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tx, 32, 33); } }
+      if (!soundOn) { ctx.font = '700 20px "Noto Sans JP",sans-serif'; const tx = manuallyMuted ? '🔇 消音中：音声ボタンで解除' : '🔇 タップで音声つき再生', w = ctx.measureText(tx).width + 28; ctx.fillStyle = 'rgba(2,6,13,.8)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(18, 14, w, 36, 18) : ctx.rect(18, 14, w, 36); ctx.fill(); ctx.fillStyle = '#e4f6ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tx, 32, 33); } }
     const tot = TOTAL(); fill.style.width = (T / tot * 100) + '%'; track.setAttribute('aria-valuenow', Math.round(T / tot * 100)); time.textContent = `${fmt(T)} / ${fmt(tot)}`;
     let txt = '';
     if (ph === 'film') {
