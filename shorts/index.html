@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D短編動画｜CM知識一覧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#02060d;--panel:rgba(6,22,38,.72);--text:#e4f6ff;--sub:#8fb4c9;--line:rgba(57,215,255,.22);--cy:#39d7ff;--cy2:#9ff4ff;--am:#ffb547;--hud:"Orbitron","Noto Sans JP",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;background-image:radial-gradient(circle at 20% 0,rgba(57,215,255,.08),transparent 40%),linear-gradient(rgba(57,215,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(57,215,255,.035) 1px,transparent 1px);background-size:auto,40px 40px,40px 40px}
+a{color:var(--cy2)}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.top h1{margin:0;font:800 22px var(--hud);letter-spacing:.08em}.top h1 small{display:block;font:700 14px "Noto Sans JP";color:var(--sub);letter-spacing:0}
+.top nav{display:flex;gap:18px;font-weight:700}
+.stage{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
+.player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid rgba(57,215,255,.35);box-shadow:0 0 40px rgba(57,215,255,.15)}
+.player video{width:100%;height:100%;display:block;background:#000}
+.info{background:var(--panel);border:1px solid var(--line);padding:18px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.info .lbl{font:600 12px var(--hud);color:var(--cy);letter-spacing:.12em}
+.info h2{margin:6px 0 4px;font-size:24px;line-height:1.35}
+.info p{color:var(--sub);margin:0 0 14px}
+.info .links{display:grid;gap:8px}
+.info .links a{display:block;text-align:center;padding:9px 6px;border:1px solid rgba(57,215,255,.35);color:#d5ecf8;text-decoration:none;font-weight:700}
+.info .links a:hover{background:rgba(57,215,255,.12)}
+.info .meta{margin-top:14px;font-size:13px;color:var(--sub)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ctl button{height:38px;border-radius:8px;border:1px solid rgba(57,215,255,.4);background:#061626;color:var(--text);font:700 14px "Noto Sans JP";padding:0 14px;cursor:pointer}
+.ctl button.on{background:linear-gradient(90deg,var(--cy),var(--cy2));color:#02121f;border:0}
+h3.sec{margin:34px 0 12px;font:800 16px var(--hud);letter-spacing:.1em;color:var(--cy)}h3.sec small{font:700 13px "Noto Sans JP";color:var(--sub);margin-left:10px;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:linear-gradient(150deg,rgba(9,32,52,.88),rgba(4,14,25,.9));border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--text);padding:0;font:inherit;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:border-color .2s,box-shadow .2s}
+.card:hover,.card[aria-current="true"]{border-color:var(--cy);box-shadow:0 0 18px rgba(57,215,255,.35)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#061626}
+.card .t{padding:10px 12px 12px}.card b{display:block;font-size:15px;line-height:1.4}.card span{font:600 12px var(--hud);color:var(--am)}
+.note{margin-top:28px;color:var(--sub);font-size:13px}
+body.monitor{font-size:19px}body.monitor .info h2{font-size:30px}body.monitor .card b{font-size:18px}
+@media (max-width:900px){.stage{grid-template-columns:1fr}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>3D SHORTS<small>3D短編動画：要点を約1〜3分で</small></h1>
+    <nav><a href="../index.html">CM知識一覧へ戻る</a><a href="#list">一覧</a></nav>
+  </header>
+  <section class="stage">
+    <div>
+      <div class="player"><video id="v" controls playsinline preload="metadata"></video></div>
+      <div class="ctl"><button type="button" id="prev">◀ 前へ</button><button type="button" id="next">次へ ▶</button><button type="button" id="auto" aria-pressed="false">連続再生</button><button type="button" id="mon" aria-pressed="false">モニター表示</button><button type="button" id="full">全画面</button></div>
+    </div>
+    <aside class="info" aria-live="polite">
+      <div class="lbl">NOW PLAYING</div>
+      <h2 id="ttl"></h2>
+      <p id="dsc"></p>
+      <div class="links"><a id="lfull" href="#">詳しい動画を見る</a><a id="lrep" href="#">レポートを読む</a></div>
+      <div class="meta">字幕は映像に入っています（日本語・英語）。音声：Open JTalk／HTS Voice tohoku-f01（東北大学, CC BY 4.0）。BGM：オリジナル。</div>
+    </aside>
+  </section>
+  <h3 class="sec" id="list">LIBRARY<small>テーマを選ぶと再生します</small></h3>
+  <div class="grid" id="grid"></div>
+  <p class="note">※3D短編は要点をつかむための入門編です。数値・手続の根拠は各テーマのレポートと一次資料で確認してください。登場する建物・ホテルは説明用の架空のものです。</p>
+</div>
+<script>
+const SHORTS = [
+  { slug: 'asbestos-maintenance', title: '石綿（アスベスト）と改修工事', dur: '3:16', desc: '3つのレベル、事前調査と報告、除去の方法まで。', full: '../asbestos-maintenance-video.html', report: '../asbestos-maintenance-report.html' },
+  { slug: 'roof-waterproofing', title: '屋上防水補修', dur: '1:47', desc: '漏水診断、工法記号の読み方、残すか撤去か、施工と保証。', full: '../roof-waterproofing-video.html', report: '../roof-waterproofing-report.html' },
+  { slug: 'live-hotel-renovation', title: '営業しながらのホテル改修', dur: '1:39', desc: '休館と部分営業の比較、動線、消防設備と停電の管理、再開判定。', full: '../animations/eigyo_kaishu_animation.html', report: '../live-hotel-renovation-report.html' },
+  { slug: 'seismic-retrofit', title: '耐震診断・耐震改修', dur: '1:44', desc: '履歴調査、階と方向で読む診断、目標性能、補強案の比較。', full: '../animations/taishin_animation.html', report: '../seismic-retrofit-report.html' },
+  { slug: 'building-services-renewal', title: '空調・給排水・受変電設備の更新', dur: '1:29', desc: '記録の整理、影響範囲と優先順位、更新方式、停止計画と試運転。', full: '../animations/setsubi_koshin_animation.html', report: '../building-services-renewal-report.html' },
+  { slug: 'accessibility-renovation', title: 'バリアフリー改修', dur: '1:38', desc: '適用範囲、経路をたどる、客室・浴室の寸法、取合いと完成確認。', full: '../animations/barrier_free_animation.html', report: '../accessibility-renovation-report.html' },
+];
+const $ = id => document.getElementById(id), v = $('v');
+let cur = 0;
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur}</span></div></button>`).join('');
+const cards = [...document.querySelectorAll('.card')];
+function load(i, play) {
+  cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
+  v.src = s.slug + '.mp4'; v.poster = s.slug + '.jpg';
+  $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report;
+  cards.forEach((c, k) => c.setAttribute('aria-current', k === cur ? 'true' : 'false'));
+  history.replaceState(null, '', '#' + s.slug); document.title = s.title + '｜3D短編｜CM知識一覧';
+  if (play) v.play().catch(() => {});
+}
+cards.forEach(c => c.addEventListener('click', () => { load(+c.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+$('prev').onclick = () => load(cur - 1, true); $('next').onclick = () => load(cur + 1, true);
+$('auto').onclick = e => { const on = e.currentTarget.classList.toggle('on'); e.currentTarget.setAttribute('aria-pressed', on); };
+v.addEventListener('ended', () => { if ($('auto').classList.contains('on')) load(cur + 1, true); });
+$('mon').onclick = e => { const on = document.body.classList.toggle('monitor'); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on); try { localStorage.setItem('cmShortsMonitor', on ? '1' : ''); } catch (_) {} };
+try { if (localStorage.getItem('cmShortsMonitor')) $('mon').click(); } catch (_) {}
+$('full').onclick = () => { (v.requestFullscreen || v.webkitEnterFullscreen || (() => {})).call(v); };
+const h = location.hash.slice(1); const start = SHORTS.findIndex(s => s.slug === h);
+load(start >= 0 ? start : 0, false);
+</script>
+</body>
+</html>
