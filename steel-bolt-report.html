@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鉄骨のボルト接合：高力ボルトの締付け・座金・マーキングと二重ナット｜詳細レポート</title>
+<meta name="description" content="JIS形・トルシア形の高力ボルト、摩擦面、一次締めトルク、トルクと軸力、座金とナットの向き、マーキング検査、普通ボルトの戻り止めと二重ナットの締め方をCMの視点で整理します。">
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#142237;--panel2:#0f1b2e;--ink:#edf4ff;--sub:#adbed4;--line:#304159;--accent:#8ee1d0;--warn:#ff8a7a;--law:#6aa6ff;--spec:#8ee1d0;--case:#b79cff;--yel:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Inter,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px 10px;z-index:9}
+header.top{border-bottom:1px solid var(--line);padding:14px 22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1160px;margin:auto}
+header.top a{font-weight:700;font-size:15px}
+header.top .nav{display:flex;gap:20px;flex-wrap:wrap}
+main{max-width:1160px;margin:0 auto;padding:24px 22px 60px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;margin:10px 0 8px}
+.kicker{display:inline-block;background:var(--accent);color:#0a1220;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
+.lead{color:var(--sub);font-size:1.05rem}
+.meta{font-size:13px;color:var(--sub)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0}
+nav.toc ol{list-style:none;margin:6px 0 0;padding-left:0;columns:2;column-gap:28px;font-size:14.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 24px 20px;margin:20px 0}
+h2{font-size:1.35rem;border-left:6px solid var(--accent);padding-left:12px;margin:18px 0 10px}
+h3{font-size:1.08rem;margin:18px 0 6px;color:var(--accent)}
+p,li{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;background:var(--panel2)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#1c2f4d;color:var(--accent);white-space:nowrap}
+.tw{overflow-x:auto}
+.note{background:#1d2b1f;border:1px solid #3f6b47;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.warn{background:#3a1f22;border:1px solid #8a3b33;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.case{background:#231d3d;border:1px solid #5c4d99;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+.flow li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;flex:1 1 150px}
+.flow li b{display:block;color:var(--yel)}
+.k{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;color:#0a1220;margin:0 3px;vertical-align:1px}
+.k.law{background:var(--law)}.k.spec{background:var(--spec)}.k.case{background:var(--case)}
+figure{margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.src li{margin:4px 0;font-size:14.5px}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+a:focus-visible{outline:3px solid #efbe77;outline-offset:3px}
+@media (max-width:640px){nav.toc ol{columns:1}section{padding:4px 14px 16px}}
+@media print{body{background:#fff;color:#000}section,nav.toc{background:#fff;color:#000}header.top,nav.toc{display:none}}
+table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{font-size:14px}td,th{font-size:16px}
+:root{color-scheme:dark;--ink:#edf4ff;--sub:#b7c7dd;--line:#34465f;--accent:#ffac82;--bg:#0a1220;--blue:#8ed6ff;--green:#8ee1c4}header.top{background:#142237}nav.toc,section{background:#142237}th,.flow li{background:#223550}.note{background:#352e1d;border-color:#756137}.warn{background:#3e2529;border-color:#87505a}.case{background:#28253f;border-color:#5c568c}.meta,footer{font-size:14px}table,.note,.warn,.case,.src li{font-size:16px}.flow li{font-size:15px}.skip:focus{background:#223550;color:#fff}@media print{:root{color-scheme:light;--ink:#172133;--sub:#45546a;--line:#b5c2d2;--bg:white;--blue:#155ba1}body,section,nav.toc{background:white}.note,.warn,.case,th,.flow li{background:#eef2f7}}</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><a href="index.html">CM知識一覧 ｜ 鉄骨のボルト接合</a>
+<div class="nav"><a href="index.html">CM知識一覧へ戻る</a><a href="animations/bolt_animation.html">動画解説</a></div></header>
+<main id="main">
+<span class="kicker">詳細レポート</span>
+<h1>鉄骨のボルト接合：高力ボルトの締付け・座金・マーキングと、二重ナットの戻り止め</h1>
+<p class="lead">JIS形とトルシア形の違い、摩擦接合のしくみ、一次締めと本締め、トルクと軸力の関係、座金とナットの向き、マーキングでの検査、そして普通ボルトの戻り止めと二重ナットの締め方を、CMが確認する視点で整理します。</p>
+<p class="meta">最終確認：2026年12月14日。数値は公共建築工事標準仕様書（建築工事編）令和7年版、建築基準法施行令、日本建設業連合会の鉄骨工事Q&A、JIS B 1186の公開資料で確認しました。公共建築工事標準仕様書は法令の一律義務ではなく、契約図書で採用されたときに適用される仕様です。実際の値は採用する仕様書・特記・製品の施工要領書で確認してください。<br>値の区別：<span class="k law">法令</span>法律・政令・告示　<span class="k spec">公的仕様</span>国の標準仕様書・業界団体の資料　<span class="k case">架空例</span>説明用の架空の数値・場面</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#scope">範囲と結論</a></li><li><a href="#two">2つのボルト接合</a></li><li><a href="#type">JIS形とトルシア形</a></li>
+<li><a href="#friction">摩擦接合と摩擦面</a></li><li><a href="#length">ボルトの長さと余長</a></li><li><a href="#washer">座金とナットの向き</a></li>
+<li><a href="#tight">締付けの手順と一次締め</a></li><li><a href="#torque">トルクと軸力</a></li><li><a href="#final">本締めと締付け後の確認</a></li>
+<li><a href="#mark">マーキングの見方</a></li><li><a href="#ng">やってはいけないこと</a></li><li><a href="#loose">緩みのしくみ</a></li>
+<li><a href="#law">普通ボルトと法令の戻り止め</a></li><li><a href="#double">二重ナットの締め方</a></li><li><a href="#talk">会話例</a></li>
+<li><a href="#check">確認チェックリスト</a></li><li><a href="#records">引渡しの記録</a></li><li><a href="#sources">出典</a></li></ol></nav>
+
+<section id="scope" aria-labelledby="scope-h"><h2 id="scope-h">範囲と結論</h2>
+<p>ホテルの別棟増築や店舗の鉄骨架台など、改修CMでも鉄骨のボルト接合に立ち会う場面があります。本レポートはボルトそのものに絞って、締付けと確認の要点をまとめます。溶接・柱脚を含む接合全体は <a href="steel-connections-report.html">鉄骨の接合</a>、アンカーボルトと柱脚は <a href="column-base-report.html">鉄骨造の柱脚</a> のレポートを参照してください。</p>
+<div class="warn">結論：①高力ボルト摩擦接合は「軸力×摩擦」で力を伝えるので、締付けと摩擦面の両方を管理する。②座金は面取り側をナットへ、ナットは等級表示を外へ。③一次締め→マーキング→本締めの順で、マークのずれで共回り・軸回り・締め忘れを確認する。④トルクは軸力そのものではない（トルク係数で変わる）。⑤使ったセットは再使用しない。⑥普通ボルトは法令上の戻り止めが必要で、二重ナットは下ナットを締めてから上ナットで止める。</div>
+</section>
+
+<section id="two" aria-labelledby="two-h"><h2 id="two-h">2つのボルト接合</h2>
+<div class="tw"><table><tr><th></th><th>高力ボルト摩擦接合</th><th>普通ボルト接合</th></tr>
+<tr><td>力の伝え方</td><td>軸力で板を押し付け、接触面の摩擦で伝える</td><td>ボルトの軸が孔の壁に当たり、せん断で伝える</td></tr>
+<tr><td>締付け</td><td>標準ボルト張力まで管理して締める</td><td>緩み・ずれのないように締める</td></tr>
+<tr><td>孔径</td><td>ボルト径＋2.0mm（呼び径27mm未満）<span class="k spec">公的仕様</span></td><td>設計図書・仕様書による</td></tr>
+<tr><td>緩み対策</td><td>高い軸力と摩擦で緩みにくい</td><td>二重ナット等の戻り止めが必要 <span class="k law">法令</span></td></tr></table></div>
+</section>
+
+<section id="type" aria-labelledby="type-h"><h2 id="type-h">JIS形とトルシア形</h2>
+<div class="tw"><table><tr><th></th><th>JIS形（高力六角ボルト）</th><th>トルシア形</th><th>溶融亜鉛めっき高力ボルト</th></tr>
+<tr><td>規格・等級</td><td>JIS B 1186　F10T（2種）</td><td>大臣認定品　S10T（JSS II 09準拠）</td><td>大臣認定品　F8T相当（1種）</td></tr>
+<tr><td>頭の形</td><td>六角</td><td>丸頭＋ピンテール</td><td>六角</td></tr>
+<tr><td>座金</td><td>頭側・ナット側に各1枚</td><td>ナット側に1枚</td><td>頭側・ナット側に各1枚</td></tr>
+<tr><td>本締め</td><td>ナット回転法 または トルクコントロール法</td><td>専用レンチでピンテールが破断するまで</td><td>ナット回転法</td></tr></table></div>
+<p class="meta">種類・等級は公共建築工事標準仕様書 7.2.2 <span class="k spec">公的仕様</span>。トルシア形は丸頭の座面を広くして頭側の座金を不要にしており、首下長さはJIS形より一般に5mm短い（日建連Q&A B-2-15）。</p>
+</section>
+
+<section id="friction" aria-labelledby="friction-h"><h2 id="friction-h">摩擦接合と摩擦面</h2>
+<p>すべり耐力は「すべり係数 × 軸力 × 摩擦面の数」で決まります。標準仕様書は、すべり係数0.45以上を確保する摩擦面の処理を定めています <span class="k spec">公的仕様</span>。</p>
+<div class="tw"><table><tr><th>項目</th><th>標準仕様書の定め（7.4.2・7.4.6）</th></tr>
+<tr><td>処理方法</td><td>ミルスケールを除去し一様に錆を発生させる、または ショット／グリットブラストで表面粗さ50μmRz以上</td></tr>
+<tr><td>だめな状態</td><td>まくれ・ひずみ・へこみ、浮き錆・油・塗料等の残り</td></tr>
+<tr><td>肌すき</td><td>1mmを超える場合はフィラープレートを入れる（フィラーも同じ処理）</td></tr>
+<tr><td>傾き</td><td>ボルト頭・ナット面が1/20以上傾く場合は勾配座金を使う</td></tr>
+<tr><td>孔の食い違い</td><td>孔が合わない場合は添え板を取り替える</td></tr></table></div>
+</section>
+
+<section id="length" aria-labelledby="length-h"><h2 id="length-h">ボルトの長さと余長</h2>
+<p>ボルトの長さは、締付け長さ（締め付ける板の厚さの合計）に次の値を加え、規格の基準寸法のうち最も近いものを選びます <span class="k spec">公的仕様</span>。</p>
+<div class="tw"><table><tr><th>ねじの呼び</th><th>トルシア形（mm）</th><th>JIS形・溶融亜鉛めっき（mm）</th></tr>
+<tr><td>M12</td><td>—</td><td>25</td></tr><tr><td>M16</td><td>25</td><td>30</td></tr><tr><td>M20</td><td>30</td><td>35</td></tr><tr><td>M22</td><td>35</td><td>40</td></tr><tr><td>M24</td><td>40</td><td>45</td></tr></table></div>
+<p>締付け後は、ナットから出たねじの余長が <b>1〜6山</b> の範囲にあることを確認します（7.4.8） <span class="k spec">公的仕様</span>。</p>
+<div class="case"><b>計算例（架空）</b>：添え板9mm＋母材16mm＋添え板9mm＝締付け長さ34mm。JIS形M20なら34＋35＝69mm → 規格長さ70mmを選ぶ。<span class="k case">架空例</span></div>
+</section>
+
+<section id="washer" aria-labelledby="washer-h"><h2 id="washer-h">座金とナットの向き</h2>
+<div class="tw"><table><tr><th>部品</th><th>正しい向き</th><th>逆にすると</th></tr>
+<tr><td>座金</td><td>面取り（丸み）のある側をナット側、ない側を部材側</td><td rowspan="2">ナットと座金の当たり面の粗さが変わり、トルク係数が変わる → 共回り・導入軸力のばらつき</td></tr>
+<tr><td>ナット</td><td>等級表示が外側（部材と反対側）</td></tr></table></div>
+<p class="meta">出典：日建連 鉄骨工事Q&A B-2-9 <span class="k spec">公的仕様</span>。</p>
+</section>
+
+<section id="tight" aria-labelledby="tight-h"><h2 id="tight-h">締付けの手順と一次締め</h2>
+<ul class="flow"><li><b>仮ボルト</b>板を密着させる</li><li><b>一次締め</b>群の中央から周辺へ</li><li><b>マーキング</b>ボルト・ナット・座金・母材にまたがる線</li><li><b>本締め</b>回転量／トルク／ピンテール破断</li></ul>
+<div class="tw"><table><tr><th>ねじの呼び</th><th>一次締付けトルク（N·m）</th></tr>
+<tr><td>M12</td><td>約50</td></tr><tr><td>M16</td><td>約100</td></tr><tr><td>M20・M22</td><td>約150</td></tr><tr><td>M24</td><td>約200</td></tr></table></div>
+<p class="meta">公共建築工事標準仕様書 7.4.7 <span class="k spec">公的仕様</span>。締付け前に、JASS 6 に準じて締付け施工法を確認します（7.4.5）。</p>
+</section>
+
+<section id="torque" aria-labelledby="torque-h"><h2 id="torque-h">トルクと軸力</h2>
+<p>締付けトルク T、トルク係数値 k、ねじの呼び径 d、軸力 N の関係は <b>T ＝ k × d × N</b> で表されます。JIS B 1186 では、セットのトルク係数値（1ロットの平均値）をA種0.110〜0.150、B種0.150〜0.190と区分しています <span class="k spec">公的仕様</span>。</p>
+<div class="tw"><table><tr><th>ねじの呼び</th><th>標準ボルト張力（kN）F10T・S10T</th><th>参考：k＝0.13のときのトルク（N·m）</th></tr>
+<tr><td>M12</td><td>62.6</td><td>約98</td></tr><tr><td>M16</td><td>117</td><td>約243</td></tr><tr><td>M20</td><td>182</td><td>約473</td></tr><tr><td>M22</td><td>226</td><td>約646</td></tr><tr><td>M24</td><td>262</td><td>約817</td></tr></table></div>
+<p class="meta">標準ボルト張力は標準仕様書 7.4.3 <span class="k spec">公的仕様</span>。トルク欄は k＝0.13 と仮定した計算 <span class="k case">架空例</span> で、実際の基準トルクは施工前の締付け施工法の確認で決めます。</p>
+<div class="warn">同じトルクで締めても、ねじや座面の油・錆、座金の裏使い、雨・結露でトルク係数が変わると、導入される軸力は変わります。トルクの数値だけで締付けの良否を判断しないことが大切です。</div>
+</section>
+
+<section id="final" aria-labelledby="final-h"><h2 id="final-h">本締めと締付け後の確認</h2>
+<div class="tw"><table><tr><th>種類・方法</th><th>本締め</th><th>締付け後の確認（合否）</th></tr>
+<tr><td>JIS形 ナット回転法</td><td>一次締め後 120°（M12は60°）</td><td>共回りがなく、回転量が規定値±30°以内（M12は規定値から＋30°まで）。不足分は追締め</td></tr>
+<tr><td>JIS形 トルクコントロール法</td><td>施工法確認で決めた基準トルクで締める。機器は毎日作業前に調整し記録</td><td>基準トルクの±10%以内。回転量のばらつきが大きい群は全ボルトを確認</td></tr>
+<tr><td>トルシア形</td><td>専用レンチでピンテールが破断するまで</td><td>ピンテール破断、共回り・軸回りなし、ナット回転量が群の平均±30°以内、余長1〜6山</td></tr></table></div>
+<p class="meta">公共建築工事標準仕様書 7.4.7〜7.4.9、日建連Q&A B-2-11 <span class="k spec">公的仕様</span>。トルクコントロール法とナット回転法は検査の方法が違うため、同じボルト群で併用しないのが無難とされています（日建連Q&A B-2-4）。</p>
+</section>
+
+<section id="mark" aria-labelledby="mark-h"><h2 id="mark-h">マーキングの見方</h2>
+<div class="tw"><table><tr><th>状態</th><th>マークの見え方</th><th>対応</th></tr>
+<tr><td>正常</td><td>ナットのマークだけが回り、座金・母材・ボルト先端のマークは一直線のまま</td><td>回転量を確認して合格</td></tr>
+<tr><td>共回り</td><td>座金のマークもナットと一緒に回っている</td><td>セットを新品に替えて締め直す</td></tr>
+<tr><td>軸回り</td><td>ボルト先端のマークが回っている</td><td>セットを新品に替えて締め直す</td></tr>
+<tr><td>締め忘れ</td><td>すべてのマークが一直線のまま</td><td>本締めする</td></tr></table></div>
+<p>マーキングは一次締めの直後に、ボルト・ナット・座金・母材（添え板）にまたがって付けます。CMは、締付け記録とあわせてマークの写真を受け取ると、後から確認できます。</p>
+</section>
+
+<section id="ng" aria-labelledby="ng-h"><h2 id="ng-h">やってはいけないこと</h2>
+<div class="tw"><table><tr><th>してはいけないこと</th><th>理由・正しい扱い</th></tr>
+<tr><td>使ったセットの再使用</td><td>不合格・締め直しは新品のセットで（7.4.8）</td></tr>
+<tr><td>包装を早く開けて放置</td><td>未開封で搬入し、使う直前に開封。余りは再包装して保管（7.4.4）</td></tr>
+<tr><td>試験・機器調整用ボルトの流用</td><td>本接合に使わず、再利用もしない（7.4.4）</td></tr>
+<tr><td>着氷のおそれがあるときの締付け</td><td>適切な措置がなければ締め付けない（7.4.7）</td></tr>
+<tr><td>セットの部品の入れ替え</td><td>ボルト・ナット・座金はセットでトルク係数が管理されている</td></tr></table></div>
+</section>
+
+<section id="loose" aria-labelledby="loose-h"><h2 id="loose-h">緩みのしくみ</h2>
+<div class="tw"><table><tr><th>緩みの種類</th><th>起きること</th><th>対策の考え方</th></tr>
+<tr><td>なじみ（初期の緩み）</td><td>座面やねじの細かな凹凸がつぶれ、締付け直後より軸力が下がる</td><td>座面の清掃、肌すきの解消、規定の締付け</td></tr>
+<tr><td>回転緩み</td><td>振動や繰り返しの力でナットが少しずつ戻る</td><td>十分な軸力、戻り止め（二重ナット等）</td></tr></table></div>
+<p>高力ボルト摩擦接合は高い軸力と摩擦で板がずれにくく、緩みにくい接合です。軸力が小さい普通ボルトでは、戻り止めの措置が必要になります。</p>
+</section>
+
+<section id="law" aria-labelledby="law-h"><h2 id="law-h">普通ボルトと法令の戻り止め</h2>
+<p>建築基準法施行令第67条第1項は、構造耐力上主要な部分である鋼材の接合を、高力ボルト接合・溶接接合・リベット接合等によるとしています。ただし、軒の高さ9m以下かつ張り間13m以下の建築物（延べ面積3,000㎡超を除く）や、国土交通大臣が定める基準に適合する建築物は、次のいずれかの措置を講じたボルト接合によることができます <span class="k law">法令</span>。</p>
+<div class="tw"><table><tr><th>号</th><th>措置</th></tr><tr><td>一</td><td>ボルトをコンクリートで埋め込む</td></tr><tr><td>二</td><td>ナットの部分を溶接する</td></tr><tr><td>三</td><td>ナットを二重に使用する</td></tr><tr><td>四</td><td>これらと同等以上の効力を有する戻り止めをする</td></tr></table></div>
+<p>大臣が定める基準（令和6年国土交通省告示第955号、2025年4月1日施行）は、鉄骨造で、地階を除く階数3以下、高さ16m以下、柱の間隔6m以下、延べ面積500㎡以下、令第82条の2（層間変形角）に適合すること等を定めています <span class="k law">法令</span>。</p>
+<p>標準仕様書7.5では、普通ボルトは有効な戻り止めをし、ボルト頭の下とナットの下に座金を使い、締付け後にナットの外にねじが3山以上出ていることを確認するとしています <span class="k spec">公的仕様</span>。</p>
+</section>
+
+<section id="double" aria-labelledby="double-h"><h2 id="double-h">二重ナットの締め方</h2>
+<p>二重ナットは、先に締めた下ナットに上ナットを締め付け、2つのナットが押し合うことで戻らなくする方法です。上ナットだけを締めても、下ナットとの押し合いが生まれず戻り止めになりません。</p>
+<h3>アンカーボルトの例（日建連Q&A B-1-6・B-1-9）</h3>
+<div class="tw"><table><tr><th>順</th><th>作業</th><th>目安</th></tr>
+<tr><td>1</td><td>下ナットを手締め後、トルクレンチで一次締め</td><td>M16〜M22：約70N·m、M24〜M27：約100N·m、M30〜M42：約200N·m</td></tr>
+<tr><td>2</td><td>ボルト・ナット・座金・ベースプレートにマーキング</td><td>一直線</td></tr>
+<tr><td>3</td><td>下ナットの本締め</td><td>10〜30°程度の追い締め（径が太いほど小さくてよい）</td></tr>
+<tr><td>4</td><td>上ナットを締めて戻り止め</td><td>締付けトルクの規定はない</td></tr>
+<tr><td>5</td><td>結果を記録し、工事監理者の承認を得る</td><td>—</td></tr></table></div>
+<p class="meta">建築構造用アンカーボルトを用いた露出柱脚の指針に基づく方法として日建連Q&Aが紹介しているもの <span class="k spec">公的仕様</span>。普通ボルトでは、上ナットを固定して下ナットを上ナットに対して締め付ける方法も紹介されています。どちらの方法によるかは施工要領書で決めておきます。大臣認定の露出柱脚工法はメーカーの施工要領に従います。</p>
+</section>
+
+<section id="talk" aria-labelledby="talk-h"><h2 id="talk-h">会話例</h2>
+<div class="case"><b>会話例（架空）</b><br><b>鉄骨工：</b>梁継手、本締め終わりました。<br><b>CM：</b>マークを見せてください。……この3本、座金のマークもずれていますね。共回りです。<br><b>鉄骨工：</b>少し締め増しておきます。<br><b>CM：</b>締め増しではなく、セットを新品に替えて締め直しをお願いします。座金の向きも確認してください。面取り側がナット側です。<br><b>工事監理者：</b>交換したボルトの位置と、締め直し後のマーク写真を記録に残してください。<br><b>CM：</b>発注者への報告には、交換本数と検査日への影響を入れておきます。</div>
+</section>
+
+<section id="check" aria-labelledby="check-h"><h2 id="check-h">確認チェックリスト</h2>
+<div class="tw"><table><tr><th>段階</th><th>確認すること</th><th>済</th></tr>
+<tr><td>搬入</td><td>ボルトの種類・等級・長さが図面どおり、未開封、検査成績書がある</td><td>□</td></tr>
+<tr><td>施工前</td><td>締付け施工法の確認（基準トルク等）、締付け機器の調整記録</td><td>□</td></tr>
+<tr><td>組立</td><td>摩擦面の処理、浮き錆・油・塗料なし、肌すき1mm超はフィラー</td><td>□</td></tr>
+<tr><td>組立</td><td>座金は面取り側をナットへ、ナットは等級表示を外へ</td><td>□</td></tr>
+<tr><td>一次締め</td><td>群の中央から周辺へ、規定のトルク、直後にマーキング</td><td>□</td></tr>
+<tr><td>本締め</td><td>回転量／トルク／ピンテール破断が規定どおり</td><td>□</td></tr>
+<tr><td>締付け後</td><td>共回り・軸回り・締め忘れなし、余長1〜6山</td><td>□</td></tr>
+<tr><td>不合格</td><td>セットを新品に替えて締め直し、記録</td><td>□</td></tr>
+<tr><td>普通ボルト</td><td>座金（頭下・ナット下）、3山以上、二重ナット等の戻り止め</td><td>□</td></tr></table></div>
+</section>
+
+<section id="records" aria-labelledby="records-h"><h2 id="records-h">引渡しの記録</h2>
+<div class="tw"><table><tr><th>書類・記録</th><th>内容</th><th>受領</th></tr>
+<tr><td>高力ボルトの検査成績書</td><td>種類・等級・ロット・トルク係数値</td><td>□</td></tr>
+<tr><td>締付け施工法の確認記録</td><td>基準トルク・機器の調整</td><td>□</td></tr>
+<tr><td>締付け記録・マーク写真</td><td>一次締め・本締め・確認結果</td><td>□</td></tr>
+<tr><td>不合格セットの交換記録</td><td>位置・本数・再検査結果</td><td>□</td></tr>
+<tr><td>普通ボルト・アンカーの戻り止め記録</td><td>二重ナットの締付け手順と確認</td><td>□</td></tr></table></div>
+</section>
+
+<section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">出典</h2><ul class="src">
+<li><a href="https://www.mlit.go.jp/common/001473539.pdf" target="_blank" rel="noopener">国土交通省「公共建築工事標準仕様書（建築工事編）令和7年版」7章4節 高力ボルト接合・5節 普通ボルト接合</a></li>
+<li><a href="https://laws.e-gov.go.jp/law/325CO0000000338" target="_blank" rel="noopener">建築基準法施行令 第67条（e-Gov法令検索）</a></li>
+<li><a href="https://www.mlit.go.jp/common/001752264.pdf" target="_blank" rel="noopener">令和6年国土交通省告示第955号 ボルト接合によることができる安全上支障がない建築物の基準を定める件</a></li>
+<li><a href="https://nikkenren.com/kenchiku/sekou/steel_frame_Q&amp;A/B-2-9.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-2-9（座金・ナットの取付け方向）</a></li>
+<li><a href="https://nikkenren.com/kenchiku/sekou/steel_frame_Q&amp;A/B-2-15.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-2-15（トルシア形の座金）</a></li>
+<li><a href="https://nikkenren.com/kenchiku/sekou/steel_frame_Q&amp;A/B-2-11.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-2-11（トルシア形のナット回転角）</a></li>
+<li><a href="https://nikkenren.com/kenchiku/sekou/steel_frame_Q&amp;A/B-2-4.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-2-4（高力六角ボルトの締付け方法）</a></li>
+<li><a href="https://www.nikkenren.com/kenchiku/sekou/steel_frame_Q&amp;A/B-1-6.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-1-6（アンカーボルトの締付け手順）</a></li>
+<li><a href="https://www.nikkenren.com/kenchiku/sekou/steel_frame_Q%26A/B-1-9.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-1-9（二重ナットの締付け）</a></li>
+<li><a href="https://www.nipponsteel.com/product/construction/handbook/pdf/10-3.pdf" target="_blank" rel="noopener">日本製鉄 建材ハンドブック「高力六角ボルト」（JIS B 1186 のトルク係数値の区分）</a></li></ul>
+<p class="meta">法令・仕様書は改正されることがあるため、利用時は最新版と契約図書（特記仕様書）を確認してください。</p></section>
+</main>
+<footer>※解説用に要点を簡略化しています。個別の判断は、設計図書・特記仕様書・製品の施工要領書、工事監理者の指示を優先してください。<br><a href="index.html">CM知識一覧へ戻る</a> ｜ <a href="animations/bolt_animation.html">動画解説</a></footer>
+</body>
+
+</html>
