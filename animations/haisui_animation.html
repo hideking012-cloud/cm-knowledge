@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汚水・雑排水と塩ビ管（VP・VU）｜アニメーション解説</title>
+<style>
+  /* すべて .hs- で名前空間化（既存サイトのCSSと衝突しないように） */
+  .hs-player{--hs-ink:#1f2430;--hs-accent:#1f8fb0;--hs-sub:#5b6474;--hs-line:#d9dee7;
+    max-width:960px;margin:24px auto;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:var(--hs-ink)}
+  .hs-stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(20,30,50,.18);background:#0f1724}
+  .hs-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:pointer}
+  .hs-cap{margin:10px 0 0;min-height:3.4em;padding:10px 14px;border-radius:10px;background:#1f2430;color:#fff;font-size:15px;line-height:1.7}
+  .hs-bar{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .hs-btn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--hs-accent);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .hs-snd{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--hs-line);background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .hs-snd:focus-visible,.hs-btn:focus-visible,.hs-chip:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+  .hs-track{position:relative;flex:1;height:10px;border-radius:5px;background:var(--hs-line);cursor:pointer}
+  .hs-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;background:var(--hs-accent)}
+  .hs-tick{position:absolute;top:-3px;width:2px;height:16px;background:#fff;opacity:.9}
+  .hs-time{flex:none;font-size:13px;color:var(--hs-sub);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+  .hs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+  .hs-chip{border:1px solid var(--hs-line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--hs-ink)}
+  .hs-chip[aria-current="true"]{background:var(--hs-ink);border-color:var(--hs-ink);color:#fff}
+  .hs-text{margin-top:14px;font-size:14px;line-height:1.8;color:var(--hs-sub)}
+  .hs-text summary{cursor:pointer;color:var(--hs-ink);font-weight:700}
+  .hs-text ol{padding-left:1.4em}
+  .hs-src{font-size:12px;color:var(--hs-sub);margin-top:8px}
+  /* hs-ext v1 */
+  .hs-bar{flex-wrap:wrap}
+  .hs-track{flex:1 1 180px}
+  .hs-bgm,.hs-fs{flex:none;height:40px;border-radius:20px;border:1px solid var(--hs-line);background:#fff;color:var(--hs-ink);font-size:14px;font-weight:700;cursor:pointer;padding:0 14px}
+  .hs-fs{width:40px;padding:0;font-size:18px;display:grid;place-items:center}
+  .hs-bgm.hs-off{color:var(--hs-sub);text-decoration:line-through;background:#eef1f6}
+  .hs-rate{flex:none;height:40px;border-radius:20px;border:1px solid var(--hs-line);background:#fff;color:var(--hs-ink);font-size:14px;font-weight:700;padding:0 10px;cursor:pointer}
+  .hs-bgm:focus-visible,.hs-fs:focus-visible,.hs-rate:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+  .hs-player:fullscreen,.hs-player.hs-full{max-width:none;margin:0;padding:16px;background:#0f1724;overflow:auto;box-sizing:border-box}
+  .hs-player:-webkit-full-screen{max-width:none;margin:0;padding:16px;background:#0f1724;overflow:auto;box-sizing:border-box}
+  .hs-player.hs-full{position:fixed;inset:0;z-index:2147483000}
+  .hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,
+  .hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:calc((100vh - 190px) * 16 / 9);margin-left:auto;margin-right:auto}
+  .hs-player:fullscreen .hs-chips,.hs-player:fullscreen .hs-text,.hs-player.hs-full .hs-chips,.hs-player.hs-full .hs-text{display:none}
+  .hs-player:fullscreen .hs-time,.hs-player.hs-full .hs-time{color:#cfd6e4}
+.lesson-nav{max-width:960px;margin:20px auto;display:flex;gap:24px;flex-wrap:wrap;padding:0 12px;font:600 16px/1.6 Inter,"Yu Gothic UI",Meiryo,sans-serif}.lesson-nav a{color:#96e8d5;text-underline-offset:4px}body{margin:0;padding:0 16px;background:#0a1220}.hs-player{--hs-ink:#edf4ff;--hs-sub:#b6c6da;--hs-line:#35475f}.hs-chip{color:#1f2430}.hs-voice-label{color:#b6c6da;font-size:14px}.hs-voice{max-width:240px;height:40px;border-radius:20px;border:1px solid #d9dee7;background:#fff;color:#1f2430;font:14px "Yu Gothic UI",sans-serif;padding:0 8px}.hs-cap{font-size:16px}.hs-text{font-size:16px}.hs-src{font-size:14px}.hs-player:fullscreen,.hs-player.hs-full{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.hs-player:fullscreen .hs-stage,.hs-player.hs-full .hs-stage{flex:1;min-height:0;display:grid;place-items:center;width:100%;box-shadow:none}.hs-player:fullscreen canvas,.hs-player.hs-full canvas{width:100%;height:100%;object-fit:contain}.hs-player:fullscreen .hs-cap,.hs-player.hs-full .hs-cap{flex:none;min-height:0;margin-top:8px}.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-bar{flex:none;margin-top:8px}.hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:1280px;width:100%}@media(max-width:600px){.lesson-nav{gap:16px}.hs-player{margin:12px auto}.hs-voice{max-width:190px}.hs-cap{font-size:15px}.hs-bar{gap:8px}}.hs-snd,.hs-bgm,.hs-fs,.hs-rate{color:#1f2430}.hs-chip[aria-current="true"]{background:#c4eadf;border-color:#81c8b7;color:#16392f}
+/* hud-up v1 */
+body{background:#02060d!important;color:#e4f6ff}
+.lesson-nav a{color:#9ff4ff}
+.hs-player{--hs-ink:#e4f6ff;--hs-sub:#8fb4c9;--hs-line:rgba(57,215,255,.35);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;color:#e4f6ff}
+.hs-stage{background:#02060d;box-shadow:0 0 0 1px rgba(57,215,255,.35),0 0 40px rgba(57,215,255,.18)!important;border:0;border-radius:6px}
+.hs-cap{background:rgba(6,22,38,.95)!important;color:#e4f6ff!important;border:1px solid rgba(57,215,255,.35);border-left:4px solid #39d7ff;border-radius:4px;font-size:18px}
+.hs-btn{background:linear-gradient(90deg,#39d7ff,#9ff4ff)!important;color:#02121f!important;border:0}
+.hs-snd,.hs-fs,.hs-voice,.hs-rate,.hs-bgm,.hs-captions{background:#061626!important;color:#e4f6ff!important;border:1px solid rgba(57,215,255,.4)!important;border-radius:8px!important}
+.hs-bgm.hs-off{color:#8fb4c9!important}
+.hs-voice-label,.hs-time{color:#8fb4c9!important}
+.hs-track{background:rgba(57,215,255,.15)!important}.hs-fill{background:linear-gradient(90deg,#39d7ff,#9ff4ff)!important;box-shadow:0 0 10px rgba(57,215,255,.7)}
+.hs-chip{background:#061626!important;color:#bfe9f7!important;border:1px solid rgba(57,215,255,.35)!important}.hs-chip[aria-current="true"]{background:#39d7ff!important;border-color:#39d7ff!important;color:#02121f!important}
+.hs-tick{background:rgba(2,6,13,.85)!important;width:2px!important}
+.hs-text summary{color:#9ff4ff}.hs-text,.hs-src{color:#8fb4c9}.hs-text a,.hs-src a{color:#9ff4ff}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Noto+Sans+JP:wght@500;600;700;800;900&display=swap" rel="stylesheet"></head>
+<body>
+<nav class="lesson-nav" aria-label="教材の移動"><a href="../index.html">CM知識一覧</a><a href="../drainage-pipe-report.html">詳細レポートを読む</a></nav>
+
+<section class="hs-player" id="hs-haisui" aria-label="汚水・雑排水と塩ビ管（VP・VU） アニメーション解説">
+  <div class="hs-stage">
+    <canvas width="1280" height="720" role="img" aria-label="汚水・雑排水と塩ビ管（VP・VU）を説明するアニメーション。下の「テキストで読む」に同じ内容があります。"></canvas>
+  </div>
+  <p class="hs-cap" aria-live="polite"></p>
+  <div class="hs-bar">
+    <button class="hs-btn" type="button" aria-label="再生">▶</button>
+    <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
+    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="読み上げの声（女性・男性）"><option>音声を確認中</option></select></label>
+    <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
+    <div class="hs-time">0:00 / 0:00</div>
+    <button class="hs-bgm" type="button" aria-pressed="true" aria-label="BGMのオン・オフ">BGM オン</button>
+    <select class="hs-rate" aria-label="再生速度" title="再生速度"><option value="0.8">0.8倍</option><option value="0.9">0.9倍</option><option value="1" selected>1.0倍</option><option value="1.1">1.1倍</option><option value="1.25">1.25倍</option></select>
+    <button class="hs-fs" type="button" aria-label="全画面">⛶</button>
+  </div>
+  <ul class="hs-chips"></ul>
+
+  <details class="hs-text">
+    <summary>テキストで読む</summary>
+    <ol>
+      <li><b>タイトル：</b>汚水と雑排水、そして塩ビ管のVPとVU。排水の呼び名の違いから、管の選び方、勾配、防火区画の貫通、試験までを、改修の目線で解説します。</li>
+      <li><b>ヒヤリハット：</b>まず架空のヒヤリハットです。ホテルのパブリックトイレの改修で、排水管更新一式という見積もりを比べ、安い会社を選ぶ寸前でした。ところが、安い見積もりは屋内の管がVUで、防火区画の貫通処理と満水試験も入っていませんでした。条件をそろえて取り直すと、差額はほぼ消えました。発注は1週間遅れ、夜間の断水日も組み直しになりました。何を書いて渡せばよかったのか、考えながら見ていきましょう。</li>
+      <li><b>排水は全体の呼び名：</b>排水は、使った後の水や雨を流すこと全体の呼び名です。中身は、便器から出る汚水、洗面や浴室、厨房、洗濯から出る雑排水、屋根などに降った雨水、薬品などを含む特殊な排水に分かれます。図面や見積もりに排水とだけ書いてあると、どの水か分かりません。系統の名前まで書いて、はじめて比べられます。</li>
+      <li><b>汚水とは：</b>建物の設備で汚水というと、大便器や小便器から出る、し尿を含む排水のことです。固形物が流れるので、管は太めにします。大便器につなぐ管は、呼び径75以上が目安です。詰まりを防ぐため、勾配と曲がり、掃除口が大事になります。節水形の便器に替えるときは、洗浄水量と横引きの長さも確かめます。</li>
+      <li><b>雑排水とは：</b>雑排水は、洗面、浴室、厨房、洗濯などから出る、し尿を含まない排水です。厨房の排水は雑排水の仲間ですが、油が多く出ます。そのまま流すと管の中で固まって詰まるので、グリース阻集器を通して油を取ってから流します。</li>
+      <li><b>汚水の意味は法律で違う：</b>注意したいのは、汚水という言葉の範囲が、決まりごとに違うことです。建物の設備では、し尿を含む排水だけを汚水と呼び、雑排水と分けます。下水道法では、生活や事業から出る廃水をまとめて汚水と呼ぶので、雑排水も入ります。浄化槽法は、し尿と雑排水を併せて処理すると書いています。下水道課の言う汚水桝には、雑排水も入ります。</li>
+      <li><b>建物の中の系統：</b>建物の中では、系統を分けて縦に下ろします。便器の汚水立て管、洗面や浴室の雑排水立て管、屋根の雨水立て管です。排水管の中の圧力を整える通気管も要ります。雨水の立て管は、汚水の管や通気管と兼用したり、つないだりしてはいけません。昭和50年建設省告示第1597号の決まりです。</li>
+      <li><b>合流と分流の2つの意味：</b>合流と分流という言葉は、2つの場所で使われます。建物の中では、汚水と雑排水を1本にまとめるのが合流、別々に流すのが分流です。公共下水道では、汚水と雨水を同じ管で流すのが合流式、別の管で流すのが分流式です。こちらの汚水には雑排水も含みます。分流ですと聞いたら、どちらの話かを確かめましょう。</li>
+      <li><b>敷地から下水道へ：</b>敷地の外へ出す管は、その区域の下水道の方式に合わせます。分流式の区域では、汚水と雑排水は汚水桝へ、雨水は雨水桝へ分けます。合流式の区域では、敷地の出口で1本にまとまります。どちらの区域かは、下水道台帳と、下水道課の窓口で最初に確かめます。</li>
+      <li><b>誤接続の公表事例：</b>つなぎ間違いは、改修工事で起きます。平成30年に東京都下水道局が公表した例では、駅舎の改良工事のときに、店の雑排水を雨水の系統につないでいました。点検すると、別の店の手洗いの排水でも、平成8年からの誤接続が見つかりました。雨水管に入った水は、処理されずに川や海へ出ます。つなぎ替えの前と後に水を流し、出てくる桝を見て記録します。</li>
+      <li><b>トラップと封水：</b>器具の下で曲がっている管が、排水トラップです。曲がりにたまった水を封水といい、下水の臭気と虫を止めます。告示では、封水の深さを5センチ以上10センチ以下と定めています。1つの経路にトラップを2つ付ける二重トラップは禁止です。使わない客室や床排水は、封水が蒸発します。休館や改修の後は、水を足して臭気を確かめます。</li>
+      <li><b>厨房の排水と阻集器：</b>厨房のグリース阻集器は、かごで残菜を取り、油を浮かせて残し、下の水だけを流すしくみです。下水道へ流す水には基準があり、温度は45度未満、動植物油脂類は1リットル当たり30ミリグラム以下とする例があります。値は自治体の条例で確かめます。掃除をしないと働かないので、誰が、いつ行うかを契約で決めておきます。</li>
+      <li><b>間接排水：</b>製氷機や冷蔵庫、水飲器、空調機、給水タンクの水抜きなどは、排水管に直結しません。途中に水受けを置き、すき間を空けて流します。これを間接排水といいます。直結すると、排水管が詰まったときに汚れた水が逆流したり、臭気が機器に入ったりします。</li>
+      <li><b>VPとVUの違い：</b>ここからは管の話です。VPとVUは、どちらも硬質ポリ塩化ビニル管、いわゆる塩ビ管です。規格は同じJIS K 6741で、色も同じ灰色です。違うのは厚さです。呼び径100なら、外径はどちらも114ミリで、厚さはVPが6.6ミリ、VUが3.1ミリ。VPは厚い管、VUは薄い管です。</li>
+      <li><b>寸法くらべ：</b>寸法を並べます。同じ呼び径なら外径は同じで、VUは薄いぶん内径が大きく、重さは半分ほどです。呼び径100の場合、内径はVPが100ミリ、VUが107ミリです。呼び径は、外径でも内径でもない、呼び名の数字です。スリーブや壁の穴の大きさは、外径で考えます。</li>
+      <li><b>圧力への強さ：</b>厚さの差は、圧力への強さの差です。水を圧送するときの設計圧力は、VPが1.0メガパスカルまで、VUが0.6メガパスカルまでです。ふつうの排水は自然に流れ下り、圧力がかからないので、VUの薄さでも流せます。地下の排水槽からポンプで送る管は別です。圧力に合う管と継手を選びます。</li>
+      <li><b>VPとVUを使う場所：</b>国土交通省の公共建築工事標準仕様書では、VPもVUも、汚水、雑排水、雨水、通気、ドレンに使う管です。ただし、VUは屋外埋設用と書かれています。つまり、建物の中はVP、外の地中はVUも使える、という分け方です。地中の深さは、一般の敷地で300ミリ以上、車が通る道路で600ミリ以上が原則です。採用する仕様書と特記で確かめます。</li>
+      <li><b>仲間の管と継手：</b>塩ビ管には仲間がいます。HIVPは衝撃に強い給水用、HTは90度まで使える耐熱用です。RF-VPは屋内用、RS-VUは屋外埋設用のリサイクル管です。継手も、建物の中の排水はDV継手、外の地中はVU継手と分かれます。外径が同じなので違う継手にも入ってしまいます。内側に段ができないかを確かめます。</li>
+      <li><b>熱に弱い：</b>塩ビ管は熱に弱い材料です。圧力のない排水なら5度から60度、土の圧力がかかるVUの下水管は5度から45度が使用範囲の目安です。食洗機やゆで麺機、スチームコンベクションの排水は、温度を機器表で確かめ、HT管や鋼管を選びます。また、塩ビ管は温度で伸び縮みします。長さ10メートル、温度差30度で、約21ミリです。</li>
+      <li><b>排水の勾配：</b>排水は傾きで流します。屋内の横引き管の最小勾配は、呼び径65以下で50分の1、75と100で100分の1、125で150分の1、150以上で200分の1です。呼び径100の管を10メートル引くと、100ミリ下がります。トイレや洗面の移設は、縦の管までの距離と、天井の中の高さで決まります。</li>
+      <li><b>防火区画の貫通：</b>防火区画を塩ビの排水管が抜けるときは、告示第1422号の外径と厚さの表で判断します。覆いがない場合、VP50は2時間耐火の区画まで使えます。VP75は1時間まで。VP100は30分耐火までで、1時間や2時間の区画には使えません。VUは、厚さか外径のどちらかが表に合いません。合わないときは、両側1メートル以内を不燃材料にする、耐火二層管を使う、大臣の認定工法を使う、のいずれかにします。</li>
+      <li><b>満水試験と通水試験：</b>排水管は、隠れる前に満水試験をします。下と枝の口をふさいで水を張り、30分以上おいて、漏れがないかを見ます。器具を付けた後は通水試験です。実際に水を流して、詰まりや漏れ、そして正しい桝に出るかを確かめます。天井を閉じる日を、試験の日より先にしないことが大切です。</li>
+      <li><b>現場での見分け方：</b>既存の管は、4つの順で見分けます。1つ目、図面と系統の名前。2つ目、管の表示。VPかVUかは印字を探します。3つ目、端の厚さ。呼び径100なら、約7ミリでVP、約3ミリでVUです。4つ目、水を流して、どの桝に出るかを確かめます。</li>
+      <li><b>よくある失敗：</b>よくある失敗です。図面の排水という文字を汚水と思い込む。屋内の更新をVUで見積もる。区画の貫通にVP100をそのまま使う。雨水の桝に雑排水をつなぐ。どれも、系統名、管種、呼び径、区画の処理、試験まで、同じ条件で見積もりを比べれば見つけられます。</li>
+      <li><b>ホテル・店舗改修での注意：</b>ホテルと店舗の改修での注意点です。ホテルでは、排水を止める間、同じ縦の管につながる上の客室は水を使えません。系統図で止まる部屋を出し、販売と調整します。店舗では、厨房の位置は排水で決まります。阻集器の場所、床下の勾配、区画の貫通を先に確かめ、油の掃除の分担も決めます。CMとしては、一式にせず、系統名、管種、呼び径、長さ、区画の処理、試験、既存の管の撤去を、同じ表で見積もりに入れてもらいます。</li>
+      <li><b>確認クイズ①：</b>クイズです。VPとVUは同じ呼び径なら外径が同じで、違うのは管の厚さである。　まるか、ばつか、考えてみましょう。</li>
+      <li><b>確認クイズ①（答え）：</b>正解はまるです。呼び径100なら外径はどちらも114mm、厚さはVPが6.6mm、VUが3.1mm。内径と重さ、圧力への強さも変わります。</li>
+      <li><b>確認クイズ②：</b>クイズです。分流式の下水道の区域では、洗面の雑排水は便器の水ではないので、雨水桝につないでよい。　まるか、ばつか、考えてみましょう。</li>
+      <li><b>確認クイズ②（答え）：</b>正解はばつです。下水道法の「汚水」には雑排水も入ります。雨水桝につなぐと、処理されずに川や海へ流れます。汚水桝につなぎます。</li>
+      <li><b>まとめ：</b>まとめです。要点は3つ。1つ目、排水とだけ書かず、汚水、雑排水、雨水の名前を書くこと。2つ目、VPは厚い管で建物の中、VUは薄い管で屋外の地中に使うこと。3つ目、天井や床で隠れる前に、勾配、防火区画の貫通、満水試験を確かめて記録に残すことです。</li>
+    </ol>
+    <p class="hs-src">音声は端末のMicrosoft日本語女性音声から選択できます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：昭和50年建設省告示第1597号／平成12年建設省告示第1422号（令和7年国土交通省告示第509号で改正）／下水道法第2条／浄化槽法第2条／公共建築工事標準仕様書（機械設備工事編）令和7年版（国土交通省）／JIS K 6741／塩化ビニル管・継手協会の技術資料（使用温度）／東京都下水道局の公表資料（平成30年6月27日）。計算例・ヒヤリハットは架空です。※解説用に要点を簡略化しています。</p>
+  </details>
+</section>
+
+<script>
+/* CM知識 HUD共通シーン（ヒヤリハット・注意点・確認クイズ・要点3つ・暗色化）
+   使い方: const HX = CMHUD(ctx, 1280, 720, '防火・避難｜排煙設備'); S.push(HX.hiyari(cfg.hiyari)); … */
+function CMHUD(ctx, W, H, SERIES) {
+  'use strict';
+  const JP = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif', HF = '"Orbitron","Noto Sans JP",sans-serif';
+  const F = (w, s) => `${w} ${s}px ${JP}`;
+  const CY = '#39d7ff', CY2 = '#9ff4ff', AM = '#ffb547', TX = '#e4f6ff', SB = '#8fb4c9', OK = '#5dffb0', NG = '#ff5a5a', PAPER = 'rgba(8,28,46,.92)';
+  const TAGC = {'ホテル': CY, '店舗': AM, '共通': OK, 'CM': '#c792ff'};
+  const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), lerp = (a, b, k) => a + (b - a) * k;
+  let ms = 7; const mr = () => (ms = (ms * 16807) % 2147483647) / 2147483647;
+  const STARS = Array.from({length: 80}, () => [mr() * W, mr() * H, .4 + mr() * 1.4, mr() * 6.28, (mr() - .5) * 8, (mr() - .5) * 8]);
+  let clock = 0;
+  function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+  function wrap(text, maxW, font) {
+    ctx.font = font; const out = [];
+    for (const para of String(text).split('\n')) {
+      let line = '';
+      for (const ch of para) { if (ctx.measureText(line + ch).width > maxW && line) { if ('、。）」』'.includes(ch)) { line += ch; continue; } out.push(line); line = ch; } else line += ch; }
+      out.push(line);
+    }
+    return out;
+  }
+  function textBox(text, x, y, maxW, size, col, wt = 600, lh = 1.5, align = 'left') {
+    const ls = wrap(text, maxW, F(wt, size)); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'top';
+    ls.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh)); return ls.length * size * lh;
+  }
+  function brackets(x, y, w, h, c = CY, L = 16) {
+    ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.moveTo(x, y + L); ctx.lineTo(x, y); ctx.lineTo(x + L, y); ctx.moveTo(x + w - L, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - L); ctx.stroke();
+  }
+  function panel(x, y, w, h, c = 'rgba(57,215,255,.35)') {
+    ctx.save(); ctx.fillStyle = PAPER; ctx.shadowColor = 'rgba(57,215,255,.18)'; ctx.shadowBlur = 20; rr(x, y, w, h, 4); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = c; ctx.lineWidth = 1.2; rr(x, y, w, h, 4); ctx.stroke();
+  }
+  function bg(t) {
+    clock = t;
+    ctx.fillStyle = '#02060d'; ctx.fillRect(0, 0, W, H);
+    const rg = ctx.createRadialGradient(W * .7, H * .2, 0, W * .7, H * .2, W * .6); rg.addColorStop(0, 'rgba(57,215,255,.13)'); rg.addColorStop(1, 'rgba(57,215,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(57,215,255,.06)'; ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (const [x, y, r, p, vx, vy] of STARS) { const xx = (x + vx * t + W * 9) % W, yy = (y + vy * t + H * 9) % H; ctx.fillStyle = `rgba(150,235,255,${.25 + .25 * Math.sin(t * 1.3 + p)})`; ctx.fillRect(xx, yy, r, r); }
+    overlay(t);
+  }
+  // 全場面共通の枠（四隅のブラケット・走査線・シリーズ名）
+  function overlay(t) {
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const sx = ctx.canvas.width / W; ctx.scale(sx, sx);
+    const sy = ((t || 0) * 60) % (H + 200) - 100, sg = ctx.createLinearGradient(0, sy - 60, 0, sy + 60);
+    sg.addColorStop(0, 'rgba(57,215,255,0)'); sg.addColorStop(.5, 'rgba(57,215,255,.045)'); sg.addColorStop(1, 'rgba(57,215,255,0)'); ctx.fillStyle = sg; ctx.fillRect(0, sy - 60, W, 120);
+    ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.lineWidth = 2;
+    [[16, 16, 1, 1], [W - 16, 16, -1, 1], [16, H - 16, 1, -1], [W - 16, H - 16, -1, -1]].forEach(([x, y, a, b]) => { ctx.beginPath(); ctx.moveTo(x, y + 28 * b); ctx.lineTo(x, y); ctx.lineTo(x + 28 * a, y); ctx.stroke(); });
+    ctx.font = `600 11px ${HF}`; ctx.fillStyle = 'rgba(143,180,201,.75)'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('CMIS ▸ ' + (SERIES || ''), W - 30, H - 26);
+    ctx.restore();
+  }
+  // 明るい図解を暗いHUD調に反転（色相は保つ）
+  let scratch = null; const canFilter = 'filter' in ctx;
+  const lumCache = {}; let tiny = null;
+  function isLight(key) {
+    if (key in lumCache && lumCache[key].n > 2) return lumCache[key].v;
+    if (!tiny) { tiny = document.createElement('canvas'); tiny.width = 16; tiny.height = 9; }
+    const tc = tiny.getContext('2d', {willReadFrequently: true}); tc.drawImage(ctx.canvas, 0, 0, 16, 9);
+    const d = tc.getImageData(0, 0, 16, 9).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+    const v = s / (d.length / 4) / 255 > .42; const c = lumCache[key] || (lumCache[key] = {n: 0, v}); c.n++; c.v = v; return v;
+  }
+  function darken(key) {
+    if (key !== undefined && !isLight(key)) return;
+    const cv = ctx.canvas; if (!scratch) { scratch = document.createElement('canvas'); }
+    if (scratch.width !== cv.width) { scratch.width = cv.width; scratch.height = cv.height; }
+    const s2 = scratch.getContext('2d'); s2.globalCompositeOperation = 'copy'; s2.drawImage(cv, 0, 0);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (canFilter) { ctx.globalCompositeOperation = 'copy'; ctx.filter = 'invert(1) hue-rotate(180deg) saturate(1.25)'; ctx.drawImage(scratch, 0, 0); ctx.filter = 'none'; }
+    else { ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); }
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#9fc6dc'; ctx.fillRect(0, 0, cv.width, cv.height);   // 青みを足して背景をさらに暗く
+    ctx.globalCompositeOperation = 'screen'; ctx.strokeStyle = 'rgba(57,215,255,.07)'; ctx.lineWidth = 1; const k = cv.width / W;
+    for (let x = 0; x <= cv.width; x += 40 * k) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cv.height); ctx.stroke(); }
+    for (let y = 0; y <= cv.height; y += 40 * k) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cv.width, y); ctx.stroke(); }
+    ctx.restore();
+  }
+  function headline(text, t, y = 64, size = 34, col = TX) {
+    ctx.save(); ctx.globalAlpha = cl(t / .8); ctx.font = F(800, size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const yy = y + (1 - eo(t)) * 10; ctx.shadowColor = 'rgba(57,215,255,.6)'; ctx.shadowBlur = 12; ctx.fillStyle = col; ctx.fillText(text, W / 2, yy); ctx.shadowBlur = 0;
+    const tw = ctx.measureText(text).width, lw = (tw / 2 + 40) * eo(t / 1.2);
+    ctx.strokeStyle = CY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - lw, yy + size * .8); ctx.lineTo(W / 2 + lw, yy + size * .8); ctx.stroke();
+    ctx.fillStyle = CY; ctx.fillRect(W / 2 - lw - 8, yy + size * .8 - 3, 6, 6); ctx.fillRect(W / 2 + lw + 2, yy + size * .8 - 3, 6, 6);
+    ctx.restore();
+  }
+  function chip(text, x, y, col, a = 1, size = 16) {
+    if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = F(800, size); const w = ctx.measureText(text).width + 22, h = size + 12;
+    ctx.fillStyle = col; rr(x, y, w, h, 3); ctx.fill(); ctx.fillStyle = '#02121f'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, x + 11, y + h / 2 + 1); ctx.restore(); return w;
+  }
+  // 建物のアイコン（ホテル＝高層、店舗＝商業施設の店先）
+  function building(kind, x, y, s, t) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 2 / s;
+    if (kind === 'store') {
+      ctx.strokeStyle = AM; ctx.fillStyle = 'rgba(255,181,71,.08)'; ctx.fillRect(-170, -150, 340, 150); ctx.strokeRect(-170, -150, 340, 150);
+      for (let k = 0; k < 3; k++) { const x0 = -160 + k * 110; ctx.strokeStyle = 'rgba(255,181,71,.7)'; ctx.strokeRect(x0, -120, 100, 110);
+        ctx.fillStyle = k === 1 ? 'rgba(255,90,90,.35)' : 'rgba(57,215,255,.12)'; ctx.fillRect(x0 + 6, -90, 88, 74);
+        for (let j = 0; j < 5; j++) { ctx.fillStyle = j % 2 ? 'rgba(255,181,71,.55)' : 'rgba(255,181,71,.25)'; ctx.fillRect(x0 + j * 20, -120, 20, 22); } }
+      ctx.fillStyle = 'rgba(57,215,255,.18)'; ctx.fillRect(-190, 0, 380, 8);
+      ctx.font = F(800, 16); ctx.fillStyle = AM; ctx.textAlign = 'center'; ctx.fillText('商業施設・店舗', 0, 34);
+    } else {
+      ctx.strokeStyle = CY; ctx.fillStyle = 'rgba(57,215,255,.07)'; ctx.fillRect(-90, -300, 180, 300); ctx.strokeRect(-90, -300, 180, 300);
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const lit = (r * 7 + c * 3) % 5 !== 0, warn = r === 5 && c === 2;
+        ctx.fillStyle = warn ? `rgba(255,90,90,${.5 + .4 * Math.sin(t * 6)})` : lit ? 'rgba(159,244,255,.35)' : 'rgba(57,215,255,.1)'; ctx.fillRect(-74 + c * 40, -284 + r * 30, 26, 16); }
+      ctx.fillStyle = 'rgba(57,215,255,.25)'; ctx.fillRect(-130, -40, 260, 40); ctx.strokeRect(-130, -40, 260, 40);
+      ctx.font = F(800, 16); ctx.fillStyle = CY2; ctx.textAlign = 'center'; ctx.fillText('ホテル', 0, 26);
+    }
+    ctx.restore();
+  }
+  function warnSign(x, y, r, t) {
+    const p = .6 + .4 * Math.sin(t * 5); ctx.save(); ctx.globalAlpha = p; ctx.strokeStyle = NG; ctx.lineWidth = 4; ctx.beginPath();
+    ctx.moveTo(x, y - r); ctx.lineTo(x + r * .9, y + r * .6); ctx.lineTo(x - r * .9, y + r * .6); ctx.closePath(); ctx.stroke();
+    ctx.font = F(900, r * .9); ctx.fillStyle = NG; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', x, y + r * .12); ctx.restore();
+    ctx.save(); ctx.globalAlpha = .25 * (1 - ((t * .8) % 1)); ctx.strokeStyle = NG; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r * (1.2 + ((t * .8) % 1)), 0, 7); ctx.stroke(); ctx.restore();
+  }
+  // ---------- 場面 ----------
+  function hiyari(c) {
+    const kind = c.place === 'store' ? 'store' : 'hotel';
+    return {name: 'ヒヤリハット', d: 24, raw: true, draw(t) {
+      bg(t); headline('ヒヤリハット：' + c.title, t);
+      ctx.save(); ctx.globalAlpha = cl(t / .8); building(kind, 250, kind === 'store' ? 520 : 560, 1.15, t); ctx.restore();
+      if (t > 2) warnSign(kind === 'store' ? 250 : 400, kind === 'store' ? 290 : 220, 34, t);
+      chip('架空の事例', 90, 120, AM, cl((t - .5) / .6));
+      c.steps.forEach(([lab, body], i) => {
+        const tt = t - 2.5 - i * 3.2; if (tt <= 0) return; const a = eo(tt / .7), y = 130 + i * 150, x = 520 + (1 - a) * 30;
+        ctx.save(); ctx.globalAlpha = a; const col = i === 0 ? AM : i === 1 ? NG : CY;
+        panel(x, y, 680, 128, col); ctx.fillStyle = col; ctx.fillRect(x, y, 5, 128);
+        ctx.font = `800 14px ${HF}`; ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(String(i + 1).padStart(2, '0'), x + 22, y + 16);
+        ctx.font = F(800, 20); ctx.fillText(lab, x + 60, y + 13);
+        textBox(body, x + 22, y + 48, 636, 19, TX, 600, 1.45);
+        if (i < c.steps.length - 1) { ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.beginPath(); ctx.moveTo(x + 340, y + 128); ctx.lineTo(x + 340, y + 150); ctx.stroke(); }
+        ctx.restore(); });
+      if (c.ask) { const a = cl((t - 13) / .8); if (a > 0) { ctx.save(); ctx.globalAlpha = a; panel(90, 610, 1100, 56, AM); ctx.font = F(800, 20); ctx.fillStyle = AM; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('問いかけ ▸ ' + c.ask, 116, 638); ctx.restore(); } }
+    }};
+  }
+  function points(c) {
+    const items = c.items, n = items.length;
+    return {name: c.head || 'ホテル・店舗改修での注意', d: 26, raw: true, draw(t) {
+      bg(t); headline(c.head || 'ホテル・店舗改修での注意', t);
+      const gap = 24, w = (1100 - gap * (n - 1)) / n, x0 = 90;
+      items.forEach(([tag, title, body], i) => {
+        const tt = t - 1.2 - i * 2.4; if (tt <= 0) return; const a = eo(tt / .7), x = x0 + i * (w + gap), y = 140 + (1 - a) * 24, col = TAGC[tag] || CY;
+        ctx.save(); ctx.globalAlpha = a; panel(x, y, w, 470, col); brackets(x - 1, y - 1, w + 2, 472, col);
+        // アイコン
+        ctx.save(); ctx.translate(x + w / 2, y + 100); if (tag === '店舗') building('store', 0, 40, .42, t); else if (tag === 'ホテル') building('hotel', 0, 60, .3, t);
+        else { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.stroke(); ctx.font = `800 26px ${HF}`; ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tag === 'CM' ? 'CM' : '✓', 0, 2); }
+        ctx.restore();
+        chip(tag, x + 20, y + 186, col, 1, 15);
+        const hh = textBox(title, x + 20, y + 226, w - 40, 23, TX, 800, 1.35);
+        textBox(body, x + 20, y + 236 + hh, w - 40, 18, SB, 600, 1.55);
+        ctx.restore(); });
+    }};
+  }
+  function quiz(head, q, ok, reason, reveal) {
+    return {name: head, d: reveal ? 12 : 12, raw: true, draw(t) {
+      bg(t); headline(head, t);
+      panel(110, 130, 1060, 200); chip('確認クイズ ○×', 110, 112, CY, 1, 15);
+      textBox(q, 150, 168, 980, 27, TX, 700, 1.55);
+      if (!reveal) {
+        const k = cl(t / 8); ctx.fillStyle = 'rgba(57,215,255,.15)'; rr(240, 420, 800, 10, 5); ctx.fill(); ctx.fillStyle = AM; rr(240, 420, 800 * (1 - k), 10, 5); ctx.fill();
+        ctx.font = F(800, 30); ctx.fillStyle = TX; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('○ か × か、考えてみましょう', W / 2, 500);
+        ['○', '×'].forEach((m, j) => { const x = W / 2 + (j ? 1 : -1) * 260, p = .5 + .5 * Math.sin(t * 3 + j * 3); ctx.save(); ctx.globalAlpha = .35 + .3 * p; ctx.font = F(900, 90); ctx.fillStyle = j ? NG : OK; ctx.fillText(m, x, 590); ctx.restore(); });
+      } else {
+        const a = eo(t / .6), col = ok ? OK : NG;
+        ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 12;
+        if (ok) { ctx.beginPath(); ctx.arc(230, 500, 62 * a, 0, 7); ctx.stroke(); } else { ctx.beginPath(); ctx.moveTo(180, 450); ctx.lineTo(180 + 100 * a, 450 + 100 * a); ctx.moveTo(280, 450); ctx.lineTo(280 - 100 * a, 450 + 100 * a); ctx.stroke(); }
+        panel(340, 380, 830, 230, col); ctx.font = F(800, 26); ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('正解は ' + (ok ? '○' : '×'), 370, 402);
+        textBox(reason, 370, 450, 770, 21, TX, 600, 1.55); ctx.restore();
+      }
+    }};
+  }
+  function summary(items, src) {
+    return {name: 'まとめ', d: 22, raw: true, draw(t) {
+      bg(t); headline('要点は3つ', t, 70, 38);
+      items.forEach(([title, body], i) => {
+        const tt = t - 1 - i * 1.8; if (tt <= 0) return; const a = eo(tt / .7), x = 110 + i * 366, y = 150 + (1 - a) * 24;
+        ctx.save(); ctx.globalAlpha = a; panel(x, y, 330, 380); brackets(x - 1, y - 1, 332, 382);
+        ctx.strokeStyle = CY; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 165, y + 64, 32, 0, 7); ctx.stroke();
+        ctx.font = `800 28px ${HF}`; ctx.fillStyle = CY2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x + 165, y + 66);
+        const ls = wrap(title, 290, F(800, 26)); ctx.font = F(800, 26); ctx.fillStyle = TX; ls.forEach((l, k) => ctx.fillText(l, x + 165, y + 135 + k * 34));
+        const bl = wrap(body, 286, F(600, 19)); ctx.font = F(600, 19); ctx.fillStyle = SB; bl.forEach((l, k) => ctx.fillText(l, x + 165, y + 150 + ls.length * 34 + k * 30));
+        ctx.restore(); });
+      if (src) { ctx.save(); ctx.globalAlpha = cl((t - 6) / 1); ctx.font = F(500, 13); ctx.fillStyle = SB; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; String(src).split('\n').forEach((l, k) => ctx.fillText(l, W / 2, 580 + k * 20)); ctx.restore(); }
+    }};
+  }
+  function title(main, sub, list) {
+    return {name: 'タイトル', d: 10, raw: true, draw(t) {
+      bg(t); const a = eo(t / .8);
+      ctx.save(); ctx.globalAlpha = a; ctx.font = `600 13px ${HF}`; ctx.fillStyle = CY; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('CM KNOWLEDGE ▸ ' + (SERIES || ''), 90, 150);
+      ctx.font = F(900, 64); ctx.fillStyle = TX; ctx.shadowColor = 'rgba(57,215,255,.7)'; ctx.shadowBlur = 18; ctx.fillText(main, 90, 230); ctx.shadowBlur = 0;
+      ctx.strokeStyle = CY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(90, 280); ctx.lineTo(90 + 380 * eo(t / 1.2), 280); ctx.stroke();
+      ctx.font = F(800, 26); ctx.fillStyle = CY2; ctx.fillText(sub || '', 90, 322);
+      if (list) textBox(list, 90, 380, 600, 17, SB, 600, 1.6);
+      ctx.restore();
+      const cx = 960, cy = 360; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 170, t * .4, t * .4 + 4.8); ctx.stroke();
+      ctx.strokeStyle = AM; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, 150, -t * .7, -t * .7 + .9); ctx.stroke();
+      for (let k = 0; k < 60; k++) { const an = k / 60 * 6.283; ctx.strokeStyle = k % 5 ? 'rgba(57,215,255,.25)' : CY; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * 120, cy + Math.sin(an) * 120); ctx.lineTo(cx + Math.cos(an) * (k % 5 ? 126 : 132), cy + Math.sin(an) * (k % 5 ? 126 : 132)); ctx.stroke(); }
+      ctx.restore();
+    }};
+  }
+  // 台本からナレーション文を作る
+  function caps(c) {
+    const out = {};
+    if (c.hiyari) out.hiyari = c.hiyari.cap;
+    if (c.points) out.points = c.points.cap;
+    if (c.quiz) out.quiz = c.quiz.map(z => ['クイズです。' + z.q + '　まるか、ばつか、考えてみましょう。', (z.ok ? '正解はまるです。' : '正解はばつです。') + z.reason]);
+    if (c.summary) out.summary = c.summary.cap;
+    return out;
+  }
+  // 台本から場面の並びを作る：[ヒヤリハット], [注意点, クイズ…, まとめ]
+  function build(c) {
+    const head = [], tail = [], ch = caps(c), hc = [], tc = [];
+    if (c.hiyari) { head.push(hiyari(c.hiyari)); hc.push(ch.hiyari); }
+    if (c.points) { tail.push(points(c.points)); tc.push(ch.points); }
+    (c.quiz || []).forEach((z, i) => { const hd = '確認クイズ' + '①②③'[i]; tail.push(quiz(hd, z.q, z.ok, z.reason, false), quiz(hd, z.q, z.ok, z.reason, true)); tc.push(...ch.quiz[i]); });
+    if (c.summary) { tail.push(summary(c.summary.items, c.summary.src || '')); tc.push(ch.summary); }
+    [[head, hc], [tail, tc]].forEach(([s, cp]) => s.forEach((x, i) => { x.d = Math.max(x.d, cp[i].length / 6.5 + 2.5); }));
+    return {head, tail, headCaps: hc, tailCaps: tc};
+  }
+  return {bg, overlay, darken, headline, panel, hiyari, points, quiz, summary, title, build, caps, wrap};
+}
+if (typeof module !== 'undefined') module.exports = CMHUD;
+
+</script>
+<script>
+(() => {
+  const root = document.getElementById('hs-haisui');
+  const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  const W = 1280, H = 720;
+  const FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif';
+  const INK = '#1f2430', RED = '#e8432f', YEL = '#ffd84a';
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+
+  // ---------- utils ----------
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const eo = x => 1 - Math.pow(1 - cl(x), 3);
+  const eio = x => { x = cl(x); return x * x * (3 - 2 * x); };
+  const eb = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const PUFFS = Array.from({length: 46}, () => [rnd(), rnd(), rnd()]);
+  const f = (w, s) => `${w} ${s}px ${FONT}`;
+
+  // ---------- building section ----------
+  const CEIL = 172, FLOOR = 620, LW = 80, RW = 1200;
+  function room(opts = {}) {
+    const g = ctx.createLinearGradient(0, CEIL, 0, FLOOR);
+    g.addColorStop(0, '#f4efe6'); g.addColorStop(1, '#e6dccb');
+    ctx.fillStyle = '#cfe6f2'; ctx.fillRect(0, 0, W, H);           // sky / outside
+    ctx.fillStyle = g; ctx.fillRect(LW, CEIL, RW - LW, FLOOR - CEIL);
+    ctx.fillStyle = '#8a8f99';
+    ctx.fillRect(40, CEIL - 22, W - 80, 22);                         // ceiling slab
+    ctx.fillRect(40, FLOOR, W - 80, 24);                             // floor slab
+    ctx.fillStyle = '#9aa0aa';
+    ctx.fillRect(60, CEIL - 22, LW - 60, FLOOR - CEIL + 46);         // left wall
+    if (!opts.noRightWall) ctx.fillRect(RW, CEIL - 22, 20, FLOOR - CEIL + 46);
+    ctx.fillStyle = '#6f7580'; ctx.fillRect(40, FLOOR + 24, W - 80, 40);
+    // door + exit sign on left wall
+    if (opts.door) {
+      ctx.fillStyle = '#7a8a99'; ctx.fillRect(LW, FLOOR - 190, 14, 190);
+      ctx.fillStyle = '#1e9e5a'; rr(LW + 18, FLOOR - 250, 120, 40, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = f(800, 22); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('非常口', LW + 78, FLOOR - 229);
+    }
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+  function fire(x, t, s = 1) {
+    for (let i = 0; i < 3; i++) {
+      const fl = Math.sin(t * 12 + i * 2) * 6;
+      const hh = (70 - i * 18) * s + fl, ww = (34 - i * 9) * s;
+      ctx.fillStyle = ['#ff6a2b', '#ffa531', '#ffe27a'][i];
+      ctx.beginPath();
+      ctx.moveTo(x - ww, FLOOR);
+      ctx.quadraticCurveTo(x - ww * 0.9, FLOOR - hh * 0.5, x + Math.sin(t * 9) * 5, FLOOR - hh);
+      ctx.quadraticCurveTo(x + ww * 0.9, FLOOR - hh * 0.5, x + ww, FLOOR);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#5b3a2a'; ctx.fillRect(x - 46 * s, FLOOR - 10, 92 * s, 10);
+  }
+
+  // smoke layer under ceiling: x0..x1, depth px
+  function smokeLayer(x0, x1, depth, t, a = 1) {
+    if (depth <= 1) return;
+    const g = ctx.createLinearGradient(0, CEIL, 0, CEIL + depth + 20);
+    g.addColorStop(0, `rgba(60,62,72,${0.92 * a})`); g.addColorStop(1, `rgba(110,112,124,${0.55 * a})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, CEIL);
+    for (let x = x0; x <= x1; x += 16) ctx.lineTo(x, CEIL + depth + Math.sin(x / 45 + t * 2) * 7 + Math.sin(x / 19 - t * 3) * 3);
+    ctx.lineTo(x1, CEIL); ctx.closePath(); ctx.fill();
+    // billows
+    ctx.fillStyle = `rgba(150,152,162,${0.35 * a})`;
+    for (let i = 0; i < 12; i++) {
+      const x = x0 + ((i * 97 + t * 25) % (x1 - x0));
+      const r = 18 + (i % 4) * 8;
+      ctx.beginPath(); ctx.arc(x, CEIL + depth - r * 0.3 + Math.sin(t * 2 + i) * 4, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // rising plume from fire to target y
+  function plume(x, topY, t, a = 1, rate = 0.45, n = 26) {
+    for (let i = 0; i < n; i++) {
+      const [r1, r2, r3] = PUFFS[i];
+      const ph = (t * rate + i / n) % 1;
+      const y = lerp(FLOOR - 60, topY + 20, ph);
+      const xx = x + Math.sin(ph * 6 + r1 * 6) * (10 + ph * 60) * (r2 - 0.5) * 2;
+      const r = 14 + ph * 40 * (0.6 + r3);
+      ctx.fillStyle = `rgba(90,92,102,${(0.5 - ph * 0.25) * a})`;
+      ctx.beginPath(); ctx.arc(xx, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function person(x, t, crouch = 0, dir = -1, walking = true) {
+    const y = FLOOR, s = 1 - crouch * 0.28;
+    const ph = walking ? Math.sin(t * 9) : 0;
+    ctx.strokeStyle = '#2b4c7e'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    const hip = [x, y - 62 * s], neck = [x + dir * crouch * 22, y - 118 * s];
+    ctx.beginPath(); ctx.moveTo(hip[0], hip[1]); ctx.lineTo(hip[0] + ph * 16, y - 4);
+    ctx.moveTo(hip[0], hip[1]); ctx.lineTo(hip[0] - ph * 16, y - 4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(...hip); ctx.lineTo(...neck); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(neck[0], neck[1] + 10); ctx.lineTo(neck[0] + dir * 26, neck[1] + 30 + crouch * 10);
+    ctx.moveTo(neck[0], neck[1] + 10); ctx.lineTo(neck[0] - ph * 14, neck[1] + 46); ctx.stroke();
+    ctx.fillStyle = '#2b4c7e'; ctx.beginPath(); ctx.arc(neck[0] + dir * 4, neck[1] - 20, 15, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ---------- text ----------
+  function segs(s) { const out = []; let cur = '', hl = false;
+    for (const ch of s) { if (ch === '[' || ch === ']') { if (cur) out.push([cur, hl]); cur = ''; hl = ch === '['; } else cur += ch; }
+    if (cur) out.push([cur, hl]); return out; }
+  function headline(text, t, y = 76, size = 38) {
+    const lines = text.split('\n');
+    ctx.font = f(900, size);
+    const ws = lines.map(l => segs(l).reduce((a, [s]) => a + ctx.measureText(s).width, 0));
+    const lh = size * 1.32, bw = Math.max(...ws) + 72, bh = lh * lines.length + 26;
+    const sc = 0.7 + 0.3 * eb(t / 0.35), al = cl(t / 0.15);
+    ctx.save(); ctx.globalAlpha = al; ctx.translate(W / 2, y); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(40,30,20,.25)'; rr(-bw / 2 + 5, -bh / 2 + 7, bw, bh, 22); ctx.fill();
+    ctx.fillStyle = '#fffaf0'; rr(-bw / 2, -bh / 2, bw, bh, 22); ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = '#f5ae28'; ctx.stroke();
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    lines.forEach((l, i) => {
+      let x = -ws[i] / 2; const yy = -bh / 2 + 13 + lh * (i + 0.5);
+      for (const [s, hl] of segs(l)) {
+        const w = ctx.measureText(s).width;
+        if (hl) { ctx.fillStyle = YEL; ctx.fillRect(x, yy + size * 0.3, w, size * 0.22); }
+        ctx.fillStyle = hl ? RED : INK; ctx.fillText(s, x, yy); x += w;
+      }
+    });
+    ctx.restore();
+  }
+  function pill(text, x, y, t, opt = {}) {
+    if (t <= 0) return;
+    const a = eo(t / 0.3), size = opt.size || 24;
+    ctx.save(); ctx.globalAlpha = a; ctx.font = f(700, size);
+    const w = ctx.measureText(text).width + 32, h = size + 22;
+    const bx = opt.align === 'right' ? x - w : opt.align === 'center' ? x - w / 2 : x;
+    ctx.fillStyle = opt.bg || 'rgba(25,35,60,.92)'; rr(bx, y - h / 2, w, h, h / 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = opt.color || '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + 16, y + 1); ctx.restore();
+  }
+  function fx(text, x, y, size, color, t = 1, align = 'center') {
+    if (t <= 0) return;
+    const s = eb(t / 0.3);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.font = f(900, size); ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8; ctx.strokeStyle = '#1f2430'; ctx.lineJoin = 'round'; ctx.strokeText(text, 0, 0);
+    ctx.fillStyle = color; ctx.fillText(text, 0, 0); ctx.restore();
+  }
+  function dimV(x, y0, y1, t, label, side = 1) {           // vertical dimension
+    if (t <= 0) return;
+    const k = eo(t / 0.4), yy = lerp(y0, y1, k);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x - 12, y0); ctx.lineTo(x + 12, y0); ctx.moveTo(x, y0); ctx.lineTo(x, yy);
+    if (k > .98) { ctx.moveTo(x - 12, y1); ctx.lineTo(x + 12, y1); } ctx.stroke();
+    if (k > .9) fx(label, x + side * 18, (y0 + y1) / 2, 26, YEL, (t - .35) * 3, side > 0 ? 'left' : 'right');
+  }
+  function dimH(x0, x1, y, t, label) {
+    if (t <= 0) return;
+    const k = eo(t / 0.5), xx = lerp(x0, x1, k);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 4; ctx.setLineDash([14, 10]);
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(xx, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, y - 12); ctx.lineTo(x0, y + 12); ctx.stroke();
+    if (k > .98) { ctx.beginPath(); ctx.moveTo(x1, y - 12); ctx.lineTo(x1, y + 12); ctx.stroke(); }
+    if (k > .9) fx(label, (x0 + x1) / 2, y - 30, 28, YEL, (t - .45) * 3);
+  }
+  function card(x, y, w, h, num, title, body, t, color = RED) {
+    if (t <= 0) return;
+    const s = 0.85 + 0.15 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(4, 6, w, h, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, 10, h, [16, 0, 0, 16]); ctx.fill();
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(52, 48, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(num, 52, 49);
+    ctx.fillStyle = INK; ctx.font = f(900, 27); ctx.textAlign = 'left'; ctx.fillText(title, 90, 49);
+    ctx.fillStyle = '#4a5262'; ctx.font = f(500, 22);
+    body.split('\n').forEach((l, i) => ctx.fillText(l, 34, 100 + i * 34));
+    ctx.restore();
+  }
+
+  // ---------- extra helpers ----------
+  function plain(c = '#eef1f6') { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); }
+  function cardSm(x, y, w, h, num, title, body, t, color) {
+    if (t <= 0) return;
+    const dx = (1 - eo(t / 0.4)) * 40;
+    ctx.save(); ctx.globalAlpha = cl(t / 0.25); ctx.translate(x + dx, y);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(3, 5, w, h, 14); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 14); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, 9, h, [14, 0, 0, 14]); ctx.fill();
+    ctx.beginPath(); ctx.arc(46, h / 2, 21, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 22); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(num, 46, h / 2 + 1);
+    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = f(900, 25); ctx.fillText(title, 84, h * 0.33);
+    ctx.fillStyle = '#4a5262'; ctx.font = f(500, 20); ctx.fillText(body, 84, h * 0.71);
+    ctx.restore();
+  }
+  function box(x, y, w, h, lines, t) {           // lines: [text, size, weight, color]
+    if (t <= 0) return;
+    const s = 0.9 + 0.1 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(4, 6, w, h, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill(); ctx.strokeStyle = '#f5ae28'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let yy = 0; const tot = lines.reduce((a, l) => a + l[1] * 1.45, 0); yy = (h - tot) / 2;
+    for (const [tx, sz, wt, col] of lines) { ctx.font = f(wt || 700, sz); ctx.fillStyle = col || INK; ctx.fillText(tx, w / 2, yy + sz * 0.72); yy += sz * 1.45; }
+    ctx.restore();
+  }
+  function miniSmoke(x0, x1, y0, depth, t) {
+    if (depth <= 1) return;
+    ctx.fillStyle = 'rgba(70,72,84,.82)'; ctx.beginPath(); ctx.moveTo(x0, y0);
+    for (let x = x0; x <= x1; x += 10) ctx.lineTo(x, y0 + depth + Math.sin(x / 25 + t * 2.5) * 5);
+    ctx.lineTo(x1, y0); ctx.closePath(); ctx.fill();
+  }
+  function scaled(x, y, s, fn) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.translate(-x, -y); fn(); ctx.restore(); }
+
+  const ACC = '#1f8fb0';
+  // ---------- HVAC helpers ----------
+  const BLUE = '#2b7de9', HOT = '#e8432f', GRN = '#1e9e5a', COOL = '#3aa0ff', WARM = '#ff7a3a';
+  function poly(pts, color, w = 8, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore();
+  }
+  function polyLen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
+  function along(pts, d) {
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], l = Math.hypot(x1 - x0, y1 - y0);
+      if (d <= l) return [lerp(x0, x1, d / l), lerp(y0, y1, d / l)]; d -= l;
+    }
+    return pts[pts.length - 1];
+  }
+  function flow(pts, t, color, n = 10, speed = 90, r = 7) {   // 管の中を流れる粒
+    const L = polyLen(pts); ctx.fillStyle = color;
+    for (let i = 0; i < n; i++) { const [x, y] = along(pts, (t * speed + i * L / n) % L); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  }
+  function arrow(x0, y0, x1, y1, color, w = 6, t = 1) {
+    if (t <= 0) return; const k = eo(t / 0.4), xe = lerp(x0, x1, k), ye = lerp(y0, y1, k), a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xe - Math.cos(a) * w * 2, ye - Math.sin(a) * w * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xe, ye); ctx.lineTo(xe - Math.cos(a - .45) * w * 3.6, ye - Math.sin(a - .45) * w * 3.6);
+    ctx.lineTo(xe - Math.cos(a + .45) * w * 3.6, ye - Math.sin(a + .45) * w * 3.6); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function unit(x, y, w, h, label, t = 1, opt = {}) {           // 機器の箱
+    if (t <= 0) return; const s = 0.85 + 0.15 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.16)'; rr(3, 5, w, h, 12); ctx.fill();
+    ctx.fillStyle = opt.bg || '#fff'; rr(0, 0, w, h, 12); ctx.fill(); ctx.strokeStyle = opt.line || '#5b6474'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = opt.color || INK; ctx.font = f(800, opt.size || 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    label.split('\n').forEach((l, i, a) => ctx.fillText(l, w / 2, h / 2 + (i - (a.length - 1) / 2) * (opt.size || 24) * 1.3));
+    ctx.restore();
+  }
+  function fanIcon(x, y, r, t, color = '#5b6474') {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * 6); ctx.fillStyle = color;
+    for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(r * .45, 0, r * .5, r * .2, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  function thermo(x, y, val, color, label, t = 1) {           // 温度の札
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3);
+    ctx.fillStyle = color; rr(x - 62, y - 30, 124, 60, 14); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 30); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(val, x, y + 1);
+    if (label) { ctx.fillStyle = INK; ctx.font = f(700, 20); ctx.fillText(label, x, y + 52); }
+    ctx.restore();
+  }
+  function sun(x, y, t) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * .4); ctx.fillStyle = '#ffb627';
+    for (let k = 0; k < 12; k++) { ctx.rotate(Math.PI / 6); ctx.fillRect(46, -4, 22, 8); }
+    ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function bubble(text, x, y, t, color = HOT) {
+    if (t <= 0) return; const s = eb(t / .35); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.font = f(900, 26); const w = ctx.measureText(text).width + 36;
+    ctx.fillStyle = '#fff'; rr(-w / 2, -28, w, 56, 28); ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-14, 26); ctx.lineTo(-30, 50); ctx.lineTo(4, 27); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 1); ctx.restore();
+  }
+  function fcu(x, y, t, on = true, w = 150, h = 54) {          // 天井のファンコイル
+    ctx.fillStyle = '#dfe4ec'; rr(x, y, w, h, 8); ctx.fill(); ctx.strokeStyle = '#5b6474'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = f(800, 18); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FCU', x + w / 2, y + h / 2);
+    if (on) fanIcon(x + 22, y + h / 2, 16, t);
+  }
+
+
+  // ---------- generic scene builders ----------
+  const DARK = '#1f2430';
+  function foot(text, t, color = DARK) { if (text && t > 0) pill(text, W / 2, 660, t, {align: 'center', bg: color, size: 21}); }
+  const sc = {
+    title(big, sub, keys, label, color = ACC) {
+      return t => {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16304f'); g.addColorStop(1, '#0b1626');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 22; i++) { const [a, b, c] = PUFFS[i], ph = (t * .1 + a) % 1;
+          ctx.fillStyle = `rgba(255,255,255,${.10 * (1 - ph)})`; ctx.beginPath(); ctx.arc(ph * W, b * H + Math.sin(t + i) * 20, 10 + c * 26, 0, Math.PI * 2); ctx.fill(); }
+        pill(label, W / 2, 205, t, {align: 'center', bg: color, size: 28});
+        const s = eb((t - .25) / .5);
+        if (s > 0) { ctx.save(); ctx.translate(W / 2, 330); ctx.scale(s, s); ctx.font = f(900, big.length > 7 ? 92 : 112);
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 12; ctx.strokeStyle = '#fff'; ctx.strokeText(big, 0, 0);
+          ctx.fillStyle = color; ctx.fillText(big, 0, 0); ctx.restore(); }
+        if (t > .8) { ctx.globalAlpha = eo((t - .8) / .4); ctx.font = f(800, 42); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(sub, W / 2, 460); ctx.globalAlpha = 1; }
+        if (t > 1.4) { ctx.globalAlpha = eo((t - 1.4) / .4); ctx.font = f(500, 23); ctx.fillStyle = '#b9c2d3'; ctx.fillText(keys, W / 2, 530); ctx.globalAlpha = 1; }
+      };
+    },
+    cards(head, list, ft, fcol) {           // list: [title, body, color?] ×4
+      return t => {
+        plain(); const cw = 560, ch = 200, x0 = 70, y0 = 170, g = 40;
+        list.forEach(([a, b, c], i) => card(x0 + (i % 2) * (cw + g), y0 + Math.floor(i / 2) * (ch + 22), cw, ch, String(i + 1), a, b, t - .4 - i * 2.1, c || ACC));
+        foot(ft, t - (list.length * 2.1 + .6), fcol); headline(head, t);
+      };
+    },
+    compare(head, cols, ft) {               // cols: [label, title, items[], color]
+      return t => {
+        plain(); const n = cols.length, gap = 25, cw = (1190 - gap * (n - 1)) / n, x0 = 45, y0 = 160, h = 410;
+        cols.forEach(([lab, ttl, items, col], i) => {
+          const tt = t - .4 - i * 2.6; if (tt <= 0) return; const x = x0 + i * (cw + gap), s = .85 + .15 * eb(tt / .35);
+          ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + cw / 2, y0 + h / 2); ctx.scale(s, s); ctx.translate(-cw / 2, -h / 2);
+          ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(4, 6, cw, h, 16); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, cw, h, 16); ctx.fill();
+          ctx.fillStyle = col; rr(0, 0, cw, 70, [16, 16, 0, 0]); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          if (lab) { ctx.font = f(900, 26); ctx.fillText(lab, 22, 36); }
+          ctx.font = f(800, 22); ctx.fillText(ttl, lab ? 22 + ctx.measureText(lab).width + 50 : 22, 36);
+          ctx.font = f(600, 21);
+          items.forEach((it, k) => { if (tt > .6 + k * .5) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(28, 120 + k * 80, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = INK; it.split('\n').forEach((l, j) => ctx.fillText(l, 46, 121 + k * 80 + j * 28)); } });
+          ctx.restore();
+        });
+        foot(ft, t - (n * 2.6 + 1)); headline(head, t);
+      };
+    },
+    table(head, cols, rows, ft, widths) {   // rows appear one by one
+      return t => {
+        plain(); const x0 = 90, wAll = 1100, ws = widths || cols.map(() => wAll / cols.length), y0 = 160, rh = Math.min(84, 380 / rows.length);
+        ctx.fillStyle = DARK; rr(x0, y0, wAll, 60, [14, 14, 0, 0]); ctx.fill();
+        ctx.font = f(800, 22); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        let x = x0; cols.forEach((c, k) => { ctx.fillText(c, x + 24, y0 + 31); x += ws[k]; });
+        rows.forEach((r, i) => { const tt = t - .8 - i * 1.4; if (tt <= 0) return; const y = y0 + 60 + i * rh;
+          ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(x0, y, wAll, rh);
+          let xx = x0; r.forEach((c, k) => { ctx.fillStyle = k === 0 ? INK : (k === r.length - 1 ? ACC : '#3a4252'); ctx.font = f(k === 0 ? 800 : 600, 22);
+            c.split('\n').forEach((l, j, a) => ctx.fillText(l, xx + 24, y + rh / 2 + (j - (a.length - 1) / 2) * 26)); xx += ws[k]; });
+          ctx.globalAlpha = 1; });
+        foot(ft, t - (rows.length * 1.4 + 1.2)); headline(head, t);
+      };
+    },
+    flow(head, steps, ft, color = ACC) {    // 縦に並ぶ手順
+      return t => {
+        plain(); const n = steps.length, bh = Math.min(92, (440 - (n - 1) * 22) / n), x = 230, w = 820, y0 = 160;
+        steps.forEach(([a, b], i) => { const tt = t - .5 - i * 1.8; if (tt <= 0) return; const y = y0 + i * (bh + 22), dx = (1 - eo(tt / .4)) * 50;
+          ctx.save(); ctx.globalAlpha = cl(tt / .25); ctx.translate(dx, 0);
+          ctx.fillStyle = 'rgba(0,0,0,.12)'; rr(x + 3, y + 5, w, bh, 14); ctx.fill(); ctx.fillStyle = '#fff'; rr(x, y, w, bh, 14); ctx.fill();
+          ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x + 46, y + bh / 2, 24, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x + 46, y + bh / 2 + 1);
+          ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = f(900, 26); ctx.fillText(a, x + 90, y + bh / 2 - (b ? 14 : 0));
+          if (b) { ctx.fillStyle = '#4a5262'; ctx.font = f(500, 20); ctx.fillText(b, x + 90, y + bh / 2 + 18); }
+          ctx.restore();
+          if (i < n - 1 && tt > .5) arrow(x + 46, y + bh + 2, x + 46, y + bh + 20, color, 4, tt - .5);
+        });
+        foot(ft, t - (n * 1.8 + .8)); headline(head, t);
+      };
+    },
+    term(word, desc, notes) {               // 用語の説明
+      return t => {
+        plain('#eef3f7'); pill('ことば', W / 2, 150, t, {align: 'center', bg: ACC, size: 24});
+        const s = eb((t - .3) / .5); if (s > 0) { ctx.save(); ctx.translate(W / 2, 255); ctx.scale(s, s); ctx.font = f(900, 76); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = 10; ctx.strokeStyle = '#fff'; ctx.strokeText(word, 0, 0); ctx.fillStyle = ACC; ctx.fillText(word, 0, 0); ctx.restore(); }
+        if (t > 1.2) box(140, 330, 1000, 110, [[desc, desc.length > 30 ? 26 : 30, 800, INK]], t - 1.2);
+        (notes || []).forEach((n, i) => pill(n, W / 2, 500 + i * 62, t - 3 - i * 1.4, {align: 'center', bg: DARK, size: 22}));
+      };
+    },
+    quiz(q, opts, correct, expl) {          // 事例で考える（A／B）
+      return t => {
+        plain(); pill('事例で考える', W / 2, 60, t, {align: 'center', bg: ACC, size: 26});
+        box(90, 105, 1100, 110, [[q, q.length > 34 ? 25 : 29, 800, INK]], t - .3);
+        const reveal = t > 7;
+        opts.forEach((o, i) => { const tt = t - 2 - i * 1.2; if (tt <= 0) return; const y = 250 + i * 120, ok = i === correct;
+          ctx.save(); ctx.globalAlpha = cl(tt / .25) * (reveal && !ok ? .45 : 1);
+          ctx.fillStyle = '#fff'; rr(150, y, 980, 96, 16); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = reveal ? (ok ? GRN : '#c4ccd8') : '#c4ccd8'; ctx.stroke();
+          ctx.fillStyle = reveal && ok ? GRN : '#5b6474'; ctx.beginPath(); ctx.arc(205, y + 48, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, 28); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AB'[i], 205, y + 49);
+          ctx.fillStyle = INK; ctx.font = f(700, o.length > 30 ? 22 : 25); ctx.textAlign = 'left'; ctx.fillText(o, 255, y + 49); ctx.restore();
+          if (reveal && ok) check(1090, y + 46, t - 7); });
+        if (t > 8.5) pill(expl, W / 2, 530 + 120 * (opts.length - 2), t - 8.5, {align: 'center', bg: GRN, size: 21});
+      };
+    },
+    ng(head, list, ft) {                    // よくある失敗
+      return t => {
+        plain('#fbf1ef'); const cw = 560, ch = 200, x0 = 70, y0 = 170, g = 40;
+        list.forEach(([a, b], i) => card(x0 + (i % 2) * (cw + g), y0 + Math.floor(i / 2) * (ch + 22), cw, ch, '✕', a, b, t - .4 - i * 2.2, HOT));
+        foot(ft, t - (list.length * 2.2 + .6)); headline(head, t);
+      };
+    },
+    summary(tiles, note) {                  // tiles: [word, body, color] ×4
+      return t => {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16304f'); g.addColorStop(1, '#0b1626');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        tiles.forEach(([a, b, col], i) => { const tt = t - .5 - i * .9; if (tt <= 0) return;
+          const x = 70 + i * 290, y = 190, s = .8 + .2 * eb(tt / .35);
+          ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + 130, y + 150); ctx.scale(s, s); ctx.translate(-130, -150);
+          ctx.fillStyle = '#fff'; rr(0, 0, 260, 300, 22); ctx.fill(); ctx.fillStyle = col; rr(0, 0, 260, 110, [22, 22, 0, 0]); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, a.length > 4 ? 36 : 44); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(a, 130, 57);
+          ctx.fillStyle = INK; ctx.font = f(700, 25); b.split('\n').forEach((l, k) => ctx.fillText(l, 130, 170 + k * 42)); ctx.restore(); });
+        if (t > 4.5) { ctx.globalAlpha = eo((t - 4.5) / .5); ctx.font = f(500, 18); ctx.fillStyle = '#b9c2d3'; ctx.textAlign = 'center'; ctx.fillText(note, W / 2, 640); ctx.globalAlpha = 1; }
+        pill('まとめ', W / 2, 110, t, {align: 'center', bg: ACC, size: 30});
+      };
+    },
+  };
+  function building(x, y, w, floors, fh, t, opt = {}) {   // 階の積み重ね（上から）
+    for (let i = 0; i < floors; i++) { const yy = y + i * fh, fl = floors - i;
+      ctx.fillStyle = (opt.fill && opt.fill(fl, t)) || '#dfe6f1'; ctx.fillRect(x, yy, w, fh - 4);
+      ctx.fillStyle = INK; ctx.font = f(800, 18); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fl + 'F', x - 12, yy + fh / 2); }
+  }
+  function docIcon(x, y, w, h, title, t, color = ACC) {
+    if (t <= 0) return; const s = .85 + .15 * eb(t / .35);
+    ctx.save(); ctx.globalAlpha = cl(t / .2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(3, 5, w, h, 10); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, w, h, 10); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, w, 44, [10, 10, 0, 0]); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(800, 20); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(title, w / 2, 23);
+    ctx.strokeStyle = '#c4ccd8'; ctx.lineWidth = 3; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(16, 66 + k * 22); ctx.lineTo(w - 16 - (k === 3 ? 30 : 0), 66 + k * 22); ctx.stroke(); }
+    ctx.restore();
+  }
+  function check(x, y, t, color = GRN) { if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.strokeStyle = color; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x - 14, y); ctx.lineTo(x - 3, y + 12); ctx.lineTo(x + 18, y - 14); ctx.stroke(); ctx.restore(); }
+  function camera(x, y, t) {                 // カメラ（写真で記録）
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.translate(x, y);
+    ctx.fillStyle = '#13285e'; rr(0, 14, 130, 86, 14); ctx.fill(); ctx.fillStyle = '#fff'; rr(42, 0, 46, 18, 4); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(65, 57, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#f5b942'; ctx.beginPath(); ctx.arc(65, 57, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+
+  // ---------- scenes ----------
+  const S = [];
+  // 汚水・雑排水と塩ビ管 VP・VU（排水の種類・系統・材料・勾配・区画貫通・試験）
+  const P2 = '#5b6474', P3 = '#8a93a3', OSU = '#b06a2c', ZAT = '#2b7de9', AME = '#1e9e5a', TSU = '#8a93a3', PVC = '#8f9aa8', PVD = '#566273', SUB = '#4a5262', ORG = '#e09a00';
+  function txt(s, x, y, size, wt, col, align = 'left') { ctx.font = f(wt, size); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+  function pipe(pts, w, col, t, o = {}) {                 // 透けた管の中を水が流れる
+    poly(pts, PVD, w + 6); poly(pts, '#dfe5ec', w); if (t > 0) { poly(pts, col, w * .42); flow(pts, t, '#ffffff', o.n || Math.max(4, Math.round(polyLen(pts) / 46)), o.speed || 80, Math.max(2.5, w * .13)); } }
+  function tag(s, x, y, col, t, size = 21, align = 'center') { pill(s, x, y, t, {align, bg: col, size}); }
+  function cross(x, y, t, r = 22) { if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.strokeStyle = HOT; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); ctx.stroke(); ctx.restore(); }
+  function ring(cx, cy, od, th, k, col) {                 // 管の切り口（縮尺 k px/mm）
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, od * k / 2, 0, Math.PI * 2); ctx.arc(cx, cy, (od / 2 - th) * k, 0, Math.PI * 2, true); ctx.fill('evenodd');
+    ctx.strokeStyle = PVD; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, od * k / 2, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.arc(cx, cy, (od / 2 - th) * k, 0, Math.PI * 2); ctx.stroke(); }
+  function toilet(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#fff'; ctx.strokeStyle = PVD; ctx.lineWidth = 3;
+    rr(-46, -92, 26, 62, 5); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-22, -46); ctx.lineTo(46, -46); ctx.quadraticCurveTo(44, -12, 12, -8); ctx.lineTo(14, 0); ctx.lineTo(-18, 0); ctx.lineTo(-20, -14); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  function basin(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#fff'; ctx.strokeStyle = PVD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-44, -70); ctx.lineTo(44, -70); ctx.quadraticCurveTo(38, -38, 10, -36); ctx.lineTo(-10, -36); ctx.quadraticCurveTo(-38, -38, -44, -70); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(22, -70); ctx.lineTo(22, -92); ctx.lineTo(4, -92); ctx.lineTo(4, -84); ctx.stroke(); ctx.restore(); }
+  function bath(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#fff'; ctx.strokeStyle = PVD; ctx.lineWidth = 3; rr(-66, -48, 132, 46, [4, 4, 20, 20]); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#9fd0ff'; ctx.fillRect(-58, -40, 116, 12); ctx.restore(); }
+  function sink(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#d9dee6'; ctx.strokeStyle = PVD; ctx.lineWidth = 3; rr(-62, -78, 124, 14, 3); ctx.fill(); ctx.stroke(); rr(-40, -64, 80, 30, [0, 0, 8, 8]); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-58, -64); ctx.lineTo(-58, 0); ctx.moveTo(58, -64); ctx.lineTo(58, 0); ctx.stroke(); ctx.restore(); }
+  function dH(x0, x1, y, t, l) { if (t <= 0) return; const k = eo(t / .5), xx = lerp(x0, x1, k); ctx.strokeStyle = HOT; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(xx, y); ctx.moveTo(x0, y - 10); ctx.lineTo(x0, y + 10); ctx.moveTo(xx, y - 10); ctx.lineTo(xx, y + 10); ctx.stroke(); if (k > .8) txt(l, (x0 + x1) / 2, y - 24, 24, 900, HOT, 'center'); }
+  function dV(x, y0, y1, t, l, side = 1) { if (t <= 0) return; const k = eo(t / .5), yy = lerp(y0, y1, k); ctx.strokeStyle = HOT; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, yy); ctx.moveTo(x - 10, y0); ctx.lineTo(x + 10, y0); ctx.moveTo(x - 10, yy); ctx.lineTo(x + 10, yy); ctx.stroke(); if (k > .8) txt(l, x + side * 18, (y0 + y1) / 2, 23, 900, HOT, side > 0 ? 'left' : 'right'); }
+  function ground(y, x0 = 0, x1 = W) { ctx.fillStyle = '#cbb796'; ctx.fillRect(x0, y, x1 - x0, H - y); ctx.fillStyle = '#8f7a56'; ctx.fillRect(x0, y, x1 - x0, 6); }
+  function slab(x, y, w, h = 14) { ctx.fillStyle = '#9aa0aa'; ctx.fillRect(x, y, w, h); }
+
+  S.push({name: 'タイトル', d: 7, draw: sc.title('汚水・雑排水とVP・VU', '排水の呼び名と、塩ビ管の使い分け', '汚水 ／ 雑排水 ／ 雨水 ／ 合流・分流 ／ トラップ ／ VP・VU ／ 勾配 ／ 区画貫通', 'CM知識一覧｜設備の仕組みと更新')});
+
+  S.push({name: '排水は全体の呼び名', d: 18, draw(t) {
+    plain();
+    unit(490, 140, 300, 74, '排水', t - .3, {bg: INK, color: '#fff', size: 34, line: INK});
+    const C = [['汚水', 'し尿を含む水\n大便器・小便器', OSU], ['雑排水', 'し尿を含まない使った水\n洗面・浴室・厨房・洗濯', ZAT], ['雨水', '屋根・庇・駐車場に\n降った雨', AME], ['特殊な排水', '薬品など\n処理してから流す水', P2]];
+    C.forEach(([a, b, c], i) => { const tt = t - 1.6 - i * 2, x = 60 + i * 295; if (tt <= 0) return; const k = eo(tt / .4);
+      ctx.strokeStyle = c; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(640, 216); ctx.lineTo(640, 250); ctx.lineTo(lerp(640, x + 137, k), 250); if (k > .95) ctx.lineTo(x + 137, 290); ctx.stroke();
+      if (tt > .4) { unit(x, 290, 275, 70, a, tt - .4, {bg: c, color: '#fff', size: 30, line: c}); ctx.globalAlpha = cl((tt - .7) / .3); b.split('\n').forEach((l, j) => txt(l, x + 137, 396 + j * 34, 22, 700, INK, 'center')); ctx.globalAlpha = 1; } });
+    if (t > 10.5) box(150, 500, 980, 100, [['「排水」とだけ書いた図面・見積もりは、どの水か分からない', 25, 900, HOT], ['系統名（汚水・雑排水・雨水）まで書いて、はじめて比べられる', 21, 700, SUB]], t - 10.5);
+    headline('[排水]は全体の呼び名。中身は分かれている', t);
+  }});
+
+  S.push({name: '汚水とは', d: 16, draw(t) {
+    plain(); slab(80, 440, 620); ctx.fillStyle = '#e8edf3'; ctx.fillRect(80, 160, 620, 280);
+    toilet(250, 440, 1.5);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = PVD; ctx.lineWidth = 3; rr(470, 250, 74, 130, [10, 10, 26, 26]); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#dfe9f3'; rr(482, 290, 50, 64, 18); ctx.fill();
+    pipe([[244, 452], [244, 520], [640, 534], [640, 600]], 34, OSU, t - 1);
+    pipe([[507, 380], [507, 528]], 20, OSU, t - 1);
+    tag('大便器', 250, 205, P2, t - .6); tag('小便器', 507, 205, P2, t - .9); if (t > 2) tag('汚水管', 400, 590, OSU, t - 2);
+    if (t > 3) box(760, 170, 440, 170, [['汚水', 34, 900, OSU], ['便器から出る、し尿を含む排水', 22, 800, INK], ['（建物の設備での呼び方）', 19, 700, P2]], t - 3);
+    if (t > 6) box(760, 375, 440, 190, [['固形物が流れる', 25, 900, HOT], ['管は太め（大便器は75mm以上が目安）', 20, 700, SUB], ['勾配・曲がり・掃除口が大事', 20, 700, SUB], ['節水便器は洗浄水量と横引き長さも確認', 19, 700, SUB]], t - 6);
+    headline('[汚水]は、便器から出る排水', t);
+  }});
+
+  S.push({name: '雑排水とは', d: 19, draw(t) {
+    plain(); slab(50, 400, 1180); ctx.fillStyle = '#e8edf3'; ctx.fillRect(50, 150, 1180, 250);
+    const X = [[170, '洗面', basin, 1.45], [430, '浴室', bath, 1.35], [690, '厨房', sink, 1.45], [950, '洗濯', null, 1]];
+    X.forEach(([x, l, fn, s], i) => { const tt = t - .5 - i * 1.1; if (tt <= 0) return; ctx.globalAlpha = cl(tt / .3); if (fn) fn(x, 400, s); else { ctx.fillStyle = '#fff'; ctx.strokeStyle = PVD; ctx.lineWidth = 3; rr(x - 55, 288, 110, 110, 8); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(x, 348, 34, 0, Math.PI * 2); ctx.stroke(); }
+      ctx.globalAlpha = 1; tag(l, x, 185, i === 2 ? ORG : ZAT, tt); });
+    const c = t - 5; pipe([[170, 412], [170, 462], [1120, 478], [1120, 590]], 28, ZAT, c); [430, 950].forEach(x => pipe([[x, 412], [x, 468]], 18, ZAT, c));
+    pipe([[690, 412], [690, 520], [860, 524]], 20, ORG, c); if (t > 7) { unit(860, 496, 170, 62, 'グリース阻集器', t - 7, {bg: '#fff4d6', line: ORG, size: 20}); pipe([[1030, 530], [1106, 532]], 18, ZAT, c); }
+    if (t > 8) box(70, 506, 560, 112, [['雑排水 ＝ し尿を含まない、使った後の水', 23, 900, ZAT], ['厨房は油が出るので、阻集器を通してから流す', 20, 800, SUB]], t - 8);
+    headline('[雑排水]は、洗面・浴室・厨房・洗濯の水', t);
+  }});
+
+  S.push({name: '汚水の意味は法律で違う', d: 20, draw: sc.table('[汚水]の範囲は、決まりごとに違う', ['どこで使うか', '汚水', '雑排水（洗面・厨房など）'], [
+    ['建物の設備', 'し尿を含む排水', '汚水とは別に呼ぶ'],
+    ['下水道法 2条', '生活・事業から出る廃水', 'これも「汚水」に入る'],
+    ['浄化槽法 2条', '条文は「し尿」', 'し尿と併せて処理する']], '下水道課の「汚水桝」には雑排水も入る。設備図の「汚水」と範囲が違うので、言葉を確かめる', [260, 380, 460])});
+
+  S.push({name: '建物の中の系統', d: 20, draw(t) {
+    plain('#dcecf5'); ground(590); const bx = 330, bw = 620;
+    ctx.fillStyle = '#f2f4f7'; ctx.fillRect(bx, 170, bw, 420); for (let i = 0; i < 4; i++) slab(bx, 170 + i * 135, bw, 12);
+    [305, 440].forEach(y => { toilet(440, y, .9); basin(600, y, .95); bath(740, y, .72); });
+    pipe([[880, 130], [880, 628], [1180, 640]], 22, AME, t - 5.5); ctx.fillStyle = AME; ctx.beginPath(); ctx.moveTo(855, 158); ctx.lineTo(905, 158); ctx.lineTo(888, 176); ctx.lineTo(872, 176); ctx.fill();
+    [305, 440].forEach(y => { pipe([[436, y + 12], [436, y + 34], [390, y + 38]], 14, OSU, t - 1); pipe([[600, y + 12], [600, y + 30], [520, y + 36]], 12, ZAT, t - 3); pipe([[740, y + 12], [740, y + 26], [600, y + 30]], 12, ZAT, t - 3); });
+    pipe([[380, 320], [380, 640], [90, 652]], 24, OSU, t - 1); pipe([[514, 320], [514, 606], [90, 618]], 20, ZAT, t - 3);
+    poly([[380, 318], [380, 140]], TSU, 8); poly([[514, 318], [514, 200], [380, 200]], TSU, 8);
+    tag('汚水立て管', 190, 330, OSU, t - 1.4); tag('雑排水立て管', 190, 390, ZAT, t - 3.4); tag('通気管', 190, 190, TSU, t - 4.5); tag('雨水立て管', 1070, 330, AME, t - 6);
+    if (t > 8) box(965, 400, 300, 150, [['雨水立て管は', 21, 900, INK], ['汚水管・通気管と', 21, 900, HOT], ['兼用も連結もしない', 21, 900, HOT], ['昭50建告1597号', 17, 700, P2]], t - 8);
+    headline('建物の中は、[系統]を分けて下ろす', t);
+  }});
+
+  S.push({name: '合流と分流の2つの意味', d: 20, draw: sc.compare('[合流・分流]は、2つの場所で使う', [
+    ['', '建物の中の話', ['合流：汚水と雑排水を1本にまとめる', '分流：汚水と雑排水を別の管で流す', '改修では、詰まりと臭気の広がりに関わる'], OSU],
+    ['', '公共下水道の話', ['合流式：汚水と雨水を同じ管で流す', '分流式：汚水と雨水を別の管で流す', 'ここでの汚水には、雑排水も含む'], AME]], '「うちは分流です」と聞いたら、建物の中か下水道か、どちらの話かを確かめる')});
+
+  S.push({name: '敷地から下水道へ', d: 20, draw(t) {
+    plain('#dcecf5'); ground(330);
+    [[40, '分流式の区域', false], [670, '合流式の区域', true]].forEach(([x, l, gou], i) => { const tt = t - .4 - i * 6; if (tt <= 0) return; ctx.save(); ctx.globalAlpha = cl(tt / .4);
+      ctx.fillStyle = '#f2f4f7'; ctx.fillRect(x + 20, 180, 200, 150); ctx.fillStyle = P2; ctx.fillRect(x + 10, 168, 220, 14); tag(l, x + 400, 190, gou ? ORG : ACC, tt, 25);
+      const u = tt - .6; pipe([[x + 70, 260], [x + 70, 400], [x + 290, 408]], 18, OSU, u); pipe([[x + 120, 260], [x + 120, 376], [x + 290, 400]], 14, ZAT, u); pipe([[x + 205, 182], [x + 205, gou ? 352 : 352], [x + 290, 356]], 14, AME, u);
+      const mas = (mx, my, c, s) => { ctx.fillStyle = '#e8edf3'; ctx.fillRect(mx, 324, 62, my - 324); ctx.strokeStyle = P2; ctx.lineWidth = 3; ctx.strokeRect(mx, 324, 62, my - 324); ctx.fillStyle = c; ctx.fillRect(mx - 4, 316, 70, 12); };
+      if (gou) { mas(x + 290, 450, P2); pipe([[x + 352, 430], [x + 470, 540]], 26, P2, u); ctx.strokeStyle = PVD; ctx.lineWidth = 8; ctx.fillStyle = '#b7a98a'; ctx.beginPath(); ctx.arc(x + 500, 556, 44, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); txt('合流管', x + 500, 556, 21, 900, INK, 'center'); txt('公共桝', x + 321, 478, 19, 800, INK, 'center'); txt('汚水・雑排水・雨水が1本', x + 210, 560, 22, 900, INK, 'center'); }
+      else { pipe([[x + 290, 356], [x + 380, 360]], 14, AME, u); mas(x + 290, 450, OSU); pipe([[x + 352, 430], [x + 420, 520]], 22, OSU, u); ctx.fillStyle = '#e8edf3'; ctx.fillRect(x + 380, 324, 56, 60); ctx.strokeStyle = P2; ctx.lineWidth = 3; ctx.strokeRect(x + 380, 324, 56, 60); ctx.fillStyle = AME; ctx.fillRect(x + 376, 316, 64, 12); pipe([[x + 436, 366], [x + 530, 420]], 18, AME, u);
+        [[x + 440, 546, OSU, '汚水管'], [x + 560, 440, AME, '雨水管']].forEach(([a, b, c, n]) => { ctx.strokeStyle = PVD; ctx.lineWidth = 8; ctx.fillStyle = '#e8edf3'; ctx.beginPath(); ctx.arc(a, b, 38, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); txt(n, a, b, 19, 900, c, 'center'); }); txt('汚水桝', x + 321, 478, 19, 800, OSU, 'center'); txt('雨水桝', x + 408, 404, 18, 800, AME, 'center'); txt('汚水＋雑排水 と 雨水 を分ける', x + 200, 560, 22, 900, INK, 'center'); }
+      ctx.restore(); });
+    foot('その敷地がどちらの区域かは、下水道台帳と下水道課の窓口で最初に確かめる', t - 12);
+    headline('外の管は、[区域の方式]に合わせる', t);
+  }});
+
+  S.push({name: '誤接続の公表事例', d: 20, draw(t) {
+    plain('#dcecf5'); ground(400);
+    ctx.fillStyle = '#f2f4f7'; ctx.fillRect(80, 180, 420, 220); ctx.fillStyle = P2; ctx.fillRect(70, 166, 440, 16); tag('駅舎内の店舗', 290, 205, P2, t - .3); sink(210, 400, 1.3); basin(390, 400, 1.3);
+    const bad = t < 9; pipe([[210, 412], [210, 450], [390, 458]], 18, ZAT, t - 1); pipe([[390, 412], [390, 458]], 16, ZAT, t - 1);
+    if (bad) pipe([[390, 458], [640, 470], [760, 470]], 18, ZAT, t - 1.6); else { pipe([[390, 458], [640, 560], [760, 568]], 18, ZAT, t - 9); }
+    [[810, 470, AME, '雨水管'], [810, 572, OSU, '汚水管']].forEach(([x, y, c, n]) => { ctx.strokeStyle = PVD; ctx.lineWidth = 8; ctx.fillStyle = '#e8edf3'; ctx.beginPath(); ctx.arc(x, y, 44, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); txt(n, x, y, 21, 900, c, 'center'); });
+    if (bad) { pipe([[856, 470], [1010, 486]], 18, ZAT, t - 2.4); ctx.fillStyle = '#6db7e8'; ctx.beginPath(); ctx.moveTo(1010, 470); for (let x = 1010; x <= 1280; x += 12) ctx.lineTo(x, 474 + Math.sin(x / 20 + t * 3) * 5); ctx.lineTo(1280, 600); ctx.lineTo(1010, 600); ctx.fill(); txt('川・海へ', 1145, 530, 25, 900, '#0f3f63', 'center'); cross(600, 466, t - 3); } else check(600, 530, t - 9.4);
+    if (t > 4) box(560, 165, 660, 170, [['平成30年に東京都下水道局が公表した例', 21, 800, P2], ['改良工事で、店の雑排水を雨水系統につないでいた', 24, 900, HOT], ['手洗いの排水では、平成8年からの誤接続も見つかった', 20, 700, SUB]], t - 4);
+    if (t > 11) foot('つなぎ替えの前後に水を流し、出てくる桝を見て記録する', t - 11);
+    headline('[誤接続]は、改修工事で起きる', t);
+  }});
+
+  S.push({name: 'トラップと封水', d: 20, draw(t) {
+    plain(); basin(330, 318, 1.75);
+    const tr = [[330, 258], [330, 430], [346, 462], [380, 474], [414, 462], [430, 430], [430, 360], [450, 340], [600, 346]];
+    poly(tr, PVD, 54); poly(tr, '#eef3f8', 44);
+    ctx.save(); ctx.beginPath(); ctx.rect(300, 366, 160, 130); ctx.clip(); poly(tr, '#3aa0ff', 42); ctx.restore();
+    const g = t * 60; for (let i = 0; i < 7; i++) { const x = 590 - (g + i * 24) % 160; if (x > 440) { ctx.fillStyle = 'rgba(176,106,44,.55)'; ctx.beginPath(); ctx.arc(x, 342 + Math.sin(x / 9) * 6, 6, 0, Math.PI * 2); ctx.fill(); } }
+    if (t > 1.5) { ctx.strokeStyle = HOT; ctx.lineWidth = 3; ctx.setLineDash([8, 6]); [366, 452].forEach(y => { ctx.beginPath(); ctx.moveTo(210, y); ctx.lineTo(372, y); ctx.stroke(); }); ctx.setLineDash([]); arrow(230, 410, 230, 368, HOT, 4, 1); arrow(230, 410, 230, 450, HOT, 4, 1); txt('封水深', 200, 396, 22, 900, HOT, 'right'); txt('5〜10cm', 200, 426, 24, 900, HOT, 'right'); }
+    if (t > 3) tag('← 臭気・虫を水で止める', 560, 290, OSU, t - 3);
+    if (t > 5) box(740, 160, 460, 170, [['排水トラップ（昭50建告1597号）', 21, 900, INK], ['封水の深さは 5cm以上10cm以下', 22, 900, ACC], ['阻集器を兼ねるものは 5cm以上', 19, 700, SUB]], t - 5);
+    if (t > 9) box(740, 360, 460, 200, [['二重トラップは禁止', 25, 900, HOT], ['器具にトラップがあるのに、', 20, 700, SUB], ['トラップ桝にもつなぐのが典型', 20, 700, SUB], ['空気が挟まり、流れが悪くなる', 20, 800, INK]], t - 9);
+    foot('使わない客室・床排水は封水が蒸発する。休館や改修の後は、水を足して臭気を確かめる', t - 13);
+    headline('臭気は、[トラップ]の水で止める', t);
+  }});
+
+  S.push({name: '厨房の排水と阻集器', d: 20, draw(t) {
+    plain(); const x0 = 150, y0 = 270, w = 620, h = 250;
+    ctx.fillStyle = '#c6ccd5'; ctx.fillRect(x0 - 16, y0 - 12, w + 32, h + 28); ctx.fillStyle = '#eef3f8'; ctx.fillRect(x0, y0, w, h);
+    ctx.fillStyle = '#9fc8ea'; ctx.fillRect(x0, y0 + 60, w, h - 60);
+    const oil = 10 + 26 * cl((t - 2) / 9); ctx.fillStyle = '#f0b93c'; ctx.fillRect(x0 + 150, y0 + 60 - oil * .2, 260, oil);
+    ctx.fillStyle = '#8a6d4b'; ctx.beginPath(); ctx.moveTo(x0, y0 + h); ctx.lineTo(x0 + 420, y0 + h); ctx.quadraticCurveTo(x0 + 200, y0 + h - 20 - 22 * cl((t - 2) / 9), x0, y0 + h - 18); ctx.fill();
+    ctx.fillStyle = P2; ctx.fillRect(x0 + 140, y0 + 30, 10, h - 90); ctx.fillRect(x0 + 410, y0 + 30, 10, h - 80); ctx.strokeStyle = P2; ctx.lineWidth = 3; ctx.strokeRect(x0 + 18, y0 + 34, 104, 74); for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(x0 + 18 + i * 17, y0 + 34); ctx.lineTo(x0 + 18 + i * 17, y0 + 108); ctx.stroke(); }
+    pipe([[60, 290], [x0 + 60, 296]], 24, ORG, t - .3); poly([[x0 + 500, y0 + h - 60], [x0 + 500, y0 + 64], [x0 + w + 90, y0 + 70]], PVD, 30); poly([[x0 + 500, y0 + h - 60], [x0 + 500, y0 + 64], [x0 + w + 90, y0 + 70]], '#dfe5ec', 22); flow([[x0 + 60, y0 + 90], [x0 + 110, y0 + h - 50], [x0 + 460, y0 + h - 44], [x0 + 500, y0 + h - 60], [x0 + 500, y0 + 64], [x0 + w + 90, y0 + 70]], t, '#2b7de9', 12, 80, 6);
+    tag('厨房から', 100, 235, ORG, t - .6); tag('① かごで残菜を取る', 225, 570, P2, t - 1.5, 20); tag('② 油が浮いて残る', 455, 235, ORG, t - 3, 20); tag('③ 下の水だけ流れる', 640, 570, ZAT, t - 4.5, 20);
+    if (t > 6) box(880, 170, 350, 190, [['下水道へ流す水の基準例', 20, 900, INK], ['温度：45℃未満', 23, 900, HOT], ['動植物油脂類：30mg/L以下', 21, 900, HOT], ['（自治体の条例で確認）', 18, 700, P2]], t - 6);
+    if (t > 10) box(880, 385, 350, 170, [['掃除を契約で決める', 22, 900, ACC], ['かご・油・底の泥を', 20, 700, SUB], ['誰が、いつ、どこへ出すか', 20, 800, INK]], t - 10);
+    headline('厨房の[雑排水]は、油を取ってから流す', t);
+  }});
+
+  S.push({name: '間接排水', d: 18, draw(t) {
+    plain();
+    [[90, true], [680, false]].forEach(([x, ok], i) => { const tt = t - .4 - i * 4; if (tt <= 0) return; ctx.save(); ctx.globalAlpha = cl(tt / .3);
+      unit(x + 60, 175, 240, 120, '製氷機・冷蔵庫\n空調機 など', tt, {size: 22, bg: '#e8f3ff', line: ZAT}); const px = x + 180;
+      if (ok) { pipe([[px, 295], [px, 385]], 18, ZAT, tt); ctx.strokeStyle = PVD; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(px - 60, 440); ctx.lineTo(px - 22, 492); ctx.lineTo(px + 22, 492); ctx.lineTo(px + 60, 440); ctx.stroke(); flow([[px, 386], [px, 480]], tt, '#3aa0ff', 5, 80, 5); pipe([[px, 496], [px, 590]], 22, ZAT, tt); dV(px + 92, 388, 440, tt - 1, '排水口空間'); tag('水受けで空気を挟む', px - 10, 620, GRN, tt - .8); check(x + 350, 200, tt - .6); }
+      else { pipe([[px, 295], [px, 590]], 20, ZAT, tt); for (let k = 0; k < 6; k++) { const y = 580 - ((tt * 60 + k * 46) % 280); ctx.fillStyle = 'rgba(176,106,44,.85)'; ctx.beginPath(); ctx.arc(px + Math.sin(y / 14) * 5, y, 6, 0, Math.PI * 2); ctx.fill(); } tag('直結すると逆流・臭気が機器へ', px + 60, 620, HOT, tt - .8); cross(x + 350, 200, tt - .6); }
+      ctx.restore(); });
+    if (t > 8) box(960, 330, 280, 170, [['直結しないもの', 21, 900, INK], ['冷蔵庫・水飲器', 19, 700, SUB], ['給水タンクの水抜き', 19, 700, SUB], ['空調機 など', 19, 700, SUB]], t - 8);
+    headline('食べ物・飲み水の機器は、[直結しない]', t);
+  }});
+
+  S.push({name: 'VPとVUの違い', d: 20, draw(t) {
+    plain(); const k = 2.35, cy = 365;
+    [[300, 6.6, 'VP100', '肉厚の管'], [680, 3.1, 'VU100', '薄肉の管']].forEach(([cx, th, n, s], i) => { const tt = t - .4 - i * 3; if (tt <= 0) return; ctx.save(); ctx.globalAlpha = cl(tt / .4); ring(cx, cy, 114, th, k, i ? '#b9c2ce' : PVC); txt(n, cx, cy - 22, 36, 900, i ? BLUE : HOT, 'center'); txt(s, cx, cy + 22, 22, 800, INK, 'center');
+      if (tt > 1) { const r = 57 * k, ri = (57 - th) * k; ctx.strokeStyle = HOT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx + ri * .707, cy + ri * .707); ctx.lineTo(cx + r * .707 + 34, cy + r * .707 + 34); ctx.stroke(); txt('厚さ ' + th.toFixed(1) + 'mm', cx + r * .707 + 34, cy + r * .707 + 56, 25, 900, HOT, 'center'); }
+      ctx.restore(); });
+    if (t > 5.5) { dH(300 - 57 * k, 300 + 57 * k, 205, t - 5.5, '外径 114mm'); dH(680 - 57 * k, 680 + 57 * k, 205, t - 6, '外径 114mm'); }
+    if (t > 7) box(930, 180, 300, 310, [['同じ塩ビ管', 25, 900, INK], ['どちらも JIS K 6741', 20, 700, SUB], ['色も同じ灰色', 20, 700, SUB], ['外径が同じ', 25, 900, ACC], ['違うのは厚さ', 25, 900, HOT], ['内径・重さ・強さも変わる', 20, 700, SUB]], t - 7);
+    foot('呼び径100の切り口を同じ縮尺で描いた図。厚さはJIS K 6741の最小値', t - 10);
+    headline('[VP]は厚い、[VU]は薄い。外径は同じ', t);
+  }});
+
+  S.push({name: '寸法くらべ', d: 20, draw: sc.table('呼び径ごとの[寸法]（mm）', ['呼び径', '外径（共通）', 'VP 厚さ／内径', 'VU 厚さ／内径', '重さ VP／VU（kg/m）'], [
+    ['50', '60', '4.1／51', '1.8／56', '1.12／0.52'],
+    ['75', '89', '5.5／77', '2.7／83', '2.20／1.16'],
+    ['100', '114', '6.6／100', '3.1／107', '3.41／1.74'],
+    ['125', '140', '7.0／125', '4.1／131', '4.46／2.74'],
+    ['150', '165', '8.9／146', '5.1／154', '6.70／3.94']], '厚さは最小値、内径と重さは参考値（JIS K 6741）。管の外に書かれた数字は外径ではなく呼び径', [140, 190, 240, 240, 290])});
+
+  S.push({name: '圧力への強さ', d: 18, draw(t) {
+    plain();
+    [['VP', 1.0, HOT], ['VU', .6, BLUE]].forEach(([n, v, c], i) => { const tt = t - .5 - i * 1.4, y = 190 + i * 115; txt(n, 130, y + 42, 44, 900, c, 'center'); if (tt <= 0) return; ctx.fillStyle = '#dfe4ec'; rr(190, y, 620, 84, 12); ctx.fill(); ctx.fillStyle = c; rr(190, y, 620 * v * eo(tt / .8), 84, 12); ctx.fill(); if (tt > .7) txt('0〜' + v.toFixed(1) + ' MPa', 215, y + 43, 32, 900, '#fff'); });
+    txt('水を圧送するときの設計圧力（JIS K 6741・水撃を含む）', 190, 435, 21, 800, INK);
+    if (t > 4) box(860, 170, 370, 270, [['排水はふつう自然流下', 22, 900, INK], ['圧力がかからないので', 20, 700, SUB], ['VUの薄さでも流せる', 20, 700, SUB], ['ポンプで送る管は別', 23, 900, HOT], ['圧力・継手・支持を確認', 20, 700, SUB]], t - 4);
+    if (t > 8) { pipe([[190, 590], [190, 490], [480, 490]], 22, OSU, t - 8, {speed: 170}); unit(130, 560, 120, 56, 'ポンプ', t - 8, {size: 21}); tag('地下の排水槽からの圧送管', 650, 490, HOT, t - 8.4, 21); txt('VPや鋼管など、圧力に合う管と継手を選ぶ', 300, 560, 21, 800, INK); }
+    headline('[厚さの差]は、圧力への強さの差', t);
+  }});
+
+  S.push({name: 'VPとVUを使う場所', d: 21, draw(t) {
+    plain('#dcecf5'); ground(420); ctx.fillStyle = '#f2f4f7'; ctx.fillRect(90, 150, 450, 270); [150, 280].forEach(y => slab(90, y, 450, 12)); slab(80, 414, 470, 16);
+    toilet(220, 414, .95); toilet(220, 280, .95); basin(350, 280, .9); basin(350, 414, .9);
+    pipe([[460, 170], [460, 470], [560, 478]], 24, OSU, t - .6); [280, 414].forEach(y => pipe([[216, y + 14], [216, y + 30], [460, y + 38]], 14, OSU, t - .6));
+    tag('建物の中：VP', 690, 385, HOT, t - 1, 25);
+    if (t > 4) { pipe([[560, 478], [1010, 506]], 24, OSU, t - 4); ctx.fillStyle = '#e8edf3'; ctx.fillRect(1010, 414, 64, 130); ctx.strokeStyle = P2; ctx.lineWidth = 3; ctx.strokeRect(1010, 414, 64, 130); ctx.fillStyle = OSU; ctx.fillRect(1004, 406, 76, 12); txt('桝', 1042, 450, 22, 900, INK, 'center'); tag('外の地中：VU（またはVP）', 800, 560, BLUE, t - 4.2, 25); }
+    if (t > 7) { dV(900, 426, 486, t - 7, '土かぶり'); }
+    if (t > 8) box(610, 150, 620, 190, [['公共建築工事標準仕様書（機械）令和7年版', 20, 800, P2], ['VP・VUとも 汚水・雑排水・雨水・通気・ドレンに使う', 20, 800, INK], ['ただし VUは「屋外埋設用」', 26, 900, HOT], ['採用する仕様書・特記で確認。戸建て住宅は別の慣行', 18, 700, P2]], t - 8);
+    foot('地中の深さ（一般敷地300mm以上・車両道路600mm以上）は同仕様書。寒冷地は凍結深度以上', t - 12);
+    headline('[建物の中はVP]、外の地中はVU', t);
+  }});
+
+  S.push({name: '仲間の管と継手', d: 20, draw: sc.table('[記号]で見分ける、塩ビ管と継手', ['記号', 'どんなものか', '使いどころ'], [
+    ['HIVP', '衝撃に強い。暗い灰青色', '給水（JIS K 6742）'],
+    ['HT', '熱に強い。90℃まで', '給湯・食洗機の高温排水'],
+    ['RF-VP ／ RS-VU', 'リサイクル材の3層管', '屋内 ／ 屋外埋設'],
+    ['DV継手', '排水用。JIS K 6739', '建物の中の排水'],
+    ['VU継手', '屋外排水用。AS 38', '外の地中の排水']], '外径が同じなので、違う継手にも入ってしまう。内側に段ができないかを確かめる', [270, 440, 390])});
+
+  S.push({name: '熱に弱い', d: 20, draw(t) {
+    plain(); const x0 = 170, x1 = 1110, y = 300, X = v => lerp(x0, x1, v / 100);
+    const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#3aa0ff'); g.addColorStop(.5, '#ffd84a'); g.addColorStop(1, '#e8432f'); ctx.fillStyle = g; rr(x0, y, x1 - x0, 30, 15); ctx.fill();
+    for (let v = 0; v <= 100; v += 10) { txt(v + '℃', X(v), y + 52, 18, 700, P2, 'center'); ctx.fillStyle = P2; ctx.fillRect(X(v) - 1, y + 30, 2, 8); }
+    [[5, 60, 'VP・VU 圧力のない排水 5〜60℃', BLUE, 250, 1], [5, 45, 'VU 下水管（土圧あり）5〜45℃', GRN, 205, 3.5], [5, 90, 'HT 5〜90℃', HOT, 160, 6]].forEach(([a, b, l, c, yy, d]) => { const tt = t - d; if (tt <= 0) return; ctx.fillStyle = c; rr(X(a), yy, (X(b) - X(a)) * eo(tt / .6), 36, 8); ctx.fill(); if (tt > .5) txt(l, X(a) + 14, yy + 19, 20, 900, '#fff'); });
+    if (t > 8) box(90, 385, 530, 190, [['熱い湯をそのまま流さない', 24, 900, HOT], ['食洗機・ゆで麺機・スチコン・ボイラーの排水は', 19, 700, SUB], ['排水温度を機器表で確かめ、HT管や鋼管を選ぶ', 19, 700, SUB], ['下水道へは45℃未満に冷ます', 21, 900, INK]], t - 8);
+    if (t > 12) { const k = .5 + .5 * Math.sin(t * 2); box(660, 385, 530, 190, [['温度で伸び縮みする', 24, 900, ORG], ['長さ10m・温度差30℃で 約21mm', 23, 900, INK], ['（線膨張係数 約70×10⁻⁶/℃ の計算例）', 18, 700, P2], ['長い横引き・立て管は伸縮継手と支持を確認', 19, 700, SUB]], t - 12); ctx.fillStyle = PVC; rr(740, 590, 300 + 60 * k, 20, 6); ctx.fill(); ctx.fillStyle = P2; ctx.fillRect(728, 580, 12, 40); }
+    headline('塩ビ管は[熱]に弱い。湯の温度を見る', t);
+  }});
+
+  S.push({name: '排水の勾配', d: 21, draw(t) {
+    plain(); slab(80, 150, 720, 18); ctx.fillStyle = '#c4ccd8'; ctx.fillRect(80, 470, 720, 8); txt('天井の仕上げ', 92, 496, 18, 700, P2);
+    const k = eo((t - .5) / 1.2), yb = lerp(225, 345, k); pipe([[120, 225], [760, yb]], 40, OSU, t - 1);
+    if (t > 2) { ctx.strokeStyle = P2; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.moveTo(120, 225); ctx.lineTo(760, 225); ctx.stroke(); ctx.setLineDash([]); dH(120, 760, 205, t - 2, '長さ 10m'); dV(720, 227, 335, t - 3, ''); if (t > 3.4) txt('100mm下がる', 700, 400, 24, 900, HOT, 'center'); }
+    txt('（図の傾きは強調しています）', 440, 440, 18, 700, P2, 'center'); tag('呼び径100：1/100', 300, 380, OSU, t - 3.5, 24);
+    const R = [['65以下', '1/50'], ['75・100', '1/100'], ['125', '1/150'], ['150以上', '1/200']];
+    txt('屋内横走り管の最小勾配', 1025, 165, 21, 900, INK, 'center');
+    R.forEach((r, i) => { const tt = t - 4.5 - i * .6; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(860, 190 + i * 62, 330, 60); txt(r[0], 955, 221 + i * 62, 24, 800, INK, 'center'); txt(r[1], 1105, 221 + i * 62, 28, 900, ACC, 'center'); ctx.globalAlpha = 1; });
+    if (t > 8) box(100, 520, 1090, 100, [['細い管ほど、急な勾配がいる。距離が長いほど、天井の中の高さがいる', 23, 900, INK], ['トイレや洗面の移設は、縦管までの距離と、梁・ダクトの下をくぐれるかで決まる', 20, 700, SUB]], t - 8);
+    headline('[勾配]が、動かせる範囲を決める', t);
+  }});
+
+  S.push({name: '防火区画の貫通', d: 24, draw(t) {
+    plain(); const cx = [90, 370, 570, 800, 1010], cw = [290, 190, 220, 210, 180], y0 = 150, hh = 58;
+    ctx.fillStyle = DARK; rr(90, y0, 1100, hh, [14, 14, 0, 0]); ctx.fill(); ['塩ビの排水管（覆いなし）', '外径', '防火・30分耐火', '1時間耐火', '2時間耐火'].forEach((h, i) => txt(h, cx[i] + (i ? cw[i] / 2 : 20), y0 + 30, 21, 800, '#fff', i ? 'center' : 'left'));
+    const R = [['VP50（厚さ4.1）', '60mm', 1, 1, 1], ['VP75（厚さ5.5）', '89mm', 1, 1, 0], ['VP100（厚さ6.6）', '114mm', 1, 0, 0], ['VU（呼び径50〜150）', '—', -1, -1, -1]];
+    R.forEach((r, i) => { const tt = t - 1 - i * 2.2, y = y0 + hh + i * 66; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(90, y, 1100, 66); txt(r[0], 110, y + 34, 23, 900, INK); txt(r[1], cx[1] + 95, y + 34, 23, 800, SUB, 'center');
+      [2, 3, 4].forEach(c => { const v = r[c], x = cx[c] + cw[c] / 2; if (v === 1) check(x, y + 33, tt - .2); else if (v === 0) cross(x, y + 33, tt - .2, 14); else txt('表に合わない', x, y + 34, 19, 800, HOT, 'center'); }); ctx.globalAlpha = 1; });
+    if (t > 11) box(90, 488, 530, 130, [['平12建告1422号の外径（この値未満）', 20, 900, INK], ['1時間：61／90／90mm　2時間：61mm', 20, 800, SUB], ['厚さ4.1／5.5／6.6mm以上の区分ごと', 18, 700, P2]], t - 11);
+    if (t > 14) box(660, 488, 530, 130, [['合わないときの方法', 20, 900, HOT], ['両側1m以内を不燃材料／耐火二層管', 20, 800, INK], ['／国土交通大臣の認定工法', 20, 800, INK]], t - 14);
+    headline('[防火区画]を抜ける管は、太さと厚さで決まる', t);
+  }});
+
+  S.push({name: '満水試験と通水試験', d: 20, draw(t) {
+    plain(); ctx.fillStyle = '#f2f4f7'; ctx.fillRect(90, 150, 560, 450); [150, 300, 450, 590].forEach(y => slab(90, y, 560, 12));
+    const L = cl((t - 1) / 5), P = [[300, 200], [300, 560]]; poly(P, PVD, 46); poly(P, '#eef3f8', 38); const yt = lerp(556, 210, L); ctx.fillStyle = '#3aa0ff'; ctx.fillRect(282, yt, 36, 560 - yt);
+    [[340, 250], [340, 400]].forEach(([x, y]) => { poly([[320, y + 12], [520, y]], PVD, 28); poly([[320, y + 12], [520, y]], yt < y ? '#3aa0ff' : '#eef3f8', 20); ctx.fillStyle = HOT; ctx.fillRect(516, y - 16, 12, 32); });
+    ctx.fillStyle = HOT; ctx.fillRect(274, 556, 52, 16); tag('下で止める', 430, 565, HOT, t - .8, 20); tag('枝の口もふさぐ', 560, 200, HOT, t - 1.6, 20);
+    if (t > 6) { const m = Math.min(30, Math.floor((t - 6) * 6)); thermo(190, 320, m + '分', m >= 30 ? GRN : BLUE, '水位が下がらない', t - 6); }
+    if (t > 5) box(710, 160, 490, 170, [['満水試験', 28, 900, BLUE], ['隠れる前・保温の前に行う', 21, 800, INK], ['30分以上おいて、漏れがないか見る', 21, 800, INK]], t - 5);
+    if (t > 9) box(710, 355, 490, 170, [['通水試験', 28, 900, GRN], ['器具を付けた後に行う', 21, 800, INK], ['実際に流して、詰まり・漏れ・行き先を見る', 20, 800, INK]], t - 9);
+    foot('数値と時期は公共建築工事標準仕様書（機械）令和7年版。試験日・範囲・写真を記録に残す', t - 12);
+    headline('天井を閉じる前に[満水試験]', t);
+  }});
+
+  S.push({name: '現場での見分け方', d: 19, draw: sc.flow('既存の管は、[4つの順]で見分ける', [
+    ['図面と系統名', '汚水・雑排水・雨水・通気のどれか。竣工図と改修の記録を見る'],
+    ['管の表示', 'JIS番号・VP／VU・呼び径の印字を探す。色だけでは分からない'],
+    ['端の厚さ', '呼び径100なら、約7mmでVP、約3mmでVU'],
+    ['水を流す', '色水や水音で、どの桝に出るかを確かめて写真に残す']], '鋳鉄管・鉛管・鋼管が途中に残ることもある。つなぎ目の継手まで見て数量を拾う')});
+
+  S.push({name: 'よくある失敗', d: 18, draw: sc.ng('排水の改修で[よくある失敗]', [
+    ['図面の「排水」を汚水と思い込む', '雑排水管に便器をつなぐと、太さ・通気が足りない'],
+    ['屋内の更新をVUで見積もる', '仕様書はVP。安い見積もりの理由が管種の違い'],
+    ['区画貫通にVP100をそのまま', '1時間・2時間の区画は告示の外径を超える'],
+    ['雨水の桝に雑排水をつなぐ', '分流式の区域では、そのまま川や海へ出る']], '見積もりは、系統名・管種・呼び径・区画の処理・試験まで同じ条件で比べる')});
+
+  S.push({name: 'まとめ', d: 12, draw: sc.summary([['汚水', '便器の水\nし尿を含む', OSU], ['雑排水', '洗面・浴室・\n厨房の水', ZAT], ['VP', '厚い\n建物の中', HOT], ['VU', '薄い\n外の地中', AME]], '値は採用する仕様書・特記・自治体の基準で確認する')});
+
+  if (S.length !== 24) console.error('scene/caption count mismatch', S.length, 24);
+
+  const HX = CMHUD(ctx, W, H, "設備｜汚水・雑排水と塩ビ管");
+  const HB = HX.build({"series": "設備｜汚水・雑排水と塩ビ管", "hiyari": {"place": "hotel", "title": "「排水管一式」の見積もり、安い理由は", "steps": [["発生", "ホテルのパブリックトイレ改修。見積もりの「排水管更新 一式」で、安い会社を選ぶ寸前だった。"], ["原因", "安い見積もりは屋内がVU。防火区画の貫通処理と満水試験も入っていなかった。"], ["結果", "条件をそろえて取り直し、差額はほぼ消えた。発注が1週間遅れ、夜間の断水日も組み直した。"]], "ask": "見積もりの前に、何を書いて渡せばよかったか？", "cap": "まず架空のヒヤリハットです。ホテルのパブリックトイレの改修で、排水管更新一式という見積もりを比べ、安い会社を選ぶ寸前でした。ところが、安い見積もりは屋内の管がVUで、防火区画の貫通処理と満水試験も入っていませんでした。条件をそろえて取り直すと、差額はほぼ消えました。発注は1週間遅れ、夜間の断水日も組み直しになりました。何を書いて渡せばよかったのか、考えながら見ていきましょう。"}, "points": {"head": "ホテル・店舗改修での注意", "items": [["ホテル", "上下階の客室を止める", "排水を止める間、同じ縦管の上の客室は水を使えない。系統図で止まる部屋を出し、販売と調整。"], ["店舗", "厨房の位置は排水で決まる", "阻集器の場所、床下の勾配、区画の貫通を先に確認。油の掃除の分担も賃貸借の条件に。"], ["CM", "一式にしない", "系統名・管種・呼び径・長さ・区画の処理・試験・既存管の撤去を、同じ表で見積もりに入れる。"]], "cap": "ホテルと店舗の改修での注意点です。ホテルでは、排水を止める間、同じ縦の管につながる上の客室は水を使えません。系統図で止まる部屋を出し、販売と調整します。店舗では、厨房の位置は排水で決まります。阻集器の場所、床下の勾配、区画の貫通を先に確かめ、油の掃除の分担も決めます。CMとしては、一式にせず、系統名、管種、呼び径、長さ、区画の処理、試験、既存の管の撤去を、同じ表で見積もりに入れてもらいます。"}, "quiz": [{"q": "VPとVUは同じ呼び径なら外径が同じで、違うのは管の厚さである。", "ok": true, "reason": "呼び径100なら外径はどちらも114mm、厚さはVPが6.6mm、VUが3.1mm。内径と重さ、圧力への強さも変わります。"}, {"q": "分流式の下水道の区域では、洗面の雑排水は便器の水ではないので、雨水桝につないでよい。", "ok": false, "reason": "下水道法の「汚水」には雑排水も入ります。雨水桝につなぐと、処理されずに川や海へ流れます。汚水桝につなぎます。"}], "summary": {"items": [["水の名前を書く", "汚水・雑排水・雨水を分ける"], ["屋内はVP", "VUは屋外の地中で使う"], ["隠れる前に確認", "勾配・区画貫通・満水試験"]], "cap": "まとめです。要点は3つ。1つ目、排水とだけ書かず、汚水、雑排水、雨水の名前を書くこと。2つ目、VPは厚い管で建物の中、VUは薄い管で屋外の地中に使うこと。3つ目、天井や床で隠れる前に、勾配、防火区画の貫通、満水試験を確かめて記録に残すことです。"}});
+  S.splice(1, 0, ...HB.head);
+  S.splice(S.length - 1, 1, ...HB.tail);
+  // ---------- narration ----------
+  const CAP = ["汚水と雑排水、そして塩ビ管のVPとVU。排水の呼び名の違いから、管の選び方、勾配、防火区画の貫通、試験までを、改修の目線で解説します。", "排水は、使った後の水や雨を流すこと全体の呼び名です。中身は、便器から出る汚水、洗面や浴室、厨房、洗濯から出る雑排水、屋根などに降った雨水、薬品などを含む特殊な排水に分かれます。図面や見積もりに排水とだけ書いてあると、どの水か分かりません。系統の名前まで書いて、はじめて比べられます。", "建物の設備で汚水というと、大便器や小便器から出る、し尿を含む排水のことです。固形物が流れるので、管は太めにします。大便器につなぐ管は、呼び径75以上が目安です。詰まりを防ぐため、勾配と曲がり、掃除口が大事になります。節水形の便器に替えるときは、洗浄水量と横引きの長さも確かめます。", "雑排水は、洗面、浴室、厨房、洗濯などから出る、し尿を含まない排水です。厨房の排水は雑排水の仲間ですが、油が多く出ます。そのまま流すと管の中で固まって詰まるので、グリース阻集器を通して油を取ってから流します。", "注意したいのは、汚水という言葉の範囲が、決まりごとに違うことです。建物の設備では、し尿を含む排水だけを汚水と呼び、雑排水と分けます。下水道法では、生活や事業から出る廃水をまとめて汚水と呼ぶので、雑排水も入ります。浄化槽法は、し尿と雑排水を併せて処理すると書いています。下水道課の言う汚水桝には、雑排水も入ります。", "建物の中では、系統を分けて縦に下ろします。便器の汚水立て管、洗面や浴室の雑排水立て管、屋根の雨水立て管です。排水管の中の圧力を整える通気管も要ります。雨水の立て管は、汚水の管や通気管と兼用したり、つないだりしてはいけません。昭和50年建設省告示第1597号の決まりです。", "合流と分流という言葉は、2つの場所で使われます。建物の中では、汚水と雑排水を1本にまとめるのが合流、別々に流すのが分流です。公共下水道では、汚水と雨水を同じ管で流すのが合流式、別の管で流すのが分流式です。こちらの汚水には雑排水も含みます。分流ですと聞いたら、どちらの話かを確かめましょう。", "敷地の外へ出す管は、その区域の下水道の方式に合わせます。分流式の区域では、汚水と雑排水は汚水桝へ、雨水は雨水桝へ分けます。合流式の区域では、敷地の出口で1本にまとまります。どちらの区域かは、下水道台帳と、下水道課の窓口で最初に確かめます。", "つなぎ間違いは、改修工事で起きます。平成30年に東京都下水道局が公表した例では、駅舎の改良工事のときに、店の雑排水を雨水の系統につないでいました。点検すると、別の店の手洗いの排水でも、平成8年からの誤接続が見つかりました。雨水管に入った水は、処理されずに川や海へ出ます。つなぎ替えの前と後に水を流し、出てくる桝を見て記録します。", "器具の下で曲がっている管が、排水トラップです。曲がりにたまった水を封水といい、下水の臭気と虫を止めます。告示では、封水の深さを5センチ以上10センチ以下と定めています。1つの経路にトラップを2つ付ける二重トラップは禁止です。使わない客室や床排水は、封水が蒸発します。休館や改修の後は、水を足して臭気を確かめます。", "厨房のグリース阻集器は、かごで残菜を取り、油を浮かせて残し、下の水だけを流すしくみです。下水道へ流す水には基準があり、温度は45度未満、動植物油脂類は1リットル当たり30ミリグラム以下とする例があります。値は自治体の条例で確かめます。掃除をしないと働かないので、誰が、いつ行うかを契約で決めておきます。", "製氷機や冷蔵庫、水飲器、空調機、給水タンクの水抜きなどは、排水管に直結しません。途中に水受けを置き、すき間を空けて流します。これを間接排水といいます。直結すると、排水管が詰まったときに汚れた水が逆流したり、臭気が機器に入ったりします。", "ここからは管の話です。VPとVUは、どちらも硬質ポリ塩化ビニル管、いわゆる塩ビ管です。規格は同じJIS K 6741で、色も同じ灰色です。違うのは厚さです。呼び径100なら、外径はどちらも114ミリで、厚さはVPが6.6ミリ、VUが3.1ミリ。VPは厚い管、VUは薄い管です。", "寸法を並べます。同じ呼び径なら外径は同じで、VUは薄いぶん内径が大きく、重さは半分ほどです。呼び径100の場合、内径はVPが100ミリ、VUが107ミリです。呼び径は、外径でも内径でもない、呼び名の数字です。スリーブや壁の穴の大きさは、外径で考えます。", "厚さの差は、圧力への強さの差です。水を圧送するときの設計圧力は、VPが1.0メガパスカルまで、VUが0.6メガパスカルまでです。ふつうの排水は自然に流れ下り、圧力がかからないので、VUの薄さでも流せます。地下の排水槽からポンプで送る管は別です。圧力に合う管と継手を選びます。", "国土交通省の公共建築工事標準仕様書では、VPもVUも、汚水、雑排水、雨水、通気、ドレンに使う管です。ただし、VUは屋外埋設用と書かれています。つまり、建物の中はVP、外の地中はVUも使える、という分け方です。地中の深さは、一般の敷地で300ミリ以上、車が通る道路で600ミリ以上が原則です。採用する仕様書と特記で確かめます。", "塩ビ管には仲間がいます。HIVPは衝撃に強い給水用、HTは90度まで使える耐熱用です。RF-VPは屋内用、RS-VUは屋外埋設用のリサイクル管です。継手も、建物の中の排水はDV継手、外の地中はVU継手と分かれます。外径が同じなので違う継手にも入ってしまいます。内側に段ができないかを確かめます。", "塩ビ管は熱に弱い材料です。圧力のない排水なら5度から60度、土の圧力がかかるVUの下水管は5度から45度が使用範囲の目安です。食洗機やゆで麺機、スチームコンベクションの排水は、温度を機器表で確かめ、HT管や鋼管を選びます。また、塩ビ管は温度で伸び縮みします。長さ10メートル、温度差30度で、約21ミリです。", "排水は傾きで流します。屋内の横引き管の最小勾配は、呼び径65以下で50分の1、75と100で100分の1、125で150分の1、150以上で200分の1です。呼び径100の管を10メートル引くと、100ミリ下がります。トイレや洗面の移設は、縦の管までの距離と、天井の中の高さで決まります。", "防火区画を塩ビの排水管が抜けるときは、告示第1422号の外径と厚さの表で判断します。覆いがない場合、VP50は2時間耐火の区画まで使えます。VP75は1時間まで。VP100は30分耐火までで、1時間や2時間の区画には使えません。VUは、厚さか外径のどちらかが表に合いません。合わないときは、両側1メートル以内を不燃材料にする、耐火二層管を使う、大臣の認定工法を使う、のいずれかにします。", "排水管は、隠れる前に満水試験をします。下と枝の口をふさいで水を張り、30分以上おいて、漏れがないかを見ます。器具を付けた後は通水試験です。実際に水を流して、詰まりや漏れ、そして正しい桝に出るかを確かめます。天井を閉じる日を、試験の日より先にしないことが大切です。", "既存の管は、4つの順で見分けます。1つ目、図面と系統の名前。2つ目、管の表示。VPかVUかは印字を探します。3つ目、端の厚さ。呼び径100なら、約7ミリでVP、約3ミリでVUです。4つ目、水を流して、どの桝に出るかを確かめます。", "よくある失敗です。図面の排水という文字を汚水と思い込む。屋内の更新をVUで見積もる。区画の貫通にVP100をそのまま使う。雨水の桝に雑排水をつなぐ。どれも、系統名、管種、呼び径、区画の処理、試験まで、同じ条件で見積もりを比べれば見つけられます。", "まとめです。汚水は便器の水、雑排水は洗面や厨房の水。VPは厚くて建物の中、VUは薄くて外の地中。以上、汚水・雑排水とVP・VUでした。"];
+  const tts = s => s.replace(/JIS\ K\ 6741/g, "ジス ケー ろくななよんいち").replace(/第1597号/g, "だい1597ごう").replace(/RF\-VP/g, "アールエフ ブイピー").replace(/RS\-VU/g, "アールエス ブイユー").replace(/VP100/g, "ブイピーひゃく").replace(/1\.0メガ/g, "いってんぜろメガ").replace(/0\.6メガ/g, "れいてんろくメガ").replace(/HIVP/g, "エイチアイブイピー").replace(/VP75/g, "ブイピーななじゅうご").replace(/VP50/g, "ブイピーごじゅう").replace(/汚水桝/g, "おすいます").replace(/雨水桝/g, "うすいます").replace(/雨水管/g, "うすいかん").replace(/雑排水/g, "ざつはいすい").replace(/阻集器/g, "そしゅうき").replace(/呼び径/g, "よびけい").replace(/立て管/g, "たてかん").replace(/横引き/g, "よこびき").replace(/JIS/g, "ジス").replace(/45度/g, "よんじゅうごど").replace(/60度/g, "ろくじゅうど").replace(/90度/g, "きゅうじゅうど").replace(/30度/g, "さんじゅうど").replace(/6\.6/g, "ろくてんろく").replace(/3\.1/g, "さんてんいち").replace(/雨水/g, "うすい").replace(/封水/g, "ふうすい").replace(/継手/g, "つぎて").replace(/塩ビ/g, "えんび").replace(/残菜/g, "ざんさい").replace(/VP/g, "ブイピー").replace(/VU/g, "ブイユー").replace(/HT/g, "エイチティー").replace(/DV/g, "ディーブイ").replace(/5度/g, "ごど").replace(/1本/g, "いっぽん").replace(/桝/g, "ます").replace(/架空/g, "かくう").replace(/CM/g, "シーエム").replace(/1つ/g, "ひとつ").replace(/2つ/g, "ふたつ").replace(/3つ/g, "みっつ").replace(/4つ/g, "よっつ").replace(/㎡/g, "平方メートル");
+  CAP.splice(1, 0, ...HB.headCaps); CAP.splice(CAP.length - 1, 1, ...HB.tailCaps);
+  const NARR = CAP.map(tts);
+  S.forEach((s, i) => { s.d = Math.max(s.d, Math.ceil(CAP[i].length / 7.2) + 2); });   // 読み上げの長さに合わせる
+  const FANI = -1;
+
+  // ---------- player ----------
+  /* hs-ext v1 */
+  let RATE = 1, bgmOn = true;   // 再生速度・BGMのオン／オフ
+  const starts = []; let total = 0; for (const s of S) { starts.push(total); total += s.d; }
+  const btn = root.querySelector('.hs-btn'), snd = root.querySelector('.hs-snd'), track = root.querySelector('.hs-track'), fill = root.querySelector('.hs-fill');
+  const time = root.querySelector('.hs-time'), chips = root.querySelector('.hs-chips'), cap = root.querySelector('.hs-cap');
+  starts.slice(1).forEach(s => { const k = document.createElement('div'); k.className = 'hs-tick'; k.style.left = (s / total * 100) + '%'; track.appendChild(k); });
+  const chipEls = S.map((s, i) => { const li = document.createElement('li'); const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${s.name}`;
+    b.onclick = () => { unlock(); T = starts[i]; scene = -1; play(); };
+    li.appendChild(b); chips.appendChild(li); return b; });
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let T = 0, playing = false, last = 0, scene = -1;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const sceneAt = T => { let i = starts.findIndex((s, k) => T >= s && T < s + S[k].d); return i < 0 ? S.length - 1 : i; };
+
+  // ---------- sound (Web Audio + Web Speech, 音声ファイル不要) ----------
+  const TTS = 'speechSynthesis' in window;
+  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
+  const voiceSelect = root.querySelector('.hs-voice');
+  const savedVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
+  const MALE_RE = /(Keita|Ichiro|Daichi|Naoki|Otoya|Hattori|Kenji|Takumi|Shota|Hiroshi|男性|\bMale\b)/i;
+  const FEM_ORDER = ['Haruka', 'Nanami', 'Ayumi', 'Sayaka', 'Mayu', 'Aoi', 'Shiori', 'Kyoko', 'O-ren', 'Google'];
+  function voiceLabel(v) { const n = v.name.replace(/^Microsoft\s*/, '').replace(/\s*(Online|Desktop).*$/, '').replace(/\s*-\s*Japanese.*$/, '').replace(/\s*\(.*\)$/, ''); return (MALE_RE.test(v.name) ? '男性｜' : '女性｜') + n; }
+  function pickVoice() {
+    const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|_|$)/i.test(v.lang)) : [];
+    const rank = v => { if (MALE_RE.test(v.name)) return 100; const i = FEM_ORDER.findIndex(p => v.name.includes(p)); return i < 0 ? 50 : i; };
+    const voices = japanese.slice().sort((a, b) => rank(a) - rank(b));
+    const preferred = voiceSelect.value || savedVoice;
+    voiceSelect.replaceChildren();
+    for (const voice of voices) voiceSelect.add(new Option(voiceLabel(voice), voice.voiceURI));
+    jaVoice = voices.find(v => v.voiceURI === preferred) || voices[0] || null;
+    if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
+    else voiceSelect.add(new Option('日本語の音声を利用できません', ''));
+    voiceSelect.disabled = !jaVoice;
+  }
+  voiceSelect.addEventListener('change', () => {
+    jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === voiceSelect.value) || null;
+    try { localStorage.setItem('cmKnowledgeJapaneseVoice', voiceSelect.value); } catch {}
+    if (playing && soundOn) speak(sceneAt(T));
+  });
+  if (TTS) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } else pickVoice();
+  function unlock() {                       // ユーザー操作の中で一度だけ音を有効化
+    if (soundOn) return;
+    soundOn = true; setSnd();
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      AC.resume();
+      if (!master) { master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+        bgmGain = AC.createGain(); bgmGain.gain.value = 0.0; bgmGain.connect(master); }
+    } catch (e) { AC = null; }
+    if (TTS) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }   // iOSの解錠
+  }
+  function mute() { soundOn = false; setSnd(); stopSpeech(); stopBgm(); fan(false); }
+  function setSnd() { snd.textContent = soundOn ? '🔊' : '🔇'; snd.setAttribute('aria-label', soundOn ? '音声をオフ' : '音声をオン'); snd.setAttribute('aria-pressed', soundOn); }
+
+  // BGM：静かなシンセパッドと低いパルス（控えめ）
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  const CH = [[50, 57, 62, 69], [46, 53, 58, 65], [48, 55, 60, 67], [45, 52, 57, 64]];   // Dm – Bb – C – Am
+  let rev = null;
+  function makeRev() {
+    if (rev) return rev;
+    const len = AC.sampleRate * 3, ir = AC.createBuffer(2, len, AC.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    rev = AC.createConvolver(); rev.buffer = ir; const g = AC.createGain(); g.gain.value = .6; rev.connect(g); g.connect(bgmGain); return rev;
+  }
+  function padv(t, notes, dur) {
+    notes.forEach(n => { const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+      o.type = 'sawtooth'; o2.type = 'sawtooth'; o.frequency.value = hz(n); o2.frequency.value = hz(n) * 1.004;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.010, t + 1.6); g.gain.linearRampToValueAtTime(.008, t + dur - 1); g.gain.linearRampToValueAtTime(0, t + dur);
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(bgmGain); g.connect(makeRev()); o.start(t); o2.start(t); o.stop(t + dur + .1); o2.stop(t + dur + .1); });
+  }
+  function pulse(t, freq, v) { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .35); o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + .4); }
+  const STEP = 0.5;
+  function sched() {
+    while (nextBeat < AC.currentTime + 0.6) {
+      const bar = Math.floor(beatIdx / 8), k = beatIdx % 8, ch = CH[bar % 4];
+      if (k === 0) padv(nextBeat, ch, STEP * 8 + .5);
+      if (k % 2 === 0) pulse(nextBeat, hz(ch[0] - 12), .035);
+      if (k === 3 || k === 7) pulse(nextBeat, hz(ch[3] + 12), .012);
+      nextBeat += STEP; beatIdx++;
+    }
+  }
+  function startBgm() {
+    if (!AC || !soundOn || !bgmOn || schedTimer) return;
+    makeRev(); nextBeat = AC.currentTime + .05; beatIdx = 0; sched(); schedTimer = setInterval(sched, 120);
+    duck();
+  }
+  function stopBgm() { if (schedTimer) { clearInterval(schedTimer); schedTimer = null; } if (bgmGain) bgmGain.gain.setTargetAtTime(0, AC.currentTime, .3); }
+  function duck() { if (bgmGain && soundOn) bgmGain.gain.setTargetAtTime(speaking ? 0.07 : 0.16, AC.currentTime, .6); }
+
+  // 効果音
+  function pop() {
+    if (!AC || !soundOn) return; const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(1500, t + .09);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + .15);
+  }
+  function fan(on) {                         // 送風の場面の音
+    if (!AC) return;
+    if (on && soundOn && !fanNode) {
+      const n = AC.sampleRate * 2, buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+      const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
+      const g = AC.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(.07, AC.currentTime, .4);
+      src.connect(lp); lp.connect(g); g.connect(master); src.start(); fanNode = {src, g};
+    } else if (!on && fanNode) {
+      const {src, g} = fanNode; g.gain.setTargetAtTime(0, AC.currentTime, .15); src.stop(AC.currentTime + .6); fanNode = null;
+    }
+  }
+
+  // ナレーション
+  let utt = null;
+  function speak(i) {
+    stopSpeech();
+    if (!TTS || !soundOn || !jaVoice) return;
+    const u = new SpeechSynthesisUtterance(NARR[i]);
+    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1.0; u.volume = 1;
+    u.onstart = () => { speaking = true; duck(); };
+    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
+    utt = u; speaking = true; duck();
+    speechSynthesis.speak(u);
+  }
+  function stopSpeech() { if (TTS) { utt = null; speaking = false; speechSynthesis.cancel(); duck(); } }
+
+  // ---------- render & loop ----------
+  function frame(T) {
+    const i = sceneAt(T);
+    ctx.save(); ctx.clearRect(0, 0, W, H); S[i].draw(Math.min(T - starts[i], S[i].d)); ctx.restore(); if (!S[i].raw) HX.darken(i); HX.overlay(T);
+    for (let k = 0; k < S.length; k++) { ctx.fillStyle = k <= i ? '#1f8fb0' : 'rgba(255,255,255,.55)';
+      ctx.beginPath(); ctx.roundRect(W - 30 - (S.length - k) * 34, 18, 26, 8, 4); ctx.fill(); }
+    if (!soundOn) {                          // 音声オフ時のヒント
+      ctx.font = f(700, 20); const tx = '🔇 タップで音声つき再生'; const w = ctx.measureText(tx).width + 28;
+      ctx.fillStyle = 'rgba(15,20,30,.72)'; rr(18, 14, w, 36, 18); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tx, 32, 33);
+    }
+    fill.style.width = (T / total * 100) + '%'; track.setAttribute('aria-valuenow', Math.round(T / total * 100));
+    time.textContent = `${fmt(T)} / ${fmt(total)}`;
+    chipEls.forEach((c, k) => c.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    if (cap.dataset.i !== String(i)) { cap.dataset.i = i; cap.textContent = CAP[i]; }
+  }
+  function enterScene(i) {
+    scene = i; pop(); speak(i); fan(i === FANI);
+  }
+  function loop(now) {
+    if (!playing) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const i = sceneAt(T), end = starts[i] + S[i].d;
+    // ナレーションが続いている間はシーンの最後で待つ（最大6秒）
+    const holding = soundOn && speaking && T + dt * RATE >= end - 0.02 && (holdT += dt) < 6;
+    if (!holding) { holdT = 0; T += dt * RATE; }
+    if (T >= total) { T = total - 0.001; playing = false; stopBgm(); fan(false); setBtn(); }
+    const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
+    frame(T); if (playing) requestAnimationFrame(loop);
+  }
+  let holdT = 0;
+  function setBtn() { btn.textContent = playing ? '❚❚' : (T >= total - .01 ? '↻' : '▶'); btn.setAttribute('aria-label', playing ? '一時停止' : '再生'); }
+  function play() {
+    if (T >= total - .01) { T = 0; scene = -1; }
+    if (!playing) { playing = true; last = performance.now(); startBgm();
+      const i = sceneAt(T);
+      if (scene !== i || T - starts[i] < 1) enterScene(i); else fan(i === FANI);
+      requestAnimationFrame(loop); }
+    setBtn();
+  }
+  function pause() { playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); frame(T); }
+  btn.onclick = () => { unlock(); playing ? pause() : play(); };
+  cv.onclick = () => {                       // 初回タップ：音声オンにして今のシーンの頭から
+    if (!soundOn) { unlock(); const i = sceneAt(T); T = starts[i]; scene = -1; if (playing) { startBgm(); enterScene(i); } else play(); return; }
+    playing ? pause() : play();
+  };
+  snd.onclick = () => {
+    if (soundOn) { mute(); frame(T); return; }
+    unlock(); const i = sceneAt(T);
+    if (playing) { T = starts[i]; startBgm(); enterScene(i); } else frame(T);
+  };
+  const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === FANI); frame(T); };
+  track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
+  track.addEventListener('pointerup', () => track.onpointermove = null);
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
+  window.__cmHud = {get total() { return total; }, starts, frame: t => { T = t; scene = sceneAt(T); frame(T); }};
+  // 再生は利用者の操作で開始します。
+  /* hs-ext v1 */
+  const bgmBtn = root.querySelector('.hs-bgm'), rateSel = root.querySelector('.hs-rate'), fsBtn = root.querySelector('.hs-fs');
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
+  bgmOn = store('hs-bgm') !== 'off';
+  const r0 = parseFloat(store('hs-rate')); if (r0 >= .8 && r0 <= 1.25) RATE = r0; rateSel.value = String(RATE);
+  function setBgmBtn() { bgmBtn.textContent = bgmOn ? 'BGM オン' : 'BGM オフ'; bgmBtn.setAttribute('aria-pressed', bgmOn); bgmBtn.classList.toggle('hs-off', !bgmOn); }
+  bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing && soundOn) startBgm(); };
+  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); };
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function setFsBtn() { const on = !!fsEl() || root.classList.contains('hs-full'); fsBtn.textContent = on ? '✕' : '⛶'; fsBtn.setAttribute('aria-label', on ? '全画面を終了' : '全画面'); }
+  function fakeFull(on) { root.classList.toggle('hs-full', on); setFsBtn(); }
+  fsBtn.onclick = () => {
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (root.classList.contains('hs-full')) { fakeFull(false); return; }
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!req) { fakeFull(true); return; }
+    try { const p = req.call(root); if (p && p.catch) p.catch(() => fakeFull(true)); } catch (e) { fakeFull(true); }
+  };
+  document.addEventListener('fullscreenchange', setFsBtn); document.addEventListener('webkitfullscreenchange', setFsBtn);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('hs-full')) fakeFull(false); });
+  setBgmBtn(); setFsBtn();
+  setSnd();
+  const readyFonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  readyFonts.then(() => frame(reduce ? starts[1] + 8 : 0));
+  window.__hshaisui = {frame: x => { T = x; frame(x); }, total, starts};   // プレビュー用
+})();
+</script>
+</body>
+</html>

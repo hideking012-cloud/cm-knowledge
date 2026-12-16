@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汚水・雑排水と塩ビ管（VP・VU）：系統・使い分け・勾配・区画貫通｜詳細レポート</title>
+<meta name="description" content="排水・汚水・雑排水の違い、下水道の分流と合流、塩ビ管VPとVUの寸法と使い分け、勾配、防火区画の貫通、満水試験、見積もりの比べ方をCMの視点で整理します。">
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#142237;--panel2:#0f1b2e;--ink:#edf4ff;--sub:#adbed4;--line:#304159;--accent:#8ee1d0;--warn:#ff8a7a;--law:#6aa6ff;--spec:#8ee1d0;--case:#b79cff;--yel:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Inter,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px 10px;z-index:9}
+header.top{border-bottom:1px solid var(--line);padding:14px 22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1160px;margin:auto}
+header.top a{font-weight:700;font-size:15px}
+header.top .nav{display:flex;gap:20px;flex-wrap:wrap}
+main{max-width:1160px;margin:0 auto;padding:24px 22px 60px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;margin:10px 0 8px}
+.kicker{display:inline-block;background:var(--accent);color:#0a1220;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
+.lead{color:var(--sub);font-size:1.05rem}
+.meta{font-size:13px;color:var(--sub)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0}
+nav.toc ol{list-style:none;margin:6px 0 0;padding-left:0;columns:2;column-gap:28px;font-size:14.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 24px 20px;margin:20px 0}
+h2{font-size:1.35rem;border-left:6px solid var(--accent);padding-left:12px;margin:18px 0 10px}
+h3{font-size:1.08rem;margin:18px 0 6px;color:var(--accent)}
+p,li{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;background:var(--panel2)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#1c2f4d;color:var(--accent);white-space:nowrap}
+.tw{overflow-x:auto}
+.note{background:#1d2b1f;border:1px solid #3f6b47;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.warn{background:#3a1f22;border:1px solid #8a3b33;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.case{background:#231d3d;border:1px solid #5c4d99;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+.flow li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;flex:1 1 150px}
+.flow li b{display:block;color:var(--yel)}
+.k{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;color:#0a1220;margin:0 3px;vertical-align:1px}
+.k.law{background:var(--law)}.k.spec{background:var(--spec)}.k.case{background:var(--case)}
+figure{margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.src li{margin:4px 0;font-size:14.5px}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+a:focus-visible{outline:3px solid #efbe77;outline-offset:3px}
+@media (max-width:640px){nav.toc ol{columns:1}section{padding:4px 14px 16px}}
+@media print{body{background:#fff;color:#000}section,nav.toc{background:#fff;color:#000}header.top,nav.toc{display:none}}
+table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{font-size:14px}td,th{font-size:16px}
+:root{color-scheme:dark;--ink:#edf4ff;--sub:#b7c7dd;--line:#34465f;--accent:#ffac82;--bg:#0a1220;--blue:#8ed6ff;--green:#8ee1c4}header.top{background:#142237}nav.toc,section{background:#142237}th,.flow li{background:#223550}.note{background:#352e1d;border-color:#756137}.warn{background:#3e2529;border-color:#87505a}.case{background:#28253f;border-color:#5c568c}.meta,footer{font-size:14px}table,.note,.warn,.case,.src li{font-size:16px}.flow li{font-size:15px}.skip:focus{background:#223550;color:#fff}@media print{:root{color-scheme:light;--ink:#172133;--sub:#45546a;--line:#b5c2d2;--bg:white;--blue:#155ba1}body,section,nav.toc{background:white}.note,.warn,.case,th,.flow li{background:#eef2f7}}</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><a href="index.html">CM知識一覧 ｜ 汚水・雑排水と塩ビ管（VP・VU）</a>
+<div class="nav"><a href="index.html">CM知識一覧へ戻る</a><a href="animations/haisui_animation.html">動画解説</a></div></header>
+<main id="main">
+<span class="kicker">詳細レポート</span>
+<h1>汚水・雑排水と塩ビ管（VP・VU）：排水の呼び名、系統、管の使い分け、区画貫通、試験</h1>
+<p class="lead">「排水」「汚水」「雑排水」の違いと、塩ビ管のVPとVUの違いを、ホテル・店舗の改修で図面と見積もりを見る立場から整理します。</p>
+<p class="meta">最終確認：2026年12月16日。公共建築工事標準仕様書は法令の一律義務ではなく、契約図書で採用されたときに適用される仕様です。実際の値は、採用する仕様書・特記・製品資料と、自治体の条例で確認してください。<br>値の区別：<span class="k law">法令</span>法律・政令・告示　<span class="k spec">公的仕様</span>国の標準仕様書・JIS・自治体や業界団体の資料　<span class="k case">架空例</span>説明用の架空の数値・場面</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#scope">範囲と結論</a></li><li><a href="#words">排水・汚水・雑排水の違い</a></li><li><a href="#law">「汚水」の範囲は決まりごとに違う</a></li>
+<li><a href="#system">建物の中の系統</a></li><li><a href="#goryu">合流と分流の2つの意味</a></li><li><a href="#miss">誤接続の公表事例</a></li>
+<li><a href="#trap">トラップと間接排水</a></li><li><a href="#kitchen">厨房の排水</a></li><li><a href="#vpvu">VPとVUの違い</a></li>
+<li><a href="#size">寸法くらべ</a></li><li><a href="#where">使う場所と継手</a></li><li><a href="#heat">温度と伸び縮み</a></li>
+<li><a href="#slope">勾配</a></li><li><a href="#fire">防火区画の貫通</a></li><li><a href="#test">満水試験と通水試験</a></li>
+<li><a href="#exist">既存の管の見分け方</a></li><li><a href="#quote">見積もりの比べ方</a></li><li><a href="#talk">会話例</a></li>
+<li><a href="#check">確認チェックリスト</a></li><li><a href="#sources">出典</a></li></ol></nav>
+
+<section id="scope" aria-labelledby="scope-h"><h2 id="scope-h">範囲と結論</h2>
+<p>トイレ、洗面、厨房の改修では、排水の種類と管の種類の取り違えが、詰まり・臭気・追加費用につながります。樹脂そのものの性質は <a href="resin-report.html">樹脂の種類と特性</a>、区画の考え方は <a href="fire-compartment-report.html">防火区画</a> のレポートを参照してください。</p>
+<div class="warn">結論：①「排水」は全体の呼び名。図面と見積もりには、汚水・雑排水・雨水の系統名を書く。②建物の設備では、し尿を含む水が汚水、洗面・浴室・厨房などの水が雑排水。下水道法の「汚水」には雑排水も入る。③VPとVUは外径が同じで、厚さが違う。標準仕様書では、VUは屋外埋設用。④防火区画を抜ける塩ビ管は、外径と厚さを告示の表で確かめる。⑤隠れる前に満水試験、器具を付けた後に通水試験をする。</div>
+</section>
+
+<section id="words" aria-labelledby="words-h"><h2 id="words-h">排水・汚水・雑排水の違い</h2>
+<div class="tw"><table><tr><th>呼び名</th><th>中身（建物の設備での使い方）</th><th>出るところ</th><th>改修で見る点</th></tr>
+<tr><td>排水</td><td>下の全部を合わせた呼び名</td><td>—</td><td>どの系統かを必ず確かめる</td></tr>
+<tr><td>汚水</td><td>し尿を含む排水</td><td>大便器、小便器、汚物流し</td><td>固形物が流れる。管の太さ、勾配、掃除口</td></tr>
+<tr><td>雑排水</td><td>し尿を含まない、使った後の水</td><td>洗面、浴室、厨房、洗濯、掃除流し</td><td>髪の毛、せっけんかす、油による詰まり</td></tr>
+<tr><td>雨水</td><td>屋根や敷地に降った雨、湧き水など</td><td>ルーフドレン、側溝</td><td>汚水・雑排水の系統と分ける</td></tr>
+<tr><td>特殊な排水</td><td>薬品などを含み、処理が要る水</td><td>工場、研究、医療など</td><td>除害施設の要否を自治体に確かめる</td></tr></table></div>
+<p class="meta">用語と系統の分け方：静岡市排水設備工事技術指針（令和7年11月）を参照 <span class="k spec">公的仕様</span>。</p>
+</section>
+
+<section id="law" aria-labelledby="law-h"><h2 id="law-h">「汚水」の範囲は決まりごとに違う</h2>
+<div class="tw"><table><tr><th>決まりごと</th><th>「汚水」「雑排水」の扱い</th></tr>
+<tr><td>建物の設備（屋内の排水設備）</td><td>し尿を含む排水を汚水、それ以外を雑排水と呼び分ける <span class="k spec">公的仕様</span></td></tr>
+<tr><td>下水道法 第2条第1号</td><td>生活や事業（耕作を除く）から出る廃水をまとめて「汚水」とする。雑排水も入る <span class="k law">法令</span></td></tr>
+<tr><td>浄化槽法 第2条第1号</td><td>し尿と併せて雑排水を処理する設備が浄化槽。この雑排水から、工場廃水・雨水などの特殊な排水は除かれる <span class="k law">法令</span></td></tr></table></div>
+<p>たとえば下水道課の窓口で「汚水桝につなぐ」と言われたら、便器の水だけでなく、洗面や厨房の水も含む話です。設備図の「汚水管」とは範囲が違います。打合せでは「便器の水」「洗面・厨房の水」と具体的に言い換えると、行き違いを防げます。</p>
+</section>
+
+<section id="system" aria-labelledby="system-h"><h2 id="system-h">建物の中の系統</h2>
+<figure><svg viewBox="0 0 900 400" role="img" aria-label="建物の中の汚水、雑排水、雨水、通気の立て管の模式図">
+<rect x="180" y="50" width="520" height="250" fill="#16263d" stroke="#4a6385"/><path d="M180 133h520M180 216h520M180 300h520" stroke="#7d93b3" stroke-width="6"/><rect x="0" y="303" width="900" height="97" fill="#3a3222"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M260 20v130" stroke="#9fb0c8" stroke-width="6"/><path d="M400 150V95H260" stroke="#9fb0c8" stroke-width="6"/>
+<path d="M260 150v205H60" stroke="#c98a45" stroke-width="14"/><path d="M340 140v10h-80M340 223v10h-80" stroke="#c98a45" stroke-width="9"/>
+<path d="M400 150v175H60" stroke="#4d9bff" stroke-width="12"/><path d="M600 140v8H400M600 223v8H400" stroke="#4d9bff" stroke-width="8"/>
+<path d="M660 30v325h200" stroke="#3fc98a" stroke-width="14"/></g>
+<g fill="#edf4ff" font-size="17" font-weight="700" font-family="sans-serif"><text x="318" y="125">便器</text><text x="318" y="208">便器</text><text x="530" y="125">洗面・浴室</text><text x="530" y="208">洗面・浴室</text><text x="30" y="90">通気管</text><text x="30" y="180" fill="#e6b07a">汚水立て管</text><text x="30" y="212" fill="#8cc0ff">雑排水立て管</text><text x="715" y="180" fill="#7fe3b5">雨水立て管</text></g></svg>
+<figcaption>系統の模式図。雨水の立て管は、汚水の管や通気管とつながない。</figcaption></figure>
+<div class="tw"><table><tr><th>決まり（昭和50年建設省告示第1597号 第2）</th><th>内容 <span class="k law">法令</span></th></tr>
+<tr><td>雨水排水立て管</td><td>汚水排水管・通気管と兼用せず、これらに連結しない</td></tr>
+<tr><td>掃除口</td><td>必要な箇所に設けるなど、保守点検を容易にできる構造にする</td></tr>
+<tr><td>通気管</td><td>管の中の圧力の変動でトラップの封水が破れないよう、有効に設ける</td></tr>
+<tr><td>排水槽</td><td>臭気が漏れない構造、直径60cm以上の円が内接するマンホール、底の勾配は吸い込みピットへ1/15以上1/10以下など</td></tr></table></div>
+</section>
+
+<section id="goryu" aria-labelledby="goryu-h"><h2 id="goryu-h">合流と分流の2つの意味</h2>
+<div class="tw"><table><tr><th></th><th>建物の中の話</th><th>公共下水道の話</th></tr>
+<tr><td>合流</td><td>汚水と雑排水を1本の管にまとめる</td><td>合流式：汚水（雑排水を含む）と雨水を同じ管で流す</td></tr>
+<tr><td>分流</td><td>汚水と雑排水を別の管で流す</td><td>分流式：汚水（雑排水を含む）と雨水を別の管で流す</td></tr>
+<tr><td>決まる理由</td><td>建物の設計、詰まりや臭気の広がりの考え方</td><td>その敷地がある区域の下水道の方式</td></tr></table></div>
+<p>敷地の排水設備は、区域の方式に合わせます。どちらの区域かは、下水道台帳と下水道課の窓口で最初に確かめます。</p>
+</section>
+
+<section id="miss" aria-labelledby="miss-h"><h2 id="miss-h">誤接続の公表事例</h2>
+<p>東京都下水道局は平成30年6月27日、駅舎内の2つの店舗で排水設備の誤接続があったと公表しました。1店は駅舎の改良工事のときに、雑排水を誤って雨水系統へ接続していました。これを受けた点検で、もう1店の手洗いの排水でも平成8年からの誤接続が見つかりました。トイレの排水は流入していません。</p>
+<div class="note">改修で防ぐ方法：①つなぎ先の桝を、色水や流水で確かめてから図面に描く。②施工後にもう一度流し、出てくる桝を写真に残す。③同じ施設で似た改修をした場所があれば、合わせて点検する。</div>
+</section>
+
+<section id="trap" aria-labelledby="trap-h"><h2 id="trap-h">トラップと間接排水</h2>
+<div class="tw"><table><tr><th>項目</th><th>決まり（告示第1597号）<span class="k law">法令</span></th><th>改修で起きること</th></tr>
+<tr><td>封水の深さ</td><td>5cm以上10cm以下（阻集器を兼ねるものは5cm以上）</td><td>使わない客室や床排水は蒸発して臭う。休館・改修の後は水を足す</td></tr>
+<tr><td>二重トラップ</td><td>禁止</td><td>器具にトラップがあるのに、トラップ桝にもつなぐ。間の空気が逃げず、流れが悪くなる</td></tr>
+<tr><td>間接排水</td><td>冷蔵庫・水飲器、給水ポンプ・空気調和機、給水タンクの水抜き管・オーバーフロー管などは、排水管に直接連結しない</td><td>製氷機やショーケースの追加で、近くの排水管に直結してしまう</td></tr></table></div>
+</section>
+
+<section id="kitchen" aria-labelledby="kitchen-h"><h2 id="kitchen-h">厨房の排水</h2>
+<p>厨房の水は雑排水ですが、油と残菜を含みます。汚水が油脂などで配管の機能を妨げるおそれがある場合は、阻集器を設けることが告示で定められています <span class="k law">法令</span>。</p>
+<div class="tw"><table><tr><th>確認すること</th><th>内容</th></tr>
+<tr><td>グリース阻集器の容量</td><td>席数、食数、使う水の量から決める。業態を変えるときは計算し直す</td></tr>
+<tr><td>下水道へ流す水の基準</td><td>温度45℃未満、ノルマルヘキサン抽出物質（動植物油脂類）30mg/L以下とする自治体の例がある。適用の条件は条例で確認 <span class="k spec">公的仕様</span></td></tr>
+<tr><td>掃除の分担</td><td>かご・浮いた油・底の泥を、誰が、いつ、どこへ出すか。店舗なら賃貸借の条件にも入れる</td></tr>
+<tr><td>高温の排水</td><td>食洗機、ゆで麺機、スチームコンベクションは排水温度を機器表で確認し、管の種類を選ぶ</td></tr></table></div>
+</section>
+
+<section id="vpvu" aria-labelledby="vpvu-h"><h2 id="vpvu-h">VPとVUの違い</h2>
+<figure><svg viewBox="0 0 900 300" role="img" aria-label="呼び径100のVPとVUの切り口を同じ縮尺で比べた図"><g transform="translate(240 150)"><circle r="114" fill="#8fa3bd"/><circle r="100.8" fill="#0f1b2e"/><text y="-4" text-anchor="middle" fill="#ffac82" font-size="34" font-weight="800" font-family="sans-serif">VP100</text><text y="30" text-anchor="middle" fill="#edf4ff" font-size="19" font-family="sans-serif">厚さ 6.6mm</text></g><g transform="translate(620 150)"><circle r="114" fill="#8fa3bd"/><circle r="107.8" fill="#0f1b2e"/><text y="-4" text-anchor="middle" fill="#8ed6ff" font-size="34" font-weight="800" font-family="sans-serif">VU100</text><text y="30" text-anchor="middle" fill="#edf4ff" font-size="19" font-family="sans-serif">厚さ 3.1mm</text></g></svg><figcaption>呼び径100の切り口（同じ縮尺）。外径はどちらも114mm。</figcaption></figure>
+<div class="tw"><table><tr><th></th><th>VP</th><th>VU</th></tr>
+<tr><td>規格・材料</td><td colspan="2">どちらも JIS K 6741 の硬質ポリ塩化ビニル管。色も灰色で同じ</td></tr>
+<tr><td>厚さ</td><td>厚い</td><td>薄い（呼び径50〜150では、VPの約44〜59%）</td></tr>
+<tr><td>外径</td><td colspan="2">同じ呼び径なら同じ</td></tr>
+<tr><td>内径・重さ</td><td>内径が小さく、重い</td><td>内径が大きく、重さはVPの約46〜61%</td></tr>
+<tr><td>設計圧力（水を圧送するとき）</td><td>0〜1.0MPa</td><td>0〜0.6MPa</td></tr>
+<tr><td>標準仕様書での使い方</td><td>建物の中・外の排水、通気</td><td>屋外埋設用</td></tr></table></div>
+<p>ふつうの排水は自然に流れ下り、管に圧力がかかりません。地下の排水槽からポンプで送る管は圧力がかかるので、排水でも圧力に合う管・継手・支持を選びます。</p>
+</section>
+
+<section id="size" aria-labelledby="size-h"><h2 id="size-h">寸法くらべ</h2>
+<div class="tw"><table><tr><th>呼び径</th><th>外径（共通）</th><th>VP 厚さ</th><th>VP 内径</th><th>VU 厚さ</th><th>VU 内径</th><th>VP 重さ</th><th>VU 重さ</th></tr>
+<tr><td>40</td><td>48</td><td>3.6</td><td>40</td><td>1.8</td><td>44</td><td>0.791</td><td>0.413</td></tr>
+<tr><td>50</td><td>60</td><td>4.1</td><td>51</td><td>1.8</td><td>56</td><td>1.122</td><td>0.521</td></tr>
+<tr><td>65</td><td>76</td><td>4.1</td><td>67</td><td>2.2</td><td>71</td><td>1.445</td><td>0.825</td></tr>
+<tr><td>75</td><td>89</td><td>5.5</td><td>77</td><td>2.7</td><td>83</td><td>2.202</td><td>1.159</td></tr>
+<tr><td>100</td><td>114</td><td>6.6</td><td>100</td><td>3.1</td><td>107</td><td>3.409</td><td>1.737</td></tr>
+<tr><td>125</td><td>140</td><td>7.0</td><td>125</td><td>4.1</td><td>131</td><td>4.464</td><td>2.739</td></tr>
+<tr><td>150</td><td>165</td><td>8.9</td><td>146</td><td>5.1</td><td>154</td><td>6.701</td><td>3.941</td></tr></table></div>
+<p class="meta">単位はmm、重さはkg/m。厚さは最小値、内径と重さは参考値 <span class="k spec">公的仕様</span>。JIS K 6741:2016 の値として公開されている表で確認したもので、規格票の原本との照合は行っていません。</p>
+<p>呼び径は外径でも内径でもない、呼び名の数字です。壁や床のスリーブは外径で考えます。標準仕様書は、スリーブの内径を管の外径より40mm程度大きくするとしています。</p>
+</section>
+
+<section id="where" aria-labelledby="where-h"><h2 id="where-h">使う場所と継手</h2>
+<p>公共建築工事標準仕様書（機械設備工事編）令和7年版は、排水・通気管の材料としてVP・VUを挙げ、用途を汚水、雑排水、雨水、通気、ドレンとしています。そのうえで、表の注に、RF-VPは屋内用、VU・REP-VU・RS-VUは屋外埋設用とすると書いています <span class="k spec">公的仕様</span>。静岡市の指針も、屋内配管は戸建住宅を除きVPを使うとしています。</p>
+<div class="tw"><table><tr><th>記号</th><th>内容</th><th>主な使いどころ</th></tr>
+<tr><td>VP</td><td>硬質ポリ塩化ビニル管（厚肉）JIS K 6741</td><td>建物の中の排水・通気</td></tr>
+<tr><td>VU</td><td>硬質ポリ塩化ビニル管（薄肉）JIS K 6741</td><td>屋外の地中の排水</td></tr>
+<tr><td>HIVP</td><td>衝撃に強い管。暗い灰青色。水道用は JIS K 6742</td><td>給水</td></tr>
+<tr><td>HT</td><td>熱に強い管。JIS K 6776</td><td>給湯、高温の排水</td></tr>
+<tr><td>RF-VP</td><td>リサイクル発泡三層管 JIS K 9798</td><td>屋内の排水</td></tr>
+<tr><td>RS-VU・REP-VU</td><td>リサイクル管 JIS K 9797・AS 58</td><td>屋外の地中の排水</td></tr>
+<tr><td>DV継手</td><td>排水用の継手 JIS K 6739</td><td>建物の中の排水</td></tr>
+<tr><td>VU継手</td><td>屋外排水設備用の継手 AS 38</td><td>屋外の地中の排水</td></tr></table></div>
+<div class="warn">VPとVUは外径が同じなので、違う継手にも入ってしまいます。標準仕様書は、管の内側に段違いを残さないことを求めています。内側の段は、紙や油が引っかかる原因になります。</div>
+<h3>地中に埋める深さ</h3>
+<p>標準仕様書は、管の上の土かぶりを、車両道路で600mm以上、それ以外で300mm以上、寒冷地では凍結深度以上としています <span class="k spec">公的仕様</span>。車が乗る駐車場や搬入口は、荷重に合わせた検討が要ります。</p>
+</section>
+
+<section id="heat" aria-labelledby="heat-h"><h2 id="heat-h">温度と伸び縮み</h2>
+<div class="tw"><table><tr><th>使い方</th><th>使用温度の範囲（業界団体の技術資料）<span class="k spec">公的仕様</span></th></tr>
+<tr><td>VP・VU：水を圧送する</td><td>5〜35℃（常温）</td></tr>
+<tr><td>VP・VU：圧力のない管（外圧なし）</td><td>5〜60℃</td></tr>
+<tr><td>VU：下水管の自然流下（外圧あり）</td><td>5〜45℃</td></tr>
+<tr><td>HT管：圧力のない排水（メーカー資料）</td><td>最高90℃</td></tr></table></div>
+<div class="case"><b>計算例（架空）</b>：長さ10mの塩ビ管で、温度差が30℃のとき。10,000mm × 70×10⁻⁶/℃ × 30℃ ＝ <b>21mm</b>。長い横引き管や立て管は、伸縮継手と支持の位置を確かめます。<span class="k case">架空例</span></div>
+</section>
+
+<section id="slope" aria-labelledby="slope-h"><h2 id="slope-h">勾配</h2>
+<div class="tw"><table><tr><th>呼び径</th><th>屋内横走り管の最小勾配</th><th>10m引いたときに下がる高さ</th></tr>
+<tr><td>65以下</td><td>1/50</td><td>200mm</td></tr><tr><td>75・100</td><td>1/100</td><td>100mm</td></tr><tr><td>125</td><td>1/150</td><td>約67mm</td></tr><tr><td>150以上</td><td>1/200</td><td>50mm</td></tr></table></div>
+<p class="meta">公共建築工事標準仕様書（機械設備工事編）令和7年版 <span class="k spec">公的仕様</span>。下がる高さは計算値。敷地の中の屋外排水管は、自治体ごとに別の基準があります。</p>
+<p>トイレや洗面を動かせる範囲は、立て管までの距離と、天井の中の高さで決まります。梁・ダクト・照明の下をくぐれるかを、平面図を決める前に断面で確かめます。</p>
+</section>
+
+<section id="fire" aria-labelledby="fire-h"><h2 id="fire-h">防火区画の貫通</h2>
+<p>準耐火構造の防火区画などを抜ける管は、建築基準法施行令第129条の2の4第1項第7号により、次のいずれかにします <span class="k law">法令</span>。</p>
+<div class="tw"><table><tr><th>方法</th><th>内容</th></tr>
+<tr><td>イ</td><td>貫通する部分と、その両側1m以内の部分を不燃材料で造る</td></tr>
+<tr><td>ロ</td><td>管の外径を、用途・材質などに応じて国土交通大臣が定める数値未満にする（平成12年建設省告示第1422号）</td></tr>
+<tr><td>ハ</td><td>国土交通大臣の認定を受けたものにする</td></tr></table></div>
+<h3>告示第1422号：塩ビの排水管・通気管、覆いがない場合の外径（この値未満）</h3>
+<div class="tw"><table><tr><th>厚さ</th><th>防火構造・30分耐火</th><th>1時間耐火</th><th>2時間耐火</th><th>当てはまるVP</th></tr>
+<tr><td>4.1mm以上</td><td>61mm</td><td>61mm</td><td>61mm</td><td>VP50（外径60mm）は2時間まで可</td></tr>
+<tr><td>5.5mm以上</td><td>90mm</td><td>90mm</td><td>61mm</td><td>VP75（外径89mm）は1時間まで可</td></tr>
+<tr><td>6.6mm以上</td><td>115mm</td><td>90mm</td><td>61mm</td><td>VP100（外径114mm）は30分まで可、1時間・2時間は不可</td></tr></table></div>
+<div class="warn">呼び径50〜150のVUは、厚さか外径のどちらかがこの表に合いません。VP100を1時間・2時間耐火の区画に通すときも、そのままでは使えません。イ（不燃材料）、告示に加わった耐火二層管の仕様、ハ（認定工法）から選びます。認定工法は、認定書の条件（床か壁か、厚さ、管の種類と太さ、すき間）と現場が合うかを見ます。</div>
+<p class="meta">告示第1422号は、令和7年国土交通省告示第509号（令和7年7月4日公布・施行）で改正され、耐火二層管の仕様が加わりました。管と区画のすき間は、モルタルなどの不燃材料で埋めます。</p>
+</section>
+
+<section id="test" aria-labelledby="test-h"><h2 id="test-h">満水試験と通水試験</h2>
+<div class="tw"><table><tr><th>試験</th><th>時期</th><th>見ること</th></tr>
+<tr><td>満水試験</td><td>隠れる前・保温の前</td><td>下と枝の口をふさいで水を張り、30分以上おいて漏れがないか</td></tr>
+<tr><td>通水試験</td><td>器具を付けた後</td><td>実際に流して、詰まり・漏れ・出てくる桝が正しいか</td></tr></table></div>
+<p class="meta">公共建築工事標準仕様書（機械設備工事編）令和7年版 <span class="k spec">公的仕様</span>。3階以上にわたる立て管は、各階に満水試験用の継手を設けるとしています。</p>
+<p>営業しながらの改修では、天井を閉じる日が先に決まりがちです。工程表に「満水試験」を1行入れ、その後に天井ボードを置きます。</p>
+</section>
+
+<section id="exist" aria-labelledby="exist-h"><h2 id="exist-h">既存の管の見分け方</h2>
+<ul class="flow"><li><b>1 図面と系統名</b>竣工図と過去の改修図で、汚水・雑排水・雨水・通気を分ける</li><li><b>2 管の表示</b>JIS番号、VP／VU、呼び径の印字を探す</li><li><b>3 端の厚さ</b>呼び径100なら約7mmでVP、約3mmでVU</li><li><b>4 水を流す</b>色水や水音で、どの桝に出るかを確かめる</li></ul>
+<p>古い建物では、鋳鉄管、鉛管、鋼管が途中に残っていることがあります。新しい塩ビ管とのつなぎ目に何を使うかまで見て、数量を拾います。古い耐火二層管や保温材には石綿を含むものがあるため、撤去の前に <a href="asbestos-maintenance-report.html">石綿の事前調査</a> で確かめます。</p>
+</section>
+
+<section id="quote" aria-labelledby="quote-h"><h2 id="quote-h">見積もりの比べ方</h2>
+<div class="tw"><table><tr><th>項目</th><th>「排水管更新 一式」で隠れるもの</th><th>書いてもらうこと</th></tr>
+<tr><td>系統</td><td>汚水だけか、雑排水と通気も含むか</td><td>系統ごとの行</td></tr>
+<tr><td>管種</td><td>屋内がVPかVUか、耐火二層管か</td><td>記号と規格</td></tr>
+<tr><td>太さ・長さ</td><td>呼び径と延長</td><td>呼び径ごとのm数</td></tr>
+<tr><td>区画貫通</td><td>処理の有無と工法</td><td>箇所数、工法名、認定番号</td></tr>
+<tr><td>既存管</td><td>撤去か、残して封止か。石綿の調査と処分</td><td>範囲図と数量</td></tr>
+<tr><td>試験・仮設</td><td>満水・通水試験、仮設の排水、夜間作業</td><td>回数、時間帯</td></tr>
+<tr><td>復旧</td><td>天井・壁・床・点検口</td><td>面積と仕上げ</td></tr></table></div>
+</section>
+
+<section id="talk" aria-labelledby="talk-h"><h2 id="talk-h">会話例</h2>
+<div class="case"><b>会話例（架空）</b><br><b>施工会社：</b>客室階のトイレ、排水管はVUで見ています。安くなりますよ。<br><b>CM：</b>今回の特記は標準仕様書によります。建物の中はVPで拾い直してください。VUは屋外埋設用です。<br><b>施工会社：</b>では全部VPの100にします。<br><b>CM：</b>パイプシャフトの床は1時間以上の区画ですか。VP100は外径114mmで、1時間の区画は告示の90mm未満に合いません。貫通部の工法を決めて、箇所数も入れてください。<br><b>施設担当：</b>洗面の水は、便器の管に入れていいですか。<br><b>CM：</b>つなぐ前に、通気と勾配、既存の系統を設備設計者に確かめます。雨水の管にはつなぎません。<br><b>CM：</b>天井を閉じる前日に満水試験を入れます。写真を記録に残しましょう。</div>
+</section>
+
+<section id="check" aria-labelledby="check-h"><h2 id="check-h">確認チェックリスト</h2>
+<div class="tw"><table><tr><th>段階</th><th>確認すること</th><th>済</th></tr>
+<tr><td>調査</td><td>区域が分流式か合流式か、下水道台帳で確かめた</td><td>□</td></tr>
+<tr><td>調査</td><td>既存の系統・管種・呼び径と、出てくる桝を現地で確かめた</td><td>□</td></tr>
+<tr><td>計画</td><td>図面に、汚水・雑排水・雨水・通気の系統名を書いた</td><td>□</td></tr>
+<tr><td>計画</td><td>勾配と天井の中の高さを断面で確かめた</td><td>□</td></tr>
+<tr><td>計画</td><td>区画貫通の位置・区画の時間・管の外径・工法を一覧にした</td><td>□</td></tr>
+<tr><td>計画</td><td>高温の排水、油、間接排水の機器を機器表で拾った</td><td>□</td></tr>
+<tr><td>見積もり</td><td>系統・管種・長さ・貫通処理・試験・撤去・復旧が同じ条件になっている</td><td>□</td></tr>
+<tr><td>手続き</td><td>排水設備の届出と、自治体の指定工事店の要否を確かめた</td><td>□</td></tr>
+<tr><td>施工</td><td>止まる部屋と時間を販売・テナントと調整した</td><td>□</td></tr>
+<tr><td>施工</td><td>隠れる前の満水試験と、貫通処理の写真がある</td><td>□</td></tr>
+<tr><td>引渡し</td><td>通水試験、出てくる桝の写真、系統図、阻集器の掃除の分担を渡した</td><td>□</td></tr></table></div>
+</section>
+
+<section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">出典</h2><ul class="src">
+<li><a href="https://www.mlit.go.jp/gobuild/content/001967513.pdf" target="_blank" rel="noopener">国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」排水・通気管の材料、勾配、埋設、試験</a></li>
+<li><a href="https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006620.pdf" target="_blank" rel="noopener">昭和50年建設省告示第1597号 建築物に設ける飲料水の配管設備及び排水のための配管設備の構造方法を定める件</a></li>
+<li><a href="https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006477.pdf" target="_blank" rel="noopener">平成12年建設省告示第1422号 準耐火構造の防火区画等を貫通する給水管、配電管その他の管の外径を定める件</a></li>
+<li><a href="https://www.mlit.go.jp/jutakukentiku/build/content/001899436.pdf" target="_blank" rel="noopener">令和7年国土交通省告示第509号（告示第1422号の改正・耐火二層管の追加）</a></li>
+<li><a href="https://www.mlit.go.jp/common/001351092.pdf" target="_blank" rel="noopener">国土交通省 建築基準整備促進事業「防火区画を貫通する管の構造に関する告示化の検討」（告示第1422号の表）</a></li>
+<li><a href="https://www.japaneselawtranslation.go.jp/en/laws/view/2810/ja" target="_blank" rel="noopener">下水道法 第2条（法務省 日本法令外国語訳データベース）</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/000927437.pdf" target="_blank" rel="noopener">浄化槽法 第2条（総務省 参照条文）</a></li>
+<li><a href="https://www.city.shizuoka.lg.jp/documents/1193/20251028gijyutusisinn.pdf" target="_blank" rel="noopener">静岡市排水設備工事技術指針（令和7年11月）用語、系統、VP・VU、勾配</a></li>
+<li><a href="https://www.city.mihara.hiroshima.jp/uploaded/life/33151_70754_misc.pdf" target="_blank" rel="noopener">三原市 下水道への排除基準（温度・動植物油脂類の例）</a></li>
+<li><a href="https://www.mlit.go.jp/common/001265743.pdf" target="_blank" rel="noopener">東京都下水道局 排水設備の誤接続の公表資料（平成30年6月27日）</a></li>
+<li>JIS K 6741:2016 硬質ポリ塩化ビニル管（種類、設計圧力、寸法）</li>
+<li><a href="https://kankyo-is.aronkasei.co.jp/sp/pdf/621.pdf" target="_blank" rel="noopener">塩化ビニル管・継手協会の技術資料による、管種別の圧力と使用温度の範囲（メーカーの参考資料に掲載）</a></li>
+<li><a href="https://www.eslontimes.com/document/detail/20/2029/" target="_blank" rel="noopener">排水用耐熱性硬質ポリ塩化ビニル管継手 設計・施工マニュアル（HT管の使用温度）</a></li></ul>
+<p class="meta">法令・仕様書・条例は改正されることがあるため、利用時は最新版と契約図書（特記仕様書）を確認してください。</p></section>
+</main>
+<footer>※解説用に要点を簡略化しています。個別の判断は、設計図書・特記仕様書・製品の施工要領書、設備設計者・工事監理者の指示と、自治体の窓口の確認を優先してください。<br><a href="index.html">CM知識一覧へ戻る</a> ｜ <a href="animations/haisui_animation.html">動画解説</a></footer>
+</body>
+</html>
