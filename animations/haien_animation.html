@@ -69,19 +69,21 @@ body{background:#02060d!important;color:#e4f6ff}
   <div class="hs-bar">
     <button class="hs-btn" type="button" aria-label="再生">▶</button>
     <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
-    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="読み上げの声（女性・男性）"><option>音声を確認中</option></select></label>
+    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="ナレーションの音声"><option>音声を確認中</option></select></label>
     <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
     <div class="hs-time">0:00 / 0:00</div>
     <button class="hs-bgm" type="button" aria-pressed="true" aria-label="BGMのオン・オフ">BGM オン</button>
     <select class="hs-rate" aria-label="再生速度" title="再生速度"><option value="0.8">0.8倍</option><option value="0.9">0.9倍</option><option value="1" selected>1.0倍</option><option value="1.1">1.1倍</option><option value="1.25">1.25倍</option></select>
     <button class="hs-fs" type="button" aria-label="全画面">⛶</button>
   </div>
+  <p class="hs-src"><small>収録ナレーション：VOICEVOX:玄野武宏 (CV:ガロ)</small></p>
+  <p class="hs-src hs-voice-status" role="status" hidden></p>
   <ul class="hs-chips"></ul>
 
   <details class="hs-text">
     <summary>テキストで読む</summary>
     <ol>
-      <li><b>タイトル：</b>排煙設備。煙を区切って、逃がす。そのしくみと基準、計算方法、改修の注意点まで、約5分半で解説します。</li>
+      <li><b>タイトル：</b>排煙設備。煙を区切って、逃がす。そのしくみと基準、計算方法、改修の注意点までを解説します。</li>
       <li><b>ヒヤリハット：</b>まず架空のヒヤリハットです。商業施設のテナント入替えで、物販店を飲食店に改装しました。客席を個室に区切る間仕切りを増やし、天井も下げました。その結果、個室の一部が排煙口から30メートルを超え、垂れ壁も50センチ未満になっていました。消防の事前相談で指摘され、排煙口の追加と天井のやり直しが必要になり、開店が遅れました。どこで確認すれば防げたのか、考えながら見ていきましょう。</li>
       <li><b>煙の動き：</b>火災が起きると、熱い煙は天井にたまり、時間とともに下へ降りてきます。煙の層が避難する人の高さまで下がる前に、煙を外へ出して避難の時間を確保する。これが排煙設備の役割です。</li>
       <li><b>設置が必要な建物：</b>設置が必要なのは主に4つ。劇場や病院、物販店などの特殊建築物で延べ500㎡を超えるもの。3階建て以上で延べ500㎡を超えるもの。排煙上の無窓居室。そして、延べ1,000㎡を超える建物の、200㎡を超える居室です。</li>
@@ -112,7 +114,7 @@ body{background:#02060d!important;color:#e4f6ff}
       <li><b>確認クイズ②（答え）：</b>正解はまるです。排煙口は区画のどこからも水平距離30m以内に必要です。間仕切りの追加後は必ず再確認します。</li>
       <li><b>まとめ：</b>まとめです。要点は3つ。防煙区画で区切り、自然排煙か機械排煙で煙を外へ出すこと。天井から80センチ、床面積の50分の1、垂れ壁50センチ、30メートル以内という数字で判定すること。そして、間仕切り、天井、内装、用途、窓を変える改修では、必ず再確認することです。</li>
     </ol>
-    <p class="hs-src">音声は端末のMicrosoft日本語女性音声から選択できます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：建築基準法施行令 第126条の2・第126条の3、平成12年建設省告示第1436号、消防法施行令 第28条。※解説用に要点を簡略化しています。個別の判断は所管行政庁・指定確認検査機関に確認してください。※イラストはイメージです。</p>
+    <p class="hs-src">収録音声は再生操作で始まり、消音時も字幕を表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：建築基準法施行令 第126条の2・第126条の3、平成12年建設省告示第1436号、消防法施行令 第28条。※解説用に要点を簡略化しています。個別の判断は所管行政庁・指定確認検査機関に確認してください。※イラストはイメージです。</p>
   </details>
 </section>
 
@@ -1027,7 +1029,7 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
   const MECH = S.findIndex(s => s.name === '機械排煙');
 
   // ---------- narration ----------
-  const CAP = ["排煙設備。煙を区切って、逃がす。そのしくみと基準、計算方法、改修の注意点まで、約5分半で解説します。", "火災が起きると、熱い煙は天井にたまり、時間とともに下へ降りてきます。煙の層が避難する人の高さまで下がる前に、煙を外へ出して避難の時間を確保する。これが排煙設備の役割です。", "設置が必要なのは主に4つ。劇場や病院、物販店などの特殊建築物で延べ500㎡を超えるもの。3階建て以上で延べ500㎡を超えるもの。排煙上の無窓居室。そして、延べ1,000㎡を超える建物の、200㎡を超える居室です。", "ただし除外もあります。小さく区画された部分、学校や体育館などのスポーツ施設、階段や昇降路の部分、不燃性の物品を扱う倉庫など。告示1436号の条件に合う部分も、設けなくてよいとされています。", "無窓居室かどうかは、天井から80センチ以内で開けられる部分の面積で判定します。床面積の50分の1に満たなければ、排煙上の無窓居室。100㎡の部屋なら、2㎡以上が必要です。", "排煙設備を設けるときは、まず床面積500㎡以内ごとに防煙区画をつくります。区切りには、天井から50センチ以上下に突き出した、不燃材料の垂れ壁などを使います。", "防煙壁には、間仕切壁のほか、ガラスなどの固定式の垂れ壁、火災のときに煙感知器と連動して降りてくる可動式の垂れ壁があります。", "自然排煙は、窓などの開口部から煙を直接外へ出す方式です。排煙口は天井から80センチ以内、かつ防煙壁の下端より上に設け、開けられる面積は区画の床面積の50分の1以上とします。", "排煙口を開ける手動開放装置は、壁に付ける場合は床から0.8メートル以上1.5メートル以下。天井から吊り下げる場合は床からおおむね1.8メートルの高さとし、使い方を見やすく表示します。", "排煙口は、区画のどの場所からも水平距離30メートル以内に置きます。部屋の端に1つだけだと届かない範囲が出るので、位置を見直すか、排煙口を増やします。", "機械排煙は、排煙口からダクトを通して、排煙機で煙を吸い出す方式です。排煙口はふだん閉じていて、開くと排煙機が自動で動き出します。", "排煙機の能力は、毎分120㎥以上、かつ床面積1㎡あたり毎分1㎥以上。2つ以上の区画を受け持つ場合は、最も大きい区画の床面積1㎡あたり、毎分2㎥以上が必要です。", "電源が必要な排煙設備には予備電源を設け、煙に触れる部分は不燃材料でつくります。高さ31メートルを超える建物などでは、中央管理室で制御と監視を行います。", "次は計算の手順です。まず居室の床面積を求め、50分の1を掛けて、必要な排煙面積を出します。次に、窓ごとに有効な開口面積を算定して合計し、必要面積以上ならOK。足りなければ、窓の追加や機械排煙を検討します。", "例えば120㎡の居室なら、必要な面積は2.4㎡。引違い窓は開く部分だけを数え、高さは天井から80センチ以内の部分だけ。幅0.9メートル、高さ0.6メートルで0.54㎡です。4か所では2.16㎡で足りません。5か所にすると2.7㎡で、基準を満たします。", "告示1436号は、排煙設備を設けなくてよい部分を定めています。小規模な住宅の居室、避難階などの一定の用途、消火設備のある機械室や車庫、そして高さ31メートル以下と、31メートルを超える部分の、区画や内装の条件です。", "よく使うのが、高さ31メートル以下の部分の規定です。居室なら、100㎡以内ごとに準耐火構造の壁などで区画して内装を準不燃材料にするか、100㎡以下で内装と下地を不燃材料にします。居室以外の室にも、内装や防煙壁による条件があります。", "天井の高さが3メートル以上の部屋には、排煙口の位置の特例があります。床から2.1メートル以上、かつ天井高さの2分の1以上の壁で、防煙壁の下端より上であれば、排煙口として扱えます。", "消防法の排煙設備が必要になるのは、延べ1,000㎡以上の地下街、床面積500㎡以上の劇場などの舞台部、そして遊技場や物販店、駅、駐車場などの地階や無窓階で、床面積1,000㎡以上のものです。", "基準にも違いがあります。地下街では、防煙区画は300㎡以下、垂れ壁は80センチ以上。消防法の排煙口は、天井高さの2分の1以上の部分に設けます。建築基準法で免除されても、消防法の設置義務は別に判断します。", "ここからは改修でよくある失敗です。テナント工事で間仕切りを増やすと、窓のない部屋や、排煙口まで30メートルを超える場所が生まれます。排煙口の追加や機械排煙、告示1436号の適用を検討しましょう。", "天井を下げる改修も要注意。垂れ壁の丈が50センチ未満になると、防煙壁として扱えません。窓の上部が天井裏に隠れると、排煙に有効な面積も減ってしまいます。", "ほかにも、告示で免除していた部屋の内装を木質化して条件から外れる、事務所を飲食店に用途変更して設置対象になる、窓のFIX化や看板で開放面積が足りなくなる、といった例があります。", "まとめです。区切る、逃がす、吸い出す。そして改修では、間仕切り・天井・内装・用途・窓を変えたら必ず再確認。以上、排煙設備のポイントでした。"];
+  const CAP = ["排煙設備。煙を区切って、逃がす。そのしくみと基準、計算方法、改修の注意点までを解説します。", "火災が起きると、熱い煙は天井にたまり、時間とともに下へ降りてきます。煙の層が避難する人の高さまで下がる前に、煙を外へ出して避難の時間を確保する。これが排煙設備の役割です。", "設置が必要なのは主に4つ。劇場や病院、物販店などの特殊建築物で延べ500㎡を超えるもの。3階建て以上で延べ500㎡を超えるもの。排煙上の無窓居室。そして、延べ1,000㎡を超える建物の、200㎡を超える居室です。", "ただし除外もあります。小さく区画された部分、学校や体育館などのスポーツ施設、階段や昇降路の部分、不燃性の物品を扱う倉庫など。告示1436号の条件に合う部分も、設けなくてよいとされています。", "無窓居室かどうかは、天井から80センチ以内で開けられる部分の面積で判定します。床面積の50分の1に満たなければ、排煙上の無窓居室。100㎡の部屋なら、2㎡以上が必要です。", "排煙設備を設けるときは、まず床面積500㎡以内ごとに防煙区画をつくります。区切りには、天井から50センチ以上下に突き出した、不燃材料の垂れ壁などを使います。", "防煙壁には、間仕切壁のほか、ガラスなどの固定式の垂れ壁、火災のときに煙感知器と連動して降りてくる可動式の垂れ壁があります。", "自然排煙は、窓などの開口部から煙を直接外へ出す方式です。排煙口は天井から80センチ以内、かつ防煙壁の下端より上に設け、開けられる面積は区画の床面積の50分の1以上とします。", "排煙口を開ける手動開放装置は、壁に付ける場合は床から0.8メートル以上1.5メートル以下。天井から吊り下げる場合は床からおおむね1.8メートルの高さとし、使い方を見やすく表示します。", "排煙口は、区画のどの場所からも水平距離30メートル以内に置きます。部屋の端に1つだけだと届かない範囲が出るので、位置を見直すか、排煙口を増やします。", "機械排煙は、排煙口からダクトを通して、排煙機で煙を吸い出す方式です。排煙口はふだん閉じていて、開くと排煙機が自動で動き出します。", "排煙機の能力は、毎分120㎥以上、かつ床面積1㎡あたり毎分1㎥以上。2つ以上の区画を受け持つ場合は、最も大きい区画の床面積1㎡あたり、毎分2㎥以上が必要です。", "電源が必要な排煙設備には予備電源を設け、煙に触れる部分は不燃材料でつくります。高さ31メートルを超える建物などでは、中央管理室で制御と監視を行います。", "次は計算の手順です。まず居室の床面積を求め、50分の1を掛けて、必要な排煙面積を出します。次に、窓ごとに有効な開口面積を算定して合計し、必要面積以上ならOK。足りなければ、窓の追加や機械排煙を検討します。", "例えば120㎡の居室なら、必要な面積は2.4㎡。引違い窓は開く部分だけを数え、高さは天井から80センチ以内の部分だけ。幅0.9メートル、高さ0.6メートルで0.54㎡です。4か所では2.16㎡で足りません。5か所にすると2.7㎡で、基準を満たします。", "告示1436号は、排煙設備を設けなくてよい部分を定めています。小規模な住宅の居室、避難階などの一定の用途、消火設備のある機械室や車庫、そして高さ31メートル以下と、31メートルを超える部分の、区画や内装の条件です。", "よく使うのが、高さ31メートル以下の部分の規定です。居室なら、100㎡以内ごとに準耐火構造の壁などで区画して内装を準不燃材料にするか、100㎡以下で内装と下地を不燃材料にします。居室以外の室にも、内装や防煙壁による条件があります。", "天井の高さが3メートル以上の部屋には、排煙口の位置の特例があります。床から2.1メートル以上、かつ天井高さの2分の1以上の壁で、防煙壁の下端より上であれば、排煙口として扱えます。", "消防法の排煙設備が必要になるのは、延べ1,000㎡以上の地下街、床面積500㎡以上の劇場などの舞台部、そして遊技場や物販店、駅、駐車場などの地階や無窓階で、床面積1,000㎡以上のものです。", "基準にも違いがあります。地下街では、防煙区画は300㎡以下、垂れ壁は80センチ以上。消防法の排煙口は、天井高さの2分の1以上の部分に設けます。建築基準法で免除されても、消防法の設置義務は別に判断します。", "ここからは改修でよくある失敗です。テナント工事で間仕切りを増やすと、窓のない部屋や、排煙口まで30メートルを超える場所が生まれます。排煙口の追加や機械排煙、告示1436号の適用を検討しましょう。", "天井を下げる改修も要注意。垂れ壁の丈が50センチ未満になると、防煙壁として扱えません。窓の上部が天井裏に隠れると、排煙に有効な面積も減ってしまいます。", "ほかにも、告示で免除していた部屋の内装を木質化して条件から外れる、事務所を飲食店に用途変更して設置対象になる、窓のFIX化や看板で開放面積が足りなくなる、といった例があります。", "まとめです。区切る、逃がす、吸い出す。そして改修では、間仕切り・天井・内装・用途・窓を変えたら必ず再確認。以上、排煙設備のポイントでした。"];
   const tts = s => s.replace(/無窓/g, 'むそう').replace(/延べ/g, 'のべ').replace(/はめ殺し/g, 'はめごろし').replace(/垂れ壁/g, 'たれかべ')
     .replace(/下端/g, 'かたん').replace(/50分の1/g, '五十分の一').replace(/20分の1/g, '二十分の一').replace(/1,000/g, '千').replace(/㎡/g, '平方メートル').replace(/㎥/g, '立方メートル')
     .replace(/2分の1/g, '二分の一').replace(/20分の1/g, '二十分の一').replace(/FIX/g, 'フィックス').replace(/OK/g, 'オーケー').replace(/1つ/g, 'ひとつ').replace(/2つ/g, 'ふたつ').replace(/3つ/g, 'みっつ').replace(/4つ/g, 'よっつ');
@@ -1044,39 +1046,49 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
   starts.slice(1).forEach(s => { const k = document.createElement('div'); k.className = 'hs-tick'; k.style.left = (s / total * 100) + '%'; track.appendChild(k); });
   const chipEls = S.map((s, i) => { const li = document.createElement('li'); const b = document.createElement('button');
     b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${s.name}`;
-    b.onclick = () => { unlock(); T = starts[i]; scene = -1; play(); };
+    b.onclick = () => { if (!manuallyMuted) unlock(); seekTo(starts[i]); if (!playing) play(); };
     li.appendChild(b); chips.appendChild(li); return b; });
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let T = 0, playing = false, last = 0, scene = -1;
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const sceneAt = T => { let i = starts.findIndex((s, k) => T >= s && T < s + S[k].d); return i < 0 ? S.length - 1 : i; };
 
-  // ---------- sound (Web Audio + Web Speech, 音声ファイル不要) ----------
-  const TTS = 'speechSynthesis' in window;
-  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
-  const voiceSelect = root.querySelector('.hs-voice');
-  const savedVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
-  const MALE_RE = /(Keita|Ichiro|Daichi|Naoki|Otoya|Hattori|Kenji|Takumi|Shota|Hiroshi|男性|\bMale\b)/i;
-  const FEM_ORDER = ['Haruka', 'Nanami', 'Ayumi', 'Sayaka', 'Mayu', 'Aoi', 'Shiori', 'Kyoko', 'O-ren', 'Google'];
-  function voiceLabel(v) { const n = v.name.replace(/^Microsoft\s*/, '').replace(/\s*(Online|Desktop).*$/, '').replace(/\s*-\s*Japanese.*$/, '').replace(/\s*\(.*\)$/, ''); return (MALE_RE.test(v.name) ? '男性｜' : '女性｜') + n; }
+  // Recorded Japanese narration follows the same chapter clock as the canvas.
+  const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+  let soundOn = false, manuallyMuted = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
+  const voiceSelect = root.querySelector('.hs-voice'), voiceStatus = root.querySelector('.hs-voice-status');
+  const recording = document.createElement("audio");
+  recording.hidden = true; root.appendChild(recording);
+  recording.preload = 'metadata';
+  recording.src = 'haien_animation-narration.mp3';
+  const recordedKey = 'recorded:vv-kurono';
+  let preferredVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
+  let preferRecorded = true, recordingFailed = false;
+  function usingRecording() {
+    return !recordingFailed && voiceSelect.value === recordedKey;
+  }
   function pickVoice() {
     const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|_|$)/i.test(v.lang)) : [];
-    const rank = v => { if (MALE_RE.test(v.name)) return 100; const i = FEM_ORDER.findIndex(p => v.name.includes(p)); return i < 0 ? 50 : i; };
-    const voices = japanese.slice().sort((a, b) => rank(a) - rank(b));
-    const preferred = voiceSelect.value || savedVoice;
     voiceSelect.replaceChildren();
-    for (const voice of voices) voiceSelect.add(new Option(voiceLabel(voice), voice.voiceURI));
-    jaVoice = voices.find(v => v.voiceURI === preferred) || voices[0] || null;
-    if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
+    if (!recordingFailed) voiceSelect.add(new Option('収録ナレーション｜玄野武宏', recordedKey));
+    for (const voice of japanese) voiceSelect.add(new Option('端末読み上げ｜' + voice.name, voice.voiceURI));
+    jaVoice = japanese.find(v => v.voiceURI === preferredVoice) || japanese[0] || null;
+    if (!recordingFailed && (preferRecorded || !jaVoice)) voiceSelect.value = recordedKey;
+    else if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
     else voiceSelect.add(new Option('日本語の音声を利用できません', ''));
-    voiceSelect.disabled = !jaVoice;
+    voiceSelect.disabled = !(jaVoice || !recordingFailed);
   }
   voiceSelect.addEventListener('change', () => {
-    jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === voiceSelect.value) || null;
-    try { localStorage.setItem('cmKnowledgeJapaneseVoice', voiceSelect.value); } catch {}
-    if (playing && soundOn) speak(sceneAt(T));
+    preferRecorded = usingRecording();
+    if (!preferRecorded && TTS) {
+      preferredVoice = voiceSelect.value;
+      jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === preferredVoice) || null;
+      try { localStorage.setItem('cmKnowledgeJapaneseVoice', preferredVoice); } catch {}
+    }
+    if (playing && soundOn) speak(sceneAt(T), T);
   });
-  if (TTS) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } else pickVoice();
+  pickVoice();
+  if (TTS) speechSynthesis.addEventListener?.('voiceschanged', pickVoice);
   function unlock() {                       // ユーザー操作の中で一度だけ音を有効化
     if (soundOn) return;
     soundOn = true; setSnd();
@@ -1086,7 +1098,7 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
       if (!master) { master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
         bgmGain = AC.createGain(); bgmGain.gain.value = 0.0; bgmGain.connect(master); }
     } catch (e) { AC = null; }
-    if (TTS) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }   // iOSの解錠
+    if (TTS && !usingRecording()) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }
   }
   function mute() { soundOn = false; setSnd(); stopSpeech(); stopBgm(); fan(false); }
   function setSnd() { snd.textContent = soundOn ? '🔊' : '🔇'; snd.setAttribute('aria-label', soundOn ? '音声をオフ' : '音声をオン'); snd.setAttribute('aria-pressed', soundOn); }
@@ -1148,19 +1160,46 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     }
   }
 
-  // ナレーション
-  let utt = null;
-  function speak(i) {
-    stopSpeech();
-    if (!TTS || !soundOn || !jaVoice) return;
-    const u = new SpeechSynthesisUtterance(NARR[i]);
-    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1.0; u.volume = 1;
-    u.onstart = () => { speaking = true; duck(); };
-    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
-    utt = u; speaking = true; duck();
-    speechSynthesis.speak(u);
+  // Narration and canvas share currentTime, including while buffering.
+  let utt = null, speechRun = 0;
+  function fallbackRecording() {
+    if (recordingFailed) return;
+    recordingFailed = true; pickVoice();
+    voiceStatus.hidden = false;
+    voiceStatus.textContent = jaVoice
+      ? '収録音声を再生できないため、端末の日本語読み上げに切り替えました。'
+      : '収録音声を再生できません。字幕と「テキストで読む」は利用できます。';
+    if (playing && soundOn) speak(sceneAt(T), T);
   }
-  function stopSpeech() { if (TTS) { utt = null; speaking = false; speechSynthesis.cancel(); duck(); } }
+  function speak(i, from = starts[i]) {
+    stopSpeech();
+    if (!soundOn) return;
+    const run = speechRun;
+    if (usingRecording()) {
+      try {
+        recording.currentTime = from;
+        recording.playbackRate = RATE;
+        speaking = true; duck();
+        recording.play()?.catch(err => {
+          if (run !== speechRun || err?.name === 'AbortError') return;
+          fallbackRecording();
+        });
+      } catch { fallbackRecording(); }
+      return;
+    }
+    if (!TTS || !jaVoice || !NARR[i]) return;
+    const u = new SpeechSynthesisUtterance(NARR[i]);
+    u.lang = 'ja-JP'; u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1; u.volume = 1;
+    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
+    utt = u; speaking = true; duck(); speechSynthesis.speak(u);
+  }
+  function stopSpeech() {
+    ++speechRun; utt = null; speaking = false;
+    recording.pause();
+    if (TTS && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+    duck();
+  }
+  recording.addEventListener('error', fallbackRecording);
 
   // ---------- render & loop ----------
   function frame(T) {
@@ -1179,44 +1218,89 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     if (cap.dataset.i !== String(i)) { cap.dataset.i = i; cap.textContent = CAP[i]; }
   }
   function enterScene(i) {
-    scene = i; pop(); speak(i); fan(i === MECH);
+    scene = i; pop();
+    if (!usingRecording()) speak(i, T);
+    fan(i === MECH);
   }
   function loop(now) {
     if (!playing) return;
     const dt = Math.min(.1, (now - last) / 1000); last = now;
-    const i = sceneAt(T), end = starts[i] + S[i].d;
-    // ナレーションが続いている間はシーンの最後で待つ（最大6秒）
-    const holding = soundOn && speaking && T + dt * RATE >= end - 0.02 && (holdT += dt) < 6;
-    if (!holding) { holdT = 0; T += dt * RATE; }
-    if (T >= total) { T = total - 0.001; playing = false; stopBgm(); fan(false); setBtn(); }
-    const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
-    frame(T); if (playing) requestAnimationFrame(loop);
+    if (dragging) { requestAnimationFrame(loop); return; }
+    if (soundOn && usingRecording()) {
+      if (recording.ended) T = total;
+      else if (!recording.seeking && recording.readyState >= 2) T = recording.currentTime;
+    } else {
+      const i = sceneAt(T), end = starts[i] + S[i].d;
+      // Keep the original fallback wait for browser-generated reading.
+      const holding = soundOn && speaking && T + dt * RATE >= end - .02 && (holdT += dt) < 6;
+      if (!holding) { holdT = 0; T += dt * RATE; }
+    }
+    if (T >= total) {
+      T = total - .001; playing = false; stopSpeech(); stopBgm(); fan(false); setBtn();
+    }
+    const j = sceneAt(T);
+    if (j !== scene && playing) enterScene(j);
+    frame(T);
+    if (playing) requestAnimationFrame(loop);
   }
-  let holdT = 0;
+  let holdT = 0, dragging = false;
   function setBtn() { btn.textContent = playing ? '❚❚' : (T >= total - .01 ? '↻' : '▶'); btn.setAttribute('aria-label', playing ? '一時停止' : '再生'); }
   function play() {
     if (T >= total - .01) { T = 0; scene = -1; }
-    if (!playing) { playing = true; last = performance.now(); startBgm();
+    if (!playing) {
+      playing = true; last = performance.now(); startBgm();
       const i = sceneAt(T);
-      if (scene !== i || T - starts[i] < 1) enterScene(i); else fan(i === MECH);
-      requestAnimationFrame(loop); }
+      if (scene !== i) enterScene(i);
+      if (usingRecording()) speak(i, T);
+      else if (!speaking) speak(i, T);
+      requestAnimationFrame(loop);
+    }
     setBtn();
   }
   function pause() { playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); frame(T); }
-  btn.onclick = () => { unlock(); playing ? pause() : play(); };
-  cv.onclick = () => {                       // 初回タップ：音声オンにして今のシーンの頭から
-    if (!soundOn) { unlock(); const i = sceneAt(T); T = starts[i]; scene = -1; if (playing) { startBgm(); enterScene(i); } else play(); return; }
-    playing ? pause() : play();
+  btn.onclick = () => { if (!playing && !manuallyMuted) unlock(); playing ? pause() : play(); };
+  cv.onclick = () => {
+    // The existing muted preview is allowed to continue when the first tap unlocks narration.
+    if (!soundOn && !manuallyMuted) {
+      unlock();
+      if (playing) { seekTo(starts[sceneAt(T)], false); startBgm(); speak(sceneAt(T), T); }
+      else play();
+      return;
+    }
+    btn.click();
   };
   snd.onclick = () => {
-    if (soundOn) { mute(); frame(T); return; }
-    unlock(); const i = sceneAt(T);
-    if (playing) { T = starts[i]; startBgm(); enterScene(i); } else frame(T);
+    if (soundOn) { manuallyMuted = true; mute(); frame(T); return; }
+    manuallyMuted = false; unlock();
+    if (playing) { startBgm(); speak(sceneAt(T), T); } else frame(T);
   };
-  const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === MECH); frame(T); };
-  track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
-  track.addEventListener('pointerup', () => track.onpointermove = null);
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
+  function seekTo(t, resumeSpeech = true) {
+    T = Math.max(0, Math.min(total - .001, t)); holdT = 0;
+    scene = sceneAt(T);
+    if (playing && resumeSpeech) speak(scene, T);
+    else stopSpeech();
+    fan(playing && scene === MECH); frame(T);
+  }
+  function seek(e) {
+    const r = track.getBoundingClientRect();
+    seekTo(cl((e.clientX - r.left) / r.width) * total, false);
+  }
+  track.addEventListener('pointerdown', e => { dragging = true; track.setPointerCapture(e.pointerId); seek(e); track.onpointermove = seek; });
+  function finishSeek() {
+    if (!dragging) return;
+    dragging = false; track.onpointermove = null;
+    if (playing) speak(sceneAt(T), T);
+  }
+  track.addEventListener('pointerup', finishSeek);
+  track.addEventListener('pointercancel', finishSeek);
+  track.addEventListener('lostpointercapture', finishSeek);
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') seekTo(T + 3);
+    else if (e.key === 'ArrowLeft') seekTo(T - 3);
+    else return;
+    e.preventDefault();
+  });
+  root.querySelector('.hs-rate')?.addEventListener('change', () => queueMicrotask(() => { recording.playbackRate = RATE; }));
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
   window.__cmHud = {get total() { return total; }, starts, frame: t => { T = t; scene = sceneAt(T); frame(T); }};
   // 再生は利用者の操作で開始します。
@@ -1227,7 +1311,7 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
   const r0 = parseFloat(store('hs-rate')); if (r0 >= .8 && r0 <= 1.25) RATE = r0; rateSel.value = String(RATE);
   function setBgmBtn() { bgmBtn.textContent = bgmOn ? 'BGM オン' : 'BGM オフ'; bgmBtn.setAttribute('aria-pressed', bgmOn); bgmBtn.classList.toggle('hs-off', !bgmOn); }
   bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing && soundOn) startBgm(); };
-  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); };
+  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); recording.playbackRate = RATE; };
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function setFsBtn() { const on = !!fsEl() || root.classList.contains('hs-full'); fsBtn.textContent = on ? '✕' : '⛶'; fsBtn.setAttribute('aria-label', on ? '全画面を終了' : '全画面'); }
   function fakeFull(on) { root.classList.toggle('hs-full', on); setFsBtn(); }

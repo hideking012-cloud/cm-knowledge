@@ -123,13 +123,13 @@
     [['R', '届く人数'], ['I', '効き目'], ['C', '確信度'], ['E', '手間']].forEach(([a, b], i) => { const x = 230 + i * 210; ctx.fillStyle = '#fff'; rr(x, 180, 150, 78, 12); ctx.fill();
       txt(a, x + 75, 204, 24, 900, ACC, 'center'); txt(b, x + 75, 236, 20, 800, INK, 'center'); if (i < 3) txt(i < 2 ? '×' : '÷', x + 180, 219, 30, 900, P2, 'center'); });
     txt('＝ 点', 1080, 219, 30, 900, ACC, 'center');
-    const R = [['ロビー全面改装', '200,000 × 2 × 50% ÷ 20', '10,000', 1, 3], ['客室Wi-Fiの増強', '80,000 × 2 × 80% ÷ 4', '32,000', 2, 2], ['大浴場の手すり追加', '50,000 × 1 × 100% ÷ 1', '50,000', 3, 1]];
+    const R = [['ロビー全面改装', '200,000 × 2 × 50% ÷ 20', '10,000', 1, 3], ['客室Wi-Fiの増強', '80,000 × 2 × 80% ÷ 4', '32,000', 2, 2], ['朝食会場の混雑案内', '50,000 × 1 × 100% ÷ 1', '50,000', 3, 1]];
     txt('感覚の順位', 200, 300, 20, 800, P2); txt('点の順位', 1090, 300, 20, 800, P2, 'right');
     R.forEach(([a, b, c, s, r], i) => { const y = 320 + i * 96, tt = t - 1.5 - i * 1.6; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3);
       ctx.fillStyle = '#fff'; rr(170, y, 940, 82, 12); ctx.fill(); txt(String(s), 215, y + 41, 32, 900, P2, 'center');
       txt(a, 270, y + 27, 24, 900, INK); txt(b + ' ＝ ' + c + '点', 270, y + 60, 20, 700, '#4a5262');
       if (t > 7) txt(String(r), 1060, y + 41, 36, 900, r === 1 ? ACC : (r === 3 ? HOT : INK), 'center'); ctx.globalAlpha = 1; });
-    foot('人数は年間利用者、手間は人月の架空例。自信のない案は点が下がる', t - 10);
+    foot('年単位・人月で条件を統一。必須対応は採点しない', t - 10);
     headline('[点数]にして、比べる', t);
   }});
 
@@ -141,18 +141,18 @@
       ctx.strokeStyle = bad ? HOT : (i === 1 && fixd ? ACC : '#c4ccd8'); ctx.lineWidth = 4; ctx.stroke(); txt(a, x + 105, y + 38, 25, 900, INK, 'center');
       txt(i === 1 && fixd ? '週6件' : b, x + 105, y + 78, 23, 800, bad ? HOT : (i === 1 && fixd ? ACC : P2), 'center'); if (i < 3) arrow(x + 214, y + 55, x + 262, y + 55, P2, 4, t - 1); });
     if (t > 2 && !fixd) { const n = Math.min(9, Math.floor((t - 2) * 1.6)); for (let k = 0; k < n; k++) docIcon(150 + (k % 3) * 62, 390 + Math.floor(k / 3) * 48 - (k % 2) * 8, 54, 64, '', 1, HOT); fx('ここで詰まる', 520, 420, 28, HOT, t - 3); }
-    if (fixd) box(250, 410, 780, 150, [['査定の型をそろえる（根拠表の様式・転記の自動化）', 25, 900, INK], ['いちばん遅い工程を直すと、全体が流れる', 24, 800, ACC]], t - 9);
+    if (fixd) box(250, 410, 780, 150, [['査定の型をそろえる（根拠表の様式・転記の自動化）', 25, 900, INK], ['査定を週6件に改善 → 次は週5件の稟議が制約', 24, 800, ACC]], t - 9);
     headline('[いちばん詰まる所]を、直す', t);
   }});
 
   S.push({name: '型11 MoSCoW', d: 19, draw(t) {
     plain(); typeTag(11, 'MoSCoW分析', t);
-    const R = [['M', 'Must', '必ずやる', '屋上防水・漏水の原因除去・法令上の改修', HOT], ['S', 'Should', 'できればやる', '客室の床の張り替え', BLUE], ['C', 'Could', '余裕があれば', 'アクセント照明の追加', P3], ['W', "Won't", '今回はやらない', '家具の全面更新（次期に回す）', INK]];
+    const R = [['M', 'Must', '必ずやる', '放置できない漏水への対応・法令上の改修', HOT], ['S', 'Should', '重要・代替策あり', '客室の床の張り替え', BLUE], ['C', 'Could', '余裕があれば', 'アクセント照明の追加', P3], ['W', "Won't", '今回はやらない', '家具の全面更新（次期に回す）', INK]];
     R.forEach(([a, b, c, d, col], i) => { const y = 178 + i * 84, tt = t - .5 - i * 1.3; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3);
       ctx.fillStyle = '#fff'; rr(150, y, 980, 72, 12); ctx.fill(); if (i === 3 && t > 6) { ctx.strokeStyle = ACC; ctx.lineWidth = 5; ctx.stroke(); }
       txt(a, 200, y + 32, 40, 900, col, 'center'); txt(b, 200, y + 62, 15, 700, P2, 'center'); txt(c, 260, y + 26, 25, 900, INK); txt(d, 260, y + 56, 21, 700, '#4a5262'); ctx.globalAlpha = 1; });
-    if (t > 8) { const k = eo((t - 8) / .8), y = 545 + 12; txt('手間の配分', 150, y - 4, 19, 800, P2);
-      [[0, .6, HOT, 'Must 6割まで'], [.6, .8, BLUE, 'Should'], [.8, 1, P3, 'Could']].forEach(([a, b, c, l]) => { ctx.fillStyle = c; ctx.fillRect(150 + a * 980 * k, y + 10, (b - a) * 980 * k - 3, 40); if (k > .95) txt(l, 160 + a * 980, y + 31, 19, 800, '#fff'); }); }
+    if (t > 8) { const k = eo((t - 8) / .8), y = 545 + 12; txt('作業量の配分例（必須項目は削らない）', 150, y - 4, 19, 800, P2);
+      [[0, .6, HOT, 'Must 約6割（目安）'], [.6, .8, BLUE, 'Should'], [.8, 1, P3, 'Could']].forEach(([a, b, c, l]) => { ctx.fillStyle = c; ctx.fillRect(150 + a * 980 * k, y + 10, (b - a) * 980 * k - 3, 40); if (k > .95) txt(l, 160 + a * 980, y + 31, 19, 800, '#fff'); }); }
     headline('[やらない事]まで、決める', t);
   }});
 
@@ -163,7 +163,7 @@
       ctx.fillStyle = i ? '#e1f3ef' : '#e8ebf0'; rr(x, 190, 500, 380, 16); ctx.fill(); if (i) { ctx.strokeStyle = ACC; ctx.lineWidth = 4; ctx.stroke(); }
       txt(a, x + 250, 228, 30, 900, col, 'center'); txt(b, x + 250, 266, 21, 700, P2, 'center');
       list.forEach((s, k) => txt('・' + s, x + 60, 320 + k * 44, 23, 700, INK)); arrow(x + 250, 460, x + 250, 500, col, 4, tt - 1); txt(c, x + 250, 535, 24, 900, col, 'center'); ctx.globalAlpha = 1; });
-    foot('ほとんどの決定は戻せる。戻せるものは情報7割で決める', t - 8);
+    foot('情報7割はAmazonの目安。安全確認・承認は省略しない', t - 8);
     headline('[戻せる決定]は、速く', t);
   }});
 

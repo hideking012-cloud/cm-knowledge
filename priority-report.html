@@ -114,7 +114,7 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 <div class="tw"><table><tr><th></th><th>急ぐ</th><th>急がない</th></tr>
 <tr><th>大事</th><td><b>すぐやる</b>：現場からの漏水連絡、安全に関わる是正</td><td><b>予定に入れる</b>：長納期設備の承認準備、来期の修繕計画</td></tr>
 <tr><th>大事でない</th><td><b>まとめる・任せる</b>：定型の日程調整、資料の転記</td><td><b>やめる</b>：資料の過剰な体裁直し、目的のない確認</td></tr></table></div>
-<div class="note">コツ：右上（大事・急がない）の仕事は、締切が来る前にカレンダーへ時間を押さえる。詳しくは <a href="time-management-report.html#matrix">タイムマネジメントのレポート</a> を参照。</div>
+<div class="note">コツ：「大事だが急がない」仕事は、締切が来る前にカレンダーへ時間を押さえる。詳しくは <a href="time-management-report.html#matrix">タイムマネジメントのレポート</a> を参照。</div>
 </section>
 
 <section id="t3" aria-labelledby="t3-h"><h2 id="t3-h">型3 アイビー・リー・メソッド</h2>
@@ -175,18 +175,18 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 </section>
 
 <section id="t9" aria-labelledby="t9-h"><h2 id="t9-h">型9 RICEスコア</h2>
-<p>Intercom社のプロダクトマネージャーが提案した点数化の方法で、Reach（届く人数）・Impact（効き目）・Confidence（確信度）・Effort（手間）の4つから「R×I×C÷E」で点を出します <span class="k law">一次資料</span>。原典では効き目を3（非常に大）〜0.25（ごく小）、確信度を100%・80%・50%などの段階で付けています。</p>
-<div class="tw"><table><tr><th>案（架空）</th><th>R 年間利用者</th><th>I</th><th>C</th><th>E 人月</th><th>点</th><th>感覚の順位→点の順位</th></tr>
+<p>Intercom社のプロダクトマネージャーが提案した点数化の方法で、Reach（一定期間に影響を受ける人数）・Impact（効き目）・Confidence（確信度）・Effort（手間）の4つから「R×I×C÷E」で点を出します <span class="k law">一次資料</span>。原典では効き目を3（非常に大）〜0.25（ごく小）、確信度を100%・80%・50%などの段階で付けています。</p>
+<div class="tw"><table><tr><th>案（架空）</th><th>R 年間で影響を受ける人数</th><th>I</th><th>C</th><th>E 人月</th><th>点</th><th>感覚の順位→点の順位</th></tr>
 <tr><td>ロビー全面改装</td><td>200,000</td><td>2</td><td>50%</td><td>20</td><td>10,000</td><td>1位 → 3位</td></tr>
 <tr><td>客室Wi-Fiの増強</td><td>80,000</td><td>2</td><td>80%</td><td>4</td><td>32,000</td><td>2位 → 2位</td></tr>
-<tr><td>大浴場の手すり追加</td><td>50,000</td><td>1</td><td>100%</td><td>1</td><td>50,000</td><td>3位 → 1位</td></tr></table></div>
-<p class="meta">数値はすべて <span class="k case">架空例</span>。手間は人月の代わりに概算工事費で比べてもよい <span class="k spec">運用例</span>。</p>
+<tr><td>朝食会場の混雑案内</td><td>50,000</td><td>1</td><td>100%</td><td>1</td><td>50,000</td><td>3位 → 1位</td></tr></table></div>
+<p class="meta">数値はすべて <span class="k case">架空例</span>。安全・法令・契約上の必須対応は先に確保し、任意の改善案だけを比べます。対象期間・人数の数え方と効き目の尺度は全案でそろえます。人月ではなく概算工事費を使う場合は、原典のRICEとは異なる応用で、全案の費用範囲・単位を統一し、人月で計算した点とは混ぜません <span class="k spec">運用例</span>。</p>
 <div class="note">コツ：自信のない案は確信度で点が下がるため、思い込みを修正できます。点が近い案は、確信度を上げるための調査（利用者数の実績、概算見積もり）を先に行います。</div>
 </section>
 
 <section id="t10" aria-labelledby="t10-h"><h2 id="t10-h">型10 制約理論（TOC）</h2>
 <p>エリヤフ・ゴールドラットが提唱した考え方で、仕事の流れ全体の成果は、いちばん処理能力の低い工程（制約）で決まるとします。制約以外の工程を速くしても、全体は速くなりません。</p>
-<ul class="flow"><li><b>見積もり受領</b>週6件</li><li><b>査定（制約）</b>週3件 → 査定待ちが積み上がる</li><li><b>稟議</b>週5件</li><li><b>発注</b>週6件</li></ul>
+<ul class="flow"><li><b>見積もり受領（流入）</b>週6件</li><li><b>査定（処理能力・制約）</b>週3件 → 査定待ちが積み上がる</li><li><b>稟議（処理能力）</b>週5件</li><li><b>発注（処理能力）</b>週6件</li></ul><p class="meta">査定を週6件に改善すると、他の条件が同じなら、次は週5件の稟議が制約になります。図の各件数は同時点の実績ではありません。</p>
 <div class="tw"><table><tr><th>手順</th><th>改修CMでの例（架空）</th></tr>
 <tr><td>1 制約を見つける</td><td>査定待ちの件数がいちばん多い工程を探す</td></tr>
 <tr><td>2 制約を使い切る</td><td>査定担当の時間を会議や雑務から守る</td></tr>
@@ -196,17 +196,17 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 </section>
 
 <section id="t11" aria-labelledby="t11-h"><h2 id="t11-h">型11 MoSCoW分析</h2>
-<p>要件を Must（必ずやる）・Should（できればやる）・Could（余裕があれば）・Won't（今回はやらない）の4つに分ける方法です。DSDM（現 Agile Business Consortium）の手法で、Mustの手間は全体の6割程度までに抑え、Should・Couldを予備として持つことを勧めています <span class="k law">一次資料</span>。</p>
+<p>要件を Must（必ずやる）・Should（重要だが代替策がある）・Could（余裕があれば）・Won't（今回はやらない）の4つに分ける方法です。Agile Business Consortiumが紹介するDSDMの手法です。典型的なDSDMプロジェクトでは、納期を守る余地を残すため、Mustの作業量を全体の60%以下、Couldを約20%用意する目安が示されています <span class="k law">一次資料</span>。</p>
 <div class="tw"><table><tr><th>区分</th><th>客室改修の例（架空）</th><th>判断の目安</th></tr>
-<tr><td>Must</td><td>屋上防水、漏水の原因除去、法令上必要な改修</td><td>やらないと営業・安全・法令に支障が出る</td></tr>
+<tr><td>Must</td><td>放置できない漏水の原因除去・必要な防水、法令上必要な改修</td><td>やらないと営業・安全・法令に支障が出る</td></tr>
 <tr><td>Should</td><td>客室の床の張り替え</td><td>重要だが、次期に回しても代わりの手段がある</td></tr>
 <tr><td>Could</td><td>アクセント照明の追加</td><td>余裕があれば。予算超過時に最初に外す</td></tr>
 <tr><td>Won't</td><td>家具の全面更新（次期の修繕計画へ）</td><td>今回はやらないと合意し、理由を記録する</td></tr></table></div>
-<div class="note">コツ：Won'tは「却下」ではなく「今回はやらない」。議事録に項目と理由を残すと、同じ要望が非公式に何度も戻ってくるのを防げ、次期計画の入力にもなります。6割はMustの<b>件数ではなく手間（費用・工数）</b>の割合です。</div>
+<div class="note">コツ：Won'tは「却下」ではなく「今回はやらない」。議事録に項目と理由を残すと、同じ要望が非公式に何度も戻ってくるのを防げ、次期計画の入力にもなります。6割は項目数ではなく作業量の目安です。安全・法令などの必須項目が枠を超える場合は、項目を外さず、任意範囲・予算・工程を見直します。金額に置き換える場合は建設CMでの応用です。</div>
 </section>
 
 <section id="t12" aria-labelledby="t12-h"><h2 id="t12-h">型12 一方通行のドア</h2>
-<p>Amazonの株主への手紙（2015年・2016年）で示された考え方で、戻せない決定（一方通行のドア）は慎重に、戻せる決定（行き来できるドア）は軽いプロセスで速く決めるとしています。2016年の手紙では、多くの決定は望む情報の7割程度で下してよいとも述べています <span class="k law">一次資料</span>。</p>
+<p>Amazonの株主への手紙（2015年・2016年）で示された考え方で、戻せない決定（一方通行のドア）は慎重に、戻せる決定（行き来できるドア）は軽いプロセスで速く決めるとしています。2016年の手紙の「情報7割」はAmazonの意思決定に関する目安で、建設工事の合否や決裁の基準ではありません。戻せる案を試すときも、影響・見直す条件・必要な承認は先に確認します <span class="k law">一次資料</span>。</p>
 <div class="tw"><table><tr><th></th><th>戻せない決定</th><th>戻せる決定</th></tr>
 <tr><td>改修CMの例</td><td>構造・設備の方式選定、長納期品の発注、契約、解体・はつり</td><td>仕上げ色の候補出し、案内文・掲示の文言、定例会議の進め方</td></tr>
 <tr><td>決め方</td><td>比較の根拠を残し、関係者の確認を経て決める</td><td>早く決めて試し、まずければ直す</td></tr></table></div>
@@ -230,7 +230,7 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 <tr><td>受信処理の時間</td><td>2分で済む用件を片付け、残りを予定に入れたか</td><td>□</td></tr>
 <tr><td>査定の前</td><td>見積もりを金額の大きい順に並べ、上から確認したか</td><td>□</td></tr>
 <tr><td>範囲の整理</td><td>当たり前品質（苦情になる項目）を先に入れたか</td><td>□</td></tr>
-<tr><td>範囲の整理</td><td>Must／Should／Could／Won'tに分け、Mustの手間を抑えたか</td><td>□</td></tr>
+<tr><td>範囲の整理</td><td>Must／Should／Could／Won'tに分け、必須項目を確保したか。枠を超える場合は計画を見直したか</td><td>□</td></tr>
 <tr><td>合意の場</td><td>票や点数を、発注者の判断材料として理由とともに記録したか</td><td>□</td></tr>
 <tr><td>決定の前</td><td>その決定が戻せるか、戻せないかを確認したか</td><td>□</td></tr>
 <tr><td>常に</td><td>安全・法令・契約上の期限と決裁を、型の外で確保したか</td><td>□</td></tr></table></div>
@@ -245,9 +245,9 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 
 <section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">出典</h2><ul class="src">
 <li><a href="https://www.jstage.jst.go.jp/article/quality/14/2/14_KJ00002952366/_article/-char/ja" target="_blank" rel="noopener">狩野紀昭・瀬楽信彦・高橋文夫・辻新一「魅力的品質と当り前品質」品質 14巻2号 p.147-156（1984）日本品質管理学会</a></li>
-<li><a href="https://www.agilebusiness.org/dsdm-project-framework/moscow-prioririsation.html" target="_blank" rel="noopener">Agile Business Consortium「DSDM Project Framework: MoSCoW Prioritisation」</a></li>
+<li><a href="https://www.agilebusiness.org/resource/what-is-moscow-prioritization/" target="_blank" rel="noopener">Agile Business Consortium「What is MoSCoW Prioritization?」</a></li>
 <li><a href="https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/" target="_blank" rel="noopener">Intercom, Sean McBride「RICE: Simple prioritization for product managers」</a></li>
-<li><a href="https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders" target="_blank" rel="noopener">Amazon「2016 Letter to Shareholders」（2015年の手紙を参照）</a></li>
+<li>Amazon株主への手紙：<a href="https://s2.q4cdn.com/299287126/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF#page=5" target="_blank" rel="noopener">2015年（戻せる／戻せない決定）</a>・<a href="https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders" target="_blank" rel="noopener">2016年（意思決定の速さと情報7割）</a></li>
 <li><a href="https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/" target="_blank" rel="noopener">David Allen Company「The Two-minute Rule」（Getting Things Done）</a></li>
 <li><a href="https://www.presidency.ucsb.edu/documents/address-the-second-assembly-the-world-council-churches-evanston-illinois" target="_blank" rel="noopener">The American Presidency Project「Address at the Second Assembly of the World Council of Churches, Evanston, Illinois」（1954年8月19日）</a></li></ul>
 <p class="meta">カエルを食べる・アイビー・リー・メソッド・パレートの法則・ペイオフ・マトリクス・ドット投票・制約理論は、一般に広く紹介されている手法として概要を整理しました。資料は更新されることがあるため、利用時は最新版を確認してください。</p></section>
