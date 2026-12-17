@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>既存遡及と法改正の変遷｜アニメーション解説</title>
+<style>
+  /* すべて .hs- で名前空間化（既存サイトのCSSと衝突しないように） */
+  .hs-player{--hs-ink:#1f2430;--hs-accent:#2b6fd6;--hs-sub:#5b6474;--hs-line:#d9dee7;
+    max-width:960px;margin:24px auto;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:var(--hs-ink)}
+  .hs-stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(20,30,50,.18);background:#0f1724}
+  .hs-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:pointer}
+  .hs-cap{margin:10px 0 0;min-height:3.4em;padding:10px 14px;border-radius:10px;background:#1f2430;color:#fff;font-size:15px;line-height:1.7}
+  .hs-bar{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .hs-btn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--hs-accent);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .hs-snd{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--hs-line);background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .hs-snd:focus-visible,.hs-btn:focus-visible,.hs-chip:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+  .hs-track{position:relative;flex:1;height:10px;border-radius:5px;background:var(--hs-line);cursor:pointer}
+  .hs-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;background:var(--hs-accent)}
+  .hs-tick{position:absolute;top:-3px;width:2px;height:16px;background:#fff;opacity:.9}
+  .hs-time{flex:none;font-size:13px;color:var(--hs-sub);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+  .hs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+  .hs-chip{border:1px solid var(--hs-line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--hs-ink)}
+  .hs-chip[aria-current="true"]{background:var(--hs-ink);border-color:var(--hs-ink);color:#fff}
+  .hs-text{margin-top:14px;font-size:14px;line-height:1.8;color:var(--hs-sub)}
+  .hs-text summary{cursor:pointer;color:var(--hs-ink);font-weight:700}
+  .hs-text ol{padding-left:1.4em}
+  .hs-src{font-size:12px;color:var(--hs-sub);margin-top:8px}
+  /* hs-ext v1 */
+  .hs-bar{flex-wrap:wrap}
+  .hs-track{flex:1 1 180px}
+  .hs-bgm,.hs-fs{flex:none;height:40px;border-radius:20px;border:1px solid var(--hs-line);background:#fff;color:var(--hs-ink);font-size:14px;font-weight:700;cursor:pointer;padding:0 14px}
+  .hs-fs{width:40px;padding:0;font-size:18px;display:grid;place-items:center}
+  .hs-bgm.hs-off{color:var(--hs-sub);text-decoration:line-through;background:#eef1f6}
+  .hs-rate{flex:none;height:40px;border-radius:20px;border:1px solid var(--hs-line);background:#fff;color:var(--hs-ink);font-size:14px;font-weight:700;padding:0 10px;cursor:pointer}
+  .hs-bgm:focus-visible,.hs-fs:focus-visible,.hs-rate:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+  .hs-player:fullscreen,.hs-player.hs-full{max-width:none;margin:0;padding:16px;background:#0f1724;overflow:auto;box-sizing:border-box}
+  .hs-player:-webkit-full-screen{max-width:none;margin:0;padding:16px;background:#0f1724;overflow:auto;box-sizing:border-box}
+  .hs-player.hs-full{position:fixed;inset:0;z-index:2147483000}
+  .hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,
+  .hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:calc((100vh - 190px) * 16 / 9);margin-left:auto;margin-right:auto}
+  .hs-player:fullscreen .hs-chips,.hs-player:fullscreen .hs-text,.hs-player.hs-full .hs-chips,.hs-player.hs-full .hs-text{display:none}
+  .hs-player:fullscreen .hs-time,.hs-player.hs-full .hs-time{color:#cfd6e4}
+.lesson-nav{max-width:960px;margin:20px auto;display:flex;gap:24px;flex-wrap:wrap;padding:0 12px;font:600 16px/1.6 Inter,"Yu Gothic UI",Meiryo,sans-serif}.lesson-nav a{color:#96e8d5;text-underline-offset:4px}body{margin:0;padding:0 16px;background:#0a1220}.hs-player{--hs-ink:#edf4ff;--hs-sub:#b6c6da;--hs-line:#35475f}.hs-chip{color:#1f2430}.hs-voice-label{color:#b6c6da;font-size:14px}.hs-voice{max-width:240px;height:40px;border-radius:20px;border:1px solid #d9dee7;background:#fff;color:#1f2430;font:14px "Yu Gothic UI",sans-serif;padding:0 8px}.hs-cap{font-size:16px}.hs-text{font-size:16px}.hs-src{font-size:14px}.hs-player:fullscreen,.hs-player.hs-full{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.hs-player:fullscreen .hs-stage,.hs-player.hs-full .hs-stage{flex:1;min-height:0;display:grid;place-items:center;width:100%;box-shadow:none}.hs-player:fullscreen canvas,.hs-player.hs-full canvas{width:100%;height:100%;object-fit:contain}.hs-player:fullscreen .hs-cap,.hs-player.hs-full .hs-cap{flex:none;min-height:0;margin-top:8px}.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-bar{flex:none;margin-top:8px}.hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:1280px;width:100%}@media(max-width:600px){.lesson-nav{gap:16px}.hs-player{margin:12px auto}.hs-voice{max-width:190px}.hs-cap{font-size:15px}.hs-bar{gap:8px}}.hs-snd,.hs-bgm,.hs-fs,.hs-rate{color:#1f2430}.hs-chip[aria-current="true"]{background:#c4eadf;border-color:#81c8b7;color:#16392f}</style>
+</head>
+<body>
+<nav class="lesson-nav" aria-label="教材の移動"><a href="../index.html">CM知識一覧</a><a href="../retroactive-application-report.html">詳細レポートを読む</a></nav>
+
+<section class="hs-player" id="hs-sokyu" aria-label="既存遡及と法改正の変遷 アニメーション解説">
+  <div class="hs-stage">
+    <canvas width="1280" height="720" role="img" aria-label="既存遡及と法改正の変遷を説明するアニメーション。下の「テキストで読む」に同じ内容があります。"></canvas>
+  </div>
+  <p class="hs-cap" aria-live="polite"></p>
+  <div class="hs-bar">
+    <button class="hs-btn" type="button" aria-label="再生">▶</button>
+    <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
+    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="ナレーションの声"><option>音声を確認中</option></select></label>
+    <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
+    <div class="hs-time">0:00 / 0:00</div>
+    <button class="hs-bgm" type="button" aria-pressed="true" aria-label="BGMのオン・オフ">BGM オン</button>
+    <select class="hs-rate" aria-label="再生速度"><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select>
+    <button class="hs-fs" type="button" aria-label="全画面">⛶</button>
+  </div>
+  <ul class="hs-chips"></ul>
+
+  <details class="hs-text">
+    <summary>テキストで読む</summary>
+    <ol>
+      <li><b>タイトル：</b>既存遡及と法改正の変遷。古い建物に、いまの基準はいつ、どこまで効くのか。しくみと、1950年からの法改正の歩みを、ホテルと店舗の改修の目線で解説します。</li>
+      <li><b>基準は上がり、建物は残る：</b>建物は、建てたときの法律に合わせて造られます。ところが法律の基準は、その後も上がっていきます。排煙や非常用照明、新耐震、シックハウス対策。建物は変わらないのに、基準だけが上がると、足りない部分が出てきます。この状態を、既存不適格といいます。</li>
+      <li><b>違反との違いと遡及：</b>既存不適格と違反は、まったく別のものです。既存不適格は、建てたときは適法で、後から基準が変わった建物です。そのまま使い続けることができます。違反は、建てたときから合っていないか、無断の増築などで合わなくなった建物で、是正の対象です。そして、古い建物にいまの基準を当てはめることを、既存遡及といいます。</li>
+      <li><b>基準時は規定ごとに違う：</b>大事な言葉が、基準時です。その規定が、建物に合わなくなった時のことです。1968年に完成したホテルなら、竪穴区画は1969年5月、排煙と非常用照明は1971年1月、新耐震は1981年6月、シックハウスは2003年7月と、規定ごとに別々になります。増築の面積の割合は、この基準時の延べ面積と比べます。</li>
+      <li><b>遡及のきっかけ：</b>遡及のきっかけになる工事は、増築、改築、移転、大規模の修繕、大規模の模様替です。工事に着手した時の基準に合わせるのが原則です。用途変更でも、一部の規定が遡及します。根拠は、建築基準法の第3条第3項と、第87条第3項です。</li>
+      <li><b>過半かどうかを数える：</b>大規模かどうかは、過半で決まります。壁、柱、床、はり、屋根、階段という主要構造部のうち、1種類でも過半を直せば、大規模の修繕や模様替になります。仕上げだけの更新は、ふつう当たりません。ただし、間仕切りを変えると、排煙や避難の条件が変わります。直す部分は、いまの基準を守ります。</li>
+      <li><b>遡及する範囲は3通り：</b>遡及する範囲は、規定ごとに3通りに分かれます。1つ目は、政令で決めた範囲の工事なら、建物全体が遡及しないもの。構造や防火区画などです。2つ目は、構造や避難が独立した部分に分かれていて、工事をしない側は遡及しないもの。3つ目は、内装や採光、換気のように、工事をする部分だけが遡及するものです。</li>
+      <li><b>増築の大きさと構造：</b>構造の規定は、増築の大きさで重さが変わります。基準時の延べ面積の20分の1以下で、しかも50平方メートル以下なら小規模です。既存部分は、危険性が増えないことを確かめます。2分の1以下なら中規模、それを超えると大規模です。例えば延べ6000平方メートルのホテルでは、20分の1は300平方メートルですが、上限は50平方メートルです。60平方メートルの増築は、中規模になります。</li>
+      <li><b>1950年からの全体図：</b>ここで、1950年からの法改正を1本の線で見ます。上は、主に基準を厳しくした改正です。1959年の耐火と防火区画、1969年の竪穴区画、1971年の排煙と非常用照明、1981年の新耐震、2003年のシックハウス、2006年の石綿、2014年の特定天井と続きます。下は、既存の建物に関わる改正です。1974年に消防法が遡及を広げ、2005年からは、既存の建物を活かしながら直すための改正が加わりました。</li>
+      <li><b>火災が変えた防火・避難：</b>防火と避難の基準は、火災のたびに厳しくなりました。1959年に、耐火建築物や防火区画の規定ができました。1969年には、階段などの竪穴区画と、2つ以上の直通階段の規定が加わりました。煙が階段を通って、上の階へ広がるのを防ぐためです。1971年には、排煙設備、非常用照明、非常用進入口が加わりました。この前後の建物は、特に注意して調べます。</li>
+      <li><b>新耐震と耐震診断の義務：</b>構造の大きな分かれ目は、1981年6月1日です。大きな地震で倒壊しないことを確かめる、新耐震の基準になりました。さらに2013年11月には、耐震改修促進法が改正され、3階以上で5000平方メートル以上のホテルや旅館などに、耐震診断と報告が義務づけられました。期限は2015年の年末で、結果は自治体が公表します。耐震改修の計画が認定されると、他の既存不適格を残したまま補強できる特例もあります。</li>
+      <li><b>平成以降に加わった基準：</b>平成に加わった基準です。2000年6月に、性能規定と避難安全検証が入りました。検証で建てた建物は、間仕切りを変えると検証のやり直しが要ることがあります。2003年7月にシックハウス対策、2006年10月に吹付け石綿などの規制、2014年4月に特定天井の基準が加わりました。宴会場やロビーの高い吊り天井は、この対象にならないかを確かめます。</li>
+      <li><b>消防法は遡及する：</b>建築基準法と消防法では、考え方が違います。建築基準法は、ふだんは遡及せず、工事や用途変更がきっかけになります。消防法は、事務所などは原則そのままですが、ホテル、店舗、飲食店、病院などの特定防火対象物には、いつもいまの基準を当てはめます。消火器や避難器具などは、用途に関係なく遡及します。根拠は、消防法第17条の2の5です。</li>
+      <li><b>消防法の遡及の歩み：</b>消防法の遡及は、火災のたびに広がりました。1960年と61年に、消火器や避難器具、誘導灯など。1969年に、旅館や病院などの自動火災報知設備。1972年の千日デパートビル火災と、1973年の大洋デパート火災を受けて、1974年に、特定防火対象物はすべての消防用設備を遡及することになりました。2015年には、旅館とホテルの自動火災報知設備が、面積に関係なく必要になりました。</li>
+      <li><b>建築基準法が遡及しない理由：</b>実は1974年には、建築基準法にも、大規模な特殊建築物へ遡及する案がありました。しかし国会で議論が続き、遡及の条項は削られました。壁や階段の工事は大きく、使いながら直すのが難しいためです。一律に遡及させると、改修そのものをあきらめ、古いまま残ることがあります。これを凍結効果といいます。そこで、工事のきっかけで遡及させ、条件を決めて緩めるという考え方になっています。</li>
+      <li><b>既存を活かす改正：</b>2005年からは、活かしながら直すための改正が続きます。2005年の全体計画認定。2012年の、増改築のときの構造の緩和。2019年には、全体計画認定が用途変更でも使えるようになりました。2024年4月に、防火、避難、接道などの緩和が広がりました。2025年4月からの省エネ基準は、増改築した部分だけ適合すればよいとされています。2026年8月には、大規模の修繕で遡及する部分を、規定ごとに示す通知が出ました。</li>
+      <li><b>2024年の防火・避難の緩和：</b>2024年4月からの緩和を、もう少し詳しく見ます。対象は、50平方メートル以下で、基準時の20分の1以下の小さな増改築、火や避難の面で別棟とみなせる増築、そして屋根や外壁の大規模の修繕です。ただし例外があります。直通階段の竪穴区画は、緩和されず遡及します。煙が階段に入ると、上の階の人が逃げられなくなるからです。</li>
+      <li><b>全体計画認定：</b>一度に全部を直せないときは、全体計画認定があります。ふつうは1つの工事でまとめて適合させますが、特定行政庁の認定を受けると、2つ以上の工事に分けられます。期間は、おおむね5年以内が目安です。発注者は、最後の工事まで予算を続けられるかを、先に決めておく必要があります。</li>
+      <li><b>建てた年で当たりをつける：</b>建てた年で、調べる規定の当たりをつけられます。1968年のホテルなら、竪穴区画から特定天井まで全部を調べます。1985年なら、シックハウス、石綿、特定天井。2008年なら特定天井です。ただし境目は、完成した日ではありません。改正の施行日に、建っていたか工事中だったかで見ます。その後の改修の履歴も重ねて確かめます。</li>
+      <li><b>進め方：</b>進め方です。1つ目、適法に建てた証拠を集めます。2つ目、規定ごとに、合わない所と基準時を表にします。3つ目、予定の工事が、遡及のきっかけに当たるかを判定します。4つ目、使える緩和と、残る遡及を分けます。5つ目、特定行政庁と消防に協議し、相手と日付、図面の版を記録します。</li>
+      <li><b>よくある失敗：</b>よくある失敗です。既存不適格だから何もしなくてよいと考える。20分の1だけを見て、50平方メートルの上限を忘れる。違反を既存不適格と思い込む。遡及の是正費が見積もりに入っていない。増える工事を先に洗い出してから、予算と工期を決めます。</li>
+      <li><b>まとめ：</b>まとめです。既存不適格は、後から基準が変わった建物。きっかけは、増築、大規模の修繕、用途変更。消防法は、ホテルと店舗にいつも遡及する。緩和は、規定ごとに条件つき。以上、既存遡及と法改正の変遷でした。</li>
+    </ol>
+    <p class="hs-src">音声は端末のMicrosoft日本語女性音声から選択できます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：建築基準法第3条・第86条の7・第86条の8・第87条・同施行令第137条〜第137条の14／消防法第17条の2の5／国土交通省「既存建築物の緩和措置に関する解説集（第4版）」（令和8年9月）・国住指第299号（令和8年8月31日）・改正法制度説明資料（令和6年9月）／国土技術政策総合研究所資料第369号（法規の変遷）／消防庁・国土交通省の公表資料／月刊フェスク2023年5月号の解説。計算例・ヒヤリハット・ホテルは架空です。※解説用に要点を簡略化しています。</p>
+  </details>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('hs-sokyu');
+  const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  const W = 1280, H = 720;
+  const FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif';
+  const INK = '#1f2430', RED = '#e8432f', YEL = '#ffd84a';
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+
+  // ---------- utils ----------
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const eo = x => 1 - Math.pow(1 - cl(x), 3);
+  const eio = x => { x = cl(x); return x * x * (3 - 2 * x); };
+  const eb = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const PUFFS = Array.from({length: 46}, () => [rnd(), rnd(), rnd()]);
+  const f = (w, s) => `${w} ${s}px ${FONT}`;
+
+  // ---------- building section ----------
+  const CEIL = 172, FLOOR = 620, LW = 80, RW = 1200;
+  function room(opts = {}) {
+    const g = ctx.createLinearGradient(0, CEIL, 0, FLOOR);
+    g.addColorStop(0, '#f4efe6'); g.addColorStop(1, '#e6dccb');
+    ctx.fillStyle = '#cfe6f2'; ctx.fillRect(0, 0, W, H);           // sky / outside
+    ctx.fillStyle = g; ctx.fillRect(LW, CEIL, RW - LW, FLOOR - CEIL);
+    ctx.fillStyle = '#8a8f99';
+    ctx.fillRect(40, CEIL - 22, W - 80, 22);                         // ceiling slab
+    ctx.fillRect(40, FLOOR, W - 80, 24);                             // floor slab
+    ctx.fillStyle = '#9aa0aa';
+    ctx.fillRect(60, CEIL - 22, LW - 60, FLOOR - CEIL + 46);         // left wall
+    if (!opts.noRightWall) ctx.fillRect(RW, CEIL - 22, 20, FLOOR - CEIL + 46);
+    ctx.fillStyle = '#6f7580'; ctx.fillRect(40, FLOOR + 24, W - 80, 40);
+    // door + exit sign on left wall
+    if (opts.door) {
+      ctx.fillStyle = '#7a8a99'; ctx.fillRect(LW, FLOOR - 190, 14, 190);
+      ctx.fillStyle = '#1e9e5a'; rr(LW + 18, FLOOR - 250, 120, 40, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = f(800, 22); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('非常口', LW + 78, FLOOR - 229);
+    }
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+  function fire(x, t, s = 1) {
+    for (let i = 0; i < 3; i++) {
+      const fl = Math.sin(t * 12 + i * 2) * 6;
+      const hh = (70 - i * 18) * s + fl, ww = (34 - i * 9) * s;
+      ctx.fillStyle = ['#ff6a2b', '#ffa531', '#ffe27a'][i];
+      ctx.beginPath();
+      ctx.moveTo(x - ww, FLOOR);
+      ctx.quadraticCurveTo(x - ww * 0.9, FLOOR - hh * 0.5, x + Math.sin(t * 9) * 5, FLOOR - hh);
+      ctx.quadraticCurveTo(x + ww * 0.9, FLOOR - hh * 0.5, x + ww, FLOOR);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#5b3a2a'; ctx.fillRect(x - 46 * s, FLOOR - 10, 92 * s, 10);
+  }
+
+  // smoke layer under ceiling: x0..x1, depth px
+  function smokeLayer(x0, x1, depth, t, a = 1) {
+    if (depth <= 1) return;
+    const g = ctx.createLinearGradient(0, CEIL, 0, CEIL + depth + 20);
+    g.addColorStop(0, `rgba(60,62,72,${0.92 * a})`); g.addColorStop(1, `rgba(110,112,124,${0.55 * a})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, CEIL);
+    for (let x = x0; x <= x1; x += 16) ctx.lineTo(x, CEIL + depth + Math.sin(x / 45 + t * 2) * 7 + Math.sin(x / 19 - t * 3) * 3);
+    ctx.lineTo(x1, CEIL); ctx.closePath(); ctx.fill();
+    // billows
+    ctx.fillStyle = `rgba(150,152,162,${0.35 * a})`;
+    for (let i = 0; i < 12; i++) {
+      const x = x0 + ((i * 97 + t * 25) % (x1 - x0));
+      const r = 18 + (i % 4) * 8;
+      ctx.beginPath(); ctx.arc(x, CEIL + depth - r * 0.3 + Math.sin(t * 2 + i) * 4, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // rising plume from fire to target y
+  function plume(x, topY, t, a = 1, rate = 0.45, n = 26) {
+    for (let i = 0; i < n; i++) {
+      const [r1, r2, r3] = PUFFS[i];
+      const ph = (t * rate + i / n) % 1;
+      const y = lerp(FLOOR - 60, topY + 20, ph);
+      const xx = x + Math.sin(ph * 6 + r1 * 6) * (10 + ph * 60) * (r2 - 0.5) * 2;
+      const r = 14 + ph * 40 * (0.6 + r3);
+      ctx.fillStyle = `rgba(90,92,102,${(0.5 - ph * 0.25) * a})`;
+      ctx.beginPath(); ctx.arc(xx, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function person(x, t, crouch = 0, dir = -1, walking = true) {
+    const y = FLOOR, s = 1 - crouch * 0.28;
+    const ph = walking ? Math.sin(t * 9) : 0;
+    ctx.strokeStyle = '#2b4c7e'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    const hip = [x, y - 62 * s], neck = [x + dir * crouch * 22, y - 118 * s];
+    ctx.beginPath(); ctx.moveTo(hip[0], hip[1]); ctx.lineTo(hip[0] + ph * 16, y - 4);
+    ctx.moveTo(hip[0], hip[1]); ctx.lineTo(hip[0] - ph * 16, y - 4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(...hip); ctx.lineTo(...neck); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(neck[0], neck[1] + 10); ctx.lineTo(neck[0] + dir * 26, neck[1] + 30 + crouch * 10);
+    ctx.moveTo(neck[0], neck[1] + 10); ctx.lineTo(neck[0] - ph * 14, neck[1] + 46); ctx.stroke();
+    ctx.fillStyle = '#2b4c7e'; ctx.beginPath(); ctx.arc(neck[0] + dir * 4, neck[1] - 20, 15, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ---------- text ----------
+  function segs(s) { const out = []; let cur = '', hl = false;
+    for (const ch of s) { if (ch === '[' || ch === ']') { if (cur) out.push([cur, hl]); cur = ''; hl = ch === '['; } else cur += ch; }
+    if (cur) out.push([cur, hl]); return out; }
+  function headline(text, t, y = 76, size = 38) {
+    const lines = text.split('\n');
+    ctx.font = f(900, size);
+    const ws = lines.map(l => segs(l).reduce((a, [s]) => a + ctx.measureText(s).width, 0));
+    const lh = size * 1.32, bw = Math.max(...ws) + 72, bh = lh * lines.length + 26;
+    const sc = 0.7 + 0.3 * eb(t / 0.35), al = cl(t / 0.15);
+    ctx.save(); ctx.globalAlpha = al; ctx.translate(W / 2, y); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(40,30,20,.25)'; rr(-bw / 2 + 5, -bh / 2 + 7, bw, bh, 22); ctx.fill();
+    ctx.fillStyle = '#fffaf0'; rr(-bw / 2, -bh / 2, bw, bh, 22); ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = '#f5ae28'; ctx.stroke();
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    lines.forEach((l, i) => {
+      let x = -ws[i] / 2; const yy = -bh / 2 + 13 + lh * (i + 0.5);
+      for (const [s, hl] of segs(l)) {
+        const w = ctx.measureText(s).width;
+        if (hl) { ctx.fillStyle = YEL; ctx.fillRect(x, yy + size * 0.3, w, size * 0.22); }
+        ctx.fillStyle = hl ? RED : INK; ctx.fillText(s, x, yy); x += w;
+      }
+    });
+    ctx.restore();
+  }
+  function pill(text, x, y, t, opt = {}) {
+    if (t <= 0) return;
+    const a = eo(t / 0.3), size = opt.size || 24;
+    ctx.save(); ctx.globalAlpha = a; ctx.font = f(700, size);
+    const w = ctx.measureText(text).width + 32, h = size + 22;
+    const bx = opt.align === 'right' ? x - w : opt.align === 'center' ? x - w / 2 : x;
+    ctx.fillStyle = opt.bg || 'rgba(25,35,60,.92)'; rr(bx, y - h / 2, w, h, h / 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = opt.color || '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + 16, y + 1); ctx.restore();
+  }
+  function fx(text, x, y, size, color, t = 1, align = 'center') {
+    if (t <= 0) return;
+    const s = eb(t / 0.3);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.font = f(900, size); ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8; ctx.strokeStyle = '#1f2430'; ctx.lineJoin = 'round'; ctx.strokeText(text, 0, 0);
+    ctx.fillStyle = color; ctx.fillText(text, 0, 0); ctx.restore();
+  }
+  function dimV(x, y0, y1, t, label, side = 1) {           // vertical dimension
+    if (t <= 0) return;
+    const k = eo(t / 0.4), yy = lerp(y0, y1, k);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x - 12, y0); ctx.lineTo(x + 12, y0); ctx.moveTo(x, y0); ctx.lineTo(x, yy);
+    if (k > .98) { ctx.moveTo(x - 12, y1); ctx.lineTo(x + 12, y1); } ctx.stroke();
+    if (k > .9) fx(label, x + side * 18, (y0 + y1) / 2, 26, YEL, (t - .35) * 3, side > 0 ? 'left' : 'right');
+  }
+  function dimH(x0, x1, y, t, label) {
+    if (t <= 0) return;
+    const k = eo(t / 0.5), xx = lerp(x0, x1, k);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 4; ctx.setLineDash([14, 10]);
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(xx, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, y - 12); ctx.lineTo(x0, y + 12); ctx.stroke();
+    if (k > .98) { ctx.beginPath(); ctx.moveTo(x1, y - 12); ctx.lineTo(x1, y + 12); ctx.stroke(); }
+    if (k > .9) fx(label, (x0 + x1) / 2, y - 30, 28, YEL, (t - .45) * 3);
+  }
+  function card(x, y, w, h, num, title, body, t, color = RED) {
+    if (t <= 0) return;
+    const s = 0.85 + 0.15 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(4, 6, w, h, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, 10, h, [16, 0, 0, 16]); ctx.fill();
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(52, 48, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(num, 52, 49);
+    ctx.fillStyle = INK; ctx.font = f(900, 27); ctx.textAlign = 'left'; ctx.fillText(title, 90, 49);
+    ctx.fillStyle = '#4a5262'; ctx.font = f(500, 22);
+    body.split('\n').forEach((l, i) => ctx.fillText(l, 34, 100 + i * 34));
+    ctx.restore();
+  }
+
+  // ---------- extra helpers ----------
+  function plain(c = '#eef1f6') { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); }
+  function cardSm(x, y, w, h, num, title, body, t, color) {
+    if (t <= 0) return;
+    const dx = (1 - eo(t / 0.4)) * 40;
+    ctx.save(); ctx.globalAlpha = cl(t / 0.25); ctx.translate(x + dx, y);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(3, 5, w, h, 14); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 14); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, 9, h, [14, 0, 0, 14]); ctx.fill();
+    ctx.beginPath(); ctx.arc(46, h / 2, 21, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 22); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(num, 46, h / 2 + 1);
+    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = f(900, 25); ctx.fillText(title, 84, h * 0.33);
+    ctx.fillStyle = '#4a5262'; ctx.font = f(500, 20); ctx.fillText(body, 84, h * 0.71);
+    ctx.restore();
+  }
+  function box(x, y, w, h, lines, t) {           // lines: [text, size, weight, color]
+    if (t <= 0) return;
+    const s = 0.9 + 0.1 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(4, 6, w, h, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill(); ctx.strokeStyle = '#f5ae28'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let yy = 0; const tot = lines.reduce((a, l) => a + l[1] * 1.45, 0); yy = (h - tot) / 2;
+    for (const [tx, sz, wt, col] of lines) { ctx.font = f(wt || 700, sz); ctx.fillStyle = col || INK; ctx.fillText(tx, w / 2, yy + sz * 0.72); yy += sz * 1.45; }
+    ctx.restore();
+  }
+  function miniSmoke(x0, x1, y0, depth, t) {
+    if (depth <= 1) return;
+    ctx.fillStyle = 'rgba(70,72,84,.82)'; ctx.beginPath(); ctx.moveTo(x0, y0);
+    for (let x = x0; x <= x1; x += 10) ctx.lineTo(x, y0 + depth + Math.sin(x / 25 + t * 2.5) * 5);
+    ctx.lineTo(x1, y0); ctx.closePath(); ctx.fill();
+  }
+  function scaled(x, y, s, fn) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.translate(-x, -y); fn(); ctx.restore(); }
+
+  const ACC = '#2b6fd6';
+  // ---------- HVAC helpers ----------
+  const BLUE = '#2b7de9', HOT = '#e8432f', GRN = '#1e9e5a', COOL = '#3aa0ff', WARM = '#ff7a3a';
+  function poly(pts, color, w = 8, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore();
+  }
+  function polyLen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
+  function along(pts, d) {
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], l = Math.hypot(x1 - x0, y1 - y0);
+      if (d <= l) return [lerp(x0, x1, d / l), lerp(y0, y1, d / l)]; d -= l;
+    }
+    return pts[pts.length - 1];
+  }
+  function flow(pts, t, color, n = 10, speed = 90, r = 7) {   // 管の中を流れる粒
+    const L = polyLen(pts); ctx.fillStyle = color;
+    for (let i = 0; i < n; i++) { const [x, y] = along(pts, (t * speed + i * L / n) % L); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  }
+  function arrow(x0, y0, x1, y1, color, w = 6, t = 1) {
+    if (t <= 0) return; const k = eo(t / 0.4), xe = lerp(x0, x1, k), ye = lerp(y0, y1, k), a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xe - Math.cos(a) * w * 2, ye - Math.sin(a) * w * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xe, ye); ctx.lineTo(xe - Math.cos(a - .45) * w * 3.6, ye - Math.sin(a - .45) * w * 3.6);
+    ctx.lineTo(xe - Math.cos(a + .45) * w * 3.6, ye - Math.sin(a + .45) * w * 3.6); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function unit(x, y, w, h, label, t = 1, opt = {}) {           // 機器の箱
+    if (t <= 0) return; const s = 0.85 + 0.15 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.16)'; rr(3, 5, w, h, 12); ctx.fill();
+    ctx.fillStyle = opt.bg || '#fff'; rr(0, 0, w, h, 12); ctx.fill(); ctx.strokeStyle = opt.line || '#5b6474'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = opt.color || INK; ctx.font = f(800, opt.size || 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    label.split('\n').forEach((l, i, a) => ctx.fillText(l, w / 2, h / 2 + (i - (a.length - 1) / 2) * (opt.size || 24) * 1.3));
+    ctx.restore();
+  }
+  function fanIcon(x, y, r, t, color = '#5b6474') {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * 6); ctx.fillStyle = color;
+    for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(r * .45, 0, r * .5, r * .2, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  function thermo(x, y, val, color, label, t = 1) {           // 温度の札
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3);
+    ctx.fillStyle = color; rr(x - 62, y - 30, 124, 60, 14); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 30); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(val, x, y + 1);
+    if (label) { ctx.fillStyle = INK; ctx.font = f(700, 20); ctx.fillText(label, x, y + 52); }
+    ctx.restore();
+  }
+  function sun(x, y, t) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * .4); ctx.fillStyle = '#ffb627';
+    for (let k = 0; k < 12; k++) { ctx.rotate(Math.PI / 6); ctx.fillRect(46, -4, 22, 8); }
+    ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function bubble(text, x, y, t, color = HOT) {
+    if (t <= 0) return; const s = eb(t / .35); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.font = f(900, 26); const w = ctx.measureText(text).width + 36;
+    ctx.fillStyle = '#fff'; rr(-w / 2, -28, w, 56, 28); ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-14, 26); ctx.lineTo(-30, 50); ctx.lineTo(4, 27); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 1); ctx.restore();
+  }
+  function fcu(x, y, t, on = true, w = 150, h = 54) {          // 天井のファンコイル
+    ctx.fillStyle = '#dfe4ec'; rr(x, y, w, h, 8); ctx.fill(); ctx.strokeStyle = '#5b6474'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = f(800, 18); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FCU', x + w / 2, y + h / 2);
+    if (on) fanIcon(x + 22, y + h / 2, 16, t);
+  }
+
+
+  // ---------- generic scene builders ----------
+  const DARK = '#1f2430';
+  function foot(text, t, color = DARK) { if (text && t > 0) pill(text, W / 2, 660, t, {align: 'center', bg: color, size: 21}); }
+  const sc = {
+    title(big, sub, keys, label, color = ACC) {
+      return t => {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16304f'); g.addColorStop(1, '#0b1626');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 22; i++) { const [a, b, c] = PUFFS[i], ph = (t * .1 + a) % 1;
+          ctx.fillStyle = `rgba(255,255,255,${.10 * (1 - ph)})`; ctx.beginPath(); ctx.arc(ph * W, b * H + Math.sin(t + i) * 20, 10 + c * 26, 0, Math.PI * 2); ctx.fill(); }
+        pill(label, W / 2, 205, t, {align: 'center', bg: color, size: 28});
+        const s = eb((t - .25) / .5);
+        if (s > 0) { ctx.save(); ctx.translate(W / 2, 330); ctx.scale(s, s); ctx.font = f(900, big.length > 7 ? 92 : 112);
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 12; ctx.strokeStyle = '#fff'; ctx.strokeText(big, 0, 0);
+          ctx.fillStyle = color; ctx.fillText(big, 0, 0); ctx.restore(); }
+        if (t > .8) { ctx.globalAlpha = eo((t - .8) / .4); ctx.font = f(800, 42); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(sub, W / 2, 460); ctx.globalAlpha = 1; }
+        if (t > 1.4) { ctx.globalAlpha = eo((t - 1.4) / .4); ctx.font = f(500, 23); ctx.fillStyle = '#b9c2d3'; ctx.fillText(keys, W / 2, 530); ctx.globalAlpha = 1; }
+      };
+    },
+    cards(head, list, ft, fcol) {           // list: [title, body, color?] ×4
+      return t => {
+        plain(); const cw = 560, ch = 200, x0 = 70, y0 = 170, g = 40;
+        list.forEach(([a, b, c], i) => card(x0 + (i % 2) * (cw + g), y0 + Math.floor(i / 2) * (ch + 22), cw, ch, String(i + 1), a, b, t - .4 - i * 2.1, c || ACC));
+        foot(ft, t - (list.length * 2.1 + .6), fcol); headline(head, t);
+      };
+    },
+    compare(head, cols, ft) {               // cols: [label, title, items[], color]
+      return t => {
+        plain(); const n = cols.length, gap = 25, cw = (1190 - gap * (n - 1)) / n, x0 = 45, y0 = 160, h = 410;
+        cols.forEach(([lab, ttl, items, col], i) => {
+          const tt = t - .4 - i * 2.6; if (tt <= 0) return; const x = x0 + i * (cw + gap), s = .85 + .15 * eb(tt / .35);
+          ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + cw / 2, y0 + h / 2); ctx.scale(s, s); ctx.translate(-cw / 2, -h / 2);
+          ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(4, 6, cw, h, 16); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, cw, h, 16); ctx.fill();
+          ctx.fillStyle = col; rr(0, 0, cw, 70, [16, 16, 0, 0]); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          if (lab) { ctx.font = f(900, 26); ctx.fillText(lab, 22, 36); }
+          ctx.font = f(800, 22); ctx.fillText(ttl, lab ? 22 + ctx.measureText(lab).width + 50 : 22, 36);
+          ctx.font = f(600, 21);
+          items.forEach((it, k) => { if (tt > .6 + k * .5) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(28, 120 + k * 80, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = INK; it.split('\n').forEach((l, j) => ctx.fillText(l, 46, 121 + k * 80 + j * 28)); } });
+          ctx.restore();
+        });
+        foot(ft, t - (n * 2.6 + 1)); headline(head, t);
+      };
+    },
+    table(head, cols, rows, ft, widths) {   // rows appear one by one
+      return t => {
+        plain(); const x0 = 90, wAll = 1100, ws = widths || cols.map(() => wAll / cols.length), y0 = 160, rh = Math.min(84, 380 / rows.length);
+        ctx.fillStyle = DARK; rr(x0, y0, wAll, 60, [14, 14, 0, 0]); ctx.fill();
+        ctx.font = f(800, 22); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        let x = x0; cols.forEach((c, k) => { ctx.fillText(c, x + 24, y0 + 31); x += ws[k]; });
+        rows.forEach((r, i) => { const tt = t - .8 - i * 1.4; if (tt <= 0) return; const y = y0 + 60 + i * rh;
+          ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(x0, y, wAll, rh);
+          let xx = x0; r.forEach((c, k) => { ctx.fillStyle = k === 0 ? INK : (k === r.length - 1 ? ACC : '#3a4252'); ctx.font = f(k === 0 ? 800 : 600, 22);
+            c.split('\n').forEach((l, j, a) => ctx.fillText(l, xx + 24, y + rh / 2 + (j - (a.length - 1) / 2) * 26)); xx += ws[k]; });
+          ctx.globalAlpha = 1; });
+        foot(ft, t - (rows.length * 1.4 + 1.2)); headline(head, t);
+      };
+    },
+    flow(head, steps, ft, color = ACC) {    // 縦に並ぶ手順
+      return t => {
+        plain(); const n = steps.length, bh = Math.min(92, (440 - (n - 1) * 22) / n), x = 230, w = 820, y0 = 160;
+        steps.forEach(([a, b], i) => { const tt = t - .5 - i * 1.8; if (tt <= 0) return; const y = y0 + i * (bh + 22), dx = (1 - eo(tt / .4)) * 50;
+          ctx.save(); ctx.globalAlpha = cl(tt / .25); ctx.translate(dx, 0);
+          ctx.fillStyle = 'rgba(0,0,0,.12)'; rr(x + 3, y + 5, w, bh, 14); ctx.fill(); ctx.fillStyle = '#fff'; rr(x, y, w, bh, 14); ctx.fill();
+          ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x + 46, y + bh / 2, 24, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x + 46, y + bh / 2 + 1);
+          ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = f(900, 26); ctx.fillText(a, x + 90, y + bh / 2 - (b ? 14 : 0));
+          if (b) { ctx.fillStyle = '#4a5262'; ctx.font = f(500, 20); ctx.fillText(b, x + 90, y + bh / 2 + 18); }
+          ctx.restore();
+          if (i < n - 1 && tt > .5) arrow(x + 46, y + bh + 2, x + 46, y + bh + 20, color, 4, tt - .5);
+        });
+        foot(ft, t - (n * 1.8 + .8)); headline(head, t);
+      };
+    },
+    term(word, desc, notes) {               // 用語の説明
+      return t => {
+        plain('#eef3f7'); pill('ことば', W / 2, 150, t, {align: 'center', bg: ACC, size: 24});
+        const s = eb((t - .3) / .5); if (s > 0) { ctx.save(); ctx.translate(W / 2, 255); ctx.scale(s, s); ctx.font = f(900, 76); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = 10; ctx.strokeStyle = '#fff'; ctx.strokeText(word, 0, 0); ctx.fillStyle = ACC; ctx.fillText(word, 0, 0); ctx.restore(); }
+        if (t > 1.2) box(140, 330, 1000, 110, [[desc, desc.length > 30 ? 26 : 30, 800, INK]], t - 1.2);
+        (notes || []).forEach((n, i) => pill(n, W / 2, 500 + i * 62, t - 3 - i * 1.4, {align: 'center', bg: DARK, size: 22}));
+      };
+    },
+    quiz(q, opts, correct, expl) {          // 事例で考える（A／B）
+      return t => {
+        plain(); pill('事例で考える', W / 2, 60, t, {align: 'center', bg: ACC, size: 26});
+        box(90, 105, 1100, 110, [[q, q.length > 34 ? 25 : 29, 800, INK]], t - .3);
+        const reveal = t > 7;
+        opts.forEach((o, i) => { const tt = t - 2 - i * 1.2; if (tt <= 0) return; const y = 250 + i * 120, ok = i === correct;
+          ctx.save(); ctx.globalAlpha = cl(tt / .25) * (reveal && !ok ? .45 : 1);
+          ctx.fillStyle = '#fff'; rr(150, y, 980, 96, 16); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = reveal ? (ok ? GRN : '#c4ccd8') : '#c4ccd8'; ctx.stroke();
+          ctx.fillStyle = reveal && ok ? GRN : '#5b6474'; ctx.beginPath(); ctx.arc(205, y + 48, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, 28); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AB'[i], 205, y + 49);
+          ctx.fillStyle = INK; ctx.font = f(700, o.length > 30 ? 22 : 25); ctx.textAlign = 'left'; ctx.fillText(o, 255, y + 49); ctx.restore();
+          if (reveal && ok) check(1090, y + 46, t - 7); });
+        if (t > 8.5) pill(expl, W / 2, 530 + 120 * (opts.length - 2), t - 8.5, {align: 'center', bg: GRN, size: 21});
+      };
+    },
+    ng(head, list, ft) {                    // よくある失敗
+      return t => {
+        plain('#fbf1ef'); const cw = 560, ch = 200, x0 = 70, y0 = 170, g = 40;
+        list.forEach(([a, b], i) => card(x0 + (i % 2) * (cw + g), y0 + Math.floor(i / 2) * (ch + 22), cw, ch, '✕', a, b, t - .4 - i * 2.2, HOT));
+        foot(ft, t - (list.length * 2.2 + .6)); headline(head, t);
+      };
+    },
+    summary(tiles, note) {                  // tiles: [word, body, color] ×4
+      return t => {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16304f'); g.addColorStop(1, '#0b1626');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        tiles.forEach(([a, b, col], i) => { const tt = t - .5 - i * .9; if (tt <= 0) return;
+          const x = 70 + i * 290, y = 190, s = .8 + .2 * eb(tt / .35);
+          ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + 130, y + 150); ctx.scale(s, s); ctx.translate(-130, -150);
+          ctx.fillStyle = '#fff'; rr(0, 0, 260, 300, 22); ctx.fill(); ctx.fillStyle = col; rr(0, 0, 260, 110, [22, 22, 0, 0]); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, a.length > 4 ? 36 : 44); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(a, 130, 57);
+          ctx.fillStyle = INK; ctx.font = f(700, 25); b.split('\n').forEach((l, k) => ctx.fillText(l, 130, 170 + k * 42)); ctx.restore(); });
+        if (t > 4.5) { ctx.globalAlpha = eo((t - 4.5) / .5); ctx.font = f(500, 18); ctx.fillStyle = '#b9c2d3'; ctx.textAlign = 'center'; ctx.fillText(note, W / 2, 640); ctx.globalAlpha = 1; }
+        pill('まとめ', W / 2, 110, t, {align: 'center', bg: ACC, size: 30});
+      };
+    },
+  };
+  function building(x, y, w, floors, fh, t, opt = {}) {   // 階の積み重ね（上から）
+    for (let i = 0; i < floors; i++) { const yy = y + i * fh, fl = floors - i;
+      ctx.fillStyle = (opt.fill && opt.fill(fl, t)) || '#dfe6f1'; ctx.fillRect(x, yy, w, fh - 4);
+      ctx.fillStyle = INK; ctx.font = f(800, 18); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fl + 'F', x - 12, yy + fh / 2); }
+  }
+  function docIcon(x, y, w, h, title, t, color = ACC) {
+    if (t <= 0) return; const s = .85 + .15 * eb(t / .35);
+    ctx.save(); ctx.globalAlpha = cl(t / .2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(3, 5, w, h, 10); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, w, h, 10); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, w, 44, [10, 10, 0, 0]); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(800, 20); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(title, w / 2, 23);
+    ctx.strokeStyle = '#c4ccd8'; ctx.lineWidth = 3; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(16, 66 + k * 22); ctx.lineTo(w - 16 - (k === 3 ? 30 : 0), 66 + k * 22); ctx.stroke(); }
+    ctx.restore();
+  }
+  function check(x, y, t, color = GRN) { if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.strokeStyle = color; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x - 14, y); ctx.lineTo(x - 3, y + 12); ctx.lineTo(x + 18, y - 14); ctx.stroke(); ctx.restore(); }
+  function camera(x, y, t) {                 // カメラ（写真で記録）
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.translate(x, y);
+    ctx.fillStyle = '#13285e'; rr(0, 14, 130, 86, 14); ctx.fill(); ctx.fillStyle = '#fff'; rr(42, 0, 46, 18, 4); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(65, 57, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#f5b942'; ctx.beginPath(); ctx.arc(65, 57, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+
+  // ---------- scenes ----------
+  const S = [];
+  // 既存遡及と法改正の変遷（既存不適格・基準時・きっかけ・緩和・消防法の遡及・年表）
+  const P2 = '#5b6474', SUB = '#4a5262', ORG = '#e09a00', PVD = '#566273', WALL = '#dfe6f1', PUR = '#7a55c7';
+  function txt(s, x, y, size, wt, col, align = 'left') { ctx.font = f(wt, size); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+  function tag(s, x, y, col, t, size = 21, align = 'center') { pill(s, x, y, t, {align, bg: col, size}); }
+  function cross(x, y, t, r = 16) { if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.strokeStyle = HOT; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); ctx.stroke(); ctx.restore(); }
+  function ground(y, x0 = 0, x1 = W) { ctx.fillStyle = '#cbb796'; ctx.fillRect(x0, y, x1 - x0, H - y); ctx.fillStyle = '#8f7a56'; ctx.fillRect(x0, y, x1 - x0, 6); }
+  function hotel(x, y, w, fl, fh, o = {}) {               // y は地盤面。fill(f, c) で窓の色を変える
+    ctx.fillStyle = o.wall || WALL; ctx.fillRect(x, y - fl * fh, w, fl * fh); ctx.strokeStyle = PVD; ctx.lineWidth = 3; ctx.strokeRect(x, y - fl * fh, w, fl * fh);
+    const n = o.n || Math.max(2, Math.floor(w / 46)), cw = w / n;
+    for (let i = 0; i < fl; i++) { ctx.fillStyle = '#9aa0aa'; ctx.fillRect(x, y - i * fh - 4, w, 4); for (let j = 0; j < n; j++) { ctx.fillStyle = (o.fill && o.fill(i, j)) || '#8fb4dc'; ctx.fillRect(x + j * cw + cw * .22, y - (i + 1) * fh + fh * .24, cw * .56, fh * .46); } }
+    ctx.fillStyle = P2; ctx.fillRect(x - 6, y - fl * fh - 10, w + 12, 10); }
+  function axis(x0, x1, y, y0, y1) { const X = v => x0 + (v - y0) / (y1 - y0) * (x1 - x0); ctx.strokeStyle = P2; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); return X; }
+
+  S.push({name: 'タイトル', d: 7, draw: sc.title('既存遡及と法改正の変遷', '古い建物に、いまの基準はいつ効くのか', '既存不適格 ／ 基準時 ／ きっかけの工事 ／ 緩和 ／ 消防法の遡及 ／ 1950年からの年表', 'CM知識一覧｜建築確認・法定報告')});
+
+  S.push({name: '基準は上がり、建物は残る', d: 21, draw(t) {
+    plain('#dcecf5'); ground(590); const L = [[1968, 470], [1971, 420], [1981, 350], [2003, 300], [2026, 250]], xs = [90, 420, 600, 800, 990, 1200];
+    const p = cl((t - .8) / 9), xe = lerp(90, 1200, p); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, xe, H); ctx.clip();
+    ctx.fillStyle = 'rgba(43,125,233,.16)'; L.forEach(([, y], i) => ctx.fillRect(xs[i], y, xs[i + 1] - xs[i], 590 - y)); const pts = []; L.forEach(([, y], i) => { pts.push([xs[i], y], [xs[i + 1], y]); }); poly(pts, BLUE, 7); ctx.restore();
+    hotel(120, 590, 230, 3, 40, {n: 4}); tag('建てたときの基準に合わせた', 235, 425, GRN, t - .6, 20);
+    txt('法律の基準', 110, 385, 22, 900, BLUE);
+    if (t > 4) [['排煙・非常用照明', 510, 1], ['新耐震', 700, 2], ['シックハウス', 895, 3], ['いまの基準', 1095, 4]].forEach(([s, x, i]) => { if (xe > x) txt(s, x, L[i][1] - 24, 20, 900, BLUE, 'center'); });
+    if (t > 10.2) { hotel(990, 590, 180, 3, 40, {n: 3}); ctx.setLineDash([10, 8]); ctx.strokeStyle = HOT; ctx.lineWidth = 4; ctx.strokeRect(990, 262, 180, 198); ctx.setLineDash([]); txt('足りない分', 1080, 345, 24, 900, HOT, 'center'); txt('＝ 既存不適格', 1080, 378, 22, 900, HOT, 'center'); arrow(345, 625, 985, 625, P2, 5, t - 10.2); txt('建物は変わらず、基準だけが上がった', 665, 652, 21, 800, INK, 'center'); }
+    headline('[既存不適格]は、基準のほうが動いてできる', t);
+  }});
+
+  S.push({name: '違反との違いと遡及', d: 20, draw: sc.compare('[既存不適格]と[違反]は、まったく別のもの', [
+    ['', '既存不適格', ['建てたときは適法だった', '後から基準が変わった', 'そのまま使い続けてよい', '工事のきっかけで遡及する'], BLUE],
+    ['', '違反建築物', ['建てたときから合っていない', '無断の増築・用途変更も', '緩和は使えない', '是正の対象になる'], HOT],
+    ['', '既存遡及', ['古い建物に、いまの基準を\n当てはめること', '法律で決まったきっかけで\n起きる', '規定ごとに、範囲が違う'], ORG]], '根拠は建築基準法第3条。まず「適法に建てた」ことを、確認済証・検査済証などで示す')});
+
+  S.push({name: '基準時は規定ごとに違う', d: 20, draw(t) {
+    plain(); const X = axis(130, 1180, 250, 1960, 2030); [1960, 1970, 1980, 1990, 2000, 2010, 2020, 2030].forEach(v => { ctx.fillStyle = P2; ctx.fillRect(X(v) - 2, 240, 4, 20); txt(v + '年', X(v), 220, 18, 700, P2, 'center'); });
+    if (t > .6) { hotel(X(1968) - 34, 190, 68, 2, 20, {n: 2}); tag('1968年 完成', X(1968) + 110, 165, GRN, t - .6, 19); }
+    [['竪穴区画', 1969.3, '1969年5月1日', ORG], ['排煙設備・非常用照明', 1971, '1971年1月1日', ORG], ['新耐震基準', 1981.4, '1981年6月1日', HOT], ['シックハウス', 2003.5, '2003年7月1日', PUR]].forEach(([n, v, d, c], i) => { const tt = t - 2.5 - i * 2; if (tt <= 0) return; const y = 310 + i * 62, k = eo(tt / .8);
+      ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(X(v), 252); ctx.lineTo(X(v), y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = c; rr(X(v), y - 22, (X(2030) - X(v)) * k, 44, 8); ctx.fill(); ctx.beginPath(); ctx.arc(X(v), y, 11, 0, Math.PI * 2); ctx.fill(); if (tt > .6) txt(n + '　基準時 ' + d, Math.max(X(v) + 22, 270), y + 1, 21, 900, '#fff'); });
+    if (t > 11.5) box(130, 550, 1050, 74, [['基準時 ＝ その規定が合わなくなった時。増築の面積は、この時の延べ面積と比べる', 22, 900, INK]], t - 11.5);
+    headline('[基準時]は、規定ごとに別々に決まる', t);
+  }});
+
+  S.push({name: '遡及のきっかけ', d: 20, draw(t) {
+    plain('#dcecf5'); ground(590); hotel(500, 590, 280, 5, 62, {n: 5}); tag('既存不適格のホテル', 640, 240, BLUE, t - .3, 22);
+    const a = (d) => cl((t - d) / .5);
+    if (t > 1.5) { ctx.globalAlpha = a(1.5); hotel(786, 590, 110, 2, 62, {n: 2, wall: '#ffe0c8'}); ctx.globalAlpha = 1; tag('増築', 960, 520, HOT, t - 1.5, 24); }
+    if (t > 3) { ctx.globalAlpha = a(3) * .8; ctx.fillStyle = '#ffb27a'; ctx.fillRect(500, 404, 100, 62); ctx.globalAlpha = 1; tag('改築', 380, 435, HOT, t - 3, 24); arrow(425, 435, 492, 435, HOT, 5, t - 3.2); }
+    if (t > 4.5) { arrow(500, 618, 360, 618, HOT, 7, t - 4.5); tag('移転', 300, 618, HOT, t - 4.5, 24); }
+    if (t > 6) { ctx.strokeStyle = HOT; ctx.lineWidth = 9; ctx.strokeRect(500, 280, 280, 310); tag('大規模の修繕', 960, 330, HOT, t - 6, 24); tag('大規模の模様替', 960, 385, HOT, t - 6.8, 24); arrow(865, 355, 792, 355, HOT, 5, t - 6.5); }
+    if (t > 8.5) { for (let j = 0; j < 5; j++) { ctx.fillStyle = '#c9a6ff'; ctx.fillRect(500 + j * 56 + 12, 590 - 62 + 15, 31, 29); } tag('用途変更（一部の規定）', 250, 540, PUR, t - 8.5, 22); arrow(400, 540, 492, 550, PUR, 5, t - 8.8); }
+    if (t > 11) box(60, 160, 380, 170, [['工事に着手した時の', 22, 900, INK], ['基準に合わせるのが原則', 22, 900, HOT], ['法3条3項・87条3項', 18, 700, P2]], t - 11);
+    headline('遡及の[きっかけ]は、この工事と用途変更', t);
+  }});
+
+  S.push({name: '過半かどうかを数える', d: 20, draw(t) {
+    plain(); const n = 10; [[0, '屋根・外壁・柱など、種類ごとに数える', 6, HOT, '10枚のうち6枚 → 過半：大規模の修繕'], [1, '', 4, GRN, '10枚のうち4枚 → 過半ではない']].forEach(([r, l, m, c, s]) => { const tt = t - .6 - r * 5; if (tt <= 0) return; const y = 200 + r * 170; for (let i = 0; i < n; i++) { ctx.fillStyle = i < m && tt > .4 + i * .3 ? c : '#cfd6e0'; rr(100 + i * 72, y, 62, 92, 6); ctx.fill(); ctx.strokeStyle = PVD; ctx.lineWidth = 2; ctx.stroke(); } if (tt > 2.6) txt(s, 100, y + 122, 23, 900, c); });
+    txt('外壁を直す枚数で見た例（架空）', 100, 170, 20, 700, P2);
+    if (t > 4) box(860, 170, 360, 200, [['主要構造部', 24, 900, INK], ['壁・柱・床・はり・屋根・階段', 20, 800, SUB], ['1種類でも過半なら', 21, 900, HOT], ['「大規模」になる', 21, 900, HOT]], t - 4);
+    if (t > 11) box(860, 395, 360, 190, [['仕上げだけの更新は', 21, 900, GRN], ['ふつう当たらない', 21, 900, GRN], ['ただし、直す部分は', 20, 700, SUB], ['いまの基準を守る', 20, 700, SUB]], t - 11);
+    foot('壁紙・照明の交換でも、間仕切りを変えると排煙や避難の条件が変わる。図面で確かめる', t - 14);
+    headline('「大規模」かは、[過半]で決まる', t);
+  }});
+
+  S.push({name: '遡及する範囲は3通り', d: 23, draw(t) {
+    plain(); const B = [['法86条の7 第1項', '政令の範囲の工事', '建物全体が遡及しない', '構造・防火区画・階段など', () => '#a9dcbc'], ['法86条の7 第2項', '独立した部分が2つ以上', '工事しない側は遡及しない', 'EXP.J・区画で分かれる棟', (i, j) => j > 2 ? '#ffb27a' : '#a9dcbc'], ['法86条の7 第3項', '部分ごとの規定', '工事する部分だけ遡及', '内装・採光・換気・照明など', (i, j) => i === 1 ? '#ffb27a' : '#a9dcbc']];
+    B.forEach(([a, b, c, d, fn], i) => { const tt = t - .5 - i * 4.2, x = 60 + i * 400; if (tt <= 0) return; ctx.save(); ctx.globalAlpha = cl(tt / .4); ctx.fillStyle = '#fff'; rr(x, 155, 370, 410, 16); ctx.fill(); ctx.fillStyle = ACC; rr(x, 155, 370, 52, [16, 16, 0, 0]); ctx.fill(); txt(a, x + 185, 182, 23, 900, '#fff', 'center');
+      hotel(x + 65, 400, 240, 4, 42, {n: 5, fill: fn}); if (i === 1) { ctx.fillStyle = INK; ctx.fillRect(x + 65 + 141, 226, 7, 174); } if (i === 0) { hotel(x + 309, 400, 34, 1, 42, {n: 1, wall: '#ffe0c8', fill: () => '#ffb27a'}); }
+      txt(b, x + 185, 436, 22, 800, INK, 'center'); txt(c, x + 185, 474, 24, 900, HOT, 'center'); txt(d, x + 185, 514, 19, 700, SUB, 'center'); ctx.restore(); });
+    if (t > 13.5) { ctx.fillStyle = '#a9dcbc'; ctx.fillRect(330, 590, 30, 24); txt('いまの基準を求めない', 370, 603, 21, 800, INK); ctx.fillStyle = '#ffb27a'; ctx.fillRect(680, 590, 30, 24); txt('いまの基準に合わせる', 720, 603, 21, 800, INK); }
+    foot('全部が遡及するわけではない。規定を1つずつ、どの項に当たるかで分ける', t - 15);
+    headline('遡及の[範囲]は、規定ごとに3通り', t);
+  }});
+
+  S.push({name: '増築の大きさと構造', d: 21, draw(t) {
+    plain(); const x0 = 110, w = 1060; [['小規模', '1/20以下 かつ 50㎡以下', '既存：危険性が増えないこと', GRN, .18], ['中規模', '1/2以下', '既存：告示などの基準で確かめる', ORG, .42], ['大規模', '1/2を超える', '既存：告示などの基準＋確かめ方が重い', HOT, .40]].reduce((x, [a, b, c, col, r], i) => { const tt = t - .6 - i * 2.6, ww = w * r; if (tt > 0) { ctx.fillStyle = col; rr(x, 175, (ww - 8) * eo(tt / .6), 90, 10); ctx.fill(); if (tt > .5) txt(a, x + ww / 2 - 4, 220, 30, 900, '#fff', 'center'); } return x + ww; }, x0);
+    txt('増改築する部分の床面積 ÷ 基準時の延べ面積', x0, 155, 20, 800, P2);
+    [['小規模', '1/20以下 かつ 50㎡以下', '既存部分の危険性が増えないこと', GRN], ['中規模', '1/20超〜1/2以下（50㎡超を含む）', '耐久性の規定と告示。木造は簡易な道も', ORG], ['大規模', '1/2を超える', '耐久性の規定と、告示の基準', HOT]].forEach(([a, b, c, col], i) => { const tt = t - 1.4 - i * 2.6; if (tt <= 0) return; const y = 295 + i * 62; ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(x0, y, w, 58); txt(a, x0 + 20, y + 30, 24, 900, col); txt(b, x0 + 150, y + 30, 22, 800, INK); txt(c, x0 + 600, y + 30, 22, 800, SUB); ctx.globalAlpha = 1; });
+    if (t > 10) box(110, 495, 510, 120, [['計算例（架空）延べ6,000㎡のホテル', 20, 900, INK], ['1/20は300㎡。でも上限は50㎡', 21, 900, HOT], ['40㎡なら小規模、60㎡は中規模', 21, 800, INK]], t - 10);
+    if (t > 14) box(660, 495, 510, 120, [['増改築する部分は、いつもいまの基準', 21, 900, INK], ['EXP.Jで切り離すと、棟ごとに考えられる', 20, 800, SUB], ['（令137条の2・137条の14）', 17, 700, P2]], t - 14);
+    headline('構造の遡及は、[増築の大きさ]で重さが変わる', t);
+  }});
+
+  S.push({name: '1950年からの全体図', d: 24, draw(t) {
+    plain(); const X = axis(90, 1190, 385, 1948, 2028); for (let v = 1950; v <= 2020; v += 10) { ctx.fillStyle = P2; ctx.fillRect(X(v) - 2, 375, 4, 20); txt(String(v), X(v), 408, 17, 700, P2, 'center'); }
+    const E = [[1950.9, '1950 法律ができる', 0, P2, 0], [1959.9, '1959 耐火・防火区画', 0, HOT, 1], [1969.3, '1969 竪穴区画', 0, HOT, 0], [1971, '1971 排煙・非常用照明', 0, HOT, 2], [1981.4, '1981 新耐震', 0, HOT, 1], [2000.4, '2000 性能規定', 0, BLUE, 0], [2003.5, '2003 シックハウス', 0, HOT, 2], [2006.8, '2006 石綿', 0, HOT, 1], [2014.2, '2014 特定天井', 0, HOT, 0],
+      [1974.4, '1974 消防法の遡及', 1, PUR, 0], [2005.4, '2005 段階的な改修', 1, GRN, 2], [2012.7, '2012 構造の緩和', 1, GRN, 1], [2013.9, '2013 耐震診断の義務', 1, PUR, 0], [2024.2, '2024 防火・避難の緩和', 1, GRN, 2], [2026.6, '2026 範囲の明確化', 1, GRN, 3]];
+    [...E].sort((a, b) => a[0] - b[0]).forEach(([v, s, dn, c, lv], i) => { const tt = t - .6 - i * .95; if (tt <= 0) return; const x = X(v), y = dn ? 452 + lv * 46 : 335 - lv * 52, k = eo(tt / .35); ctx.globalAlpha = k; ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 385); ctx.lineTo(x, y); ctx.stroke(); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, 385, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.font = f(800, 19); const tw = ctx.measureText(s).width + 26, bx = Math.min(1235 - tw, Math.max(45, x - tw / 2)); ctx.fillStyle = c; rr(bx, y - 18, tw, 36, 18); ctx.fill(); txt(s, bx + tw / 2, y + 1, 19, 800, '#fff', 'center'); ctx.globalAlpha = 1; });
+    if (t > 15) { [['厳しくした改正', HOT], ['既存を活かす改正', GRN], ['既存にも義務を課す法律', PUR]].forEach(([s, c], i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(110 + i * 270, 630, 11, 0, Math.PI * 2); ctx.fill(); txt(s, 128 + i * 270, 631, 20, 900, INK); }); }
+    if (t > 17) tag('2005年から「活かしながら直す」改正', 640, 165, GRN, t - 17, 22);
+    headline('[法改正の変遷]を、1本の線で見る', t);
+  }});
+
+  S.push({name: '火災が変えた防火・避難', d: 21, draw(t) {
+    plain(); ground(600, 60, 620); const x = 120, w = 440, fh = 84, y = 600; ctx.fillStyle = '#f2f4f7'; ctx.fillRect(x, y - 5 * fh + 30, w, 5 * fh - 30); for (let i = 0; i < 5; i++) { ctx.fillStyle = '#9aa0aa'; ctx.fillRect(x, y - i * fh - 6, w, 8); } ctx.strokeStyle = PVD; ctx.lineWidth = 4; ctx.strokeRect(x, 210, w, 390);
+    ctx.fillStyle = '#cfd6e0'; ctx.fillRect(x + 190, 210, 70, 390); for (let i = 0; i < 12; i++) { const yy = 590 - i * 31; ctx.strokeStyle = P2; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + (i % 2 ? 250 : 200), yy); ctx.lineTo(x + (i % 2 ? 200 : 250), yy - 31); ctx.stroke(); }
+    const fi = .8 + .2 * Math.sin(t * 9); ctx.fillStyle = '#ff7a3a'; ctx.beginPath(); ctx.ellipse(x + 70, 575, 34 * fi, 26, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#ffd84a'; ctx.beginPath(); ctx.ellipse(x + 70, 582, 18 * fi, 15, 0, 0, Math.PI * 2); ctx.fill();
+    const open = t < 6; for (let i = 0; i < 26; i++) { const ph = (t * .22 + i / 26) % 1; let px, py; if (open) { if (ph < .35) { px = x + 70 + ph / .35 * 150; py = 540 - Math.sin(ph * 9) * 8; } else { px = x + 225 + Math.sin(i * 3) * 20 + (i % 3 - 1) * Math.max(0, ph - .75) * 500; py = 540 - (ph - .35) / .65 * 310; } } else { px = x + 30 + ((i * 47) % 150); py = 532 + Math.sin(t + i) * 8; if (t > 11) { px = x + 30 + ph * 0 + ((i * 47) % 150) * (1 - ph) - ph * 60; py = 530 - ph * 12; } } ctx.fillStyle = 'rgba(70,74,84,.34)'; ctx.beginPath(); ctx.arc(px, py, 17, 0, Math.PI * 2); ctx.fill(); }
+    if (!open) { ctx.strokeStyle = HOT; ctx.lineWidth = 8; ctx.strokeRect(x + 190, 214, 70, 382); tag('竪穴区画', x + 365, 262, HOT, t - 6, 22); } if (t > 11) tag('排煙口', 90, 490, GRN, t - 11, 20); if (t > 13) { for (let i = 0; i < 4; i++) { ctx.fillStyle = '#4a3a00'; ctx.beginPath(); ctx.arc(x + 310, 226 + i * 84, 10, 0, Math.PI * 2); ctx.fill(); } tag('非常用照明', x + 370, 345, ORG, t - 13, 20); }
+    if (t > 1) box(660, 160, 560, 118, [['1959年12月23日', 24, 900, ACC], ['耐火建築物、防火区画（1,500㎡など）', 21, 800, INK], ['劇場・百貨店・旅館の火災が背景', 19, 700, SUB]], t - 1);
+    if (t > 6) box(660, 300, 560, 118, [['1969年5月1日', 24, 900, ACC], ['階段などの竪穴区画、2つ以上の直通階段', 21, 800, INK], ['煙が階段で上の階へ広がるのを防ぐ', 19, 700, SUB]], t - 6);
+    if (t > 11) box(660, 440, 560, 118, [['1971年1月1日', 24, 900, ACC], ['排煙設備・非常用照明・非常用進入口', 21, 800, INK], ['1970年改正。ビル火災が続いた時期', 19, 700, SUB]], t - 11);
+    headline('[火災]のたびに、防火と避難が厳しくなった', t);
+  }});
+
+  S.push({name: '新耐震と耐震診断の義務', d: 20, draw(t) {
+    plain('#dcecf5'); ground(560); const sh = t < 8 ? Math.sin(t * 13) * 5 : Math.sin(t * 13) * 1.2;
+    [[130, '1981年5月まで', '旧耐震', HOT, 2.1], [400, '1981年6月から', '新耐震', GRN, .7]].forEach(([x, a, b, c, k], i) => { ctx.save(); ctx.translate(x, 560); ctx.transform(1, 0, -sh * k * .006, 1, 0, 0); hotel(0, 0, 170, 5, 54, {n: 3}); if (!i && t > 3) { ctx.strokeStyle = HOT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(20, -60); ctx.lineTo(60, -100); ctx.lineTo(45, -130); ctx.moveTo(150, -40); ctx.lineTo(110, -90); ctx.stroke(); } ctx.restore(); tag(b, x + 85, 235, c, t - .5 - i, 25); txt(a, x + 85, 590, 20, 800, INK, 'center'); });
+    if (t > 2.5) box(650, 160, 570, 130, [['1981年6月1日 施行令の改正', 24, 900, ACC], ['大きな地震での倒壊を防ぐ検証を追加', 21, 800, INK], ['確認の日と着工の日を図書で確かめる', 19, 700, SUB]], t - 2.5);
+    if (t > 7.5) box(650, 312, 570, 168, [['2013年11月25日 耐震改修促進法の改正', 23, 900, PUR], ['3階以上・5,000㎡以上のホテル・旅館など', 21, 800, INK], ['耐震診断を2015年末までに報告する義務', 21, 900, HOT], ['結果は自治体が公表する', 19, 700, SUB]], t - 7.5);
+    if (t > 12.5) box(650, 500, 570, 96, [['耐震改修の計画が認定されると', 20, 800, INK], ['他の既存不適格を残したまま補強できる特例がある', 20, 900, GRN]], t - 12.5);
+    headline('[1981年6月1日]が、構造の大きな分かれ目', t);
+  }});
+
+  S.push({name: '平成以降に加わった基準', d: 20, draw: sc.table('平成に加わった[基準]と、改修での見方', ['施行日', '加わったもの', '既存の建物を直すとき'], [
+    ['2000年6月1日', '性能規定・避難安全検証', '検証で建てた建物は、間仕切り変更に注意'],
+    ['2003年7月1日', 'シックハウス対策', '増改築する部分は、いまの基準'],
+    ['2006年10月1日', '吹付け石綿などの規制', '1/2以下の増改築なら既存は封じ込めなど可'],
+    ['2014年4月1日', '特定天井（6m超・200㎡超）', '宴会場・ロビーの吊り天井を確かめる']], '石綿は、増改築や大規模の修繕をする部分では除去が原則', [220, 380, 500])});
+
+  S.push({name: '消防法は遡及する', d: 21, draw: sc.compare('[消防法]は、ホテルと店舗に遡及する', [
+    ['', '建築基準法', ['ふだんは遡及しない（3条2項）', '工事・用途変更がきっかけ', '緩和がある（86条の7）', '建物のつくりが中心'], BLUE],
+    ['', '消防法（17条の2の5）', ['事務所などは原則そのまま', 'ホテル・店舗・飲食店は、\nいつもいまの基準', '消火器・避難器具は全用途', '消防用設備が中心'], PUR]], 'ホテル・旅館、百貨店、飲食店、病院などを「特定防火対象物」と呼ぶ')});
+
+  S.push({name: '消防法の遡及の歩み', d: 21, draw: sc.table('[火災]と、消防法の遡及の歩み', ['年', '遡及の広がり', '背景の火災'], [
+    ['1960〜61年', '消火器・避難器具・誘導灯など', '（制度ができた時期）'],
+    ['1969年', '自動火災報知設備を旅館・病院などへ', '1966年・1968年の温泉旅館火災'],
+    ['1972年', '自動火災報知設備の対象をさらに拡大', '千日デパートビル火災 118名死亡'],
+    ['1974年', '特定防火対象物は全設備を遡及', '大洋デパート火災 103名死亡'],
+    ['2015年', '旅館・ホテルの自火報を面積に関係なく', '2012年 福山市ホテル火災 7名死亡']], '1974年の改正は公布から約3年・5年、2015年の改正は約3年の猶予を置いた', [180, 490, 430])});
+
+  S.push({name: '建築基準法が遡及しない理由', d: 20, draw(t) {
+    plain(); const st = [['1974年', '建築基準法にも、大規模な', '特殊建築物へ遡及する案', HOT], ['1974〜76年', '国会で議論が続き、', '遡及の条項は削られた', ORG], ['1979年', '行政の要綱で、', '既存ビルの防火改修を促す', BLUE], ['1984年', '対象の98.4%が', '措置済みに', GRN]];
+    st.forEach(([a, b, c, col], i) => { const tt = t - .5 - i * 2.4, x = 60 + i * 295; if (tt <= 0) return; unit(x, 165, 265, 56, a, tt, {bg: col, color: '#fff', line: col, size: 26}); ctx.globalAlpha = cl((tt - .3) / .3); txt(b, x + 132, 252, 20, 800, INK, 'center'); txt(c, x + 132, 282, 20, 800, INK, 'center'); ctx.globalAlpha = 1; if (i < 3) arrow(x + 268, 193, x + 292, 193, P2, 4, tt - .6); });
+    if (t > 10.5) { box(60, 330, 560, 240, [['一律に遡及させると…', 25, 900, HOT], ['壁・階段・柱の工事は大きく、使いながらできない', 20, 700, SUB], ['負担が重く、改修そのものをあきらめる', 21, 900, INK], ['→ 古いまま残る ＝ 凍結効果', 23, 900, HOT]], t - 10.5); }
+    if (t > 14) { box(660, 330, 560, 240, [['だから、いまの考え方は', 25, 900, GRN], ['きっかけの工事があるときに遡及させ、', 20, 700, SUB], ['範囲と条件を決めて緩める', 21, 900, INK], ['→ 少しずつ安全にしていく', 23, 900, GRN]], t - 14); }
+    foot('経緯は、火災科学の専門誌の解説（月刊フェスク 2023年5月号）による', t - 16);
+    headline('建築基準法は、なぜ[一律に遡及しない]のか', t);
+  }});
+
+  S.push({name: '既存を活かす改正', d: 23, draw: sc.table('2005年からの[活かしながら直す]改正', ['施行など', '変わったこと'], [
+    ['2005年6月', '全体計画認定。何回かの工事に分けて適合させてよい（法86条の8）'],
+    ['2012年9月', '増改築のときの構造の遡及を緩めた'],
+    ['2019年6月', '全体計画認定を、用途変更でも使えるようにした（法87条の2）'],
+    ['2024年4月', '防火・避難の規定と、接道・道路内の制限に緩和を広げた'],
+    ['2025年4月', '省エネ基準は、増改築した部分だけ適合すればよい'],
+    ['2026年8月', '大規模の修繕で遡及する「部分」を、規定ごとに示した（通知）']], '2026年8月の通知は国住指第299号。解説集は第4版（2026年9月）が新しい', [210, 890])});
+
+  S.push({name: '2024年の防火・避難の緩和', d: 22, draw(t) {
+    plain('#dcecf5'); ground(470); const ok = '#a9dcbc', ng = '#ffb27a';
+    [[70, '小さな増改築', '50㎡以下 かつ 1/20以下'], [470, '別棟とみなせる増築', '火や煙・避難が分かれる'], [870, '屋根・外壁の大規模修繕', '省エネ改修などで使う']].forEach(([x, a, b], i) => { const tt = t - .5 - i * 3.2; if (tt <= 0) return; ctx.save(); ctx.globalAlpha = cl(tt / .4); hotel(x + 60, 470, 190, 4, 50, {n: 4, fill: () => ok}); ctx.fillStyle = '#cfd6e0'; ctx.fillRect(x + 142, 270, 28, 200); ctx.strokeStyle = t > 11 ? HOT : P2; ctx.lineWidth = t > 11 ? 6 : 2; ctx.strokeRect(x + 142, 270, 28, 200);
+      if (i === 0) hotel(x + 253, 470, 50, 1, 50, {n: 1, wall: '#ffe0c8', fill: () => ng}); if (i === 1) { ctx.fillStyle = INK; ctx.fillRect(x + 252, 360, 7, 110); hotel(x + 261, 470, 84, 2, 50, {n: 2, wall: '#ffe0c8', fill: () => ng}); } if (i === 2) { ctx.strokeStyle = '#ff8a3a'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x + 56, 470); ctx.lineTo(x + 56, 262); ctx.lineTo(x + 254, 262); ctx.lineTo(x + 254, 470); ctx.stroke(); }
+      ctx.restore(); tag(a, x + 165, 190, ACC, tt, 23); txt(b, x + 165, 226, 19, 800, INK, 'center'); });
+    if (t > 11) box(70, 500, 560, 120, [['例外：直通階段の竪穴区画は遡及する', 24, 900, HOT], ['煙が階段に入ると、上の階の人が逃げられない', 20, 800, INK], ['避難経路の命綱なので、緩めない', 19, 700, SUB]], t - 11);
+    if (t > 15) box(660, 500, 560, 120, [['2方向避難は、退避区画で代える道がある', 22, 900, INK], ['接道は、形を大きく変えない修繕なら緩和', 20, 800, SUB], ['どれも条件つき。特定行政庁と協議する', 19, 700, SUB]], t - 15);
+    headline('2024年4月から、[防火・避難]も緩和の対象', t);
+  }});
+
+  S.push({name: '全体計画認定', d: 20, draw(t) {
+    plain(); const Y = [0, 1, 2, 3, 4, 5], X = v => 150 + v * 190; Y.forEach(v => { txt(v === 0 ? '認定' : v + '年目', X(v), 170, 20, 800, P2, 'center'); ctx.strokeStyle = '#c4ccd8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(v), 190); ctx.lineTo(X(v), 420); ctx.stroke(); });
+    [['第1期：増築と、その棟の補強', 0, 1.4, HOT], ['第2期：階段の竪穴区画・非常用照明', 1.6, 3.1, ORG], ['第3期：低層階の排煙・内装', 3.3, 4.8, GRN]].forEach(([s, a, b, c], i) => { const tt = t - 1 - i * 2.6; if (tt <= 0) return; const y = 205 + i * 72; ctx.fillStyle = c; rr(X(a), y, (X(b) - X(a)) * eo(tt / 1), 54, 10); ctx.fill(); if (tt > .8) txt(s, i === 2 ? X(a) - 14 : X(b) + 14, y + 28, 22, 900, INK, i === 2 ? 'right' : 'left'); });
+    if (t > 8.5) box(90, 445, 540, 170, [['ふつうは、1つの工事でまとめて適合', 21, 800, INK], ['認定があれば、2つ以上の工事に分けられる', 22, 900, GRN], ['期間は、おおむね5年以内が目安', 21, 900, HOT], ['（5年を超えると報告を求める市もある）', 18, 700, P2]], t - 8.5);
+    if (t > 13) box(660, 445, 540, 170, [['発注者が決めること', 22, 900, ACC], ['最後の工事まで予算を続けられるか', 21, 800, INK], ['途中でやめると、約束した適合が残る', 21, 900, HOT], ['違反のある建物は、先に是正が要る', 19, 700, SUB]], t - 13);
+    headline('一度に直せないときは、[全体計画認定]', t);
+  }});
+
+  S.push({name: '建てた年で当たりをつける', d: 22, draw(t) {
+    plain(); const C = ['竪穴区画\n1969.5', '排煙・照明\n1971.1', '新耐震\n1981.6', 'シックハウス\n2003.7', '石綿\n2006.10', '特定天井\n2014.4'], R = [['1968年 完成', [1, 1, 1, 1, 1, 1]], ['1985年 完成', [0, 0, 0, 1, 1, 1]], ['2008年 完成', [0, 0, 0, 0, 0, 1]], ['2016年 完成', [0, 0, 0, 0, 0, 0]]], x0 = 70, w0 = 220, cw = 153;
+    ctx.fillStyle = DARK; rr(x0, 155, w0 + cw * 6, 72, [14, 14, 0, 0]); ctx.fill(); txt('架空のホテル', x0 + 20, 192, 21, 800, '#fff'); C.forEach((c, i) => c.split('\n').forEach((l, j) => txt(l, x0 + w0 + cw * i + cw / 2, 178 + j * 28, j ? 18 : 20, 800, '#fff', 'center')));
+    R.forEach(([n, v], i) => { const tt = t - 1 - i * 2.4, y = 227 + i * 68; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(x0, y, w0 + cw * 6, 68); txt(n, x0 + 20, y + 35, 24, 900, INK); v.forEach((k, j) => { if (tt < .3 + j * .15) return; const x = x0 + w0 + cw * j; if (k) { ctx.fillStyle = '#ffe1da'; ctx.fillRect(x + 6, y + 8, cw - 12, 52); txt('調べる', x + cw / 2, y + 35, 22, 900, HOT, 'center'); } else check(x + cw / 2, y + 33, tt - .3 - j * .15); }); ctx.globalAlpha = 1; });
+    if (t > 11.5) box(70, 518, 1140, 100, [['境目は完成日ではない。改正の施行日に「建っていた・工事中だった」なら既存不適格になりうる', 22, 900, INK], ['その後の増改築で、すでに適合させた部分もある。改修の履歴と重ねて見る', 20, 700, SUB]], t - 11.5);
+    headline('[建てた年]で、調べる規定の当たりをつける', t);
+  }});
+
+  S.push({name: '進め方', d: 19, draw: sc.flow('改修の[進め方]：工事を決める前に5つ', [
+    ['適法に建てた証拠を集める', '確認済証・検査済証・台帳記載事項証明。なければ現況調査'],
+    ['規定ごとに、合わない所と基準時を表にする', '法律・条文・基準時・いまの状態・図面の位置'],
+    ['工事がきっかけに当たるかを判定する', '増築の面積、過半かどうか、用途変更の有無'],
+    ['使える緩和と、残る遡及を分ける', '法86条の7の何項か。直通階段の竪穴区画は特に見る'],
+    ['特定行政庁・消防と協議し、記録する', '相手・日付・図面の版・条件を残す']], '条例で上乗せがある。東京都などは建築安全条例も同じ表で確かめる')});
+
+  S.push({name: 'よくある失敗', d: 18, draw: sc.ng('既存遡及で[よくある失敗]', [
+    ['「何もしなくてよい」と思う', '消防法は別。ホテル・店舗はいつもいまの基準'],
+    ['1/20だけを見て増築を決める', '50㎡以下も同時に要る。累計の面積でも数える'],
+    ['違反を既存不適格と思い込む', '無断の増築には緩和が使えない。先に是正が要る'],
+    ['遡及の是正費が見積もりにない', '階段の区画・排煙・照明は、工事の外にも広がる']], '「増える工事」を先に洗い出してから、予算と工期を決める')});
+
+  S.push({name: 'まとめ', d: 12, draw: sc.summary([['既存不適格', '後から基準が\n変わった建物', BLUE], ['きっかけ', '増築・大規模修繕\n・用途変更', HOT], ['消防法', 'ホテル・店舗は\nいつも遡及', PUR], ['緩和', '規定ごとに\n条件つき', GRN]], '判断は、適用時点の条文・条例と、特定行政庁・消防署の協議で確認する')});
+
+  if (S.length !== 22) console.error('scene/caption count mismatch', S.length, 22);
+
+  // ---------- narration ----------
+  const CAP = ["既存遡及と法改正の変遷。古い建物に、いまの基準はいつ、どこまで効くのか。しくみと、1950年からの法改正の歩みを、ホテルと店舗の改修の目線で解説します。", "建物は、建てたときの法律に合わせて造られます。ところが法律の基準は、その後も上がっていきます。排煙や非常用照明、新耐震、シックハウス対策。建物は変わらないのに、基準だけが上がると、足りない部分が出てきます。この状態を、既存不適格といいます。", "既存不適格と違反は、まったく別のものです。既存不適格は、建てたときは適法で、後から基準が変わった建物です。そのまま使い続けることができます。違反は、建てたときから合っていないか、無断の増築などで合わなくなった建物で、是正の対象です。そして、古い建物にいまの基準を当てはめることを、既存遡及といいます。", "大事な言葉が、基準時です。その規定が、建物に合わなくなった時のことです。1968年に完成したホテルなら、竪穴区画は1969年5月、排煙と非常用照明は1971年1月、新耐震は1981年6月、シックハウスは2003年7月と、規定ごとに別々になります。増築の面積の割合は、この基準時の延べ面積と比べます。", "遡及のきっかけになる工事は、増築、改築、移転、大規模の修繕、大規模の模様替です。工事に着手した時の基準に合わせるのが原則です。用途変更でも、一部の規定が遡及します。根拠は、建築基準法の第3条第3項と、第87条第3項です。", "大規模かどうかは、過半で決まります。壁、柱、床、はり、屋根、階段という主要構造部のうち、1種類でも過半を直せば、大規模の修繕や模様替になります。仕上げだけの更新は、ふつう当たりません。ただし、間仕切りを変えると、排煙や避難の条件が変わります。直す部分は、いまの基準を守ります。", "遡及する範囲は、規定ごとに3通りに分かれます。1つ目は、政令で決めた範囲の工事なら、建物全体が遡及しないもの。構造や防火区画などです。2つ目は、構造や避難が独立した部分に分かれていて、工事をしない側は遡及しないもの。3つ目は、内装や採光、換気のように、工事をする部分だけが遡及するものです。", "構造の規定は、増築の大きさで重さが変わります。基準時の延べ面積の20分の1以下で、しかも50平方メートル以下なら小規模です。既存部分は、危険性が増えないことを確かめます。2分の1以下なら中規模、それを超えると大規模です。例えば延べ6000平方メートルのホテルでは、20分の1は300平方メートルですが、上限は50平方メートルです。60平方メートルの増築は、中規模になります。", "ここで、1950年からの法改正を1本の線で見ます。上は、主に基準を厳しくした改正です。1959年の耐火と防火区画、1969年の竪穴区画、1971年の排煙と非常用照明、1981年の新耐震、2003年のシックハウス、2006年の石綿、2014年の特定天井と続きます。下は、既存の建物に関わる改正です。1974年に消防法が遡及を広げ、2005年からは、既存の建物を活かしながら直すための改正が加わりました。", "防火と避難の基準は、火災のたびに厳しくなりました。1959年に、耐火建築物や防火区画の規定ができました。1969年には、階段などの竪穴区画と、2つ以上の直通階段の規定が加わりました。煙が階段を通って、上の階へ広がるのを防ぐためです。1971年には、排煙設備、非常用照明、非常用進入口が加わりました。この前後の建物は、特に注意して調べます。", "構造の大きな分かれ目は、1981年6月1日です。大きな地震で倒壊しないことを確かめる、新耐震の基準になりました。さらに2013年11月には、耐震改修促進法が改正され、3階以上で5000平方メートル以上のホテルや旅館などに、耐震診断と報告が義務づけられました。期限は2015年の年末で、結果は自治体が公表します。耐震改修の計画が認定されると、他の既存不適格を残したまま補強できる特例もあります。", "平成に加わった基準です。2000年6月に、性能規定と避難安全検証が入りました。検証で建てた建物は、間仕切りを変えると検証のやり直しが要ることがあります。2003年7月にシックハウス対策、2006年10月に吹付け石綿などの規制、2014年4月に特定天井の基準が加わりました。宴会場やロビーの高い吊り天井は、この対象にならないかを確かめます。", "建築基準法と消防法では、考え方が違います。建築基準法は、ふだんは遡及せず、工事や用途変更がきっかけになります。消防法は、事務所などは原則そのままですが、ホテル、店舗、飲食店、病院などの特定防火対象物には、いつもいまの基準を当てはめます。消火器や避難器具などは、用途に関係なく遡及します。根拠は、消防法第17条の2の5です。", "消防法の遡及は、火災のたびに広がりました。1960年と61年に、消火器や避難器具、誘導灯など。1969年に、旅館や病院などの自動火災報知設備。1972年の千日デパートビル火災と、1973年の大洋デパート火災を受けて、1974年に、特定防火対象物はすべての消防用設備を遡及することになりました。2015年には、旅館とホテルの自動火災報知設備が、面積に関係なく必要になりました。", "実は1974年には、建築基準法にも、大規模な特殊建築物へ遡及する案がありました。しかし国会で議論が続き、遡及の条項は削られました。壁や階段の工事は大きく、使いながら直すのが難しいためです。一律に遡及させると、改修そのものをあきらめ、古いまま残ることがあります。これを凍結効果といいます。そこで、工事のきっかけで遡及させ、条件を決めて緩めるという考え方になっています。", "2005年からは、活かしながら直すための改正が続きます。2005年の全体計画認定。2012年の、増改築のときの構造の緩和。2019年には、全体計画認定が用途変更でも使えるようになりました。2024年4月に、防火、避難、接道などの緩和が広がりました。2025年4月からの省エネ基準は、増改築した部分だけ適合すればよいとされています。2026年8月には、大規模の修繕で遡及する部分を、規定ごとに示す通知が出ました。", "2024年4月からの緩和を、もう少し詳しく見ます。対象は、50平方メートル以下で、基準時の20分の1以下の小さな増改築、火や避難の面で別棟とみなせる増築、そして屋根や外壁の大規模の修繕です。ただし例外があります。直通階段の竪穴区画は、緩和されず遡及します。煙が階段に入ると、上の階の人が逃げられなくなるからです。", "一度に全部を直せないときは、全体計画認定があります。ふつうは1つの工事でまとめて適合させますが、特定行政庁の認定を受けると、2つ以上の工事に分けられます。期間は、おおむね5年以内が目安です。発注者は、最後の工事まで予算を続けられるかを、先に決めておく必要があります。", "建てた年で、調べる規定の当たりをつけられます。1968年のホテルなら、竪穴区画から特定天井まで全部を調べます。1985年なら、シックハウス、石綿、特定天井。2008年なら特定天井です。ただし境目は、完成した日ではありません。改正の施行日に、建っていたか工事中だったかで見ます。その後の改修の履歴も重ねて確かめます。", "進め方です。1つ目、適法に建てた証拠を集めます。2つ目、規定ごとに、合わない所と基準時を表にします。3つ目、予定の工事が、遡及のきっかけに当たるかを判定します。4つ目、使える緩和と、残る遡及を分けます。5つ目、特定行政庁と消防に協議し、相手と日付、図面の版を記録します。", "よくある失敗です。既存不適格だから何もしなくてよいと考える。20分の1だけを見て、50平方メートルの上限を忘れる。違反を既存不適格と思い込む。遡及の是正費が見積もりに入っていない。増える工事を先に洗い出してから、予算と工期を決めます。", "まとめです。既存不適格は、後から基準が変わった建物。きっかけは、増築、大規模の修繕、用途変更。消防法は、ホテルと店舗にいつも遡及する。緩和は、規定ごとに条件つき。以上、既存遡及と法改正の変遷でした。"];
+  const tts = s => s.replace(/第17条の2の5/g, "だいじゅうななじょうの にの ご").replace(/第87条第3項/g, "だいはちじゅうななじょう だいさんこう").replace(/大洋デパート/g, "たいようデパート").replace(/千日デパート/g, "せんにちデパート").replace(/6000平方/g, "ろくせん平方").replace(/5000平方/g, "ごせん平方").replace(/第3条第3項/g, "だいさんじょう だいさんこう").replace(/既存不適格/g, "きそんふてきかく").replace(/特定行政庁/g, "とくていぎょうせいちょう").replace(/1つの工事/g, "ひとつの工事").replace(/20分の1/g, "にじゅうぶんのいち").replace(/300平方/g, "さんびゃく平方").replace(/竪穴区画/g, "たてあなくかく").replace(/既存遡及/g, "きそんそきゅう").replace(/吊り天井/g, "つりてんじょう").replace(/間仕切り/g, "まじきり").replace(/2つ以上/g, "ふたつ以上").replace(/2分の1/g, "にぶんのいち").replace(/基準時/g, "きじゅんじ").replace(/模様替/g, "もようがえ").replace(/吹付け/g, "ふきつけ").replace(/1つ目/g, "ひとつめ").replace(/2つ目/g, "ふたつめ").replace(/3つ目/g, "みっつめ").replace(/4つ目/g, "よっつめ").replace(/5つ目/g, "いつつめ").replace(/1種類/g, "いっしゅるい").replace(/3通り/g, "さんとおり").replace(/61年/g, "ろくじゅういちねん").replace(/竪穴/g, "たてあな").replace(/遡及/g, "そきゅう").replace(/既存/g, "きそん").replace(/石綿/g, "いしわた").replace(/接道/g, "せつどう").replace(/1本/g, "いっぽん").replace(/架空/g, "かくう").replace(/CM/g, "シーエム").replace(/1つ/g, "ひとつ").replace(/2つ/g, "ふたつ").replace(/3つ/g, "みっつ").replace(/4つ/g, "よっつ").replace(/㎡/g, "平方メートル");
+  const NARR = CAP.map(tts);
+  S.forEach((s, i) => { s.d = Math.max(s.d, Math.ceil(CAP[i].length / 7.2) + 2); });   // 読み上げの長さに合わせる
+  const FANI = -1;
+
+  // ---------- player ----------
+  /* hs-ext v1 */
+  let RATE = 1, bgmOn = true;   // 再生速度・BGMのオン／オフ
+  const starts = []; let total = 0; for (const s of S) { starts.push(total); total += s.d; }
+  const btn = root.querySelector('.hs-btn'), snd = root.querySelector('.hs-snd'), track = root.querySelector('.hs-track'), fill = root.querySelector('.hs-fill');
+  const time = root.querySelector('.hs-time'), chips = root.querySelector('.hs-chips'), cap = root.querySelector('.hs-cap');
+  starts.slice(1).forEach(s => { const k = document.createElement('div'); k.className = 'hs-tick'; k.style.left = (s / total * 100) + '%'; track.appendChild(k); });
+  const chipEls = S.map((s, i) => { const li = document.createElement('li'); const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${s.name}`;
+    b.onclick = () => { unlock(); T = starts[i]; scene = -1; play(); };
+    li.appendChild(b); chips.appendChild(li); return b; });
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let T = 0, playing = false, last = 0, scene = -1;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const sceneAt = T => { let i = starts.findIndex((s, k) => T >= s && T < s + S[k].d); return i < 0 ? S.length - 1 : i; };
+
+  // ---------- sound (Web Audio + Web Speech, 音声ファイル不要) ----------
+  const TTS = 'speechSynthesis' in window;
+  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
+  const voiceSelect = root.querySelector('.hs-voice');
+  const savedVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
+  function pickVoice() {
+    const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|$)/i.test(v.lang)) : [];
+    const voices = japanese.filter(v => /Microsoft/i.test(v.name) && /Haruka|Sayaka|Ayumi|Nanami/i.test(v.name))
+      .sort((a, b) => Number(!/Haruka/i.test(a.name)) - Number(!/Haruka/i.test(b.name)));
+    const preferred = voiceSelect.value || savedVoice;
+    voiceSelect.replaceChildren();
+    for (const voice of voices) voiceSelect.add(new Option(voice.name, voice.voiceURI));
+    jaVoice = voices.find(v => v.voiceURI === preferred) || voices[0] || null;
+    if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
+    else voiceSelect.add(new Option('Microsoft日本語女性音声を利用できません', ''));
+    voiceSelect.disabled = !jaVoice;
+  }
+  voiceSelect.addEventListener('change', () => {
+    jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === voiceSelect.value) || null;
+    try { localStorage.setItem('cmKnowledgeJapaneseVoice', voiceSelect.value); } catch {}
+    if (playing && soundOn) speak(sceneAt(T));
+  });
+  if (TTS) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } else pickVoice();
+  function unlock() {                       // ユーザー操作の中で一度だけ音を有効化
+    if (soundOn) return;
+    soundOn = true; setSnd();
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      AC.resume();
+      if (!master) { master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+        bgmGain = AC.createGain(); bgmGain.gain.value = 0.0; bgmGain.connect(master); }
+    } catch (e) { AC = null; }
+    if (TTS) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }   // iOSの解錠
+  }
+  function mute() { soundOn = false; setSnd(); stopSpeech(); stopBgm(); fan(false); }
+  function setSnd() { snd.textContent = soundOn ? '🔊' : '🔇'; snd.setAttribute('aria-label', soundOn ? '音声をオフ' : '音声をオン'); snd.setAttribute('aria-pressed', soundOn); }
+
+  // BGM：やわらかいアルペジオ（C–G–Am–F）
+  const CH = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]];
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  function pluck(t, freq, dur, vol, dest) {
+    const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+    o.type = 'triangle'; o.frequency.value = freq; o2.type = 'sine'; o2.frequency.value = freq * 2;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); o2.connect(g); g.connect(dest); o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
+  }
+  const BEAT = 60 / 92 / 2;                  // 8分音符
+  function sched() {
+    while (nextBeat < AC.currentTime + 0.3) {
+      const bar = Math.floor(beatIdx / 8), k = beatIdx % 8, ch = CH[bar % 4];
+      if (k === 0) pluck(nextBeat, hz(ch[0] - 12), 1.8, .5, bgmGain);
+      pluck(nextBeat, hz(ch[[0, 1, 2, 1, 0, 2, 1, 2][k]] + 12), .7, .22, bgmGain);
+      nextBeat += BEAT; beatIdx++;
+    }
+  }
+  function startBgm() {
+    if (!AC || !soundOn || !bgmOn || schedTimer) return;
+    nextBeat = AC.currentTime + .05; sched(); schedTimer = setInterval(sched, 100);
+    duck();
+  }
+  function stopBgm() { if (schedTimer) { clearInterval(schedTimer); schedTimer = null; } if (bgmGain) bgmGain.gain.setTargetAtTime(0, AC.currentTime, .05); }
+  function duck() { if (bgmGain && soundOn) bgmGain.gain.setTargetAtTime(speaking ? 0.05 : 0.12, AC.currentTime, .25); }
+
+  // 効果音
+  function pop() {
+    if (!AC || !soundOn) return; const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(1500, t + .09);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + .15);
+  }
+  function fan(on) {                         // 送風の場面の音
+    if (!AC) return;
+    if (on && soundOn && !fanNode) {
+      const n = AC.sampleRate * 2, buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+      const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
+      const g = AC.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(.07, AC.currentTime, .4);
+      src.connect(lp); lp.connect(g); g.connect(master); src.start(); fanNode = {src, g};
+    } else if (!on && fanNode) {
+      const {src, g} = fanNode; g.gain.setTargetAtTime(0, AC.currentTime, .15); src.stop(AC.currentTime + .6); fanNode = null;
+    }
+  }
+
+  // ナレーション
+  let utt = null;
+  function speak(i) {
+    stopSpeech();
+    if (!TTS || !soundOn || !jaVoice) return;
+    const u = new SpeechSynthesisUtterance(NARR[i]);
+    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1.0; u.volume = 1;
+    u.onstart = () => { speaking = true; duck(); };
+    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
+    utt = u; speaking = true; duck();
+    speechSynthesis.speak(u);
+  }
+  function stopSpeech() { if (TTS) { utt = null; speaking = false; speechSynthesis.cancel(); duck(); } }
+
+  // ---------- render & loop ----------
+  function frame(T) {
+    const i = sceneAt(T);
+    ctx.save(); ctx.clearRect(0, 0, W, H); S[i].draw(Math.min(T - starts[i], S[i].d)); ctx.restore();
+    for (let k = 0; k < S.length; k++) { ctx.fillStyle = k <= i ? '#2b6fd6' : 'rgba(255,255,255,.55)';
+      ctx.beginPath(); ctx.roundRect(W - 30 - (S.length - k) * 34, 18, 26, 8, 4); ctx.fill(); }
+    if (!soundOn) {                          // 音声オフ時のヒント
+      ctx.font = f(700, 20); const tx = '🔇 タップで音声つき再生'; const w = ctx.measureText(tx).width + 28;
+      ctx.fillStyle = 'rgba(15,20,30,.72)'; rr(18, 14, w, 36, 18); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tx, 32, 33);
+    }
+    fill.style.width = (T / total * 100) + '%'; track.setAttribute('aria-valuenow', Math.round(T / total * 100));
+    time.textContent = `${fmt(T)} / ${fmt(total)}`;
+    chipEls.forEach((c, k) => c.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    if (cap.dataset.i !== String(i)) { cap.dataset.i = i; cap.textContent = CAP[i]; }
+  }
+  function enterScene(i) {
+    scene = i; pop(); speak(i); fan(i === FANI);
+  }
+  function loop(now) {
+    if (!playing) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const i = sceneAt(T), end = starts[i] + S[i].d;
+    // ナレーションが続いている間はシーンの最後で待つ（最大6秒）
+    const holding = soundOn && speaking && T + dt * RATE >= end - 0.02 && (holdT += dt) < 6;
+    if (!holding) { holdT = 0; T += dt * RATE; }
+    if (T >= total) { T = total - 0.001; playing = false; stopBgm(); fan(false); setBtn(); }
+    const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
+    frame(T); if (playing) requestAnimationFrame(loop);
+  }
+  let holdT = 0;
+  function setBtn() { btn.textContent = playing ? '❚❚' : (T >= total - .01 ? '↻' : '▶'); btn.setAttribute('aria-label', playing ? '一時停止' : '再生'); }
+  function play() {
+    if (T >= total - .01) { T = 0; scene = -1; }
+    if (!playing) { playing = true; last = performance.now(); startBgm();
+      const i = sceneAt(T);
+      if (scene !== i || T - starts[i] < 1) enterScene(i); else fan(i === FANI);
+      requestAnimationFrame(loop); }
+    setBtn();
+  }
+  function pause() { playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); frame(T); }
+  btn.onclick = () => { unlock(); playing ? pause() : play(); };
+  cv.onclick = () => {                       // 初回タップ：音声オンにして今のシーンの頭から
+    if (!soundOn) { unlock(); const i = sceneAt(T); T = starts[i]; scene = -1; if (playing) { startBgm(); enterScene(i); } else play(); return; }
+    playing ? pause() : play();
+  };
+  snd.onclick = () => {
+    if (soundOn) { mute(); frame(T); return; }
+    unlock(); const i = sceneAt(T);
+    if (playing) { T = starts[i]; startBgm(); enterScene(i); } else frame(T);
+  };
+  const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === FANI); frame(T); };
+  track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
+  track.addEventListener('pointerup', () => track.onpointermove = null);
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
+  // 再生は利用者の操作で開始します。
+  /* hs-ext v1 */
+  const bgmBtn = root.querySelector('.hs-bgm'), rateSel = root.querySelector('.hs-rate'), fsBtn = root.querySelector('.hs-fs');
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
+  bgmOn = store('hs-bgm') !== 'off';
+  const r0 = parseFloat(store('hs-rate')); if (r0 >= .5 && r0 <= 2) RATE = r0; rateSel.value = String(RATE);
+  function setBgmBtn() { bgmBtn.textContent = bgmOn ? 'BGM オン' : 'BGM オフ'; bgmBtn.setAttribute('aria-pressed', bgmOn); bgmBtn.classList.toggle('hs-off', !bgmOn); }
+  bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing && soundOn) startBgm(); };
+  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); };
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function setFsBtn() { const on = !!fsEl() || root.classList.contains('hs-full'); fsBtn.textContent = on ? '✕' : '⛶'; fsBtn.setAttribute('aria-label', on ? '全画面を終了' : '全画面'); }
+  function fakeFull(on) { root.classList.toggle('hs-full', on); setFsBtn(); }
+  fsBtn.onclick = () => {
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (root.classList.contains('hs-full')) { fakeFull(false); return; }
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!req) { fakeFull(true); return; }
+    try { const p = req.call(root); if (p && p.catch) p.catch(() => fakeFull(true)); } catch (e) { fakeFull(true); }
+  };
+  document.addEventListener('fullscreenchange', setFsBtn); document.addEventListener('webkitfullscreenchange', setFsBtn);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('hs-full')) fakeFull(false); });
+  setBgmBtn(); setFsBtn();
+  setSnd();
+  const readyFonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  readyFonts.then(() => frame(reduce ? starts[1] + 8 : 0));
+  window.__hssokyu = {frame: x => { T = x; frame(x); }, total, starts};   // プレビュー用
+})();
+</script>
+</body>
+</html>
