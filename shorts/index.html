@@ -50,14 +50,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
   <section class="stage">
     <div>
       <div class="player"><video id="v" controls playsinline preload="metadata"></video></div>
-      <div class="ctl"><button type="button" id="prev">◀ 前へ</button><button type="button" id="next">次へ ▶</button><button type="button" id="auto" aria-pressed="false">連続再生</button><button type="button" id="mon" aria-pressed="false">モニター表示</button><button type="button" id="full">全画面</button></div>
+      <div class="ctl"><button type="button" id="prev">◀ 前へ</button><button type="button" id="next">次へ ▶</button><button type="button" id="auto" aria-pressed="false">連続再生</button><button type="button" id="mon" aria-pressed="false">モニター表示</button><button type="button" id="sound" aria-pressed="false" aria-label="短編の消音を切り替える">消音する</button><button type="button" id="full">全画面</button></div>
     </div>
     <aside class="info" aria-live="polite">
       <div class="lbl">NOW PLAYING</div>
       <h2 id="ttl"></h2>
       <p id="dsc"></p>
       <div class="links"><a id="lfull" href="#">詳しい動画を見る</a><a id="lrep" href="#">レポートを読む</a></div>
-      <div class="meta" id="voice-note"></div><div class="meta" id="listen-hint">字幕は映像内に表示されます。会議では音を消しても視聴できます。BGM：オリジナル。</div>
+      <div class="meta" id="voice-note"></div><div class="meta" id="listen-hint">全短編に男性ナレーションを収録。会議では消音したまま、映像内の字幕でも視聴できます。BGM：オリジナル。</div>
     </aside>
   </section>
   <h3 class="sec" id="list">LIBRARY<small>テーマを選ぶと再生します</small></h3>
@@ -135,14 +135,29 @@ const SHORTS = [
   { slug: 'drainage-pipe', title: '汚水・雑排水と塩ビ管（VP・VU）', dur: '2:04', desc: '排水の呼び名の違いと、VP・VUの使い分け、勾配、区画貫通、満水試験。', full: '../animations/haisui_animation.html', report: '../drainage-pipe-report.html' },
   { slug: 'retroactive-application', title: '既存遡及と法改正の変遷', dur: '2:10', desc: '古い建物の不適合は既存不適格か違反か。見分け方と証明、きっかけの工事、緩和、消防法、1950年からの年表。', full: '../animations/sokyu_animation.html', report: '../retroactive-application-report.html' },
 ];
-const RECORDED = new Set(["accessibility-renovation", "aluminum", "asbestos-maintenance", "building-services-renewal", "cliff-ordinance", "cm-basics", "communication", "drainage-pipe", "facade-maintenance", "facilitation", "fire-compartment", "fire-resistance", "fire-safety-cm", "firefighting-equipment", "formwork", "interior-fire-limits", "live-hotel-renovation", "long-term-repair-budget", "negotiation", "presentation", "priority", "renovation-cost-changes", "roof-waterproofing", "seismic-retrofit", "smoke-control", "task-management", "tile", "time-management"]);
+const RECORDED = new Set(["accessibility-renovation", "aluminum", "article-8-12", "asbestos-maintenance", "asphalt", "building-area-ratios", "building-confirmation", "building-services-renewal", "cliff-ordinance", "cm-basics", "column-base", "communication", "concrete", "development-certificate", "development-permission", "drainage-pipe", "earth-retaining", "earthworks-development", "emergency-elevator", "emergency-lighting", "evacuation-facilities", "existing-building-conversion", "facade-maintenance", "facilitation", "farmland-conversion", "fire-compartment", "fire-resistance", "fire-safety-cm", "fire-zones", "firefighting-equipment", "formwork", "glass", "ground-investigation", "hvac-renewal", "insulation", "interior-fire-limits", "landscape-ordinance", "live-hotel-renovation", "long-term-repair-budget", "natural-parks", "negotiation", "painting", "pile-work", "plating", "pm-jissen", "pmp-cm", "presentation", "priority", "rebar-work", "renovation-cost-changes", "resin", "retroactive-application", "road-access", "roof-waterproofing", "scaffolding", "sealing", "seismic-retrofit", "smoke-control", "stainless", "steel-bolt", "steel-connections", "steel-material", "stone", "task-management", "tile", "time-management", "vecd", "wood"]);
 const $ = id => document.getElementById(id), v = $('v');
 let cur = 0;
+function refreshSound() {
+  const off = v.muted || v.volume === 0;
+  $('sound').setAttribute('aria-pressed', String(off));
+  $('sound').textContent = off ? '音声をオン' : '消音する';
+}
+$('sound').onclick = () => {
+  const off = v.muted || v.volume === 0;
+  if (off && v.volume === 0) v.volume = 1;
+  v.muted = !off;
+  refreshSound();
+  if (off && v.paused) v.play().catch(() => {});
+};
+v.addEventListener('volumechange', refreshSound);
+refreshSound();
+
 $('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span></div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (RECORDED.has(s.slug) ? '?v=voice-20261217' : ''); v.poster = s.slug + '.jpg';
+  v.src = s.slug + '.mp4' + (RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg';
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report;
   cards.forEach((c, k) => c.setAttribute('aria-current', k === cur ? 'true' : 'false'));
