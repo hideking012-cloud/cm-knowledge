@@ -69,10 +69,10 @@ body{background:#02060d!important;color:#e4f6ff}
   <div class="hs-bar">
     <button class="hs-btn" type="button" aria-label="再生">▶</button>
     <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
-    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="読み上げの声（女性・男性）"><option>音声を確認中</option></select></label>
+    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="収録ナレーションまたは端末の日本語読み上げ音声"><option>音声を確認中</option></select></label>
     <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
     <div class="hs-time">0:00 / 0:00</div>
-    <button class="hs-bgm" type="button" aria-pressed="true" aria-label="BGMのオン・オフ">BGM オン</button>
+    <button class="hs-bgm" type="button" aria-pressed="false" aria-label="BGMのオン・オフ">BGM オフ</button>
     <select class="hs-rate" aria-label="再生速度" title="再生速度"><option value="0.8">0.8倍</option><option value="0.9">0.9倍</option><option value="1" selected>1.0倍</option><option value="1.1">1.1倍</option><option value="1.25">1.25倍</option></select>
     <button class="hs-fs" type="button" aria-label="全画面">⛶</button>
   </div>
@@ -85,30 +85,30 @@ body{background:#02060d!important;color:#e4f6ff}
       <li><b>ヒヤリハット：</b>まず架空のヒヤリハットです。ホテルの別棟増築で、梁の継手の本締めが終わった後、マークを見ると座金まで一緒に回っていました。座金を裏向きに入れたセットがあり、共回りが起きていたのです。該当するセットを新品に替えて締め直し、記録も取り直したため、検査日が1日延びました。どこで見つけて防げたのか、考えながら見ていきましょう。</li>
       <li><b>2つのボルト接合：</b>鉄骨のボルト接合には2種類あります。高力ボルト摩擦接合は、ボルトを強く締めて生まれる軸力で板を押し付け、板どうしの摩擦で力を伝えます。普通ボルト接合は、ボルトの軸が孔の壁に当たり、せん断で力を伝えます。普通ボルトは締める力が小さいため、戻り止めが必要です。</li>
       <li><b>高力ボルトの種類：</b>高力ボルトには、JIS形とトルシア形があります。JIS形は、JIS B 1186に定める六角頭のボルトで、等級はF10Tが一般的です。座金はボルトの頭側とナット側に1枚ずつ使います。トルシア形は大臣認定品で、丸い頭と、先端のピンテールが特徴です。座金はナット側の1枚だけです。溶融亜鉛めっき高力ボルトは、F8T相当で、ナット回転法で締めます。</li>
-      <li><b>摩擦で力を伝える：</b>摩擦接合では、ボルトの軸力で板を押し付けます。板をずらそうとする力に、接触面の摩擦が抵抗します。すべり耐力は、すべり係数と軸力と摩擦面の数で決まり、すべり係数は0.45以上を確保します。軸力が足りなくても、摩擦面が汚れていても、継手はすべります。だから締付けと摩擦面の両方を管理します。</li>
-      <li><b>摩擦面の処理：</b>摩擦面は、ミルスケールを除いて一様な赤錆を出すか、ブラストで表面粗さを50マイクロメートル以上にします。塗装や油、浮き錆が残った面や、まくれ、ひずみはいけません。板の間に1ミリを超えるすき間があるときは、フィラープレートを入れ、同じ処理をします。</li>
+      <li><b>摩擦で力を伝える：</b>摩擦接合では、ボルトの軸力で板を押し付けます。板をずらそうとする力に、接触面の摩擦が抵抗します。すべり耐力は、すべり係数と軸力と摩擦面の数で決まり、国交省の令和7年版では、JIS形・トルシア形の摩擦面は0.45以上。溶融亜鉛めっき高力ボルト接合は0.40以上で、処理は特記を確認します。軸力が足りなくても、摩擦面が汚れていても、継手はすべります。だから締付けと摩擦面の両方を管理します。</li>
+      <li><b>摩擦面の処理：</b>めっきなしの摩擦面処理の例です。ミルスケールを除いて一様な赤錆を出すか、ブラストで表面粗さを50マイクロメートル以上にします。塗装や油、浮き錆が残った面や、まくれ、ひずみはいけません。板の間に1ミリを超えるすき間があるときは、フィラープレートを入れ、同じ処理をします。</li>
       <li><b>座金とナットの向き：</b>座金は、内側の面取りがある側をナット側に向けます。ナットは、等級の表示が外側になるように付けます。逆に付けると、ナットと座金の当たる面が変わってトルク係数が変わり、共回りや軸力のばらつきの原因になります。</li>
       <li><b>ボルトの長さと余長：</b>ボルトの長さは、締め付ける板の厚さの合計に、決められた長さを足して、最も近い規格の長さを選びます。M20なら、トルシア形で30ミリ、JIS形で35ミリを足します。締付け後は、ナットから出たねじの余長が1山から6山の範囲にあることを確かめます。</li>
       <li><b>締付けの手順：</b>締付けは3段階で進めます。まず仮ボルトで板を密着させます。次に一次締めをします。ボルト群の中央から外側へ順に締めます。一次締めが終わったら、ボルト、ナット、座金、母材にまたがる一直線のマークを付けます。最後に本締めです。</li>
       <li><b>一次締めトルク：</b>一次締めのトルクは、ボルトの径で決まります。M12で約50、M16で約100、M20とM22で約150、M24で約200ニュートンメートルです。一次締めは、板のすき間をなくし、ボルトごとの締まり具合をそろえてから本締めに進むためのものです。</li>
       <li><b>トルクと軸力：</b>締付けトルクは、トルク係数値と、ねじの径と、軸力の掛け算で表されます。トルク係数値は、JISのA種で0.110から0.150、B種で0.150から0.190です。たとえばM20で係数0.13なら、標準ボルト張力182キロニュートンを出すトルクは、約473ニュートンメートルです。ただし係数は、油や錆、座金の裏使いで変わります。トルクは軸力そのものではありません。</li>
-      <li><b>JIS形の本締め：</b>JIS形の本締めには2つの方法があります。ナット回転法では、一次締めの後、ナットを120度回します。M12は60度です。回転量が規定値のプラスマイナス30度に入っていれば合格です。トルクコントロール法では、施工前の確認で決めた基準トルクで締め、その10パーセント以内かを確かめます。レンチは毎日、作業前に調整して記録します。同じボルト群で2つの方法を混ぜてはいけません。</li>
+      <li><b>JIS形の本締め：</b>JIS形の本締めには2つの方法があります。ナット回転法では、一次締めの後、ナットを120度回します。M12は60度です。回転量の確認範囲は、通常の120度なら90度から150度。M12の60度なら60度から90度で、60度未満は不足です。ボルト長さがねじ径の5倍を超える場合の規定値は特記によります。共回りと余長も確認します。トルクコントロール法では、施工前の確認で決めた基準トルクで締めます。ナットの回転量に著しいばらつきがある群は、全数を追締めして基準トルクとの差がプラスマイナス10パーセント以内かを確認します。レンチは毎日、作業前に調整して記録します。同じボルト群で2つの方法を混ぜてはいけません。</li>
       <li><b>トルシア形の本締め：</b>トルシア形は、専用のレンチでピンテールが破断するまで締めます。締付け後は、ピンテールが破断していること、マークのずれで共回りや軸回りがないこと、ナットの回転量がボルト群の平均のプラスマイナス30度に入っていること、余長が1山から6山であることを確かめます。</li>
       <li><b>マーキングで分かること：</b>マーキングを見れば、締付けの異常が分かります。正常なら、ナットのマークだけが回っています。座金のマークも一緒に回っていれば共回り、ボルトの先端のマークが回っていれば軸回りです。マークがまっすぐのままなら、本締めの忘れです。共回りや軸回りのセットは、新品に替えて締め直します。</li>
       <li><b>標準ボルト張力：</b>締付けの目標は、標準ボルト張力です。F10TとS10Tで、M16は117、M20は182、M22は226、M24は262キロニュートンです。M22の226キロニュートンは、約23トンの重さに相当する力です。それだけの力で板を押し付けています。</li>
       <li><b>やってはいけないこと：</b>高力ボルトでやってはいけないことです。一度締めたセットの再使用。締め直しは必ず新品のセットで行います。包装を早く開けて放置すること。使う直前に開封し、余りは包み直して保管します。試験や機器の調整に使ったボルトを本接合に使うこと。そして、着氷や雨の中での締付けです。セットはボルト、ナット、座金で1組です。部品を入れ替えてはいけません。</li>
       <li><b>緩みのしくみ：</b>ボルトが緩む理由は主に2つです。1つは、座面やねじの細かな凹凸がつぶれて軸力が下がる、なじみによる緩み。もう1つは、振動や繰り返しの力でナットが少しずつ戻る回転緩みです。高力ボルトは高い軸力と摩擦で板がずれにくく、緩みにくい接合です。普通ボルトは軸力が小さいため、戻り止めが必要になります。</li>
-      <li><b>法令の戻り止め：</b>建築基準法施行令第67条では、構造上主要な鋼材の接合は、高力ボルト、溶接、リベットなどが原則です。ただし、軒の高さ9メートル以下、張り間13メートル以下で、延べ面積3000平方メートル以下などの建築物は、緩まない措置をした普通ボルトでよいとされています。措置は、コンクリートに埋め込む、ナットを溶接する、ナットを二重に使う、または同等以上の戻り止めです。2025年4月からは、告示の基準に合う小規模な鉄骨造も対象に加わりました。</li>
-      <li><b>二重ナットの締め方：</b>二重ナットは、下のナットを先に締め、上のナットで止めることで、2つのナットが押し合って戻らなくなります。アンカーボルトの例では、下ナットを一次締めし、マーキング、10度から30度の追い締めをしてから、上ナットを締めます。上ナットだけを締めても効きません。締付け後は、ナットの外にねじが3山以上出ていることを確かめます。手順は施工要領書で決めておきます。</li>
+      <li><b>法令の戻り止め：</b>建築基準法施行令第67条では、構造上主要な鋼材の接合は、高力ボルト、溶接、リベットなどが原則です。ただし、軒の高さ9メートル以下、張り間13メートル以下で、延べ面積3000平方メートル以下などの建築物は、緩まない措置をした普通ボルトでよいとされています。措置は、コンクリートに埋め込む、ナットを溶接する、ナットを二重に使う、または同等以上の戻り止めです。告示第955号のルートでは、規模だけでなく、ボルト孔のすべりの影響を考慮した構造計算も確認します。</li>
+      <li><b>二重ナットの締め方：</b>二重ナットは、二つ付けるだけでは戻り止めになりません。映像は露出柱脚のアンカーボルトの一例です。下ナットを一次締めし、マーキング、10度から30度の追い締めをして、上ナットを締めます。普通ボルトには別の締付け手順もあります。採用工法の施工要領書で確認します。</li>
       <li><b>普通ボルトの確認：</b>普通ボルトで確かめることです。座金がボルト頭の下とナットの下に入っていること。緩みやずれのないように締めてあること。ナットの外にねじが3山以上出ていること。そして二重ナットなどの有効な戻り止めがあることです。</li>
       <li><b>ホテル・店舗改修での注意：</b>ホテルと店舗の改修での注意点です。ホテルでは営業に合わせて夜間や屋外で締めることがあります。雨や結露、着氷のときは締めず、照明を確保してマークを確認します。店舗では、看板や設備架台を既存の鉄骨にボルトで取り付けることがあります。摩擦面の塗装の除去と、孔をあける位置を事前に確かめます。CMとしては、施工法の確認記録、マークの写真、不合格セットの交換記録を受け取って引き渡します。</li>
       <li><b>確認クイズ①：</b>クイズです。本締め後、マークで共回りが見つかったボルトは、そのナットをもう少し締め増せば合格にしてよい。　まるか、ばつか、考えてみましょう。</li>
       <li><b>確認クイズ①（答え）：</b>正解はばつです。共回り・軸回りのセットは軸力が確かでないため、新品のセットに替えて締め直します。使ったセットは再使用しません。</li>
-      <li><b>確認クイズ②：</b>クイズです。二重ナットは、下のナットを締めてから上のナットを締め、2つを押し合わせて戻り止めにする。　まるか、ばつか、考えてみましょう。</li>
-      <li><b>確認クイズ②（答え）：</b>正解はまるです。上ナットだけを締めても戻り止めになりません。締付けの手順は施工要領書で決め、ナットの外にねじが3山以上出ていることも確かめます。</li>
-      <li><b>まとめ：</b>まとめです。要点は3つ。高力ボルトは軸力と摩擦で力を伝えるので、締付けと摩擦面の処理を管理すること。一次締めの後のマークで、共回り、軸回り、締め忘れを見つけること。そして普通ボルトには戻り止めが必要で、二重ナットは下を締めてから上で止めることです。</li>
+      <li><b>確認クイズ②：</b>クイズです。二重ナットは、二つ付けるだけでは戻り止めにならない。採用工法の施工要領に従って締め付ける必要がある。　まるか、ばつか、考えてみましょう。</li>
+      <li><b>確認クイズ②（答え）：</b>正解はまるです。二つのナットを所定の方法で効かせます。映像の露出柱脚の手順は一例です。普通ボルトのねじの出は、公共建築工事標準仕様書7.5.2では3山以上です。</li>
+      <li><b>まとめ：</b>まとめです。要点は3つ。高力ボルトは軸力と摩擦で力を伝えるので、締付けと摩擦面の処理を管理すること。一次締めの後のマークで、共回り、軸回り、締め忘れを見つけること。そして普通ボルトには戻り止めが必要で、二重ナットは採用工法の施工要領に従って締め付けることです。</li>
     </ol>
-    <p class="hs-src">音声は端末のMicrosoft日本語女性音声から選択できます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：公共建築工事標準仕様書（建築工事編）令和7年版 7章4節・5節（国土交通省）／建築基準法施行令第67条・令和6年国土交通省告示第955号／日本建設業連合会 鉄骨工事Q&A（B-1-6・B-1-9・B-2-4・B-2-9・B-2-11・B-2-15）／JIS B 1186。計算例・事例は架空です。※解説用に要点を簡略化しています。</p>
+    <p class="hs-src">収録ナレーション：VOICEVOX:玄野武宏（CV:ガロ）。端末の日本語読み上げにも切り替えられます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：公共建築工事標準仕様書（建築工事編）令和7年版 7章4節・5節・12節（国土交通省）／建築基準法施行令第67条・令和6年国土交通省告示第955号／日本建設業連合会 鉄骨工事Q&A（B-1-6・B-1-9・B-2-4・B-2-9・B-2-11・B-2-15）／JIS B 1186。計算例・事例は架空です。※解説用に要点を簡略化しています。</p>
   </details>
 </section>
 
@@ -816,7 +816,7 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     const N = eo(cl((t - 1) / 3)); txt('軸力', 380, 200, 22, 900, ACC, 'center');
     for (let k = 0; k < 3; k++) { const x = 270 + k * 110; if (k === 1) continue; arrow(x, j.top - 60, x, j.top - 60 + 50 * N, ACC, 5, 1); arrow(x, j.bot + 60, x, j.bot + 60 - 50 * N, ACC, 5, 1); }
     if (t > 4.5) { const s = .5 + .5 * Math.sin(t * 2.5); arrow(380 - 240, j.ys[1] + 15, 380 - 240 - 60 * s, j.ys[1] + 15, HOT, 5, 1); arrow(380 + 240, j.ys[1] + 15, 380 + 240 + 60 * s, j.ys[1] + 15, HOT, 5, 1); }
-    if (t > 6) box(690, 200, 500, 150, [['すべり耐力 ＝ すべり係数 × 軸力 × 摩擦面の数', 21, 900, INK], ['すべり係数は 0.45以上 を確保する', 23, 900, ACC]], t - 6);
+    if (t > 6) box(690, 200, 500, 180, [['すべり耐力 ＝ すべり係数 × 軸力 × 摩擦面の数', 21, 900, INK], ['JIS形・トルシア形：0.45以上（7.4.2）', 21, 900, ACC], ['溶融亜鉛めっき：0.40以上（7.12.5）', 21, 900, ACC]], t - 6);
     if (t > 9) box(690, 380, 500, 170, [['軸力が足りない → すべる', 22, 800, HOT], ['摩擦面が汚れている → すべる', 22, 800, HOT], ['だから「締付け」と「摩擦面」を管理する', 21, 800, INK]], t - 9);
     headline('[軸力]で押し付け、[摩擦]で伝える', t);
   }});
@@ -889,9 +889,9 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     txt('ナット回転法', cx, 200, 28, 900, ACC, 'center');
     mark(cx, cy, r, {nut: ang, wsh: 0, bolt: 0}, t);
     if (t > 1) { ctx.strokeStyle = ORG; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, r + 40, -Math.PI / 2, -Math.PI / 2 + ang); ctx.stroke(); }
-    if (t > 4) { txt('一次締め後 120°（M12は60°）', cx, 470, 22, 900, INK, 'center'); txt('合否：規定値 ±30°', cx, 505, 22, 800, '#4a5262', 'center'); }
+    if (t > 4) { txt('規定値 120° → 確認範囲 90～150°', cx, 459, 21, 900, INK, 'center'); txt('M12：規定値 60° → 確認範囲 60～90°', cx, 494, 20, 900, ACC, 'center'); txt('ボルト長さがねじ径の5倍超：特記', cx, 529, 16, 800, '#4a5262', 'center'); }
     // 右：トルクコントロール法
-    if (t > 6) box(680, 220, 480, 260, [['トルクコントロール法', 28, 900, BLUE], ['施工前の確認で基準トルクを決め', 21, 700, '#4a5262'], ['トルクレンチで締める', 21, 700, '#4a5262'], ['合否：基準トルクの ±10%以内', 22, 900, INK], ['レンチは毎日作業前に調整・記録', 20, 700, P2]], t - 6);
+    if (t > 6) box(680, 220, 480, 260, [['トルクコントロール法', 28, 900, BLUE], ['施工前の確認で基準トルクを決め', 21, 700, '#4a5262'], ['トルクレンチで締める', 21, 700, '#4a5262'], ['著しいばらつきがある群', 20, 900, HOT], ['その群の全数：基準との差 ±10%以内', 20, 900, INK], ['レンチは毎日作業前に調整・記録', 20, 700, P2]], t - 6);
     foot('同じボルト群で2つの方法を混ぜない。検査の物差しが違う', t - 11);
     headline('[JIS形]は、回転量かトルクで締める', t);
   }});
@@ -955,9 +955,9 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     ctx.fillStyle = STD; ctx.fillRect(cx - 50, yl, 100, 38); txt('下ナット', cx + 70, yl + 19, 19, 800, INK);
     if (t > 4) { ctx.fillStyle = '#4f5b6b'; ctx.fillRect(cx - 50, yu, 100, 38); txt('上ナット', cx + 70, yu + 19, 19, 800, INK); }
     if (t > 7) { arrow(cx - 90, 360, cx - 90, 340, HOT, 5, 1); arrow(cx - 90, 344, cx - 90, 366, ACC, 5, 1); fx('押し合って固定', cx - 150, 300, 21, HOT, t - 7); }
-    if (t > 7.5) { ctx.strokeStyle = HOT; ctx.lineWidth = 3; ctx.strokeRect(cx - 24, 196, 48, 24); fx('ナットの外に3山以上', cx + 140, 208, 20, HOT, t - 8); }
-    if (t > 3) box(640, 190, 540, 340, [['アンカーボルトの例（日建連Q&A）', 22, 900, INK], ['① 下ナットを一次締め（M16〜M22で約70N·m）', 20, 700, '#4a5262'], ['② マーキング', 20, 700, '#4a5262'], ['③ 下ナットを10〜30°追い締め', 20, 700, '#4a5262'], ['④ 上ナットを締めて戻り止め', 20, 700, '#4a5262'], ['上ナットだけ締めても効かない', 21, 900, HOT], ['手順は施工要領書で決めておく', 20, 800, ACC]], t - 3);
-    headline('[二重ナット]は、下を締めてから上で止める', t);
+
+    if (t > 3) box(640, 190, 540, 340, [['露出柱脚のアンカーボルト例（日建連）', 22, 900, INK], ['① 下ナットを一次締め（M16〜M22で約70N·m）', 20, 700, '#4a5262'], ['② マーキング', 20, 700, '#4a5262'], ['③ 下ナットを10〜30°追い締め', 20, 700, '#4a5262'], ['④ 上ナットを締めて戻り止め', 20, 700, '#4a5262'], ['上ナットだけ締めても効かない', 21, 900, HOT], ['手順は施工要領書で決めておく', 20, 800, ACC]], t - 3);
+    headline('[二重ナット]：露出柱脚の一例', t);
   }});
 
   S.push({name: '普通ボルトの確認', d: 15, draw: sc.table('[普通ボルト]で確かめること', ['項目', '確認'], [
@@ -966,32 +966,36 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     ['余長', 'ナットの外にねじが3山以上出ている'],
     ['戻り止め', '二重ナット等の有効な戻り止めがある']], '母屋・胴縁など二次部材も、設計図書の指定どおりか見る', [260, 780])});
 
-  S.push({name: 'まとめ', d: 12, draw: sc.summary([['摩擦で伝える', '軸力と\n摩擦面', ACC], ['座金の向き', '面取り側を\nナットへ', ORG], ['マーク', '共回り・\n軸回り', HOT], ['二重ナット', '下を締めて\n上で止める', BLUE]], '値は採用する仕様書・特記・製品の条件で確認する')});
+  S.push({name: 'まとめ', d: 12, draw: sc.summary([['摩擦で伝える', '軸力と\n摩擦面', ACC], ['座金の向き', '面取り側を\nナットへ', ORG], ['マーク', '共回り・\n軸回り', HOT], ['二重ナット', '施工要領で\n確認', BLUE]], '値は採用する仕様書・特記・製品の条件で確認する')});
 
   if (S.length !== 20) console.error('scene/caption count mismatch', S.length, 20);
 
   const HX = CMHUD(ctx, W, H, "躯体｜鉄骨のボルト接合");
-  const HB = HX.build({"series": "躯体｜鉄骨のボルト接合", "hiyari": {"place": "hotel", "title": "本締めは済んだはずが、マークがおかしい", "steps": [["発生", "ホテル別棟増築（S造）の梁継手で、本締め後のマークを見ると座金まで回っていた。"], ["原因", "座金を裏向きに入れたセットがあり、ナットと座金が一緒に回る共回りが起きていた。"], ["結果", "該当セットを新品に替えて締め直し。記録の取り直しで、検査日が1日延びた。"]], "ask": "締付けの異常を、どこで見つけて防げたか？", "cap": "まず架空のヒヤリハットです。ホテルの別棟増築で、梁の継手の本締めが終わった後、マークを見ると座金まで一緒に回っていました。座金を裏向きに入れたセットがあり、共回りが起きていたのです。該当するセットを新品に替えて締め直し、記録も取り直したため、検査日が1日延びました。どこで見つけて防げたのか、考えながら見ていきましょう。"}, "points": {"head": "ホテル・店舗改修での注意", "items": [["ホテル", "夜間・屋外の締付け", "営業に合わせた夜間作業や、雨・結露・着氷の時は締めない。照明を確保してマークを確認。"], ["店舗", "既存鉄骨への追加", "看板・設備架台など既存鉄骨へのボルト接合は、摩擦面の塗装除去と孔あけ位置を事前に確認。"], ["CM", "記録で引き渡す", "施工法の確認記録、一次締め・本締めのマーク写真、不合格セットの交換記録を受け取る。"]], "cap": "ホテルと店舗の改修での注意点です。ホテルでは営業に合わせて夜間や屋外で締めることがあります。雨や結露、着氷のときは締めず、照明を確保してマークを確認します。店舗では、看板や設備架台を既存の鉄骨にボルトで取り付けることがあります。摩擦面の塗装の除去と、孔をあける位置を事前に確かめます。CMとしては、施工法の確認記録、マークの写真、不合格セットの交換記録を受け取って引き渡します。"}, "quiz": [{"q": "本締め後、マークで共回りが見つかったボルトは、そのナットをもう少し締め増せば合格にしてよい。", "ok": false, "reason": "共回り・軸回りのセットは軸力が確かでないため、新品のセットに替えて締め直します。使ったセットは再使用しません。"}, {"q": "二重ナットは、下のナットを締めてから上のナットを締め、2つを押し合わせて戻り止めにする。", "ok": true, "reason": "上ナットだけを締めても戻り止めになりません。締付けの手順は施工要領書で決め、ナットの外にねじが3山以上出ていることも確かめます。"}], "summary": {"items": [["軸力と摩擦面", "締付けと摩擦面処理を管理"], ["マークで確認", "共回り・軸回り・締め忘れ"], ["戻り止め", "二重ナットは下→上の順"]], "cap": "まとめです。要点は3つ。高力ボルトは軸力と摩擦で力を伝えるので、締付けと摩擦面の処理を管理すること。一次締めの後のマークで、共回り、軸回り、締め忘れを見つけること。そして普通ボルトには戻り止めが必要で、二重ナットは下を締めてから上で止めることです。"}});
+  const HB = HX.build({"series": "躯体｜鉄骨のボルト接合", "hiyari": {"place": "hotel", "title": "本締めは済んだはずが、マークがおかしい", "steps": [["発生", "ホテル別棟増築（S造）の梁継手で、本締め後のマークを見ると座金まで回っていた。"], ["原因", "座金を裏向きに入れたセットがあり、ナットと座金が一緒に回る共回りが起きていた。"], ["結果", "該当セットを新品に替えて締め直し。記録の取り直しで、検査日が1日延びた。"]], "ask": "締付けの異常を、どこで見つけて防げたか？", "cap": "まず架空のヒヤリハットです。ホテルの別棟増築で、梁の継手の本締めが終わった後、マークを見ると座金まで一緒に回っていました。座金を裏向きに入れたセットがあり、共回りが起きていたのです。該当するセットを新品に替えて締め直し、記録も取り直したため、検査日が1日延びました。どこで見つけて防げたのか、考えながら見ていきましょう。"}, "points": {"head": "ホテル・店舗改修での注意", "items": [["ホテル", "夜間・屋外の締付け", "営業に合わせた夜間作業や、雨・結露・着氷の時は締めない。照明を確保してマークを確認。"], ["店舗", "既存鉄骨への追加", "看板・設備架台など既存鉄骨へのボルト接合は、摩擦面の塗装除去と孔あけ位置を事前に確認。"], ["CM", "記録で引き渡す", "施工法の確認記録、一次締め・本締めのマーク写真、不合格セットの交換記録を受け取る。"]], "cap": "ホテルと店舗の改修での注意点です。ホテルでは営業に合わせて夜間や屋外で締めることがあります。雨や結露、着氷のときは締めず、照明を確保してマークを確認します。店舗では、看板や設備架台を既存の鉄骨にボルトで取り付けることがあります。摩擦面の塗装の除去と、孔をあける位置を事前に確かめます。CMとしては、施工法の確認記録、マークの写真、不合格セットの交換記録を受け取って引き渡します。"}, "quiz": [{"q": "本締め後、マークで共回りが見つかったボルトは、そのナットをもう少し締め増せば合格にしてよい。", "ok": false, "reason": "共回り・軸回りのセットは軸力が確かでないため、新品のセットに替えて締め直します。使ったセットは再使用しません。"}, {"q": "二重ナットは、二つ付けるだけでは戻り止めにならない。採用工法の施工要領に従って締め付ける必要がある。", "ok": true, "reason": "二つのナットを所定の方法で効かせます。映像の露出柱脚の手順は一例です。普通ボルトのねじの出は、公共建築工事標準仕様書7.5.2では3山以上です。"}], "summary": {"items": [["軸力と摩擦面", "締付けと摩擦面処理を管理"], ["マークで確認", "共回り・軸回り・締め忘れ"], ["戻り止め", "二重ナットは施工要領で確認"]], "cap": "まとめです。要点は3つ。高力ボルトは軸力と摩擦で力を伝えるので、締付けと摩擦面の処理を管理すること。一次締めの後のマークで、共回り、軸回り、締め忘れを見つけること。そして普通ボルトには戻り止めが必要で、二重ナットは採用工法の施工要領に従って締め付けることです。"}});
   S.splice(1, 0, ...HB.head);
   S.splice(S.length - 1, 1, ...HB.tail);
   // ---------- narration ----------
-  const CAP = ["鉄骨のボルト接合。高力ボルトの種類と締付け、座金の向き、マーキングによる確認、そして普通ボルトの緩み止めと二重ナットまでを解説します。", "鉄骨のボルト接合には2種類あります。高力ボルト摩擦接合は、ボルトを強く締めて生まれる軸力で板を押し付け、板どうしの摩擦で力を伝えます。普通ボルト接合は、ボルトの軸が孔の壁に当たり、せん断で力を伝えます。普通ボルトは締める力が小さいため、戻り止めが必要です。", "高力ボルトには、JIS形とトルシア形があります。JIS形は、JIS B 1186に定める六角頭のボルトで、等級はF10Tが一般的です。座金はボルトの頭側とナット側に1枚ずつ使います。トルシア形は大臣認定品で、丸い頭と、先端のピンテールが特徴です。座金はナット側の1枚だけです。溶融亜鉛めっき高力ボルトは、F8T相当で、ナット回転法で締めます。", "摩擦接合では、ボルトの軸力で板を押し付けます。板をずらそうとする力に、接触面の摩擦が抵抗します。すべり耐力は、すべり係数と軸力と摩擦面の数で決まり、すべり係数は0.45以上を確保します。軸力が足りなくても、摩擦面が汚れていても、継手はすべります。だから締付けと摩擦面の両方を管理します。", "摩擦面は、ミルスケールを除いて一様な赤錆を出すか、ブラストで表面粗さを50マイクロメートル以上にします。塗装や油、浮き錆が残った面や、まくれ、ひずみはいけません。板の間に1ミリを超えるすき間があるときは、フィラープレートを入れ、同じ処理をします。", "座金は、内側の面取りがある側をナット側に向けます。ナットは、等級の表示が外側になるように付けます。逆に付けると、ナットと座金の当たる面が変わってトルク係数が変わり、共回りや軸力のばらつきの原因になります。", "ボルトの長さは、締め付ける板の厚さの合計に、決められた長さを足して、最も近い規格の長さを選びます。M20なら、トルシア形で30ミリ、JIS形で35ミリを足します。締付け後は、ナットから出たねじの余長が1山から6山の範囲にあることを確かめます。", "締付けは3段階で進めます。まず仮ボルトで板を密着させます。次に一次締めをします。ボルト群の中央から外側へ順に締めます。一次締めが終わったら、ボルト、ナット、座金、母材にまたがる一直線のマークを付けます。最後に本締めです。", "一次締めのトルクは、ボルトの径で決まります。M12で約50、M16で約100、M20とM22で約150、M24で約200ニュートンメートルです。一次締めは、板のすき間をなくし、ボルトごとの締まり具合をそろえてから本締めに進むためのものです。", "締付けトルクは、トルク係数値と、ねじの径と、軸力の掛け算で表されます。トルク係数値は、JISのA種で0.110から0.150、B種で0.150から0.190です。たとえばM20で係数0.13なら、標準ボルト張力182キロニュートンを出すトルクは、約473ニュートンメートルです。ただし係数は、油や錆、座金の裏使いで変わります。トルクは軸力そのものではありません。", "JIS形の本締めには2つの方法があります。ナット回転法では、一次締めの後、ナットを120度回します。M12は60度です。回転量が規定値のプラスマイナス30度に入っていれば合格です。トルクコントロール法では、施工前の確認で決めた基準トルクで締め、その10パーセント以内かを確かめます。レンチは毎日、作業前に調整して記録します。同じボルト群で2つの方法を混ぜてはいけません。", "トルシア形は、専用のレンチでピンテールが破断するまで締めます。締付け後は、ピンテールが破断していること、マークのずれで共回りや軸回りがないこと、ナットの回転量がボルト群の平均のプラスマイナス30度に入っていること、余長が1山から6山であることを確かめます。", "マーキングを見れば、締付けの異常が分かります。正常なら、ナットのマークだけが回っています。座金のマークも一緒に回っていれば共回り、ボルトの先端のマークが回っていれば軸回りです。マークがまっすぐのままなら、本締めの忘れです。共回りや軸回りのセットは、新品に替えて締め直します。", "締付けの目標は、標準ボルト張力です。F10TとS10Tで、M16は117、M20は182、M22は226、M24は262キロニュートンです。M22の226キロニュートンは、約23トンの重さに相当する力です。それだけの力で板を押し付けています。", "高力ボルトでやってはいけないことです。一度締めたセットの再使用。締め直しは必ず新品のセットで行います。包装を早く開けて放置すること。使う直前に開封し、余りは包み直して保管します。試験や機器の調整に使ったボルトを本接合に使うこと。そして、着氷や雨の中での締付けです。セットはボルト、ナット、座金で1組です。部品を入れ替えてはいけません。", "ボルトが緩む理由は主に2つです。1つは、座面やねじの細かな凹凸がつぶれて軸力が下がる、なじみによる緩み。もう1つは、振動や繰り返しの力でナットが少しずつ戻る回転緩みです。高力ボルトは高い軸力と摩擦で板がずれにくく、緩みにくい接合です。普通ボルトは軸力が小さいため、戻り止めが必要になります。", "建築基準法施行令第67条では、構造上主要な鋼材の接合は、高力ボルト、溶接、リベットなどが原則です。ただし、軒の高さ9メートル以下、張り間13メートル以下で、延べ面積3000平方メートル以下などの建築物は、緩まない措置をした普通ボルトでよいとされています。措置は、コンクリートに埋め込む、ナットを溶接する、ナットを二重に使う、または同等以上の戻り止めです。2025年4月からは、告示の基準に合う小規模な鉄骨造も対象に加わりました。", "二重ナットは、下のナットを先に締め、上のナットで止めることで、2つのナットが押し合って戻らなくなります。アンカーボルトの例では、下ナットを一次締めし、マーキング、10度から30度の追い締めをしてから、上ナットを締めます。上ナットだけを締めても効きません。締付け後は、ナットの外にねじが3山以上出ていることを確かめます。手順は施工要領書で決めておきます。", "普通ボルトで確かめることです。座金がボルト頭の下とナットの下に入っていること。緩みやずれのないように締めてあること。ナットの外にねじが3山以上出ていること。そして二重ナットなどの有効な戻り止めがあることです。", "まとめです。高力ボルトは軸力と摩擦で伝える。座金は面取り側をナットへ。マークで共回りと軸回りを見つける。二重ナットは下を締めて上で止める。以上、鉄骨のボルト接合でした。"];
+  const CAP = ["鉄骨のボルト接合。高力ボルトの種類と締付け、座金の向き、マーキングによる確認、そして普通ボルトの緩み止めと二重ナットまでを解説します。", "鉄骨のボルト接合には2種類あります。高力ボルト摩擦接合は、ボルトを強く締めて生まれる軸力で板を押し付け、板どうしの摩擦で力を伝えます。普通ボルト接合は、ボルトの軸が孔の壁に当たり、せん断で力を伝えます。普通ボルトは締める力が小さいため、戻り止めが必要です。", "高力ボルトには、JIS形とトルシア形があります。JIS形は、JIS B 1186に定める六角頭のボルトで、等級はF10Tが一般的です。座金はボルトの頭側とナット側に1枚ずつ使います。トルシア形は大臣認定品で、丸い頭と、先端のピンテールが特徴です。座金はナット側の1枚だけです。溶融亜鉛めっき高力ボルトは、F8T相当で、ナット回転法で締めます。", "摩擦接合では、ボルトの軸力で板を押し付けます。板をずらそうとする力に、接触面の摩擦が抵抗します。すべり耐力は、すべり係数と軸力と摩擦面の数で決まり、国交省の令和7年版では、JIS形・トルシア形の摩擦面は0.45以上。溶融亜鉛めっき高力ボルト接合は0.40以上で、処理は特記を確認します。軸力が足りなくても、摩擦面が汚れていても、継手はすべります。だから締付けと摩擦面の両方を管理します。", "めっきなしの摩擦面処理の例です。ミルスケールを除いて一様な赤錆を出すか、ブラストで表面粗さを50マイクロメートル以上にします。塗装や油、浮き錆が残った面や、まくれ、ひずみはいけません。板の間に1ミリを超えるすき間があるときは、フィラープレートを入れ、同じ処理をします。", "座金は、内側の面取りがある側をナット側に向けます。ナットは、等級の表示が外側になるように付けます。逆に付けると、ナットと座金の当たる面が変わってトルク係数が変わり、共回りや軸力のばらつきの原因になります。", "ボルトの長さは、締め付ける板の厚さの合計に、決められた長さを足して、最も近い規格の長さを選びます。M20なら、トルシア形で30ミリ、JIS形で35ミリを足します。締付け後は、ナットから出たねじの余長が1山から6山の範囲にあることを確かめます。", "締付けは3段階で進めます。まず仮ボルトで板を密着させます。次に一次締めをします。ボルト群の中央から外側へ順に締めます。一次締めが終わったら、ボルト、ナット、座金、母材にまたがる一直線のマークを付けます。最後に本締めです。", "一次締めのトルクは、ボルトの径で決まります。M12で約50、M16で約100、M20とM22で約150、M24で約200ニュートンメートルです。一次締めは、板のすき間をなくし、ボルトごとの締まり具合をそろえてから本締めに進むためのものです。", "締付けトルクは、トルク係数値と、ねじの径と、軸力の掛け算で表されます。トルク係数値は、JISのA種で0.110から0.150、B種で0.150から0.190です。たとえばM20で係数0.13なら、標準ボルト張力182キロニュートンを出すトルクは、約473ニュートンメートルです。ただし係数は、油や錆、座金の裏使いで変わります。トルクは軸力そのものではありません。", "JIS形の本締めには2つの方法があります。ナット回転法では、一次締めの後、ナットを120度回します。M12は60度です。回転量の確認範囲は、通常の120度なら90度から150度。M12の60度なら60度から90度で、60度未満は不足です。ボルト長さがねじ径の5倍を超える場合の規定値は特記によります。共回りと余長も確認します。トルクコントロール法では、施工前の確認で決めた基準トルクで締めます。ナットの回転量に著しいばらつきがある群は、全数を追締めして基準トルクとの差がプラスマイナス10パーセント以内かを確認します。レンチは毎日、作業前に調整して記録します。同じボルト群で2つの方法を混ぜてはいけません。", "トルシア形は、専用のレンチでピンテールが破断するまで締めます。締付け後は、ピンテールが破断していること、マークのずれで共回りや軸回りがないこと、ナットの回転量がボルト群の平均のプラスマイナス30度に入っていること、余長が1山から6山であることを確かめます。", "マーキングを見れば、締付けの異常が分かります。正常なら、ナットのマークだけが回っています。座金のマークも一緒に回っていれば共回り、ボルトの先端のマークが回っていれば軸回りです。マークがまっすぐのままなら、本締めの忘れです。共回りや軸回りのセットは、新品に替えて締め直します。", "締付けの目標は、標準ボルト張力です。F10TとS10Tで、M16は117、M20は182、M22は226、M24は262キロニュートンです。M22の226キロニュートンは、約23トンの重さに相当する力です。それだけの力で板を押し付けています。", "高力ボルトでやってはいけないことです。一度締めたセットの再使用。締め直しは必ず新品のセットで行います。包装を早く開けて放置すること。使う直前に開封し、余りは包み直して保管します。試験や機器の調整に使ったボルトを本接合に使うこと。そして、着氷や雨の中での締付けです。セットはボルト、ナット、座金で1組です。部品を入れ替えてはいけません。", "ボルトが緩む理由は主に2つです。1つは、座面やねじの細かな凹凸がつぶれて軸力が下がる、なじみによる緩み。もう1つは、振動や繰り返しの力でナットが少しずつ戻る回転緩みです。高力ボルトは高い軸力と摩擦で板がずれにくく、緩みにくい接合です。普通ボルトは軸力が小さいため、戻り止めが必要になります。", "建築基準法施行令第67条では、構造上主要な鋼材の接合は、高力ボルト、溶接、リベットなどが原則です。ただし、軒の高さ9メートル以下、張り間13メートル以下で、延べ面積3000平方メートル以下などの建築物は、緩まない措置をした普通ボルトでよいとされています。措置は、コンクリートに埋め込む、ナットを溶接する、ナットを二重に使う、または同等以上の戻り止めです。告示第955号のルートでは、規模だけでなく、ボルト孔のすべりの影響を考慮した構造計算も確認します。", "二重ナットは、二つ付けるだけでは戻り止めになりません。映像は露出柱脚のアンカーボルトの一例です。下ナットを一次締めし、マーキング、10度から30度の追い締めをして、上ナットを締めます。普通ボルトには別の締付け手順もあります。採用工法の施工要領書で確認します。", "普通ボルトで確かめることです。座金がボルト頭の下とナットの下に入っていること。緩みやずれのないように締めてあること。ナットの外にねじが3山以上出ていること。そして二重ナットなどの有効な戻り止めがあることです。", "まとめです。高力ボルトは軸力と摩擦で伝える。座金は面取り側をナットへ。マークで共回りと軸回りを見つける。二重ナットは施工要領で締付け方を確認。以上、鉄骨のボルト接合でした。"];
   const tts = s => s.replace(/JIS\ B\ 1186/g, "ジス ビー いちいちはちろく").replace(/3000平方メートル/g, "さんぜんへいほうメートル").replace(/0\.110/g, "れいてんいちいちれい").replace(/0\.150/g, "れいてんいちごれい").replace(/0\.190/g, "れいてんいちきゅうれい").replace(/2025年/g, "にせんにじゅうごねん").replace(/F10T/g, "エフじゅうティー").replace(/S10T/g, "エスじゅうティー").replace(/120度/g, "ひゃくにじゅうど").replace(/0\.45/g, "れいてんよんご").replace(/0\.13/g, "れいてんいちさん").replace(/第67条/g, "だいろくじゅうななじょう").replace(/JIS/g, "ジス").replace(/F8T/g, "エフはちティー").replace(/M12/g, "エムじゅうに").replace(/M16/g, "エムじゅうろく").replace(/M20/g, "エムにじゅう").replace(/M22/g, "エムにじゅうに").replace(/M24/g, "エムにじゅうよん").replace(/60度/g, "ろくじゅうど").replace(/30度/g, "さんじゅうど").replace(/10度/g, "じゅうど").replace(/1山/g, "ひとやま").replace(/6山/g, "ろくやま").replace(/3山/g, "さんやま").replace(/1枚/g, "いちまい").replace(/1組/g, "ひと組").replace(/架空/g, "かくう").replace(/CM/g, "シーエム").replace(/1つ/g, "ひとつ").replace(/2つ/g, "ふたつ").replace(/3つ/g, "みっつ").replace(/4つ/g, "よっつ").replace(/㎡/g, "平方メートル");
   CAP.splice(1, 0, ...HB.headCaps); CAP.splice(CAP.length - 1, 1, ...HB.tailCaps);
-  const NARR = CAP.map(tts);
+  function speechSentences(s){return (s.match(/[^。！？!?]+[。！？!?]*|[。！？!?]+/g)||[]).map(x=>x.trim()).filter(Boolean);}
+  const NARR = CAP.map(text => speechSentences(text).map(tts));
   S.forEach((s, i) => { s.d = Math.max(s.d, Math.ceil(CAP[i].length / 7.2) + 2); });   // 読み上げの長さに合わせる
+  const REC = {"src":"bolt-narration.mp3?v=1a7dc6d2d0b3","clips":[[0.0,9.5787],[9.9787,31.248],[31.648,50.016],[50.416,76.592],[76.992,105.9093],[106.3093,124.24],[124.64,138.7947],[139.1947,156.2613],[156.6613,172.544],[172.944,189.9787],[190.3787,218.6453],[219.0453,262.3413],[262.7413,279.7013],[280.1013,298.5227],[298.9227,319.8187],[320.2187,344.2187],[344.6187,365.44],[365.84,399.632],[400.032,417.7067],[418.1067,431.088],[431.488,458.4427],[458.8427,468.0053],[468.4053,477.3013],[477.7013,487.76],[488.16,500.32],[500.72,519.5787]]};
+  const HAS_RECORDING = typeof Audio === 'function' && REC.clips.length === S.length;
+  if (HAS_RECORDING) S.forEach((s,i) => { const [a,b]=REC.clips[i]; s.d=Math.max(s.d,b-a+.25); });
   const FANI = -1;
 
   // ---------- player ----------
   /* hs-ext v1 */
-  let RATE = 1, bgmOn = true;   // 再生速度・BGMのオン／オフ
+  let RATE = 1, bgmOn = false;   // 再生速度・BGMのオン／オフ
   const starts = []; let total = 0; for (const s of S) { starts.push(total); total += s.d; }
   const btn = root.querySelector('.hs-btn'), snd = root.querySelector('.hs-snd'), track = root.querySelector('.hs-track'), fill = root.querySelector('.hs-fill');
   const time = root.querySelector('.hs-time'), chips = root.querySelector('.hs-chips'), cap = root.querySelector('.hs-cap');
   starts.slice(1).forEach(s => { const k = document.createElement('div'); k.className = 'hs-tick'; k.style.left = (s / total * 100) + '%'; track.appendChild(k); });
   const chipEls = S.map((s, i) => { const li = document.createElement('li'); const b = document.createElement('button');
     b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${s.name}`;
-    b.onclick = () => { unlock(); T = starts[i]; scene = -1; play(); };
+    b.onclick = () => { if (!manuallyMuted) unlock(); T = starts[i]; holdT = 0; if (playing) enterScene(i); else { scene = -1; play(); } };
     li.appendChild(b); chips.appendChild(li); return b; });
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let T = 0, playing = false, last = 0, scene = -1;
@@ -999,31 +1003,49 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
   const sceneAt = T => { let i = starts.findIndex((s, k) => T >= s && T < s + S[k].d); return i < 0 ? S.length - 1 : i; };
 
   // ---------- sound (Web Audio + Web Speech, 音声ファイル不要) ----------
-  const TTS = 'speechSynthesis' in window;
-  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
+  const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+  let soundOn = false, manuallyMuted = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
   const voiceSelect = root.querySelector('.hs-voice');
-  const savedVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
+  const recording = HAS_RECORDING ? new Audio() : null;
+  const recordedKey = 'recorded:vv-kurono';
+  let preferredSource = (() => { try { return localStorage.getItem('cmKnowledgeRecordedSource') || 'recorded'; } catch { return 'recorded'; } })();
+  let recordingFailed = false, recordingStarting = false, recordedEnd = null;
+  if (recording) { recording.preload = 'metadata'; recording.src = location.protocol === 'file:' ? REC.src.split('?')[0] : REC.src; }
+  function usingRecording(){ return Boolean(recording && !recordingFailed && voiceSelect.value === recordedKey); }
+  let preferredVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
   const MALE_RE = /(Keita|Ichiro|Daichi|Naoki|Otoya|Hattori|Kenji|Takumi|Shota|Hiroshi|男性|\bMale\b)/i;
   const FEM_ORDER = ['Haruka', 'Nanami', 'Ayumi', 'Sayaka', 'Mayu', 'Aoi', 'Shiori', 'Kyoko', 'O-ren', 'Google'];
-  function voiceLabel(v) { const n = v.name.replace(/^Microsoft\s*/, '').replace(/\s*(Online|Desktop).*$/, '').replace(/\s*-\s*Japanese.*$/, '').replace(/\s*\(.*\)$/, ''); return (MALE_RE.test(v.name) ? '男性｜' : '女性｜') + n; }
+  function voiceLabel(v) {
+    const name = v.name.replace(/^Microsoft\s*/, '').replace(/\s*Online.*$/, '').replace(/\s*-\s*Japanese.*$/, '').replace(/\s*\(.*\)$/, '');
+    return name + (v.localService ? '（端末）' : '');
+  }
   function pickVoice() {
     const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|_|$)/i.test(v.lang)) : [];
     const rank = v => { if (MALE_RE.test(v.name)) return 100; const i = FEM_ORDER.findIndex(p => v.name.includes(p)); return i < 0 ? 50 : i; };
     const voices = japanese.slice().sort((a, b) => rank(a) - rank(b));
-    const preferred = voiceSelect.value || savedVoice;
     voiceSelect.replaceChildren();
-    for (const voice of voices) voiceSelect.add(new Option(voiceLabel(voice), voice.voiceURI));
-    jaVoice = voices.find(v => v.voiceURI === preferred) || voices[0] || null;
-    if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
+    if (recording && !recordingFailed) voiceSelect.add(new Option('収録ナレーション｜玄野武宏', recordedKey));
+    for (const voice of voices) voiceSelect.add(new Option('端末読み上げ｜' + voiceLabel(voice), voice.voiceURI));
+    jaVoice = voices.find(v => v.voiceURI === preferredVoice) || voices[0] || null;
+    if (recording && !recordingFailed && (preferredSource === 'recorded' || !jaVoice)) voiceSelect.value = recordedKey;
+    else if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
     else voiceSelect.add(new Option('日本語の音声を利用できません', ''));
-    voiceSelect.disabled = !jaVoice;
+    voiceSelect.disabled = !(jaVoice || (recording && !recordingFailed));
   }
   voiceSelect.addEventListener('change', () => {
-    jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === voiceSelect.value) || null;
-    try { localStorage.setItem('cmKnowledgeJapaneseVoice', voiceSelect.value); } catch {}
-    if (playing && soundOn) speak(sceneAt(T));
+    preferredSource = usingRecording() ? 'recorded' : 'browser';
+    if (preferredSource === 'browser') {
+      preferredVoice = voiceSelect.value;
+      jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === preferredVoice) || null;
+    }
+    try {
+      localStorage.setItem('cmKnowledgeRecordedSource', preferredSource);
+      if (preferredSource === 'browser') localStorage.setItem('cmKnowledgeJapaneseVoice', preferredVoice);
+    } catch {}
+    if (playing && soundOn) speak(sceneAt(T), T);
   });
-  if (TTS) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } else pickVoice();
+  pickVoice();
+  if (TTS) speechSynthesis.addEventListener?.('voiceschanged', pickVoice);
   function unlock() {                       // ユーザー操作の中で一度だけ音を有効化
     if (soundOn) return;
     soundOn = true; setSnd();
@@ -1096,24 +1118,81 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
   }
 
   // ナレーション
-  let utt = null;
-  function speak(i) {
+  let utt = null, speechRun = 0;
+  function speak(i, from = starts[i]) {
     stopSpeech();
-    if (!TTS || !soundOn || !jaVoice) return;
-    const u = new SpeechSynthesisUtterance(NARR[i]);
-    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1.0; u.volume = 1;
-    u.onstart = () => { speaking = true; duck(); };
-    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
-    utt = u; speaking = true; duck();
-    speechSynthesis.speak(u);
+    if (!soundOn) return;
+    if (usingRecording()) {
+      const [start,end] = REC.clips[i];
+      const offset = Math.max(0, from - starts[i]);
+      if (offset >= end - start) return;
+      const my = speechRun;
+      recordedEnd = end; speaking = true; duck();
+      function onError() {
+        if (my !== speechRun) return;
+        recordingFailed = true; pickVoice(); speak(i, from);
+      }
+      const place = () => {
+        if (my !== speechRun) return;
+        try { recording.currentTime = start + offset; recording.muted = false; }
+        catch { onError(); }
+      };
+      try {
+        recordingStarting = true;
+        if (recording.readyState >= 1) place();
+        else { recording.muted = true; recording.addEventListener('loadedmetadata', place, {once:true}); }
+        if (my !== speechRun) return;
+        recording.playbackRate = RATE;
+        const played = recording.play();
+        if (played?.then) played.then(() => { if (my === speechRun) recordingStarting = false; }, onError);
+        else recordingStarting = false;
+      } catch { onError(); }
+      return;
+    }
+    if (!TTS || !jaVoice || !NARR[i]?.length) return;
+    const lines = NARR[i], weight = lines.reduce((n,line) => n + line.length, 0) || 1;
+    const offset = cl((from - starts[i]) / S[i].d) * weight;
+    let added = 0, cursor = 0;
+    while (cursor < lines.length - 1 && added + lines[cursor].length <= offset) added += lines[cursor++].length;
+    const my = speechRun;
+    function next() {
+      if (my !== speechRun || !soundOn) return;
+      if (cursor >= lines.length) { speaking = false; utt = null; duck(); return; }
+      const u = new SpeechSynthesisUtterance(lines[cursor++]);
+      u.lang = 'ja-JP'; u.voice = jaVoice; u.rate = RATE; u.pitch = 1; u.volume = 1;
+      u.onend = () => { if (utt === u) next(); };
+      u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
+      utt = u; speaking = true; duck();
+      speechSynthesis.speak(u);
+    }
+    next();
   }
-  function stopSpeech() { if (TTS) { utt = null; speaking = false; speechSynthesis.cancel(); duck(); } }
+  function stopSpeech() {
+    ++speechRun; utt = null; speaking = false; recordingStarting = false; recordedEnd = null;
+    if (recording && !recording.paused) recording.pause();
+    if (TTS) speechSynthesis.cancel();
+    duck();
+  }
+  function checkRecordedEnd() {
+    if (recordedEnd !== null && (recording.ended || recording.currentTime >= recordedEnd)) {
+      recordedEnd = null; speaking = false; recording.pause(); duck();
+    }
+  }
+  function recordingError() {
+    if (recordingFailed) return;
+    recordingFailed = true; pickVoice();
+    if (playing && soundOn) speak(sceneAt(T), T);
+  }
+  if (recording) {
+    recording.addEventListener('error', recordingError);
+    recording.addEventListener('ended', checkRecordedEnd);
+  }
 
   // ---------- render & loop ----------
   function frame(T) {
     const i = sceneAt(T);
     ctx.save(); ctx.clearRect(0, 0, W, H); S[i].draw(Math.min(T - starts[i], S[i].d)); ctx.restore(); if (!S[i].raw) HX.darken(i); HX.overlay(T);
-    for (let k = 0; k < S.length; k++) { ctx.fillStyle = k <= i ? '#d9822b' : 'rgba(255,255,255,.55)';
+    for (let k = 0; k < S.length; k++) { ctx.fillStyle = k <= i ? '#14a38b' : 'rgba(255,255,255,.55)';
       ctx.beginPath(); ctx.roundRect(W - 30 - (S.length - k) * 34, 18, 26, 8, 4); ctx.fill(); }
     if (!soundOn) {                          // 音声オフ時のヒント
       ctx.font = f(700, 20); const tx = '🔇 タップで音声つき再生'; const w = ctx.measureText(tx).width + 28;
@@ -1126,17 +1205,19 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     if (cap.dataset.i !== String(i)) { cap.dataset.i = i; cap.textContent = CAP[i]; }
   }
   function enterScene(i) {
-    scene = i; pop(); speak(i); fan(i === FANI);
+    scene = i; pop(); speak(i, T); fan(i === FANI);
   }
   function loop(now) {
     if (!playing) return;
     const dt = Math.min(.1, (now - last) / 1000); last = now;
+    checkRecordedEnd();
+    if (recordingStarting) { frame(T); requestAnimationFrame(loop); return; }
     const i = sceneAt(T), end = starts[i] + S[i].d;
     // ナレーションが続いている間はシーンの最後で待つ（最大6秒）
     const holding = soundOn && speaking && T + dt * RATE >= end - 0.02 && (holdT += dt) < 6;
     if (!holding) { holdT = 0; T += dt * RATE; }
-    if (T >= total) { T = total - 0.001; playing = false; stopBgm(); fan(false); setBtn(); }
-    const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
+    if (T >= total) { T = total - 0.001; playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); }
+    const j = sceneAt(T); if (j !== scene && playing) { T = starts[j]; enterScene(j); }
     frame(T); if (playing) requestAnimationFrame(loop);
   }
   let holdT = 0;
@@ -1145,36 +1226,58 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     if (T >= total - .01) { T = 0; scene = -1; }
     if (!playing) { playing = true; last = performance.now(); startBgm();
       const i = sceneAt(T);
-      if (scene !== i || T - starts[i] < 1) enterScene(i); else fan(i === FANI);
+      if (scene !== i || T - starts[i] < 1) enterScene(i); else { speak(i, T); fan(i === FANI); }
       requestAnimationFrame(loop); }
     setBtn();
   }
   function pause() { playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); frame(T); }
-  btn.onclick = () => { unlock(); playing ? pause() : play(); };
-  cv.onclick = () => {                       // 初回タップ：音声オンにして今のシーンの頭から
-    if (!soundOn) { unlock(); const i = sceneAt(T); T = starts[i]; scene = -1; if (playing) { startBgm(); enterScene(i); } else play(); return; }
-    playing ? pause() : play();
-  };
+  btn.onclick = () => { if (!playing && !manuallyMuted) unlock(); playing ? pause() : play(); };
+  cv.onclick = () => { btn.click(); };
   snd.onclick = () => {
-    if (soundOn) { mute(); frame(T); return; }
-    unlock(); const i = sceneAt(T);
-    if (playing) { T = starts[i]; startBgm(); enterScene(i); } else frame(T);
+    if (soundOn) { manuallyMuted = true; mute(); frame(T); return; }
+    manuallyMuted = false;
+    unlock();
+    if (playing) { startBgm(); speak(sceneAt(T), T); } else frame(T);
   };
-  const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === FANI); frame(T); };
+  function seekTo(t, resumeSpeech = true) {
+    T = Math.max(0, Math.min(total - .001, t)); holdT = 0;
+    scene = sceneAt(T); stopSpeech();
+    if (playing && resumeSpeech) speak(scene, T);
+    fan(playing && scene === FANI); frame(T);
+  }
+  const seek = e => { const r = track.getBoundingClientRect(); seekTo(cl((e.clientX - r.left) / r.width) * total, false); };
   track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
-  track.addEventListener('pointerup', () => track.onpointermove = null);
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
+  function finishSeek() {
+    if (!track.onpointermove) return;
+    track.onpointermove = null;
+    if (playing) speak(sceneAt(T), T);
+  }
+  track.addEventListener('pointerup', finishSeek);
+  track.addEventListener('pointercancel', finishSeek);
+  track.addEventListener('lostpointercapture', finishSeek);
+  track.addEventListener('keydown', e => {
+    switch (e.key) {
+      case 'ArrowRight': seekTo(T + 3); break;
+      case 'ArrowLeft': seekTo(T - 3); break;
+      case 'Home': seekTo(0); break;
+      case 'End': seekTo(total); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
   window.__cmHud = {get total() { return total; }, starts, frame: t => { T = t; scene = sceneAt(T); frame(T); }};
   // 再生は利用者の操作で開始します。
   /* hs-ext v1 */
   const bgmBtn = root.querySelector('.hs-bgm'), rateSel = root.querySelector('.hs-rate'), fsBtn = root.querySelector('.hs-fs');
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
-  bgmOn = store('hs-bgm') !== 'off';
-  const r0 = parseFloat(store('hs-rate')); if (r0 >= .8 && r0 <= 1.25) RATE = r0; rateSel.value = String(RATE);
+  bgmOn = store('hs-bgm') === 'on';
+  const ratePref = store('cmRate') || store('hs-rate');
+  if ([...rateSel.options].some(option => option.value === ratePref)) RATE = Number(ratePref);
+  rateSel.value = String(RATE);
   function setBgmBtn() { bgmBtn.textContent = bgmOn ? 'BGM オン' : 'BGM オフ'; bgmBtn.setAttribute('aria-pressed', bgmOn); bgmBtn.classList.toggle('hs-off', !bgmOn); }
   bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing && soundOn) startBgm(); };
-  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); };
+  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('cmRate', String(RATE)); if (playing && soundOn) speak(sceneAt(T), T); };
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function setFsBtn() { const on = !!fsEl() || root.classList.contains('hs-full'); fsBtn.textContent = on ? '✕' : '⛶'; fsBtn.setAttribute('aria-label', on ? '全画面を終了' : '全画面'); }
   function fakeFull(on) { root.classList.toggle('hs-full', on); setFsBtn(); }

@@ -67,7 +67,7 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 
 <section id="scope" aria-labelledby="scope-h"><h2 id="scope-h">範囲と結論</h2>
 <p>ホテルの別棟増築や店舗の鉄骨架台など、改修CMでも鉄骨のボルト接合に立ち会う場面があります。本レポートはボルトそのものに絞って、締付けと確認の要点をまとめます。溶接・柱脚を含む接合全体は <a href="steel-connections-report.html">鉄骨の接合</a>、アンカーボルトと柱脚は <a href="column-base-report.html">鉄骨造の柱脚</a> のレポートを参照してください。</p>
-<div class="warn">結論：①高力ボルト摩擦接合は「軸力×摩擦」で力を伝えるので、締付けと摩擦面の両方を管理する。②座金は面取り側をナットへ、ナットは等級表示を外へ。③一次締め→マーキング→本締めの順で、マークのずれで共回り・軸回り・締め忘れを確認する。④トルクは軸力そのものではない（トルク係数で変わる）。⑤使ったセットは再使用しない。⑥普通ボルトは法令上の戻り止めが必要で、二重ナットは下ナットを締めてから上ナットで止める。</div>
+<div class="warn">結論：①高力ボルト摩擦接合は「軸力×摩擦」で力を伝えるので、締付けと摩擦面の両方を管理する。②座金は面取り側をナットへ、ナットは等級表示を外へ。③一次締め→マーキング→本締めの順で、マークのずれで共回り・軸回り・締め忘れを確認する。④トルクは軸力そのものではない（トルク係数で変わる）。⑤使ったセットは再使用しない。⑥普通ボルトは法令上の戻り止めが必要で、二重ナットの締付けは採用工法の施工要領に従う。</div>
 </section>
 
 <section id="two" aria-labelledby="two-h"><h2 id="two-h">2つのボルト接合</h2>
@@ -88,8 +88,8 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 </section>
 
 <section id="friction" aria-labelledby="friction-h"><h2 id="friction-h">摩擦接合と摩擦面</h2>
-<p>すべり耐力は「すべり係数 × 軸力 × 摩擦面の数」で決まります。標準仕様書は、すべり係数0.45以上を確保する摩擦面の処理を定めています <span class="k spec">公的仕様</span>。</p>
-<div class="tw"><table><tr><th>項目</th><th>標準仕様書の定め（7.4.2・7.4.6）</th></tr>
+<p>すべり耐力は「すべり係数 × 軸力 × 摩擦面の数」で決まります。標準仕様書では、JIS形・トルシア形はすべり係数0.45以上（7.4.2）、溶融亜鉛めっき高力ボルト接合は0.40以上（7.12.5）。めっき接合の処理方法は特記を確認します <span class="k spec">公的仕様</span>。</p>
+<div class="tw"><table><tr><th>項目</th><th>JIS形・トルシア形の例（7.4.2・7.4.6）</th></tr>
 <tr><td>処理方法</td><td>ミルスケールを除去し一様に錆を発生させる、または ショット／グリットブラストで表面粗さ50μmRz以上</td></tr>
 <tr><td>だめな状態</td><td>まくれ・ひずみ・へこみ、浮き錆・油・塗料等の残り</td></tr>
 <tr><td>肌すき</td><td>1mmを超える場合はフィラープレートを入れる（フィラーも同じ処理）</td></tr>
@@ -128,9 +128,10 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 </section>
 
 <section id="final" aria-labelledby="final-h"><h2 id="final-h">本締めと締付け後の確認</h2>
+<p class="meta">以下は国土交通省の公共建築工事標準仕様書（建築工事編）令和7年版7.4.7〜7.4.9の例です。工事の判定は採用する仕様書・特記・認定工法の施工要領で確認します。</p>
 <div class="tw"><table><tr><th>種類・方法</th><th>本締め</th><th>締付け後の確認（合否）</th></tr>
-<tr><td>JIS形 ナット回転法</td><td>一次締め後 120°（M12は60°）</td><td>共回りがなく、回転量が規定値±30°以内（M12は規定値から＋30°まで）。不足分は追締め</td></tr>
-<tr><td>JIS形 トルクコントロール法</td><td>施工法確認で決めた基準トルクで締める。機器は毎日作業前に調整し記録</td><td>基準トルクの±10%以内。回転量のばらつきが大きい群は全ボルトを確認</td></tr>
+<tr><td>JIS形 ナット回転法</td><td>一次締め後 120°（M12は60°）。長さがねじの呼びの5倍超は特記</td><td>共回りがなく、120°を規定値とする場合は90〜150°、M12で規定値60°の場合は60〜90°。不足分は追締め。余長は1〜6山</td></tr>
+<tr><td>JIS形 トルクコントロール法</td><td>施工法確認で決めた基準トルクで締める。機器は毎日作業前に調整し記録</td><td>共回りなし・余長1〜6山。回転量に著しいばらつきのある群は全数を追締めし、基準トルクとの差が±10%以内であることを確認</td></tr>
 <tr><td>トルシア形</td><td>専用レンチでピンテールが破断するまで</td><td>ピンテール破断、共回り・軸回りなし、ナット回転量が群の平均±30°以内、余長1〜6山</td></tr></table></div>
 <p class="meta">公共建築工事標準仕様書 7.4.7〜7.4.9、日建連Q&A B-2-11 <span class="k spec">公的仕様</span>。トルクコントロール法とナット回転法は検査の方法が違うため、同じボルト群で併用しないのが無難とされています（日建連Q&A B-2-4）。</p>
 </section>
@@ -163,13 +164,13 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 <section id="law" aria-labelledby="law-h"><h2 id="law-h">普通ボルトと法令の戻り止め</h2>
 <p>建築基準法施行令第67条第1項は、構造耐力上主要な部分である鋼材の接合を、高力ボルト接合・溶接接合・リベット接合等によるとしています。ただし、軒の高さ9m以下かつ張り間13m以下の建築物（延べ面積3,000㎡超を除く）や、国土交通大臣が定める基準に適合する建築物は、次のいずれかの措置を講じたボルト接合によることができます <span class="k law">法令</span>。</p>
 <div class="tw"><table><tr><th>号</th><th>措置</th></tr><tr><td>一</td><td>ボルトをコンクリートで埋め込む</td></tr><tr><td>二</td><td>ナットの部分を溶接する</td></tr><tr><td>三</td><td>ナットを二重に使用する</td></tr><tr><td>四</td><td>これらと同等以上の効力を有する戻り止めをする</td></tr></table></div>
-<p>大臣が定める基準（令和6年国土交通省告示第955号、2025年4月1日施行）は、鉄骨造で、地階を除く階数3以下、高さ16m以下、柱の間隔6m以下、延べ面積500㎡以下、令第82条の2（層間変形角）に適合すること等を定めています <span class="k law">法令</span>。</p>
+<p>大臣が定める基準（令和6年国土交通省告示第955号、2025年4月1日施行）は、鉄骨造で、地階を除く階数3以下、高さ16m以下、柱の間隔6m以下、延べ面積500㎡以下、令第82条の2（層間変形角）に適合すること等を定めています。ボルト孔のすべりによる影響を考慮して計算する必要があり、規模だけで適用は判断できません <span class="k law">法令</span>。</p>
 <p>標準仕様書7.5では、普通ボルトは有効な戻り止めをし、ボルト頭の下とナットの下に座金を使い、締付け後にナットの外にねじが3山以上出ていることを確認するとしています <span class="k spec">公的仕様</span>。</p>
 </section>
 
 <section id="double" aria-labelledby="double-h"><h2 id="double-h">二重ナットの締め方</h2>
-<p>二重ナットは、先に締めた下ナットに上ナットを締め付け、2つのナットが押し合うことで戻らなくする方法です。上ナットだけを締めても、下ナットとの押し合いが生まれず戻り止めになりません。</p>
-<h3>アンカーボルトの例（日建連Q&A B-1-6・B-1-9）</h3>
+<p>二重ナットは、二つ付けるだけでは戻り止めになりません。採用工法に応じた締付けで両方のナットを効かせます。</p>
+<h3>露出柱脚のアンカーボルトの例（日建連Q&A B-1-6）</h3>
 <div class="tw"><table><tr><th>順</th><th>作業</th><th>目安</th></tr>
 <tr><td>1</td><td>下ナットを手締め後、トルクレンチで一次締め</td><td>M16〜M22：約70N·m、M24〜M27：約100N·m、M30〜M42：約200N·m</td></tr>
 <tr><td>2</td><td>ボルト・ナット・座金・ベースプレートにマーキング</td><td>一直線</td></tr>
@@ -206,9 +207,9 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 </section>
 
 <section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">出典</h2><ul class="src">
-<li><a href="https://www.mlit.go.jp/common/001473539.pdf" target="_blank" rel="noopener">国土交通省「公共建築工事標準仕様書（建築工事編）令和7年版」7章4節 高力ボルト接合・5節 普通ボルト接合</a></li>
+<li><a href="https://www.mlit.go.jp/gobuild/content/001888816.pdf?%2F=#page=81" target="_blank" rel="noopener">国土交通省「公共建築工事標準仕様書（建築工事編）令和7年版」7章4節 高力ボルト接合・5節 普通ボルト接合</a> ／ <a href="https://www.mlit.go.jp/gobuild/content/001888816.pdf?%2F=#page=92" target="_blank" rel="noopener">7.12.5 溶融亜鉛めっき高力ボルト接合</a></li>
 <li><a href="https://laws.e-gov.go.jp/law/325CO0000000338" target="_blank" rel="noopener">建築基準法施行令 第67条（e-Gov法令検索）</a></li>
-<li><a href="https://www.mlit.go.jp/common/001752264.pdf" target="_blank" rel="noopener">令和6年国土交通省告示第955号 ボルト接合によることができる安全上支障がない建築物の基準を定める件</a></li>
+<li><a href="https://www.mlit.go.jp/jutakukentiku/build/content/001753385.pdf#page=2" target="_blank" rel="noopener">令和6年国土交通省告示第955号 ボルト接合によることができる安全上支障がない建築物の基準を定める件</a></li>
 <li><a href="https://nikkenren.com/kenchiku/sekou/steel_frame_Q&amp;A/B-2-9.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-2-9（座金・ナットの取付け方向）</a></li>
 <li><a href="https://nikkenren.com/kenchiku/sekou/steel_frame_Q&amp;A/B-2-15.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-2-15（トルシア形の座金）</a></li>
 <li><a href="https://nikkenren.com/kenchiku/sekou/steel_frame_Q&amp;A/B-2-11.pdf" target="_blank" rel="noopener">日本建設業連合会 鉄骨工事Q&A B-2-11（トルシア形のナット回転角）</a></li>

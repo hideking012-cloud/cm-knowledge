@@ -69,13 +69,15 @@ body{background:#02060d!important;color:#e4f6ff}
   <div class="hs-bar">
     <button class="hs-btn" type="button" aria-label="再生">▶</button>
     <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
-    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="読み上げの声（女性・男性）"><option>音声を確認中</option></select></label>
+    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="ナレーションの音声"><option>音声を確認中</option></select></label>
     <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
     <div class="hs-time">0:00 / 0:00</div>
     <button class="hs-bgm" type="button" aria-pressed="true" aria-label="BGMのオン・オフ">BGM オン</button>
     <select class="hs-rate" aria-label="再生速度" title="再生速度"><option value="0.8">0.8倍</option><option value="0.9">0.9倍</option><option value="1" selected>1.0倍</option><option value="1.1">1.1倍</option><option value="1.25">1.25倍</option></select>
     <button class="hs-fs" type="button" aria-label="全画面">⛶</button>
   </div>
+  <p class="hs-src"><small>収録ナレーション：VOICEVOX:玄野武宏 (CV:ガロ)</small></p>
+  <p class="hs-src hs-voice-status" role="status" hidden></p>
   <ul class="hs-chips"></ul>
 
   <details class="hs-text">
@@ -104,7 +106,7 @@ body{background:#02060d!important;color:#e4f6ff}
       <li><b>確認クイズ②（答え）：</b>正解はまるです。一部だけ対応しても、途中に段差や狭い所があれば使えません。経路全体で確認します。</li>
       <li><b>まとめ：</b>まとめです。要点は3つ。法令の基準と施設の目標を照合すること。入口から浴室、便所まで、経路をたどって途切れないようにすること。そして、仕上げのあとに実寸で測り、情報と対応を運営に引き継ぐことです。</li>
     </ol>
-    <p class="hs-src">音声は端末のMicrosoft日本語女性音声から選択できます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：高齢者、障害者等の移動等の円滑化の促進に関する法律（バリアフリー法）・同施行令、各自治体の条例。※解説用に要点を簡略化しています。</p>
+    <p class="hs-src">収録音声は再生操作で始まり、消音時も字幕を表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：高齢者、障害者等の移動等の円滑化の促進に関する法律（バリアフリー法）・同施行令、各自治体の条例。※解説用に要点を簡略化しています。</p>
   </details>
 </section>
 
@@ -819,39 +821,49 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
   starts.slice(1).forEach(s => { const k = document.createElement('div'); k.className = 'hs-tick'; k.style.left = (s / total * 100) + '%'; track.appendChild(k); });
   const chipEls = S.map((s, i) => { const li = document.createElement('li'); const b = document.createElement('button');
     b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${s.name}`;
-    b.onclick = () => { unlock(); T = starts[i]; scene = -1; play(); };
+    b.onclick = () => { if (!manuallyMuted) unlock(); seekTo(starts[i]); if (!playing) play(); };
     li.appendChild(b); chips.appendChild(li); return b; });
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let T = 0, playing = false, last = 0, scene = -1;
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const sceneAt = T => { let i = starts.findIndex((s, k) => T >= s && T < s + S[k].d); return i < 0 ? S.length - 1 : i; };
 
-  // ---------- sound (Web Audio + Web Speech, 音声ファイル不要) ----------
-  const TTS = 'speechSynthesis' in window;
-  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
-  const voiceSelect = root.querySelector('.hs-voice');
-  const savedVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
-  const MALE_RE = /(Keita|Ichiro|Daichi|Naoki|Otoya|Hattori|Kenji|Takumi|Shota|Hiroshi|男性|\bMale\b)/i;
-  const FEM_ORDER = ['Haruka', 'Nanami', 'Ayumi', 'Sayaka', 'Mayu', 'Aoi', 'Shiori', 'Kyoko', 'O-ren', 'Google'];
-  function voiceLabel(v) { const n = v.name.replace(/^Microsoft\s*/, '').replace(/\s*(Online|Desktop).*$/, '').replace(/\s*-\s*Japanese.*$/, '').replace(/\s*\(.*\)$/, ''); return (MALE_RE.test(v.name) ? '男性｜' : '女性｜') + n; }
+  // Recorded Japanese narration follows the same chapter clock as the canvas.
+  const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+  let soundOn = false, manuallyMuted = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
+  const voiceSelect = root.querySelector('.hs-voice'), voiceStatus = root.querySelector('.hs-voice-status');
+  const recording = document.createElement("audio");
+  recording.hidden = true; root.appendChild(recording);
+  recording.preload = 'metadata';
+  recording.src = 'barrier_free_animation-narration.mp3';
+  const recordedKey = 'recorded:vv-kurono';
+  let preferredVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
+  let preferRecorded = true, recordingFailed = false;
+  function usingRecording() {
+    return !recordingFailed && voiceSelect.value === recordedKey;
+  }
   function pickVoice() {
     const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|_|$)/i.test(v.lang)) : [];
-    const rank = v => { if (MALE_RE.test(v.name)) return 100; const i = FEM_ORDER.findIndex(p => v.name.includes(p)); return i < 0 ? 50 : i; };
-    const voices = japanese.slice().sort((a, b) => rank(a) - rank(b));
-    const preferred = voiceSelect.value || savedVoice;
     voiceSelect.replaceChildren();
-    for (const voice of voices) voiceSelect.add(new Option(voiceLabel(voice), voice.voiceURI));
-    jaVoice = voices.find(v => v.voiceURI === preferred) || voices[0] || null;
-    if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
+    if (!recordingFailed) voiceSelect.add(new Option('収録ナレーション｜玄野武宏', recordedKey));
+    for (const voice of japanese) voiceSelect.add(new Option('端末読み上げ｜' + voice.name, voice.voiceURI));
+    jaVoice = japanese.find(v => v.voiceURI === preferredVoice) || japanese[0] || null;
+    if (!recordingFailed && (preferRecorded || !jaVoice)) voiceSelect.value = recordedKey;
+    else if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
     else voiceSelect.add(new Option('日本語の音声を利用できません', ''));
-    voiceSelect.disabled = !jaVoice;
+    voiceSelect.disabled = !(jaVoice || !recordingFailed);
   }
   voiceSelect.addEventListener('change', () => {
-    jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === voiceSelect.value) || null;
-    try { localStorage.setItem('cmKnowledgeJapaneseVoice', voiceSelect.value); } catch {}
-    if (playing && soundOn) speak(sceneAt(T));
+    preferRecorded = usingRecording();
+    if (!preferRecorded && TTS) {
+      preferredVoice = voiceSelect.value;
+      jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === preferredVoice) || null;
+      try { localStorage.setItem('cmKnowledgeJapaneseVoice', preferredVoice); } catch {}
+    }
+    if (playing && soundOn) speak(sceneAt(T), T);
   });
-  if (TTS) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } else pickVoice();
+  pickVoice();
+  if (TTS) speechSynthesis.addEventListener?.('voiceschanged', pickVoice);
   function unlock() {                       // ユーザー操作の中で一度だけ音を有効化
     if (soundOn) return;
     soundOn = true; setSnd();
@@ -861,7 +873,7 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
       if (!master) { master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
         bgmGain = AC.createGain(); bgmGain.gain.value = 0.0; bgmGain.connect(master); }
     } catch (e) { AC = null; }
-    if (TTS) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }   // iOSの解錠
+    if (TTS && !usingRecording()) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }
   }
   function mute() { soundOn = false; setSnd(); stopSpeech(); stopBgm(); fan(false); }
   function setSnd() { snd.textContent = soundOn ? '🔊' : '🔇'; snd.setAttribute('aria-label', soundOn ? '音声をオフ' : '音声をオン'); snd.setAttribute('aria-pressed', soundOn); }
@@ -923,19 +935,46 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     }
   }
 
-  // ナレーション
-  let utt = null;
-  function speak(i) {
-    stopSpeech();
-    if (!TTS || !soundOn || !jaVoice) return;
-    const u = new SpeechSynthesisUtterance(NARR[i]);
-    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1.0; u.volume = 1;
-    u.onstart = () => { speaking = true; duck(); };
-    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
-    utt = u; speaking = true; duck();
-    speechSynthesis.speak(u);
+  // Narration and canvas share currentTime, including while buffering.
+  let utt = null, speechRun = 0;
+  function fallbackRecording() {
+    if (recordingFailed) return;
+    recordingFailed = true; pickVoice();
+    voiceStatus.hidden = false;
+    voiceStatus.textContent = jaVoice
+      ? '収録音声を再生できないため、端末の日本語読み上げに切り替えました。'
+      : '収録音声を再生できません。字幕と「テキストで読む」は利用できます。';
+    if (playing && soundOn) speak(sceneAt(T), T);
   }
-  function stopSpeech() { if (TTS) { utt = null; speaking = false; speechSynthesis.cancel(); duck(); } }
+  function speak(i, from = starts[i]) {
+    stopSpeech();
+    if (!soundOn) return;
+    const run = speechRun;
+    if (usingRecording()) {
+      try {
+        recording.currentTime = from;
+        recording.playbackRate = RATE;
+        speaking = true; duck();
+        recording.play()?.catch(err => {
+          if (run !== speechRun || err?.name === 'AbortError') return;
+          fallbackRecording();
+        });
+      } catch { fallbackRecording(); }
+      return;
+    }
+    if (!TTS || !jaVoice || !NARR[i]) return;
+    const u = new SpeechSynthesisUtterance(NARR[i]);
+    u.lang = 'ja-JP'; u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1; u.volume = 1;
+    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
+    utt = u; speaking = true; duck(); speechSynthesis.speak(u);
+  }
+  function stopSpeech() {
+    ++speechRun; utt = null; speaking = false;
+    recording.pause();
+    if (TTS && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+    duck();
+  }
+  recording.addEventListener('error', fallbackRecording);
 
   // ---------- render & loop ----------
   function frame(T) {
@@ -954,44 +993,89 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
     if (cap.dataset.i !== String(i)) { cap.dataset.i = i; cap.textContent = CAP[i]; }
   }
   function enterScene(i) {
-    scene = i; pop(); speak(i); fan(i === FANI);
+    scene = i; pop();
+    if (!usingRecording()) speak(i, T);
+    fan(i === FANI);
   }
   function loop(now) {
     if (!playing) return;
     const dt = Math.min(.1, (now - last) / 1000); last = now;
-    const i = sceneAt(T), end = starts[i] + S[i].d;
-    // ナレーションが続いている間はシーンの最後で待つ（最大6秒）
-    const holding = soundOn && speaking && T + dt * RATE >= end - 0.02 && (holdT += dt) < 6;
-    if (!holding) { holdT = 0; T += dt * RATE; }
-    if (T >= total) { T = total - 0.001; playing = false; stopBgm(); fan(false); setBtn(); }
-    const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
-    frame(T); if (playing) requestAnimationFrame(loop);
+    if (dragging) { requestAnimationFrame(loop); return; }
+    if (soundOn && usingRecording()) {
+      if (recording.ended) T = total;
+      else if (!recording.seeking && recording.readyState >= 2) T = recording.currentTime;
+    } else {
+      const i = sceneAt(T), end = starts[i] + S[i].d;
+      // Keep the original fallback wait for browser-generated reading.
+      const holding = soundOn && speaking && T + dt * RATE >= end - .02 && (holdT += dt) < 6;
+      if (!holding) { holdT = 0; T += dt * RATE; }
+    }
+    if (T >= total) {
+      T = total - .001; playing = false; stopSpeech(); stopBgm(); fan(false); setBtn();
+    }
+    const j = sceneAt(T);
+    if (j !== scene && playing) enterScene(j);
+    frame(T);
+    if (playing) requestAnimationFrame(loop);
   }
-  let holdT = 0;
+  let holdT = 0, dragging = false;
   function setBtn() { btn.textContent = playing ? '❚❚' : (T >= total - .01 ? '↻' : '▶'); btn.setAttribute('aria-label', playing ? '一時停止' : '再生'); }
   function play() {
     if (T >= total - .01) { T = 0; scene = -1; }
-    if (!playing) { playing = true; last = performance.now(); startBgm();
+    if (!playing) {
+      playing = true; last = performance.now(); startBgm();
       const i = sceneAt(T);
-      if (scene !== i || T - starts[i] < 1) enterScene(i); else fan(i === FANI);
-      requestAnimationFrame(loop); }
+      if (scene !== i) enterScene(i);
+      if (usingRecording()) speak(i, T);
+      else if (!speaking) speak(i, T);
+      requestAnimationFrame(loop);
+    }
     setBtn();
   }
   function pause() { playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); frame(T); }
-  btn.onclick = () => { unlock(); playing ? pause() : play(); };
-  cv.onclick = () => {                       // 初回タップ：音声オンにして今のシーンの頭から
-    if (!soundOn) { unlock(); const i = sceneAt(T); T = starts[i]; scene = -1; if (playing) { startBgm(); enterScene(i); } else play(); return; }
-    playing ? pause() : play();
+  btn.onclick = () => { if (!playing && !manuallyMuted) unlock(); playing ? pause() : play(); };
+  cv.onclick = () => {
+    // The existing muted preview is allowed to continue when the first tap unlocks narration.
+    if (!soundOn && !manuallyMuted) {
+      unlock();
+      if (playing) { seekTo(starts[sceneAt(T)], false); startBgm(); speak(sceneAt(T), T); }
+      else play();
+      return;
+    }
+    btn.click();
   };
   snd.onclick = () => {
-    if (soundOn) { mute(); frame(T); return; }
-    unlock(); const i = sceneAt(T);
-    if (playing) { T = starts[i]; startBgm(); enterScene(i); } else frame(T);
+    if (soundOn) { manuallyMuted = true; mute(); frame(T); return; }
+    manuallyMuted = false; unlock();
+    if (playing) { startBgm(); speak(sceneAt(T), T); } else frame(T);
   };
-  const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === FANI); frame(T); };
-  track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
-  track.addEventListener('pointerup', () => track.onpointermove = null);
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
+  function seekTo(t, resumeSpeech = true) {
+    T = Math.max(0, Math.min(total - .001, t)); holdT = 0;
+    scene = sceneAt(T);
+    if (playing && resumeSpeech) speak(scene, T);
+    else stopSpeech();
+    fan(playing && scene === FANI); frame(T);
+  }
+  function seek(e) {
+    const r = track.getBoundingClientRect();
+    seekTo(cl((e.clientX - r.left) / r.width) * total, false);
+  }
+  track.addEventListener('pointerdown', e => { dragging = true; track.setPointerCapture(e.pointerId); seek(e); track.onpointermove = seek; });
+  function finishSeek() {
+    if (!dragging) return;
+    dragging = false; track.onpointermove = null;
+    if (playing) speak(sceneAt(T), T);
+  }
+  track.addEventListener('pointerup', finishSeek);
+  track.addEventListener('pointercancel', finishSeek);
+  track.addEventListener('lostpointercapture', finishSeek);
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') seekTo(T + 3);
+    else if (e.key === 'ArrowLeft') seekTo(T - 3);
+    else return;
+    e.preventDefault();
+  });
+  root.querySelector('.hs-rate')?.addEventListener('change', () => queueMicrotask(() => { recording.playbackRate = RATE; }));
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
   window.__cmHud = {get total() { return total; }, starts, frame: t => { T = t; scene = sceneAt(T); frame(T); }};
   // 再生は利用者の操作で開始します。
@@ -1002,7 +1086,7 @@ if (typeof module !== 'undefined') module.exports = CMHUD;
   const r0 = parseFloat(store('hs-rate')); if (r0 >= .8 && r0 <= 1.25) RATE = r0; rateSel.value = String(RATE);
   function setBgmBtn() { bgmBtn.textContent = bgmOn ? 'BGM オン' : 'BGM オフ'; bgmBtn.setAttribute('aria-pressed', bgmOn); bgmBtn.classList.toggle('hs-off', !bgmOn); }
   bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing && soundOn) startBgm(); };
-  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); };
+  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); recording.playbackRate = RATE; };
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function setFsBtn() { const on = !!fsEl() || root.classList.contains('hs-full'); fsBtn.textContent = on ? '✕' : '⛶'; fsBtn.setAttribute('aria-label', on ? '全画面を終了' : '全画面'); }
   function fakeFull(on) { root.classList.toggle('hs-full', on); setFsBtn(); }
