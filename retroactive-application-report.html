@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>既存遡及と法改正の変遷：基準時・きっかけ・緩和・消防法｜詳細レポート</title>
-<meta name="description" content="既存不適格の建物にいまの基準がいつ遡及するか。基準時、増築1/20かつ50㎡、大規模の修繕、2024年の緩和、消防法の遡及、1950年からの法改正の年表をCMの視点で整理します。">
+<title>既存遡及と法改正の変遷：既存不適格の見分け方・証明・緩和・消防法｜詳細レポート</title>
+<meta name="description" content="既存不適格の見分け方、違反との違い、証明のしかた、部位別の一覧と、いまの基準がいつ遡及するか。基準時、増築1/20かつ50㎡、大規模の修繕、2024年の緩和、消防法の遡及、1950年からの法改正の年表をCMの視点で整理します。">
 <style>
 :root{color-scheme:dark;--bg:#0a1220;--panel:#142237;--panel2:#0f1b2e;--ink:#edf4ff;--sub:#adbed4;--line:#304159;--accent:#8ee1d0;--warn:#ff8a7a;--law:#6aa6ff;--spec:#8ee1d0;--case:#b79cff;--yel:#ffd166}
 *{box-sizing:border-box}
@@ -46,7 +46,8 @@ a:focus-visible{outline:3px solid #efbe77;outline-offset:3px}
 @media (max-width:640px){nav.toc ol{columns:1}section{padding:4px 14px 16px}}
 @media print{body{background:#fff;color:#000}section,nav.toc{background:#fff;color:#000}header.top,nav.toc{display:none}}
 table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{font-size:14px}td,th{font-size:16px}
-:root{color-scheme:dark;--ink:#edf4ff;--sub:#b7c7dd;--line:#34465f;--accent:#ffac82;--bg:#0a1220;--blue:#8ed6ff;--green:#8ee1c4}header.top{background:#142237}nav.toc,section{background:#142237}th,.flow li{background:#223550}.note{background:#352e1d;border-color:#756137}.warn{background:#3e2529;border-color:#87505a}.case{background:#28253f;border-color:#5c568c}.meta,footer{font-size:14px}table,.note,.warn,.case,.src li{font-size:16px}.flow li{font-size:15px}.skip:focus{background:#223550;color:#fff}@media print{:root{color-scheme:light;--ink:#172133;--sub:#45546a;--line:#b5c2d2;--bg:white;--blue:#155ba1}body,section,nav.toc{background:white}.note,.warn,.case,th,.flow li{background:#eef2f7}}</style>
+:root{color-scheme:dark;--ink:#edf4ff;--sub:#b7c7dd;--line:#34465f;--accent:#ffac82;--bg:#0a1220;--blue:#8ed6ff;--green:#8ee1c4}header.top{background:#142237}nav.toc,section{background:#142237}th,.flow li{background:#223550}.note{background:#352e1d;border-color:#756137}.warn{background:#3e2529;border-color:#87505a}.case{background:#28253f;border-color:#5c568c}.meta,footer{font-size:14px}table,.note,.warn,.case,.src li{font-size:16px}.flow li{font-size:15px}.skip:focus{background:#223550;color:#fff}@media print{:root{color-scheme:light;--ink:#172133;--sub:#45546a;--line:#b5c2d2;--bg:white;--blue:#155ba1}body,section,nav.toc{background:white}.note,.warn,.case,th,.flow li{background:#eef2f7}}.part{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:38px 0 6px;padding:12px 18px;border-radius:14px;background:#223550;border-left:8px solid var(--accent)}.part b{color:var(--accent);font-size:1.05rem}.part span{font-size:1.3rem;font-weight:800}.part small{flex-basis:100%;color:var(--sub);font-size:15px}dl.qa dt{font-weight:800;color:var(--accent);margin-top:14px}dl.qa dd{margin:2px 0 0}@media print{.part{background:#eef2f7}}span.k.case{padding:0 9px;border:0;font-size:12px;border-radius:999px;background:var(--case);margin:0 3px}td.nw{white-space:nowrap}
+@media screen and (max-width:640px){.tw.st table,.tw.st tbody,.tw.st tr,.tw.st td{display:block;width:100%}.tw.st table{border:0;background:none}.tw.st tr.hd{display:none}.tw.st tr{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;background:var(--panel2);overflow:hidden}.tw.st td{border:0;border-top:1px solid var(--line);padding:8px 12px;white-space:normal}.tw.st td:first-child{border-top:0;background:#223550;font-weight:800}.tw.st td:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--accent);line-height:1.5}figure{overflow-x:auto}figure svg{width:760px;max-width:none}figcaption{position:sticky;left:0}figure::before{content:"横に動かして見られます →";display:block;font-size:13px;color:var(--sub);position:sticky;left:0}}</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -54,69 +55,263 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 <div class="nav"><a href="index.html">CM知識一覧へ戻る</a><a href="animations/sokyu_animation.html">動画解説</a></div></header>
 <main id="main">
 <span class="kicker">詳細レポート</span>
-<h1>既存遡及と法改正の変遷：基準時、きっかけの工事、緩和、消防法、1950年からの年表</h1>
-<p class="lead">古い建物に、いまの基準はいつ、どこまで効くのか。しくみと法改正の歩みを、ホテル・店舗の改修で予算と工期を決める立場から整理します。</p>
+<h1>既存遡及と法改正の変遷：既存不適格の見分け方と証明、遡及のきっかけ、緩和、消防法、1950年からの年表</h1>
+<p class="lead">その不適合は、既存不適格か、違反か。古い建物に、いまの基準はいつ、どこまで効くのか。見分け方、しくみ、法改正の歩みを、ホテル・店舗の改修で予算と工期を決める立場から整理します。</p>
 <p class="meta">最終確認：2026年12月17日。法令は改正されます。案件では、適用する時点の条文・告示・条例を確認し、特定行政庁と消防署に協議してください。<br>値の区別：<span class="k law">法令</span>法律・政令・告示　<span class="k spec">公的資料</span>国・自治体の解説・通知・研究資料　<span class="k case">架空例</span>説明用の架空の数値・場面</p>
 <nav class="toc" aria-label="目次"><b>目次</b><ol>
-<li><a href="#scope">範囲と結論</a></li><li><a href="#words">言葉の整理</a></li><li><a href="#kijunji">基準時</a></li><li><a href="#trigger">遡及のきっかけ</a></li>
-<li><a href="#range">遡及する範囲は3通り</a></li><li><a href="#area">増築の大きさ</a></li><li><a href="#stay">緩和されても残るもの</a></li><li><a href="#history">法改正の年表</a></li>
-<li><a href="#fire">消防法の遡及</a></li><li><a href="#why">建築基準法が一律に遡及しない理由</a></li><li><a href="#other">別の法律による既存への義務</a></li><li><a href="#relax">既存を活かす改正</a></li>
-<li><a href="#plan">全体計画認定</a></li><li><a href="#year">建てた年の早見表</a></li><li><a href="#steps">進め方</a></li><li><a href="#budget">見積もりと予算</a></li>
-<li><a href="#talk">会話例</a></li><li><a href="#check">確認チェックリスト</a></li><li><a href="#sources">出典</a></li></ol></nav>
+<li><a href="#scope">範囲と結論</a></li>
+<li><a href="#words">言葉の整理</a></li>
+<li style="margin-top:8px"><a href="#part1"><b>第1部　既存不適格を見分ける</b></a></li>
+<li><a href="#become">既存不適格になる3つの道筋</a></li>
+<li><a href="#judge">違反との見分け方</a></li>
+<li><a href="#lose">保護が外れる5つの場合</a></li>
+<li><a href="#catalog">部位別：よくある既存不適格の一覧</a></li>
+<li><a href="#zone">街の決まりの既存不適格：容積率・用途地域・接道</a></li>
+<li><a href="#prove">既存不適格を証明する</a></li>
+<li><a href="#operate">使い続けるときの責任</a></li>
+<li style="margin-top:8px"><a href="#part2"><b>第2部　いつ、どこまで遡及するか</b></a></li>
+<li><a href="#kijunji">基準時</a></li>
+<li><a href="#trigger">遡及のきっかけ</a></li>
+<li><a href="#range">遡及する範囲は3通り</a></li>
+<li><a href="#area">増築の大きさ</a></li>
+<li><a href="#use">用途変更での遡及</a></li>
+<li><a href="#stay">緩和されても残るもの</a></li>
+<li style="margin-top:8px"><a href="#part3"><b>第3部　法改正の変遷</b></a></li>
+<li><a href="#history">法改正の年表</a></li>
+<li><a href="#fire">消防法の遡及</a></li>
+<li><a href="#why">建築基準法が一律に遡及しない理由</a></li>
+<li><a href="#other">別の法律による既存への義務</a></li>
+<li><a href="#relax">既存を活かす改正</a></li>
+<li><a href="#plan">全体計画認定</a></li>
+<li style="margin-top:8px"><a href="#part4"><b>第4部　実務で使う</b></a></li>
+<li><a href="#year">建てた年の早見表</a></li>
+<li><a href="#steps">進め方</a></li>
+<li><a href="#compare">3案を比べる（架空の事例）</a></li>
+<li><a href="#budget">見積もりと予算</a></li>
+<li><a href="#deal">建物を買う・借りる・貸す前に</a></li>
+<li><a href="#faq">よくある質問</a></li>
+<li><a href="#talk">会話例</a></li>
+<li><a href="#check">確認チェックリスト</a></li>
+<li><a href="#sources">出典</a></li></ol></nav>
 
 <section id="scope" aria-labelledby="scope-h"><h2 id="scope-h">範囲と結論</h2>
-<p>建物の履歴の調べ方と用途変更の手続きは <a href="existing-building-conversion-report.html">既存不適格・用途変更</a> で扱っています。このレポートは、遡及のしくみと、どの改正がいつ効いたかに絞ります。</p>
-<div class="warn">結論：①既存不適格は違反ではない。ただし増築・改築・移転・大規模の修繕・大規模の模様替・用途変更がきっかけで、いまの基準が遡及する。②合わなくなった時（基準時）は規定ごとに違う。③「小規模」の増改築は、基準時の延べ面積の1/20以下 <b>かつ</b> 50㎡以下。④消防法は別で、ホテル・店舗などには工事がなくてもいまの基準が当てはまる。⑤2024年4月から防火・避難の緩和が広がったが、直通階段の竪穴区画は遡及する。</div>
+<p>前半は「既存不適格かどうかを見分けて、証明する」、後半は「工事をするとき、どこまで遡及するか」と「なぜそうなったか」を扱います。用途変更の手続きの流れは <a href="existing-building-conversion-report.html">既存不適格・用途変更</a> にもあります。</p>
+<div class="warn"><b>結論</b><br>①既存不適格は、適法に建てた後で基準のほうが変わった状態で、違反ではない。<br>②ただし「適法だった」と示せないと、既存不適格として扱えず、緩和も使えない。着工の時期と、当時の基準への適合を資料で示す。<br>③増築・改築・大規模の修繕・大規模の模様替・用途変更がきっかけで、いまの基準が遡及する。範囲は規定ごとに違う。<br>④「小規模」の増改築は、基準時の延べ面積の1/20以下 <b>かつ</b> 50㎡以下。直通階段の竪穴区画は、緩和があっても遡及する。<br>⑤消防法は別で、ホテル・店舗などには工事がなくてもいまの基準が当てはまる。<br>⑥既存不適格のまま使えても、維持保全の責任は残る。傷みが進めば、指導・勧告・命令の対象になる。</div>
 </section>
 
 <section id="words" aria-labelledby="words-h"><h2 id="words-h">言葉の整理</h2>
-<div class="tw"><table><tr><th>言葉</th><th>意味</th><th>根拠</th></tr>
-<tr><td>既存不適格</td><td>適法に建てた建物が、後の法改正や都市計画の変更で、新しい規定に合わなくなった状態。その規定は適用されない</td><td>建築基準法 第3条第2項 <span class="k law">法令</span></td></tr>
-<tr><td>違反建築物</td><td>建てたときから合っていない、または無断の増築などで合わなくなった建物。緩和の対象外</td><td>第3条第3項・第86条の7の前提 <span class="k law">法令</span></td></tr>
-<tr><td>遡及適用</td><td>既存不適格の建物で工事などをするとき、工事に着手する時点の基準に合わせること</td><td>第3条第3項第3号・第4号 <span class="k law">法令</span></td></tr>
-<tr><td>凍結効果</td><td>遡及の負担が重いため改修をあきらめ、既存不適格のまま残ること</td><td>国土交通省の解説集 <span class="k spec">公的資料</span></td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>言葉</th><th>意味</th><th>根拠</th></tr>
+<tr><td data-l="言葉">既存不適格</td><td data-l="意味">適法に建てた建物が、後の法改正や都市計画の変更で、新しい規定に合わなくなった状態。その規定は適用されない</td><td data-l="根拠">建築基準法 第3条第2項 <span class="k law">法令</span></td></tr>
+<tr><td data-l="言葉">違反建築物</td><td data-l="意味">建てたときから合っていない、または無断の増築などで合わなくなった建物。緩和の対象外</td><td data-l="根拠">第3条第3項・第86条の7の前提 <span class="k law">法令</span></td></tr>
+<tr><td data-l="言葉">遡及適用</td><td data-l="意味">既存不適格の建物で工事などをするとき、工事に着手する時点の基準に合わせること</td><td data-l="根拠">第3条第3項第3号・第4号 <span class="k law">法令</span></td></tr>
+<tr><td data-l="言葉">基準時</td><td data-l="意味">その規定が建物に合わなくなり、適用されなくなった時。規定ごとに違う</td><td data-l="根拠">施行令 第137条 <span class="k law">法令</span></td></tr>
+<tr><td data-l="言葉">既存不適格調書</td><td data-l="意味">確認申請に付ける図書。既存不適格である規定と、その基準時・状況を示す</td><td data-l="根拠">施行規則 第1条の3 <span class="k law">法令</span></td></tr>
+<tr><td data-l="言葉">凍結効果</td><td data-l="意味">遡及の負担が重いため改修をあきらめ、既存不適格のまま残ること</td><td data-l="根拠">国土交通省の解説集 <span class="k spec">公的資料</span></td></tr></table></div>
 </section>
+
+<div class="part" id="part1"><b>第1部</b><span>既存不適格を見分ける</span><small>なり方、違反との違い、保護が外れる場合、部位別の一覧、証明のしかた、使い続けるときの責任</small></div>
+
+<section id="become" aria-labelledby="become-h"><h2 id="become-h">既存不適格になる3つの道筋</h2>
+<p>共通の条件は、基準が変わった時に、建物が<b>建っていた</b>か<b>工事中だった</b>ことです（法第3条第2項）。<span class="k law">法令</span></p>
+<div class="tw st"><table><tr class="hd"><th>道筋</th><th>起きること</th><th>ホテル・店舗での例</th><th>調べる資料</th></tr>
+<tr><td data-l="道筋">法律・政令・告示の改正</td><td data-l="起きること">全国で基準が上がる</td><td data-l="ホテル・店舗での例">1968年の客室棟に、階段の竪穴区画がない</td><td data-l="調べる資料">着工の年と、改正の施行日</td></tr>
+<tr><td data-l="道筋">都市計画・区域・条例の変更</td><td data-l="起きること">その土地の決まりが変わる</td><td data-l="ホテル・店舗での例">用途地域の変更でホテルが建てられない地域になった。防火地域に変わった。容積率が下がった</td><td data-l="調べる資料">都市計画の決定・変更の告示日、用途地域の履歴、条例の施行日</td></tr>
+<tr><td data-l="道筋">公共事業による敷地の減少</td><td data-l="起きること">道路の拡幅などで敷地が減り、容積率・建蔽率を超える</td><td data-l="ホテル・店舗での例">前面道路の拡幅で駐車場の一部を渡した</td><td data-l="調べる資料">用地の契約書、明渡しの期限</td></tr></table></div>
+<p class="meta">敷地の減少は法第86条の9。2005年6月1日以降の事業が対象で、既存不適格と同じに扱うのは、容積率・建蔽率・最低敷地面積という敷地面積の規定に限られます（新宿区の取扱い）。<span class="k spec">公的資料</span></p>
+</section>
+
+<section id="judge" aria-labelledby="judge-h"><h2 id="judge-h">違反との見分け方</h2>
+<figure><svg viewBox="0 0 960 400" role="img" aria-label="不適合が既存不適格か違反かを見分ける流れ"><g font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+<g fill="#223550" stroke="#8ed6ff" stroke-width="2"><rect x="20" y="30" width="200" height="84" rx="12"/><rect x="260" y="30" width="200" height="84" rx="12"/><rect x="500" y="30" width="200" height="84" rx="12"/><rect x="740" y="30" width="200" height="84" rx="12"/></g>
+<g fill="#edf4ff"><text x="120" y="64">いまの基準に</text><text x="120" y="88">合っているか</text><text x="360" y="64">着工の時期を</text><text x="360" y="88">特定できるか</text><text x="600" y="64">当時の基準に</text><text x="600" y="88">合っていたか</text><text x="840" y="64">その後の工事で</text><text x="840" y="88">崩していないか</text></g>
+<g stroke="#b7c7dd" stroke-width="3" fill="none"><path d="M220 72H252M460 72H492M700 72H732"/><path d="M120 114V206M360 114V206M600 114V206"/><path d="M800 114V206"/><path d="M890 114V286"/></g>
+<g fill="#b7c7dd"><path d="M258 72l-12-7v14zM498 72l-12-7v14zM738 72l-12-7v14zM120 212l-7-12h14zM360 212l-7-12h14zM600 212l-7-12h14zM800 212l-7-12h14zM890 292l-7-12h14z"/></g>
+<g fill="#ffd166" font-size="12.5"><text x="239" y="60">いいえ</text><text x="479" y="60">はい</text><text x="719" y="60">はい</text><text x="146" y="162">はい</text><text x="390" y="162">いいえ</text><text x="630" y="162">いいえ</text><text x="770" y="162" >崩した</text><text x="925" y="162">いない</text></g>
+<g stroke-width="2"><rect x="30" y="216" width="180" height="62" rx="12" fill="#16352d" stroke="#3fc98a"/><rect x="260" y="216" width="200" height="62" rx="12" fill="#352e1d" stroke="#ffd166"/><rect x="500" y="216" width="350" height="62" rx="12" fill="#3e2529" stroke="#ff8a7a"/><rect x="640" y="296" width="300" height="72" rx="12" fill="#1b2f52" stroke="#6aa6ff"/></g>
+<g fill="#edf4ff"><text x="120" y="252">適合</text><text x="360" y="242">建物全体を</text><text x="360" y="264">いまの基準に</text><text x="675" y="242">その他の不適合（違反など）</text><text x="675" y="264">是正が必要。緩和は使えない</text><text x="790" y="326">既存不適格</text><text x="790" y="350">使い続けられる。緩和も検討できる</text></g></g></svg>
+<figcaption>国土交通省「既存建築物の現況調査ガイドライン」の考え方をもとに、CMが説明しやすい形に並べ替えた模式図</figcaption></figure>
+<p>同じ「防火戸がない」でも、理由で扱いが変わります。見分けるのは、見た目ではなく<b>着工の時期と、その後の工事の履歴</b>です。</p>
+<div class="tw st"><table><tr class="hd"><th>現場で見つけた状態（架空）</th><th>見立て</th><th>理由と次の動き</th></tr>
+<tr><td data-l="現場で見つけた状態（架空）">1968年着工のホテル。客室階段に防火戸がない</td><td data-l="見立て">既存不適格の可能性</td><td data-l="理由と次の動き">竪穴区画の基準は1969年5月1日から。着工の資料をそろえる</td></tr>
+<tr><td data-l="現場で見つけた状態（架空）">1990年着工の店舗。非常用照明が初めからない</td><td data-l="見立て">違反の疑い</td><td data-l="理由と次の動き">基準は1971年1月1日から。当時の確認図と照合し、是正を検討</td></tr>
+<tr><td data-l="現場で見つけた状態（架空）">防火戸はあったが、改装で撤去した</td><td data-l="見立て">違反</td><td data-l="理由と次の動き">後の工事で崩した。元に戻すか、別の方法で適合させる</td></tr>
+<tr><td data-l="現場で見つけた状態（架空）">2010年の改装で、排煙窓の前に間仕切りを立てた</td><td data-l="見立て">違反</td><td data-l="理由と次の動き">適法だった部分を改変している。図面と現地の差を確かめる</td></tr>
+<tr><td data-l="現場で見つけた状態（架空）">1979年着工の宴会場棟。耐震診断の値が足りない</td><td data-l="見立て">既存不適格の可能性</td><td data-l="理由と次の動き">新耐震は1981年6月1日から。診断の義務の有無も見る</td></tr>
+<tr><td data-l="現場で見つけた状態（架空）">確認申請をせずに倉庫を増築した</td><td data-l="見立て">違反</td><td data-l="理由と次の動き">手続きの違反。建物の中身が基準に合うかも別に調べる</td></tr>
+<tr><td data-l="現場で見つけた状態（架空）">非常用照明のランプが点かない</td><td data-l="見立て">維持管理の不良</td><td data-l="理由と次の動き">基準の問題ではない。すぐ直す</td></tr>
+<tr><td data-l="現場で見つけた状態（架空）">当時の図面も着工の資料も残っていない</td><td data-l="見立て">判断できない</td><td data-l="理由と次の動き">「既存不適格」と言い切らない。資料の代わりを探す</td></tr></table></div>
+<p class="meta">表は見立ての練習用です。最終の判断は、資料をそろえて建築士と特定行政庁で行います。<span class="k case">架空例</span></p>
+</section>
+
+<section id="lose" aria-labelledby="lose-h"><h2 id="lose-h">保護が外れる5つの場合</h2>
+<p>法第3条第3項は、既存不適格として扱わない場合を5つ挙げています。<span class="k law">法令</span> 工事のきっかけ（3号・4号）だけでなく、1・2・5号も実務で効きます。</p>
+<div class="tw st"><table><tr class="hd"><th>号</th><th>内容</th><th>CMが気をつけること</th></tr>
+<tr><td data-l="号">1号</td><td data-l="内容">改正の前の規定にも違反していた</td><td data-l="CMが気をつけること">もともとの違反は、改正があっても既存不適格に変わらない</td></tr>
+<tr><td data-l="号">2号</td><td data-l="内容">都市計画や区域が変わる前の制限にも違反していた</td><td data-l="CMが気をつけること">同じ。前の用途地域の制限も調べる</td></tr>
+<tr><td data-l="号">3号</td><td data-l="内容">基準が変わった後に着手した増築・改築・移転・大規模の修繕・大規模の模様替</td><td data-l="CMが気をつけること">緩和（第86条の7）の範囲かどうかを規定ごとに見る</td></tr>
+<tr><td data-l="号">4号</td><td data-l="内容">3号の工事をする部分</td><td data-l="CMが気をつけること">工事をする部分は、いまの基準が基本</td></tr>
+<tr><td data-l="号">5号</td><td data-l="内容"><b>いったん規定に適合した</b>建物・敷地・部分</td><td data-l="CMが気をつけること">一度いまの基準に合わせた所は、次の改修で元に戻せない</td></tr></table></div>
+<div class="case"><b>5号の例（架空）</b>：前回の改修で、客室階段に防火戸を付けて竪穴区画に適合させた。今回、動線の都合で防火戸を外したい。→ その部分はもう既存不適格ではないので、外すと違反になる。前回の改修で「何に適合させたか」を竣工図と表に残しておく。<span class="k case">架空例</span></div>
+</section>
+
+<section id="catalog" aria-labelledby="catalog-h"><h2 id="catalog-h">部位別：よくある既存不適格の一覧</h2>
+<p>現地を歩くときの当たりです。日付より前に着工した建物で、その状態なら、既存不適格の可能性があります。</p>
+<div class="tw st"><table><tr class="hd"><th>場所</th><th>よくある状態</th><th>基準が変わった日</th><th>工事のときの見方</th></tr>
+<tr><td data-l="場所">階段・EVホール・吹抜け</td><td data-l="よくある状態">竪穴区画がない、防火戸がない</td><td data-l="基準が変わった日">1969年5月1日</td><td data-l="工事のときの見方">直通階段の竪穴区画は、増築などの範囲によらず遡及する</td></tr>
+<tr><td data-l="場所">階段の数</td><td data-l="よくある状態">6階以上に居室があるのに、直通階段が1つ</td><td data-l="基準が変わった日">1974年1月1日</td><td data-l="工事のときの見方">2方向避難。バルコニーや退避区画の方法を設計者と探す</td></tr>
+<tr><td data-l="場所">客室廊下・宴会場</td><td data-l="よくある状態">排煙設備がない</td><td data-l="基準が変わった日">1971年1月1日</td><td data-l="工事のときの見方">天井の改修と一緒に、排煙の方式を検討する</td></tr>
+<tr><td data-l="場所">客室廊下・階段</td><td data-l="よくある状態">非常用照明がない</td><td data-l="基準が変わった日">1971年1月1日</td><td data-l="工事のときの見方">工事費は小さめ。遡及の有無によらず先に直す候補</td></tr>
+<tr><td data-l="場所">外壁の3階以上</td><td data-l="よくある状態">非常用進入口がない</td><td data-l="基準が変わった日">1971年1月1日</td><td data-l="工事のときの見方">外壁改修の足場がある時に検討する</td></tr>
+<tr><td data-l="場所">厨房</td><td data-l="よくある状態">火を使う室の壁・天井の仕上げが燃える材料</td><td data-l="基準が変わった日">1971年1月1日</td><td data-l="工事のときの見方">厨房の更新で仕上げを変える。IHなら対象外になることもある</td></tr>
+<tr><td data-l="場所">外部の窓</td><td data-l="よくある状態">はめ殺し窓を、硬くなるシーリングで留めている</td><td data-l="基準が変わった日">1979年4月1日</td><td data-l="工事のときの見方">地震でガラスが落ちる危険。外壁改修で一緒に直す</td></tr>
+<tr><td data-l="場所">構造体</td><td data-l="よくある状態">旧耐震</td><td data-l="基準が変わった日">1981年6月1日</td><td data-l="工事のときの見方">耐震診断の結果、報告の義務、補強の計画</td></tr>
+<tr><td data-l="場所">木造の別館・離れ</td><td data-l="よくある状態">耐力壁の配置と、柱や筋かいの金物</td><td data-l="基準が変わった日">2000年6月1日</td><td data-l="工事のときの見方">壁量と柱の小径は2025年4月1日にも変わった</td></tr>
+<tr><td data-l="場所">階段</td><td data-l="よくある状態">手すりがない</td><td data-l="基準が変わった日">2000年6月1日</td><td data-l="工事のときの見方">費用が小さい。利用者の安全のため先に直す候補</td></tr>
+<tr><td data-l="場所">EVの乗場</td><td data-l="よくある状態">扉に煙を止める性能がない</td><td data-l="基準が変わった日">2002年6月1日</td><td data-l="工事のときの見方">昇降路の竪穴区画と一緒に、扉の前の区画も検討する</td></tr>
+<tr><td data-l="場所">客室</td><td data-l="よくある状態">建材の等級と、常時の換気</td><td data-l="基準が変わった日">2003年7月1日</td><td data-l="工事のときの見方">増改築する部分などは、いまの基準</td></tr>
+<tr><td data-l="場所">機械室・鉄骨の梁</td><td data-l="よくある状態">吹付け石綿など</td><td data-l="基準が変わった日">2006年10月1日</td><td data-l="工事のときの見方">除去・封じ込め・囲い込み。解体の前に調査する</td></tr>
+<tr><td data-l="場所">エレベーター</td><td data-l="よくある状態">戸開走行保護装置・地震時管制運転装置がない</td><td data-l="基準が変わった日">2009年9月28日</td><td data-l="工事のときの見方">設置の義務はないが、国は設置を勧めている。更新の時に付ける</td></tr>
+<tr><td data-l="場所">宴会場・ロビー</td><td data-l="よくある状態">高く広い吊り天井（特定天井）</td><td data-l="基準が変わった日">2014年4月1日</td><td data-l="工事のときの見方">脱落の対策。天井を軽くする、下地から直すなど</td></tr>
+<tr><td data-l="場所">屋根</td><td data-l="よくある状態">瓦の留め方</td><td data-l="基準が変わった日">2022年1月1日</td><td data-l="工事のときの見方">ふき替えの時にいまの留め方へ</td></tr></table></div>
+<p class="meta">日付は、国土交通省「既存建築物の現況調査ガイドライン」別添の早見表、京都市の定期調査の解説（主な既存不適格）、港区・国土交通省のエレベーターの資料などによります。<span class="k spec">公的資料</span> 一覧は代表例で、全部ではありません。「工事のときの見方」は実務の考え方です。</p>
+</section>
+
+<section id="zone" aria-labelledby="zone-h"><h2 id="zone-h">街の決まりの既存不適格：容積率・用途地域・接道</h2>
+<p>建物の中だけでなく、土地の決まりでも既存不適格になります。ふだんの営業では気づきにくく、<b>増築と建替えで表に出ます</b>。</p>
+<div class="tw st"><table><tr class="hd"><th>規定</th><th>既存不適格の例</th><th>増築・改修のとき</th></tr>
+<tr><td data-l="規定">用途地域（法第48条）</td><td data-l="既存不適格の例">住居系の地域に変わり、ホテルを新しく建てられない</td><td data-l="増築・改修のとき">基準時の敷地の中で、増改築後の床面積が基準時の<b>1.2倍以下</b>、容積率・建蔽率にも合うことなどが条件（令第137条の7）</td></tr>
+<tr><td data-l="規定">容積率（法第52条）</td><td data-l="既存不適格の例">容積率が下がり、いまの延べ面積が上限を超えている</td><td data-l="増築・改修のとき">客室などの床を増やす増築は難しい。駐車場や昇降路など、面積の計算で除ける部分に限った緩和がある（令第137条の8）</td></tr>
+<tr><td data-l="規定">建蔽率・高さ・壁面後退</td><td data-l="既存不適格の例">敷地の減少や都市計画の変更で超えている</td><td data-l="増築・改修のとき">大規模の修繕・模様替なら、そのまま残せる（令第137条の12）</td></tr>
+<tr><td data-l="規定">防火地域・準防火地域（法第61条）</td><td data-l="既存不適格の例">指定が後から広がり、外壁や窓の性能が足りない</td><td data-l="増築・改修のとき">小さな増改築の緩和がある。延焼のおそれのある部分の窓などの条件を確かめる</td></tr>
+<tr><td data-l="規定">接道・道路内の制限（法第43条・第44条）</td><td data-l="既存不適格の例">道路に2m接していない、庇が道路に出ている</td><td data-l="増築・改修のとき">2024年4月から、形や使い方を大きく変えない大規模の修繕・模様替なら、特定行政庁の認定で残せる</td></tr></table></div>
+<div class="warn"><b>建替えでは使えない</b>：既存不適格は「いまある建物」への扱いです。壊して建て直すと新築になり、いまの容積率・用途地域・接道に合わせます。延べ面積が減ることがあるので、「直すか、建て替えるか」の比較では、先に街の決まりを調べます。</div>
+<div class="case"><b>計算例（架空）</b>：基準時の床面積が5,000㎡のホテルで、用途地域だけが既存不適格。1.2倍は6,000㎡なので、この条件からは1,000㎡まで増やせる。ただし容積率の残りが400㎡なら、増築の上限は400㎡になる。条件は全部を同時に満たす。<span class="k case">架空例</span></div>
+<p class="meta">1.2倍の条件は世田谷区の取扱い、大規模の修繕の扱いは国土交通省の説明資料によります。<span class="k spec">公的資料</span></p>
+</section>
+
+<section id="prove" aria-labelledby="prove-h"><h2 id="prove-h">既存不適格を証明する</h2>
+<p>緩和を使うには、「現行の基準に合わない規定が、既存不適格である」ことを示します。国土交通省の現況調査ガイドライン（2024年12月に第1版、その後改訂）が手順を示しています。<span class="k spec">公的資料</span> 調査をするのは建築士で、指定確認検査機関が行うこともできます。</p>
+<div class="tw st"><table><tr class="hd"><th>手順</th><th>すること</th><th>分かれ道</th></tr>
+<tr><td class="nw" data-l="手順">調査1-①</td><td data-l="すること">直近の工事の検査済証を確かめる。紛失なら、特定行政庁で「台帳記載事項証明書」や「処分等概要書」を見る</td><td data-l="分かれ道">あれば 2-① へ</td></tr>
+<tr><td class="nw" data-l="手順">調査1-②</td><td data-l="すること">検査済証がなければ、着工の時期を特定する</td><td data-l="分かれ道">特定できれば 2-②、できなければ 2-③ へ</td></tr>
+<tr><td class="nw" data-l="手順">調査2-①</td><td data-l="すること">既存不適格の可能性がある規定だけを現地で調べる。検査の後に改変していないかも見る</td><td data-l="分かれ道">いちばん軽い調査</td></tr>
+<tr><td class="nw" data-l="手順">調査2-②</td><td data-l="すること">すべての規定をいまの基準で調べ、合わない規定を、着工時の基準でもう一度確かめる</td><td data-l="分かれ道">時間と費用がかかる</td></tr>
+<tr><td class="nw" data-l="手順">調査2-③</td><td data-l="すること">すべての規定をいまの基準で調べる</td><td data-l="分かれ道"><b>建物全体をいまの基準に適合させる</b></td></tr></table></div>
+<h3>着工の時期を示す資料</h3>
+<p>確認申請書の副本（着手の予定日）、工事請負契約書、登記事項証明書、固定資産税の関係書類、住宅性能評価書など。国の別のガイドラインは、航空写真、市町村の地図、電力会社との契約も参考になるとしています。</p>
+<h3>調査の結果は4つに分ける</h3>
+<div class="tw st"><table><tr class="hd"><th>結果</th><th>意味</th><th>工事のときの扱い</th></tr>
+<tr><td data-l="結果">適合</td><td data-l="意味">いまの基準に合う</td><td data-l="工事のときの扱い">そのまま</td></tr>
+<tr><td data-l="結果">不適合（既存不適格）</td><td data-l="意味">着工時の基準には合っていた</td><td data-l="工事のときの扱い">緩和の範囲なら、そのまま残せる</td></tr>
+<tr><td data-l="結果">不適合（その他）</td><td data-l="意味">着工時の基準にも合わない、後の工事で崩した</td><td data-l="工事のときの扱い">いまの基準に適合させる</td></tr>
+<tr><td data-l="結果">不明</td><td data-l="意味">図面がない、壁の中が見えないなど</td><td data-l="工事のときの扱い"><b>緩和は使えない</b>。不適合とみなして、いまの基準に適合させる計画にする</td></tr></table></div>
+<div class="note"><b>「不明」の例外</b>：2025年3月26日の通知（国住指第517号）で、小規模な建築物の基礎の構造方法と、建築材料の品質（法第37条）は、不明でも、構造の安全を損なうような著しい劣化が確認されなければ、既存不適格として扱えるとされました。</div>
+<ul><li>まとめた「現況調査報告書」は、確認申請の<b>既存不適格調書</b>として使えます。</li>
+<li>1950年11月23日より前に建ち、その後に増築などをしていない建物は、いまの基準に合わない規定を既存不適格と判断できます。</li>
+<li>旧第38条の認定（特殊な材料・構法の大臣認定）を受けた建物は、このガイドラインの対象外です。大きなアトリウムなどがあるホテルでは、認定書の有無を早めに調べ、特定行政庁に相談します。</li></ul>
+<div class="case"><b>予算への影響（架空）</b>：検査済証がある棟は、調査2-①で済む。検査済証がない旧館は、調査2-②に加えて、壁・天井を開ける調査と復旧が要る。同じホテルでも、棟で調査費と期間が変わるので、見積もりは棟ごとに分ける。<span class="k case">架空例</span></div>
+</section>
+
+<section id="operate" aria-labelledby="operate-h"><h2 id="operate-h">使い続けるときの責任</h2>
+<p>既存不適格は「何もしなくてよい」という意味ではありません。所有者・管理者・占有者は、建物を常に適法な状態に保つよう努めます（法第8条）。<span class="k law">法令</span></p>
+<h3>定期報告の読み方</h3>
+<p>特定建築物の定期調査では、既存不適格の項目は「要是正」と「既存不適格」の<b>両方に○</b>が付きます。「要是正」だけに○がある項目は、劣化や違反です。報告書を受け取ったら、まずこの2つを分けます。<span class="k spec">公的資料</span></p>
+<div class="tw st"><table><tr class="hd"><th>○の付き方</th><th>意味</th><th>発注者の動き</th></tr>
+<tr><td data-l="○の付き方">要是正だけ</td><td data-l="意味">劣化、物の置き方、後の工事での不適合など</td><td data-l="発注者の動き">期限を決めて直す。直した写真を残す</td></tr>
+<tr><td data-l="○の付き方">要是正＋既存不適格</td><td data-l="意味">当時の基準には合っていた</td><td data-l="発注者の動き">基準時の表に写し、次の改修での扱いを決める</td></tr>
+<tr><td data-l="○の付き方">指摘なし</td><td data-l="意味">判定の基準に当たらない</td><td data-l="発注者の動き">次回まで維持する</td></tr></table></div>
+<h3>行政が動く場合</h3>
+<div class="tw st"><table><tr class="hd"><th>根拠</th><th>対象</th><th>どういう状態か</th><th>行政がすること</th></tr>
+<tr><td data-l="根拠">法第9条の4（2019年6月25日〜）</td><td data-l="対象">既存不適格建築物</td><td data-l="どういう状態か">傷みがあり、放っておくと危険になる、または衛生上有害になるおそれ</td><td data-l="行政がすること">指導・助言</td></tr>
+<tr><td data-l="根拠">法第10条第1項</td><td data-l="対象">特殊建築物など、階数5以上かつ1,000㎡超の建物</td><td data-l="どういう状態か">放っておくと<b>著しく</b>危険になるおそれ</td><td data-l="行政がすること">勧告</td></tr>
+<tr><td data-l="根拠">法第10条第2項</td><td data-l="対象">同上</td><td data-l="どういう状態か">正当な理由なく勧告に従わない</td><td data-l="行政がすること">命令</td></tr>
+<tr><td data-l="根拠">法第10条第3項</td><td data-l="対象">既存不適格建築物（規模によらない）</td><td data-l="どういう状態か"><b>いま現に</b>著しく危険、または著しく有害</td><td data-l="行政がすること">除却・修繕・使用禁止などの命令</td></tr></table></div>
+<p class="meta">国土交通省「既存不適格建築物に係る指導・助言・勧告・是正命令制度に関するガイドライン」（2019年6月24日）。<span class="k spec">公的資料</span> 外壁タイルの浮きやひび割れ、吹付け石綿の飛散のおそれが例に挙がっています。</p>
+<h3>直す順番の考え方（例）</h3>
+<div class="tw st"><table><tr class="hd"><th>順</th><th>対象</th><th>理由</th></tr>
+<tr><td data-l="順">1 すぐ</td><td data-l="対象">違反、維持管理の不良、外壁の落下のおそれ、傷んだ吹付け石綿</td><td data-l="理由">義務であり、人に当たる・吸い込む危険がある</td></tr>
+<tr><td data-l="順">2 先に</td><td data-l="対象">階段の竪穴区画、非常用照明、手すり、避難の経路</td><td data-l="理由">火災のときの命に直結し、次の工事で遡及しやすい</td></tr>
+<tr><td data-l="順">3 更新に合わせて</td><td data-l="対象">エレベーターの安全装置、排煙、吊り天井、厨房の内装</td><td data-l="理由">単独では高い。設備や内装の更新と一緒なら安くなる</td></tr>
+<tr><td data-l="順">4 記録して続ける</td><td data-l="対象">容積率、用途地域、高さ</td><td data-l="理由">工事では解消しにくい。建替えや売却の判断に使う</td></tr></table></div>
+<p class="meta">順番は法律の決まりではなく、予算会議で使うための整理です。</p>
+</section>
+
+<div class="part" id="part2"><b>第2部</b><span>いつ、どこまで遡及するか</span><small>基準時、きっかけの工事、範囲、増築の大きさ、用途変更、緩和されても残るもの</small></div>
 
 <section id="kijunji" aria-labelledby="kijunji-h"><h2 id="kijunji-h">基準時</h2>
 <p>基準時は、その規定が建物に合わなくなり、適用されなくなった時です。規定ごとに別々に決まります。増改築の面積の割合は、基準時の延べ面積と比べ、基準時より後の増改築は合計して数えます。</p>
 <div class="case"><b>例（架空）</b>：1968年に完成したホテル。竪穴区画は1969年5月1日、排煙設備と非常用照明は1971年1月1日、新耐震は1981年6月1日が、それぞれの基準時の候補になります。1975年に増築していれば、排煙の基準時（1971年）と新耐震の基準時（1981年）で、比べる延べ面積が違います。<span class="k case">架空例</span></div>
+<h3>累計で数えると、規定ごとに答えが変わる</h3>
+<p>上のホテルが、1975年に30㎡の増築をしていて、今回48㎡を増築する場合です。基準時の延べ面積は6,000㎡（1/20は300㎡）とします。</p>
+<div class="tw st"><table><tr class="hd"><th>規定</th><th>基準時</th><th>基準時より後の増築</th><th>50㎡以下か</th><th>小規模か</th></tr>
+<tr><td data-l="規定">排煙・非常用照明</td><td data-l="基準時">1971年1月1日</td><td data-l="基準時より後の増築">30㎡（1975年）＋48㎡ ＝ 78㎡</td><td data-l="50㎡以下か">超える</td><td data-l="小規模か">いいえ</td></tr>
+<tr><td data-l="規定">新耐震（構造）</td><td data-l="基準時">1981年6月1日</td><td data-l="基準時より後の増築">48㎡だけ</td><td data-l="50㎡以下か">収まる</td><td data-l="小規模か">はい</td></tr></table></div>
+<p>今回の面積だけを見ると、どちらも小規模に見えます。過去の増築の年と面積が分からないと、この判定はできません。<span class="k case">架空例</span></p>
 </section>
 
 <section id="trigger" aria-labelledby="trigger-h"><h2 id="trigger-h">遡及のきっかけ</h2>
-<div class="tw"><table><tr><th>工事・行為</th><th>見分け方</th><th>改修での例</th></tr>
-<tr><td>増築・改築</td><td>床面積が増える、または一部を建て替える</td><td>ロビーの張り出し、厨房の増築、渡り廊下</td></tr>
-<tr><td>移転</td><td>建物を動かす</td><td>まれ</td></tr>
-<tr><td>大規模の修繕・模様替</td><td>主要構造部（壁・柱・床・はり・屋根・階段）の1種以上について、過半を直す</td><td>屋根のふき替え、外壁の全面改修、階段の架け替え</td></tr>
-<tr><td>用途変更</td><td>一部の規定が遡及する（第87条第3項・施行令第137条の19）</td><td>事務所を客室や飲食店にする</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>工事・行為</th><th>見分け方</th><th>改修での例</th></tr>
+<tr><td data-l="工事・行為">増築・改築</td><td data-l="見分け方">床面積が増える、または一部を建て替える</td><td data-l="改修での例">ロビーの張り出し、厨房の増築、渡り廊下</td></tr>
+<tr><td data-l="工事・行為">移転</td><td data-l="見分け方">建物を動かす。同じ敷地の中なら、既存不適格のまま動かせる（第86条の7第4項・令第137条の16）</td><td data-l="改修での例">曳家。まれ</td></tr>
+<tr><td data-l="工事・行為">大規模の修繕・模様替</td><td data-l="見分け方">主要構造部（壁・柱・床・はり・屋根・階段）の1種以上について、過半を直す</td><td data-l="改修での例">屋根のふき替え、外壁の全面改修、階段の架け替え</td></tr>
+<tr><td data-l="工事・行為">用途変更</td><td data-l="見分け方">一部の規定が遡及する（第87条第3項・施行令第137条の19）</td><td data-l="改修での例">事務所を客室や飲食店にする</td></tr></table></div>
 <div class="note">仕上げだけの更新は、ふつう大規模の修繕・模様替に当たりません。ただし、間仕切りを変えると、排煙・採光・内装制限・避難の条件が変わります。新しくできる室は、いまの基準で確かめます。</div>
 </section>
 
 <section id="range" aria-labelledby="range-h"><h2 id="range-h">遡及する範囲は3通り</h2>
-<div class="tw"><table><tr><th>第86条の7</th><th>考え方</th><th>主な規定</th></tr>
-<tr><td>第1項</td><td>政令で決めた範囲の増築等なら、その規定は遡及しない</td><td>構造耐力、防火区画、階段・出入口、石綿、防火地域の制限、用途地域、容積率など</td></tr>
-<tr><td>第2項</td><td>独立した部分が2つ以上あるとき、工事をしない側の独立部分には遡及しない</td><td>構造（エキスパンションジョイントなどで分離）、避難関係</td></tr>
-<tr><td>第3項</td><td>部分ごとの規定は、工事をする部分だけに遡及する</td><td>採光、換気、内装制限、廊下の幅、非常用照明、非常用進入口、シックハウス、便所、電気設備など</td></tr>
-<tr><td>第4項</td><td>用途変更への準用</td><td>第87条第4項で準用</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>第86条の7</th><th>考え方</th><th>主な規定</th></tr>
+<tr><td data-l="第86条の7">第1項</td><td data-l="考え方">政令で決めた範囲の増築等なら、その規定は遡及しない</td><td data-l="主な規定">構造耐力、防火区画、階段・出入口、石綿、防火地域の制限、用途地域、容積率など</td></tr>
+<tr><td data-l="第86条の7">第2項</td><td data-l="考え方">独立した部分が2つ以上あるとき、工事をしない側の独立部分には遡及しない</td><td data-l="主な規定">構造（エキスパンションジョイントなどで分離）、避難関係</td></tr>
+<tr><td data-l="第86条の7">第3項</td><td data-l="考え方">部分ごとの規定は、工事をする部分だけに遡及する</td><td data-l="主な規定">採光、換気、内装制限、廊下の幅、非常用照明、非常用進入口、シックハウス、便所、電気設備など</td></tr>
+<tr><td data-l="第86条の7">第4項</td><td data-l="考え方">移転の緩和。同じ敷地の中の移転、または特定行政庁が支障がないと認める移転なら、遡及しない</td><td data-l="主な規定">建築基準法令の規定</td></tr>
+<tr><td data-l="第86条の7">（第87条第4項）</td><td data-l="考え方">用途変更では、第2項・第3項の考え方を準用する</td><td data-l="主な規定">避難関係、採光・換気など</td></tr></table></div>
 <p class="meta">国土交通省「既存建築物の緩和措置に関する解説集（第4版）」令和8年9月 <span class="k spec">公的資料</span>。緩和は規定ごとに決まり、違反している規定には使えません。</p>
 </section>
 
 <section id="area" aria-labelledby="area-h"><h2 id="area-h">増築の大きさ</h2>
-<div class="tw"><table><tr><th>構造（法第20条・令第137条の2）</th><th>増改築する部分の床面積</th><th>既存部分</th><th>増改築する部分</th></tr>
-<tr><td>小規模</td><td>基準時の延べ面積の1/20以下 かつ 50㎡以下</td><td>構造耐力上の危険性が増えないこと</td><td>いまの基準</td></tr>
-<tr><td>中規模</td><td>1/20超〜1/2以下（1/20以下でも50㎡を超えるものを含む）</td><td>耐久性等の規定と告示の基準。木造などには簡易な確かめ方もある</td><td>いまの基準</td></tr>
-<tr><td>大規模</td><td>1/2超</td><td>耐久性等の規定と告示の基準</td><td>いまの基準</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>構造（法第20条・令第137条の2）</th><th>増改築する部分の床面積</th><th>既存部分</th><th>増改築する部分</th></tr>
+<tr><td data-l="構造（法第20条・令第137条の2）">小規模</td><td data-l="増改築する部分の床面積">基準時の延べ面積の1/20以下 かつ 50㎡以下</td><td data-l="既存部分">構造耐力上の危険性が増えないこと</td><td data-l="増改築する部分">いまの基準</td></tr>
+<tr><td data-l="構造（法第20条・令第137条の2）">中規模</td><td data-l="増改築する部分の床面積">1/20超〜1/2以下（1/20以下でも50㎡を超えるものを含む）</td><td data-l="既存部分">耐久性等の規定と告示の基準。木造などには簡易な確かめ方もある</td><td data-l="増改築する部分">いまの基準</td></tr>
+<tr><td data-l="構造（法第20条・令第137条の2）">大規模</td><td data-l="増改築する部分の床面積">1/2超</td><td data-l="既存部分">耐久性等の規定と告示の基準</td><td data-l="増改築する部分">いまの基準</td></tr></table></div>
 <div class="case"><b>計算例（架空）</b>：基準時の延べ面積6,000㎡のホテル。6,000 ÷ 20 ＝ 300㎡ですが、上限は50㎡です。40㎡の増築は小規模、60㎡の増築は中規模になります。<span class="k case">架空例</span></div>
 <p>大規模の修繕・模様替では、構造耐力上の危険性を増やさないものなら、構造の規定は遡及しません（令第137条の12第1項）。国の通知は、軽い屋根へのふき替えなどを例に挙げています。</p>
 </section>
 
-<section id="stay" aria-labelledby="stay-h"><h2 id="stay-h">緩和されても残るもの</h2>
-<div class="tw"><table><tr><th>残るもの</th><th>内容</th></tr>
-<tr><td>直通階段の竪穴区画</td><td>増築等の範囲によらず遡及する。煙が階段に入ると上の階の避難ができなくなるため、緩和の例外になっている</td></tr>
-<tr><td>2方向避難</td><td>小規模な増改築でも対象。退避区画を設けて代える方法がある</td></tr>
-<tr><td>増改築する部分</td><td>いまの基準に合わせる</td></tr>
-<tr><td>石綿</td><td>増改築する部分などは除去が原則。既存部分は、1/2以下の増改築や大規模の修繕・模様替なら、封じ込め・囲い込みが認められる</td></tr>
-<tr><td>消防法・条例</td><td>建築基準法の緩和とは別に判断する</td></tr></table></div>
+<section id="use" aria-labelledby="use-h"><h2 id="use-h">用途変更での遡及</h2>
+<p>用途変更には、3つの別々の問いがあります。1つが「いいえ」でも、残りは別に確かめます。</p>
+<div class="tw st"><table><tr class="hd"><th>問い</th><th>見る所</th><th>注意</th></tr>
+<tr><td data-l="問い">確認申請は要るか</td><td data-l="見る所">ホテル・飲食店などの特殊建築物にする部分が200㎡を超えるか。類似の用途か</td><td data-l="注意">申請が要らなくても、基準には合わせる</td></tr>
+<tr><td data-l="問い">新しくかかる規定は何か</td><td data-l="見る所">前の用途ではかからず、新しい用途でかかる規定</td><td data-l="注意">既存不適格の問題ではなく、いまの基準に合わせる</td></tr>
+<tr><td data-l="問い">既存不適格に何が遡及するか</td><td data-l="見る所">法第87条第3項・第4項</td><td data-l="注意">変える部分の外まで広がる規定がある</td></tr></table></div>
+<h3>遡及は、変える部分の外へ広がる</h3>
+<p>A：用途を変える部分。B：Aと防火区画されていない部分。C：準耐火構造の壁・床などで区画された部分。D：開口のない耐火構造の壁・床で区画された部分。</p>
+<div class="tw"><table><tr><th>規定</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>耐火建築物などにする特殊建築物（法第27条）</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>内装制限（法第35条の2）</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>非常用進入口、敷地内の通路</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>廊下・避難階段・出入口</td><td>●</td><td>●</td><td>●</td><td>—</td></tr>
+<tr><td>非常用照明</td><td>●</td><td>●</td><td>●</td><td>—</td></tr>
+<tr><td>排煙設備</td><td>●</td><td>●</td><td>—</td><td>—</td></tr>
+<tr><td>採光・換気、地階の居室、界壁</td><td>●</td><td>—</td><td>—</td><td>—</td></tr></table></div>
+<p class="meta">●は遡及の対象。福岡市「用途変更の取り扱い」（2023年1月）をもとに要約。<span class="k spec">公的資料</span> 2024年4月以降の改正と、地域の条例は別に確かめてください。</p>
+<h3>「類似の用途」は2つの表がある</h3>
+<div class="tw st"><table><tr class="hd"><th></th><th>確認申請が要らない組合せ（令第137条の18）</th><th>遡及しない組合せ（令第137条の19第1項）</th></tr>
+<tr><td data-l="">ホテル</td><td data-l="確認申請が要らない組合せ（令第137条の18）">ホテル ⇔ 旅館</td><td data-l="遡及しない組合せ（令第137条の19第1項）">ホテル・旅館・下宿・共同住宅・寄宿舎 の間</td></tr>
+<tr><td data-l="">店舗</td><td data-l="確認申請が要らない組合せ（令第137条の18）">百貨店・マーケット・物品販売店舗 の間</td><td data-l="遡及しない組合せ（令第137条の19第1項）">同じ区分の店舗の間</td></tr>
+<tr><td data-l="">条件</td><td data-l="確認申請が要らない組合せ（令第137条の18）">地域によって除かれる用途がある</td><td data-l="遡及しない組合せ（令第137条の19第1項）">主要構造部の修繕・模様替をしない場合。用途地域の既存不適格は別に見る</td></tr></table></div>
+<div class="case"><b>例（架空）</b>：ホテルの1フロア300㎡を、従業員の寄宿舎に変える。遡及の表では同じ組に入るが、確認申請の表では別の組なので、確認申請は要る。採光のように、寄宿舎になって新しくかかる規定も調べる。<span class="k case">架空例</span></div>
 </section>
+
+<section id="stay" aria-labelledby="stay-h"><h2 id="stay-h">緩和されても残るもの</h2>
+<div class="tw st"><table><tr class="hd"><th>残るもの</th><th>内容</th></tr>
+<tr><td data-l="残るもの">直通階段の竪穴区画</td><td data-l="内容">増築等の範囲によらず遡及する。煙が階段に入ると上の階の避難ができなくなるため、緩和の例外になっている</td></tr>
+<tr><td data-l="残るもの">2方向避難</td><td data-l="内容">小規模な増改築でも対象。退避区画を設けて代える方法がある</td></tr>
+<tr><td data-l="残るもの">増改築する部分</td><td data-l="内容">いまの基準に合わせる</td></tr>
+<tr><td data-l="残るもの">石綿</td><td data-l="内容">増改築する部分などは除去が原則。既存部分は、1/2以下の増改築や大規模の修繕・模様替なら、封じ込め・囲い込みが認められる</td></tr>
+<tr><td data-l="残るもの">消防法・条例</td><td data-l="内容">建築基準法の緩和とは別に判断する</td></tr></table></div>
+</section>
+
+<div class="part" id="part3"><b>第3部</b><span>法改正の変遷</span><small>1950年からの年表、消防法の遡及、建築基準法が一律に遡及しない理由、既存を活かす改正</small></div>
 
 <section id="history" aria-labelledby="history-h"><h2 id="history-h">法改正の年表</h2>
 <figure><svg viewBox="0 0 900 330" role="img" aria-label="1950年から2026年までの主な法改正の年表"><path d="M40 165h820" stroke="#7d93b3" stroke-width="5"/>
@@ -125,33 +320,38 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 <g font-size="15" font-weight="700" font-family="sans-serif" text-anchor="middle"><g fill="#ffac82"><text x="163" y="88">1959 防火区画</text><text x="255" y="52">1969 竪穴区画</text><text x="268" y="118" text-anchor="start">1971 排煙・照明</text><text x="384" y="88">1981 新耐震</text><text x="560" y="118">2000 性能規定</text><text x="600" y="52">2003 シックハウス</text><text x="660" y="88">2006 石綿</text><text x="745" y="118">2014 特定天井</text></g>
 <g fill="#7fe3b5"><text x="600" y="303">2005 全体計画認定</text><text x="680" y="268">2012 構造の緩和</text><text x="790" y="303">2024 防火・避難の緩和</text><text x="858" y="245" text-anchor="start">2026</text></g><g fill="#cdb8ff"><text x="311" y="233">1974 消防法の遡及</text><text x="724" y="212" text-anchor="start">2013 耐震診断</text></g></g></svg>
 <figcaption>橙：厳しくした改正　緑：既存を活かす改正（2026は国の通知）　紫：既存にも義務を課す法律</figcaption></figure>
-<div class="tw"><table><tr><th>施行日</th><th>主な内容</th><th>ホテル・店舗の改修で見る所</th></tr>
-<tr><td>1950年11月23日</td><td>建築基準法の施行</td><td>これより前の建物は、市街地建築物法の時代</td></tr>
-<tr><td>1959年12月23日</td><td>耐火建築物、防火区画（1,500㎡・500㎡）、特殊建築物の避難など</td><td>3階以上の客室棟の構造、区画の壁とシャッター</td></tr>
-<tr><td>1969年5月1日</td><td>竪穴区画、2つ以上の直通階段と重複距離</td><td>階段・EV・吹抜け・ダクトスペースの区画</td></tr>
-<tr><td>1971年1月1日</td><td>排煙設備、非常用照明、非常用進入口、容積率の規定</td><td>宴会場・客室廊下・売場の排煙と照明</td></tr>
-<tr><td>1981年6月1日</td><td>新耐震基準</td><td>確認と着工の時期、耐震診断の有無</td></tr>
-<tr><td>2000年6月1日</td><td>性能規定化、避難安全検証など</td><td>検証で建てた建物の間仕切り変更</td></tr>
-<tr><td>2003年7月1日</td><td>シックハウス対策（建材と換気）</td><td>改修する客室の換気と建材の等級</td></tr>
-<tr><td>2006年10月1日</td><td>吹付け石綿・石綿含有吹付けロックウールの規制</td><td>機械室・天井裏・鉄骨の耐火被覆</td></tr>
-<tr><td>2014年4月1日</td><td>特定天井（6m超の高さ・200㎡超の吊り天井など）、エスカレーター等の脱落防止</td><td>宴会場、ロビー、吹抜け</td></tr>
-<tr><td>2025年4月1日</td><td>省エネ基準の適合義務の拡大、木造の確認・審査の対象の見直し</td><td>増改築する部分の省エネ。木造2階建ての大規模の修繕も確認の対象になりうる</td></tr></table></div>
-<p class="meta">改正の経緯は国土技術政策総合研究所資料第369号など <span class="k spec">公的資料</span>。1959〜1981年の施行日は、設計事務所が公開している年表と照合しました。当時の官報の原文との照合は行っていません。</p>
+<div class="tw st"><table><tr class="hd"><th>施行日</th><th>主な内容</th><th>ホテル・店舗の改修で見る所</th></tr>
+<tr><td data-l="施行日">1950年11月23日</td><td data-l="主な内容">建築基準法の施行</td><td data-l="ホテル・店舗の改修で見る所">これより前の建物は、市街地建築物法の時代</td></tr>
+<tr><td data-l="施行日">1959年12月23日</td><td data-l="主な内容">耐火建築物、防火区画（1,500㎡・500㎡）、特殊建築物の避難など</td><td data-l="ホテル・店舗の改修で見る所">3階以上の客室棟の構造、区画の壁とシャッター</td></tr>
+<tr><td data-l="施行日">1969年5月1日</td><td data-l="主な内容">竪穴区画、2つ以上の直通階段と重複距離</td><td data-l="ホテル・店舗の改修で見る所">階段・EV・吹抜け・ダクトスペースの区画</td></tr>
+<tr><td data-l="施行日">1971年1月1日</td><td data-l="主な内容">排煙設備、非常用照明、非常用進入口、容積率の規定</td><td data-l="ホテル・店舗の改修で見る所">宴会場・客室廊下・売場の排煙と照明</td></tr>
+<tr><td data-l="施行日">1974年1月1日</td><td data-l="主な内容">2つ以上の直通階段の対象を拡大（6階以上の階など）</td><td data-l="ホテル・店舗の改修で見る所">高層の客室階で、階段が1つの棟</td></tr>
+<tr><td data-l="施行日">1979年4月1日</td><td data-l="主な内容">窓ガラスの留め方（硬くなるシーリングのはめ殺し窓）</td><td data-l="ホテル・店舗の改修で見る所">古い外装の大きな窓</td></tr>
+<tr><td data-l="施行日">1981年6月1日</td><td data-l="主な内容">新耐震基準</td><td data-l="ホテル・店舗の改修で見る所">確認と着工の時期、耐震診断の有無</td></tr>
+<tr><td data-l="施行日">2000年6月1日</td><td data-l="主な内容">性能規定化、避難安全検証など</td><td data-l="ホテル・店舗の改修で見る所">検証で建てた建物の間仕切り変更</td></tr>
+<tr><td data-l="施行日">2002年6月1日</td><td data-l="主な内容">エレベーター乗場の扉と、竪穴区画の遮煙の性能</td><td data-l="ホテル・店舗の改修で見る所">EVホールの区画</td></tr>
+<tr><td data-l="施行日">2003年7月1日</td><td data-l="主な内容">シックハウス対策（建材と換気）</td><td data-l="ホテル・店舗の改修で見る所">改修する客室の換気と建材の等級</td></tr>
+<tr><td data-l="施行日">2006年10月1日</td><td data-l="主な内容">吹付け石綿・石綿含有吹付けロックウールの規制</td><td data-l="ホテル・店舗の改修で見る所">機械室・天井裏・鉄骨の耐火被覆</td></tr>
+<tr><td data-l="施行日">2009年9月28日</td><td data-l="主な内容">エレベーターの戸開走行保護装置・地震時管制運転装置</td><td data-l="ホテル・店舗の改修で見る所">EVの更新、定期検査の「既存不適格」</td></tr>
+<tr><td data-l="施行日">2014年4月1日</td><td data-l="主な内容">特定天井（6m超の高さ・200㎡超の吊り天井など）、エスカレーター等の脱落防止</td><td data-l="ホテル・店舗の改修で見る所">宴会場、ロビー、吹抜け</td></tr>
+<tr><td data-l="施行日">2022年1月1日</td><td data-l="主な内容">瓦屋根の留め方の強化</td><td data-l="ホテル・店舗の改修で見る所">瓦屋根の別館・離れ</td></tr>
+<tr><td data-l="施行日">2025年4月1日</td><td data-l="主な内容">省エネ基準の適合義務の拡大、木造の確認・審査の対象の見直し</td><td data-l="ホテル・店舗の改修で見る所">増改築する部分の省エネ。木造2階建ての大規模の修繕も確認の対象になりうる</td></tr></table></div>
+<p class="meta">改正の経緯は国土技術政策総合研究所資料第369号など <span class="k spec">公的資料</span>。竪穴区画・排煙設備・非常用照明・2つ以上の直通階段・はめ殺し窓・昇降機の扉の日付は京都市の解説、1959年・1981年・2003年・2006年の日付は国土交通省の現況調査ガイドラインの早見表や資料とも照合しました。当時の官報の原文との照合は行っていません。</p>
 </section>
 
 <section id="fire" aria-labelledby="fire-h"><h2 id="fire-h">消防法の遡及</h2>
 <p>消防法第17条の2の5は、既存の建物には前の基準を適用するとしたうえで、次の場合はいまの基準を適用すると定めています <span class="k law">法令</span>。</p>
-<div class="tw"><table><tr><th>いつもいまの基準</th><th>内容</th></tr>
-<tr><td>設備で決まるもの</td><td>消火器、避難器具、簡易消火用具、漏電火災警報器、非常警報器具・設備、誘導灯・誘導標識。自動火災報知設備は対象の用途が決まっている</td></tr>
-<tr><td>用途で決まるもの</td><td>特定防火対象物（百貨店、旅館・ホテル、病院、飲食店など）は、すべての消防用設備等</td></tr>
-<tr><td>工事で決まるもの</td><td>基準時より後の増改築が合計1,000㎡以上、または基準時の延べ面積の1/2以上。主要構造部の壁の過半の修繕・模様替</td></tr>
-<tr><td>もともと違反のもの</td><td>前の基準にも違反していた設備</td></tr></table></div>
-<div class="tw"><table><tr><th>年</th><th>遡及の広がり</th><th>背景の火災</th></tr>
-<tr><td>1960〜61年</td><td>消火器・避難器具、誘導灯など</td><td>—</td></tr>
-<tr><td>1969年</td><td>旅館・ホテル・病院などの自動火災報知設備</td><td>1966年と1968年の温泉旅館火災（各30名死亡）</td></tr>
-<tr><td>1972年</td><td>自動火災報知設備の対象を、特定防火対象物に近い範囲まで拡大</td><td>1972年 千日デパートビル火災（118名死亡）</td></tr>
-<tr><td>1974年</td><td>特定防火対象物は、すべての消防用設備等を遡及。百貨店・地下街などは1977年4月、旅館・病院などは1979年4月から</td><td>1973年 大洋デパート火災（103名死亡）</td></tr>
-<tr><td>2015年</td><td>旅館・ホテルの自動火災報知設備を、面積に関係なく義務化。既存は2018年3月末まで猶予</td><td>2012年 福山市のホテル火災（7名死亡）</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>いつもいまの基準</th><th>内容</th></tr>
+<tr><td data-l="いつもいまの基準">設備で決まるもの</td><td data-l="内容">消火器、避難器具、簡易消火用具、漏電火災警報器、非常警報器具・設備、誘導灯・誘導標識。自動火災報知設備は対象の用途が決まっている</td></tr>
+<tr><td data-l="いつもいまの基準">用途で決まるもの</td><td data-l="内容">特定防火対象物（百貨店、旅館・ホテル、病院、飲食店など）は、すべての消防用設備等</td></tr>
+<tr><td data-l="いつもいまの基準">工事で決まるもの</td><td data-l="内容">基準時より後の増改築が合計1,000㎡以上、または基準時の延べ面積の1/2以上。主要構造部の壁の過半の修繕・模様替</td></tr>
+<tr><td data-l="いつもいまの基準">もともと違反のもの</td><td data-l="内容">前の基準にも違反していた設備</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>年</th><th>遡及の広がり</th><th>背景の火災</th></tr>
+<tr><td data-l="年">1960〜61年</td><td data-l="遡及の広がり">消火器・避難器具、誘導灯など</td><td data-l="背景の火災">—</td></tr>
+<tr><td data-l="年">1969年</td><td data-l="遡及の広がり">旅館・ホテル・病院などの自動火災報知設備</td><td data-l="背景の火災">1966年と1968年の温泉旅館火災（各30名死亡）</td></tr>
+<tr><td data-l="年">1972年</td><td data-l="遡及の広がり">自動火災報知設備の対象を、特定防火対象物に近い範囲まで拡大</td><td data-l="背景の火災">1972年 千日デパートビル火災（118名死亡）</td></tr>
+<tr><td data-l="年">1974年</td><td data-l="遡及の広がり">特定防火対象物は、すべての消防用設備等を遡及。百貨店・地下街などは1977年4月、旅館・病院などは1979年4月から</td><td data-l="背景の火災">1973年 大洋デパート火災（103名死亡）</td></tr>
+<tr><td data-l="年">2015年</td><td data-l="遡及の広がり">旅館・ホテルの自動火災報知設備を、面積に関係なく義務化。既存は2018年3月末まで猶予</td><td data-l="背景の火災">2012年 福山市のホテル火災（7名死亡）</td></tr></table></div>
 </section>
 
 <section id="why" aria-labelledby="why-h"><h2 id="why-h">建築基準法が一律に遡及しない理由</h2>
@@ -166,24 +366,27 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 </section>
 
 <section id="relax" aria-labelledby="relax-h"><h2 id="relax-h">既存を活かす改正</h2>
-<div class="tw"><table><tr><th>時期</th><th>変わったこと</th><th>使いどころ</th></tr>
-<tr><td>2005年6月</td><td>全体計画認定（法第86条の8）</td><td>増築と、既存部分の改修を分けて進める</td></tr>
-<tr><td>2012年9月</td><td>増改築のときの構造の遡及を緩和</td><td>既存を活かした増築</td></tr>
-<tr><td>2019年6月</td><td>全体計画認定を用途変更にも拡大（法第87条の2）</td><td>階ごとの段階的な転用</td></tr>
-<tr><td>2024年4月</td><td>防火・避難の規定、接道義務、道路内建築制限の緩和を拡大</td><td>小さな増改築、別棟とみなせる増築、屋根・外壁の大規模の修繕</td></tr>
-<tr><td>2025年4月</td><td>省エネ基準は、増改築した部分だけ適合すればよい。修繕・模様替は対象外</td><td>増築部分の外皮と設備</td></tr>
-<tr><td>2026年8月31日</td><td>国住指第299号（技術的助言）。大規模の修繕・模様替で「増築等をする部分」に当たる範囲を、規定ごとに整理。木造の適法性の確認に耐震診断を使う扱いも示した</td><td>外壁・内装の改修で、どこまで遡及するかの協議</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>時期</th><th>変わったこと</th><th>使いどころ</th></tr>
+<tr><td data-l="時期">2005年6月</td><td data-l="変わったこと">全体計画認定（法第86条の8）</td><td data-l="使いどころ">増築と、既存部分の改修を分けて進める</td></tr>
+<tr><td data-l="時期">2012年9月</td><td data-l="変わったこと">増改築のときの構造の遡及を緩和</td><td data-l="使いどころ">既存を活かした増築</td></tr>
+<tr><td data-l="時期">2019年6月</td><td data-l="変わったこと">全体計画認定を用途変更にも拡大（法第87条の2）</td><td data-l="使いどころ">階ごとの段階的な転用</td></tr>
+<tr><td data-l="時期">2024年4月</td><td data-l="変わったこと">防火・避難の規定、接道義務、道路内建築制限の緩和を拡大</td><td data-l="使いどころ">小さな増改築、別棟とみなせる増築、屋根・外壁の大規模の修繕</td></tr>
+<tr><td data-l="時期">2024年12月</td><td data-l="変わったこと">国の「現況調査ガイドライン」。検査済証がない場合も含め、既存不適格の調べ方をそろえた</td><td data-l="使いどころ">古い旧館の増改築・用途変更</td></tr>
+<tr><td data-l="時期">2025年4月</td><td data-l="変わったこと">省エネ基準は、増改築した部分だけ適合すればよい。修繕・模様替は対象外</td><td data-l="使いどころ">増築部分の外皮と設備</td></tr>
+<tr><td data-l="時期">2026年8月31日</td><td data-l="変わったこと">国住指第299号（技術的助言）。大規模の修繕・模様替で「増築等をする部分」に当たる範囲を、規定ごとに整理。木造の適法性の確認に耐震診断を使う扱いも示した</td><td data-l="使いどころ">外壁・内装の改修で、どこまで遡及するかの協議</td></tr></table></div>
 <h3>2024年4月の防火・避難の緩和</h3>
-<div class="tw"><table><tr><th>工事</th><th>条件の要点</th><th>残るもの</th></tr>
-<tr><td>小規模な増改築</td><td>50㎡以下 かつ 基準時の延べ面積の1/20以下。既存部分の危険性を増やさない</td><td>直通階段の竪穴区画、2方向避難</td></tr>
-<tr><td>別棟とみなせる増築</td><td>火や煙・避難の面で独立している。増築側はいまの基準</td><td>直通階段の竪穴区画</td></tr>
-<tr><td>屋根・外壁の大規模の修繕・模様替</td><td>防火区画と避難関係は遡及しない</td><td>屋根・外壁に関係する規定、直通階段の竪穴区画</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>工事</th><th>条件の要点</th><th>残るもの</th></tr>
+<tr><td data-l="工事">小規模な増改築</td><td data-l="条件の要点">50㎡以下 かつ 基準時の延べ面積の1/20以下。既存部分の危険性を増やさない</td><td data-l="残るもの">直通階段の竪穴区画、2方向避難</td></tr>
+<tr><td data-l="工事">別棟とみなせる増築</td><td data-l="条件の要点">火や煙・避難の面で独立している。増築側はいまの基準</td><td data-l="残るもの">直通階段の竪穴区画</td></tr>
+<tr><td data-l="工事">屋根・外壁の大規模の修繕・模様替</td><td data-l="条件の要点">防火区画と避難関係は遡及しない</td><td data-l="残るもの">屋根・外壁に関係する規定、直通階段の竪穴区画</td></tr></table></div>
 </section>
 
 <section id="plan" aria-labelledby="plan-h"><h2 id="plan-h">全体計画認定</h2>
 <p>遡及の工事は、1つの工事でまとめて行うのが原則です。特定行政庁の認定を受けると、2つ以上の工事に分けて段階的に適合させることができます。期間の目安はおおむね5年以内です。5年を超える場合に施工状況の報告を求める市もあります。違反建築物は、原則として対象になりません。</p>
 <div class="note">発注者が決めること：①最後の工事まで予算を続けられるか。②途中で売却・賃貸するとき、誰が残りを引き継ぐか。③各期の工事の間、営業する部分の避難をどう守るか。</div>
 </section>
+
+<div class="part" id="part4"><b>第4部</b><span>実務で使う</span><small>建てた年の早見表、進め方、3案の比較、見積もり、取得・賃貸、よくある質問、チェックリスト</small></div>
 
 <section id="year" aria-labelledby="year-h"><h2 id="year-h">建てた年の早見表</h2>
 <div class="tw"><table><tr><th>完成（架空）</th><th>竪穴区画</th><th>排煙・照明</th><th>新耐震</th><th>シックハウス</th><th>石綿</th><th>特定天井</th></tr>
@@ -195,22 +398,50 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 </section>
 
 <section id="steps" aria-labelledby="steps-h"><h2 id="steps-h">進め方</h2>
-<ul class="flow"><li><b>1 適法に建てた証拠</b>確認済証、検査済証、台帳記載事項証明。なければ現況調査ガイドラインに沿って調べる</li><li><b>2 基準時の表</b>規定・条文・基準時・いまの状態・図面の位置を1行ずつ書く</li><li><b>3 きっかけの判定</b>増築の面積（累計）、過半かどうか、用途変更の有無</li><li><b>4 緩和と残る遡及</b>第86条の7の何項か。直通階段の竪穴区画は特に見る</li><li><b>5 協議と記録</b>特定行政庁・消防署に相談し、相手・日付・図面の版・条件を残す</li></ul>
+<ul class="flow"><li><b>1 適法に建てた証拠</b>確認済証、検査済証、台帳記載事項証明。なければ現況調査ガイドラインに沿って調べ、適合・既存不適格・その他・不明の4つに分ける</li><li><b>2 基準時の表</b>規定・条文・基準時・いまの状態・図面の位置を1行ずつ書く</li><li><b>3 きっかけの判定</b>増築の面積（累計）、過半かどうか、用途変更の有無</li><li><b>4 緩和と残る遡及</b>第86条の7の何項か。直通階段の竪穴区画は特に見る</li><li><b>5 協議と記録</b>特定行政庁・消防署に相談し、相手・日付・図面の版・条件を残す</li></ul>
 <h3>基準時の表の書き方（架空）</h3>
-<div class="tw"><table><tr><th>規定</th><th>基準時</th><th>いまの状態</th><th>予定の工事</th><th>扱い（案）</th></tr>
-<tr><td>竪穴区画（令112条）</td><td>1969年5月1日</td><td>客室階段に防火戸がない</td><td>40㎡の増築</td><td>遡及する。防火戸を新設</td></tr>
-<tr><td>排煙（令126条の2）</td><td>1971年1月1日</td><td>廊下に排煙口がない</td><td>同上</td><td>小規模の緩和を協議</td></tr>
-<tr><td>構造（法20条）</td><td>1981年6月1日</td><td>耐震診断済み</td><td>同上</td><td>危険性が増えないことを確認</td></tr>
-<tr><td>自動火災報知設備</td><td>—（消防法）</td><td>受信機が古い</td><td>同上</td><td>いまの基準。消防署と協議</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>規定</th><th>基準時</th><th>いまの状態</th><th>予定の工事</th><th>扱い（案）</th></tr>
+<tr><td data-l="規定">竪穴区画（令112条）</td><td data-l="基準時">1969年5月1日</td><td data-l="いまの状態">客室階段に防火戸がない</td><td data-l="予定の工事">40㎡の増築</td><td data-l="扱い（案）">遡及する。防火戸を新設</td></tr>
+<tr><td data-l="規定">排煙（令126条の2）</td><td data-l="基準時">1971年1月1日</td><td data-l="いまの状態">廊下に排煙口がない</td><td data-l="予定の工事">同上</td><td data-l="扱い（案）">小規模の緩和を協議</td></tr>
+<tr><td data-l="規定">構造（法20条）</td><td data-l="基準時">1981年6月1日</td><td data-l="いまの状態">耐震診断済み</td><td data-l="予定の工事">同上</td><td data-l="扱い（案）">危険性が増えないことを確認</td></tr>
+<tr><td data-l="規定">自動火災報知設備</td><td data-l="基準時">—（消防法）</td><td data-l="いまの状態">受信機が古い</td><td data-l="予定の工事">同上</td><td data-l="扱い（案）">いまの基準。消防署と協議</td></tr></table></div>
+</section>
+
+<section id="compare" aria-labelledby="compare-h"><h2 id="compare-h">3案を比べる（架空の事例）</h2>
+<p>1968年に完成した6,000㎡のホテルで、ロビーを広げたい。検査済証はあり、1981年より後の増築はない。1971年から1981年の間の増築もないとします。</p>
+<div class="tw st"><table><tr class="hd"><th>比べる点</th><th>A案：48㎡の増築</th><th>B案：60㎡の増築</th><th>C案：増築せず、内装だけ</th></tr>
+<tr><td data-l="比べる点">遡及のきっかけ</td><td data-l="A案：48㎡の増築">増築（小規模）</td><td data-l="B案：60㎡の増築">増築（中規模）</td><td data-l="C案：増築せず、内装だけ">なし（過半を直さない場合）</td></tr>
+<tr><td data-l="比べる点">既存部分の構造</td><td data-l="A案：48㎡の増築">危険性が増えないことを示す</td><td data-l="B案：60㎡の増築">告示の基準などで確かめる</td><td data-l="C案：増築せず、内装だけ">そのまま</td></tr>
+<tr><td data-l="比べる点">直通階段の竪穴区画</td><td data-l="A案：48㎡の増築"><b>遡及する</b></td><td data-l="B案：60㎡の増築"><b>遡及する</b></td><td data-l="C案：増築せず、内装だけ">遡及しない。安全のため先に直す候補</td></tr>
+<tr><td data-l="比べる点">防火・避難のその他</td><td data-l="A案：48㎡の増築">小規模の緩和を協議</td><td data-l="B案：60㎡の増築">別棟とみなせるかなどを協議</td><td data-l="C案：増築せず、内装だけ">直す部分・新しくできる室は、いまの基準</td></tr>
+<tr><td data-l="比べる点">消防設備</td><td data-l="A案：48㎡の増築">いまの基準</td><td data-l="B案：60㎡の増築">いまの基準</td><td data-l="C案：増築せず、内装だけ">いまの基準</td></tr>
+<tr><td data-l="比べる点">手続き</td><td data-l="A案：48㎡の増築">確認申請。既存不適格調書</td><td data-l="B案：60㎡の増築">確認申請。調査と計算が増える</td><td data-l="C案：増築せず、内装だけ">不要なことが多い。条件を確かめる</td></tr>
+<tr><td data-l="比べる点">予算で増える所</td><td data-l="A案：48㎡の増築">階段の防火戸、協議の期間</td><td data-l="B案：60㎡の増築">左に加え、構造の調査と設計</td><td data-l="C案：増築せず、内装だけ">間仕切りの変更に伴う排煙・照明・感知器</td></tr>
+<tr><td data-l="比べる点">向く場面</td><td data-l="A案：48㎡の増築">席数が足り、工期を優先する</td><td data-l="B案：60㎡の増築">面積が収益に直結する</td><td data-l="C案：増築せず、内装だけ">早く開けたい。増築は次の計画に回す</td></tr></table></div>
+<p>12㎡の差で、調べることと手続きの重さが変わります。面積を決める前に、この表を作って発注者に見せます。<span class="k case">架空例</span></p>
 </section>
 
 <section id="budget" aria-labelledby="budget-h"><h2 id="budget-h">見積もりと予算</h2>
-<div class="tw"><table><tr><th>行を分ける</th><th>入れるもの</th><th>抜けやすいもの</th></tr>
-<tr><td>本体工事</td><td>発注者がしたい工事</td><td>—</td></tr>
-<tr><td>遡及の是正</td><td>防火戸・区画の壁・排煙・非常用照明・換気</td><td>工事の範囲の外にある階段と廊下、天井の復旧</td></tr>
-<tr><td>消防設備</td><td>いまの基準への更新、届出、試験</td><td>テナントとの費用の分担</td></tr>
-<tr><td>調査・協議</td><td>現況調査、耐震診断、石綿の調査、図面の復元</td><td>天井・壁を開ける調査と復旧</td></tr>
-<tr><td>予備費</td><td>緩和が認められなかった場合の追加分</td><td>工期の延びによる休業の影響</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>行を分ける</th><th>入れるもの</th><th>抜けやすいもの</th></tr>
+<tr><td data-l="行を分ける">本体工事</td><td data-l="入れるもの">発注者がしたい工事</td><td data-l="抜けやすいもの">—</td></tr>
+<tr><td data-l="行を分ける">遡及の是正</td><td data-l="入れるもの">防火戸・区画の壁・排煙・非常用照明・換気</td><td data-l="抜けやすいもの">工事の範囲の外にある階段と廊下、天井の復旧</td></tr>
+<tr><td data-l="行を分ける">消防設備</td><td data-l="入れるもの">いまの基準への更新、届出、試験</td><td data-l="抜けやすいもの">テナントとの費用の分担</td></tr>
+<tr><td data-l="行を分ける">調査・協議</td><td data-l="入れるもの">現況調査、耐震診断、石綿の調査、図面の復元</td><td data-l="抜けやすいもの">天井・壁を開ける調査と復旧</td></tr>
+<tr><td data-l="行を分ける">予備費</td><td data-l="入れるもの">緩和が認められなかった場合の追加分</td><td data-l="抜けやすいもの">工期の延びによる休業の影響</td></tr></table></div>
+</section>
+
+<section id="deal" aria-labelledby="deal-h"><h2 id="deal-h">建物を買う・借りる・貸す前に</h2>
+<div class="tw st"><table><tr class="hd"><th>聞くこと</th><th>出してもらう資料</th><th>分からないときのリスク</th></tr>
+<tr><td data-l="聞くこと">棟ごとの建築と増改築の年・面積</td><td data-l="出してもらう資料">確認済証、検査済証、台帳記載事項証明書、竣工図</td><td data-l="分からないときのリスク">基準時が決まらず、緩和を使えない</td></tr>
+<tr><td data-l="聞くこと">既存不適格の項目</td><td data-l="出してもらう資料">直近の定期報告書、既存不適格調書、耐震診断の報告書</td><td data-l="分からないときのリスク">改修のたびに予定外の工事が出る</td></tr>
+<tr><td data-l="聞くこと">無断の増築・用途変更</td><td data-l="出してもらう資料">現況の図面、現地の実測</td><td data-l="分からないときのリスク">是正が先になり、開業が遅れる</td></tr>
+<tr><td data-l="聞くこと">容積率・用途地域の履歴</td><td data-l="出してもらう資料">都市計画の証明、基準時の面積の表</td><td data-l="分からないときのリスク">増築も、同じ規模の建替えもできない</td></tr>
+<tr><td data-l="聞くこと">消防の指摘</td><td data-l="出してもらう資料">査察の記録、消防用設備等の点検結果</td><td data-l="分からないときのリスク">入居する業種で、費用の分担がもめる</td></tr></table></div>
+<p>店舗を貸すときは、「遡及で必要になる工事を、貸主と借主のどちらが払うか」を契約の前に決めます。</p>
+</section>
+
+<section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">よくある質問</h2>
+<dl class="qa"><dt>Q1．既存不適格は、いつまでに直す義務がありますか。</dt><dd>建築基準法には、期限はありません。きっかけの工事をするときに遡及します。消防法や耐震診断のように、別の法律で期限が決まるものはあります。</dd><dt>Q2．検査済証がないと、増築や用途変更はできませんか。</dt><dd>できないわけではありません。着工の時期を資料で特定し、現況調査で当時の基準への適合を示します。特定できないときは、建物全体をいまの基準に適合させる計画になります。</dd><dt>Q3．客室の壁紙とカーペットを替えるだけでも遡及しますか。</dt><dd>ふつうは、大規模の修繕・模様替に当たりません。ただし、仕上げの材料は内装制限に合わせ、間仕切りを動かすなら、排煙・照明・感知器を確かめます。</dd><dt>Q4．屋根のふき替えは、大規模の修繕になりますか。</dt><dd>屋根の過半を直すなら当たりえます。軽い材料に替えるなど、構造の危険性を増やさない工事なら、構造の規定は遡及しない扱いがあります。</dd><dt>Q5．前回の改修で適合させた防火戸を、今回外せますか。</dt><dd>外せません。いったん適合した部分は、既存不適格の扱いに戻りません（法第3条第3項第5号）。</dd><dt>Q6．工事を2回に分ければ、小規模の増築として扱えますか。</dt><dd>基準時より後の増改築は合計して数えます。分けても、合計が50㎡を超えれば小規模ではありません。</dd><dt>Q7．確認申請が要らない工事なら、基準を気にしなくてよいですか。</dt><dd>いいえ。手続きが要らないことと、基準に合わせることは別です。</dd><dt>Q8．定期報告で「既存不適格」と書かれました。放っておいてよいですか。</dt><dd>すぐに違反になるわけではありません。ただ、火災や地震のときの危険は残ります。次の改修での扱いと、先に直すかどうかを決めて記録します。</dd></dl>
 </section>
 
 <section id="talk" aria-labelledby="talk-h"><h2 id="talk-h">会話例</h2>
@@ -218,20 +449,35 @@ table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{fo
 </section>
 
 <section id="check" aria-labelledby="check-h"><h2 id="check-h">確認チェックリスト</h2>
-<div class="tw"><table><tr><th>段階</th><th>確認すること</th><th>済</th></tr>
-<tr><td>調査</td><td>棟ごとに、確認・着工・完成・増改築の年と面積を並べた</td><td>□</td></tr>
-<tr><td>調査</td><td>検査済証などで、適法に建てたことを示せる。なければ調査の計画がある</td><td>□</td></tr>
-<tr><td>調査</td><td>無断の増築・用途変更がないかを現地で確かめた</td><td>□</td></tr>
-<tr><td>計画</td><td>規定ごとの基準時の表がある</td><td>□</td></tr>
-<tr><td>計画</td><td>増改築の面積を、基準時からの累計で計算した（1/20・50㎡・1/2）</td><td>□</td></tr>
-<tr><td>計画</td><td>主要構造部の種類ごとに、過半かどうかを計算した</td><td>□</td></tr>
-<tr><td>計画</td><td>直通階段の竪穴区画と2方向避難を確かめた</td><td>□</td></tr>
-<tr><td>協議</td><td>特定行政庁・消防署・条例の確認を終え、記録を残した</td><td>□</td></tr>
-<tr><td>予算</td><td>遡及の是正を別の行にし、認められない場合の予備費がある</td><td>□</td></tr>
-<tr><td>引渡し</td><td>基準時の表・協議記録・竣工図を、次の改修のために施設へ渡した</td><td>□</td></tr></table></div>
+<div class="tw st"><table><tr class="hd"><th>段階</th><th>確認すること</th><th>済</th></tr>
+<tr><td data-l="段階">調査</td><td data-l="確認すること">棟ごとに、確認・着工・完成・増改築の年と面積を並べた</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">調査</td><td data-l="確認すること">検査済証などで、適法に建てたことを示せる。なければ調査の計画がある</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">調査</td><td data-l="確認すること">無断の増築・用途変更がないかを現地で確かめた</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">調査</td><td data-l="確認すること">不適合を「既存不適格・その他の不適合・不明」に分け、不明を残した理由を書いた</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">調査</td><td data-l="確認すること">過去の改修で、すでに適合させた部分を図面に示した（元に戻せない所）</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">計画</td><td data-l="確認すること">容積率・用途地域・接道など、街の決まりの既存不適格も調べた</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">計画</td><td data-l="確認すること">規定ごとの基準時の表がある</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">計画</td><td data-l="確認すること">増改築の面積を、基準時からの累計で計算した（1/20・50㎡・1/2）</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">計画</td><td data-l="確認すること">主要構造部の種類ごとに、過半かどうかを計算した</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">計画</td><td data-l="確認すること">直通階段の竪穴区画と2方向避難を確かめた</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">協議</td><td data-l="確認すること">特定行政庁・消防署・条例の確認を終え、記録を残した</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">予算</td><td data-l="確認すること">遡及の是正を別の行にし、認められない場合の予備費がある</td><td data-l="済">□</td></tr>
+<tr><td data-l="段階">引渡し</td><td data-l="確認すること">基準時の表・協議記録・竣工図を、次の改修のために施設へ渡した</td><td data-l="済">□</td></tr></table></div>
 </section>
 
 <section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">出典</h2><ul class="src">
+<li><a href="https://www.mlit.go.jp/jutakukentiku/content/002021290.pdf" target="_blank" rel="noopener">国土交通省「既存建築物の現況調査ガイドライン」（調査の手順、既存不適格早見表）</a></li>
+<li><a href="https://www.mlit.go.jp/common/001294995.pdf" target="_blank" rel="noopener">国土交通省「既存不適格建築物に係る指導・助言・勧告・是正命令制度に関するガイドライン」令和元年6月24日</a></li>
+<li><a href="https://www.mlit.go.jp/common/001294993.pdf" target="_blank" rel="noopener">国土交通省の全体計画認定に関するガイドライン（着工日を推定する資料の例）</a></li>
+<li><a href="https://www.mlit.go.jp/common/001225719.pdf" target="_blank" rel="noopener">国土交通省 建築基準法第3条の条文と既存不適格の解説</a></li>
+<li><a href="https://www.mlit.go.jp/jutakukentiku/content/001881507.pdf" target="_blank" rel="noopener">国土交通省「大規模の修繕・模様替を行う既存不適格建築物への緩和措置」</a></li>
+<li><a href="https://www.city.kyoto.lg.jp/tokei/cmsfiles/contents/0000148/148885/R4_kaisetsu_kenchiku.pdf" target="_blank" rel="noopener">京都市「建築物の定期調査報告書の解説」（主な既存不適格、記入のしかた）</a></li>
+<li><a href="https://www.city.fukuoka.lg.jp/data/open/cnt/3/52050/1/youtohennkou.pdf" target="_blank" rel="noopener">福岡市「用途変更の取り扱い」令和5年1月</a></li>
+<li><a href="https://www.city.setagaya.lg.jp/documents/3826/4-86_7-1.pdf" target="_blank" rel="noopener">世田谷区「用途地域不適格建築物の増築の取り扱い」（令第137条の7）</a></li>
+<li><a href="https://www.city.shinjuku.lg.jp/content/000286323.pdf" target="_blank" rel="noopener">新宿区「公共事業の施行等に伴う敷地面積の減少に関する取扱い」（法第86条の9）</a></li>
+<li><a href="https://www.pref.ehime.jp/uploaded/attachment/39229.pdf" target="_blank" rel="noopener">愛媛県「既存建築物の移転の特例認定」（法第86条の7第4項・令第137条の16）</a></li>
+<li><a href="https://www.city.minato.tokyo.jp/kenchikukanshi/kankyo-machi/kenchiku/documents/evkizonfutekikakur05.pdf" target="_blank" rel="noopener">港区「エレベーターの定期検査と既存不適格について」</a></li>
+<li><a href="https://www.mlit.go.jp/common/001259527.pdf" target="_blank" rel="noopener">国土交通省「戸開走行保護装置を取り付けましょう」</a></li>
 <li><a href="https://www.mlit.go.jp/jutakukentiku/content/002021292.pdf" target="_blank" rel="noopener">国土交通省「既存建築物の緩和措置に関する解説集（第4版）」令和8年9月</a></li>
 <li><a href="https://www.mlit.go.jp/jutakukentiku/content/002020182.pdf" target="_blank" rel="noopener">国住指第299号「既存建築物の増築等に係る建築基準法の運用の合理化等について（技術的助言）」令和8年8月31日</a></li>
 <li><a href="https://www.mlit.go.jp/jutakukentiku/jutakukentiku_house_fr_000061.html" target="_blank" rel="noopener">国土交通省「既存建築物の活用の促進について」（現況調査ガイドライン、解説集、通知）</a></li>
