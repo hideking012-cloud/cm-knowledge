@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UXデザインと顧客理解：ユーザーを知り、価値を決め、体験を描く｜詳細レポート</title>
+<meta name="description" content="UXの考え方（利用前・利用中・利用後・全体）、人間中心設計とデザイン思考、インタビューの設計と聞き方、上位下位関係分析、バリュープロポジションキャンバス、UXコンセプト、9コマシナリオを、ホテル・店舗改修を担当するCMの目線で整理します。">
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#142237;--panel2:#0f1b2e;--ink:#edf4ff;--sub:#adbed4;--line:#304159;--accent:#8ee1d0;--warn:#ff8a7a;--law:#6aa6ff;--spec:#8ee1d0;--case:#b79cff;--yel:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Inter,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px 10px;z-index:9}
+header.top{border-bottom:1px solid var(--line);padding:14px 22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1160px;margin:auto}
+header.top a{font-weight:700;font-size:15px}
+header.top .nav{display:flex;gap:20px;flex-wrap:wrap}
+main{max-width:1160px;margin:0 auto;padding:24px 22px 60px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;margin:10px 0 8px}
+.kicker{display:inline-block;background:var(--accent);color:#0a1220;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
+.lead{color:var(--sub);font-size:1.05rem}
+.meta{font-size:13px;color:var(--sub)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0}
+nav.toc ol{list-style:none;margin:6px 0 0;padding-left:0;columns:2;column-gap:28px;font-size:14.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 24px 20px;margin:20px 0}
+h2{font-size:1.35rem;border-left:6px solid var(--accent);padding-left:12px;margin:18px 0 10px}
+h3{font-size:1.08rem;margin:18px 0 6px;color:var(--accent)}
+p,li{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;background:var(--panel2)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#1c2f4d;color:var(--accent);white-space:nowrap}
+.tw{overflow-x:auto}
+.note{background:#1d2b1f;border:1px solid #3f6b47;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.warn{background:#3a1f22;border:1px solid #8a3b33;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.case{background:#231d3d;border:1px solid #5c4d99;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+.flow li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;flex:1 1 150px}
+.flow li b{display:block;color:var(--yel)}
+.k{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;color:#0a1220;margin:0 3px;vertical-align:1px}
+.k.law{background:var(--law)}.k.spec{background:var(--spec)}.k.case{background:var(--case)}
+figure{margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.src li{margin:4px 0;font-size:14.5px}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+a:focus-visible{outline:3px solid #efbe77;outline-offset:3px}
+@media (max-width:640px){nav.toc ol{columns:1}section{padding:4px 14px 16px}}
+@media print{body{background:#fff;color:#000}section,nav.toc{background:#fff;color:#000}header.top,nav.toc{display:none}}
+table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{font-size:14px}td,th{font-size:16px}
+:root{color-scheme:dark;--ink:#edf4ff;--sub:#b7c7dd;--line:#34465f;--accent:#ffac82;--bg:#0a1220;--blue:#8ed6ff;--green:#8ee1c4}header.top{background:#142237}nav.toc,section{background:#142237}th,.flow li{background:#223550}.note{background:#352e1d;border-color:#756137}.warn{background:#3e2529;border-color:#87505a}.case{background:#28253f;border-color:#5c568c}.meta,footer{font-size:14px}table,.note,.warn,.case,.src li{font-size:16px}.flow li{font-size:15px}.skip:focus{background:#223550;color:#fff}@media print{:root{color-scheme:light;--ink:#172133;--sub:#45546a;--line:#b5c2d2;--bg:white;--blue:#155ba1}body,section,nav.toc{background:white}.note,.warn,.case,th,.flow li{background:#eef2f7}}</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><a href="index.html">CM知識一覧 ｜ UXデザインと顧客理解</a>
+<div class="nav"><a href="index.html">CM知識一覧へ戻る</a><a href="animations/ux_design_animation.html">動画解説</a><a href="shorts/index.html#ux-design">3D短編</a></div></header>
+<main id="main">
+<span class="kicker">詳細レポート</span>
+<h1>UXデザインと顧客理解：ユーザーを知り、価値を決め、体験を描く</h1>
+<p class="lead">UX（ユーザー体験）の考え方と、インタビューによる顧客理解から、分析・コンセプト・シナリオまでの進め方を、ホテル・店舗の改修を担当するCMの目線で整理します。利用者だけでなく、利用者に接する働く人も「ユーザー」として扱います。</p>
+<p class="meta">最終確認：2026年12月18日。公的資料と一般的に知られた手法をもとに、自分の言葉で再構成したものです。事例の施設・人物・数値は説明用の架空のものです。<br>値の区別：<span class="k law">考え方</span>規格・公的資料・一般的な手法 <span class="k spec">実務</span>改修CMでの使い方 <span class="k case">架空例</span>説明用の架空の例</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#scope">結論</a></li>
+<li><a href="#map">全体の流れ</a></li>
+<li><a href="#ux">UXとは：体験は線で見る</a></li>
+<li><a href="#hcd">人間中心設計とデザイン思考</a></li>
+<li><a href="#why">なぜユーザーを知るのか</a></li>
+<li><a href="#plan">調査を設計する</a></li>
+<li><a href="#ask">インタビューで聞く</a></li>
+<li><a href="#analyze">分析する：上位下位関係分析</a></li>
+<li><a href="#vpc">価値を決める：VPCとUXコンセプト</a></li>
+<li><a href="#scenario">体験を描く：9コマシナリオ</a></li>
+<li><a href="#cm">建設CMに置き換える</a></li>
+<li><a href="#talk">会話例</a></li>
+<li><a href="#check">実践チェックリスト</a></li>
+<li><a href="#limit">限界と注意</a></li>
+<li><a href="#sources">出典</a></li></ol></nav>
+
+<section id="scope" aria-labelledby="scope-h"><h2 id="scope-h">結論</h2>
+<div class="note"><b>要点（3つ）</b><ol>
+<li><b>体験を線で見る</b>：UXは画面や竣工の瞬間ではなく、利用前・利用中・利用後・全体を通じた体験。建物・動線・設備・サイン・スタッフの声かけはすべて「接点」になる。</li>
+<li><b>行動の奥まで聞く</b>：対象者は属性ではなく実際の行動で選ぶ。仮定や意向ではなく直近の具体的な出来事を、行動 → 文脈・背景 → 価値観の順に聞く。</li>
+<li><b>一点に絞り、描いて直す</b>：上位下位関係分析で本質的な目的を見つけ、どの課題に絞るかを1文で言い切る。9コマシナリオで体験を描き、複数案を見せて直す。</li></ol></div>
+<p>要望を言われたとおりに形にするだけでは、費用をかけても課題が残ることがあります。改修の前に、誰が・いつ・なぜ困っているのかを知ることが、手戻りの少ない計画の出発点になります <span class="k spec">実務</span>。</p></section>
+
+<section id="map" aria-labelledby="map-h"><h2 id="map-h">全体の流れ</h2>
+<div class="tw"><table><tr><th>段階</th><th>やること</th><th>使う道具</th><th>できあがるもの</th></tr>
+<tr><td rowspan="2">知る</td><td>調査を設計する</td><td>調査の5項目、対象者条件、半構造化インタビュー</td><td>調査計画、質問項目と順番</td></tr>
+<tr><td>インタビューする</td><td>行動 → 文脈 → 価値観、UXの4つの時間軸</td><td>インタビュー記録（発話）</td></tr>
+<tr><td rowspan="2">決める</td><td>分析する</td><td>上位下位関係分析</td><td>本質的な目的（Be）</td></tr>
+<tr><td>価値を決める</td><td>バリュープロポジションキャンバス、UXコンセプト</td><td>フォーカスする課題、1文のコンセプト</td></tr>
+<tr><td>描く</td><td>体験を物語にし、見せて直す</td><td>9コマシナリオ、3つのフィット</td><td>改修後の利用シナリオ、改善した案</td></tr></table></div>
+<p>前の段階の成果物が次の材料になります。分析で見つけた目的がVPCやコンセプトで使われていない、途中で主人公（ペルソナ）が入れ替わっている、というずれがよく起きるため、最初のテーマと最後のシナリオが同じ課題と価値を語っているかを見比べます。</p></section>
+
+<section id="ux" aria-labelledby="ux-h"><h2 id="ux-h">UXとは：体験は線で見る</h2>
+<h3>UXの4つの時間軸</h3>
+<div class="tw"><table><tr><th>時間軸</th><th>いつ</th><th>架空例：ホテルに泊まる</th><th>聞き方の例</th></tr>
+<tr><td>予期的UX</td><td>利用前</td><td>探す・比べる・期待がふくらむ</td><td>何を期待して選びましたか？</td></tr>
+<tr><td>瞬間的UX</td><td>利用中</td><td>到着、チェックイン、客室、朝食</td><td>その場で何が起きましたか？</td></tr>
+<tr><td>エピソード的UX</td><td>利用後</td><td>写真を見返す、人に話す、口コミを書く</td><td>帰ってから、どんな話をしましたか？</td></tr>
+<tr><td>累積的UX</td><td>利用期間の全体</td><td>何度も泊まり「また来たい」が積み重なる</td><td>その経験で、次の選び方は変わりましたか？</td></tr></table></div>
+<p>この区分は、研究者と実務家がUXの概念を整理した「User Experience White Paper」（2011）で示されたものです <span class="k law">考え方</span>。竣工検査の時点で問題がなくても、開業後の混雑時や、何度も利用するうちに不満が積み重なることがあります。</p>
+<h3>UIとUX</h3>
+<ul><li><b>UI</b>：ユーザーとサービスの接点。ユーザーの目に触れ、手に触れるものはすべてUI。</li>
+<li><b>UX</b>：その接点を通じてユーザーが得る体験の全体。</li>
+<li><b>UXデザイン</b>：ユーザーに良い体験をしてもらうための設計。使いやすさ、速さ、満足、親しみやすさなどを扱う。</li></ul>
+<p>改修CMでは、予約サイトや館内アプリだけでなく、外観とサイン、フロントカウンター、客室のスイッチ、バックヤードの動線、スタッフの声かけも接点です。お客さまの体験（CX）と、お客さまに接する働く人の体験（EX）は、同じ建物の上でつながっています <span class="k spec">実務</span>。</p></section>
+
+<section id="hcd" aria-labelledby="hcd-h"><h2 id="hcd-h">人間中心設計とデザイン思考</h2>
+<h3>人間中心設計（HCD）の4つの活動</h3>
+<p>国際規格 ISO 9241-210（日本産業規格では JIS Z 8530）は、インタラクティブシステムの人間中心設計の原則と活動を示しています <span class="k law">考え方</span>。</p>
+<ol class="flow"><li><b>利用状況の把握と明示</b>誰が、どこで、何のために使うか</li><li><b>ユーザーの要求事項の明確化</b>ユーザーと事業の要求をそろえる</li><li><b>解決策の作成</b>要求を満たす案を形にする</li><li><b>要求事項に照らした評価</b>使ってもらって確かめ、合わなければ適切な段階へ戻る</li></ol>
+<p>一度で正解を出すのではなく、ユーザーを起点に、小さく学びながら繰り返すことが要点です。</p>
+<h3>デザイン思考の5つの段階</h3>
+<div class="tw"><table><tr><th>段階</th><th>やること</th><th>改修での例</th></tr>
+<tr><td>共感</td><td>ユーザーを観察し、話を聞く</td><td>ピーク時に現地で利用者とスタッフの動きを見る</td></tr>
+<tr><td>問題定義</td><td>本当の課題を言葉にする</td><td>「狭い」ではなく「待つ不安」が課題だと定める</td></tr>
+<tr><td>発想</td><td>解決案を広く出す</td><td>面積拡張以外に、先預け・呼び出し・動線分離も出す</td></tr>
+<tr><td>試作</td><td>早く安く形にする</td><td>平面のスケッチ、仮設サイン、家具の仮置き</td></tr>
+<tr><td>テスト</td><td>使ってもらって確かめる</td><td>スタッフに仮置きで動いてもらい、意見を聞く</td></tr></table></div>
+<p>段階は一方向ではなく、何度も行き来します。デザイン思考は人の体験から問いを見つけて選択肢を広げ、ロジカルシンキングは事実と因果で仮説を絞って確かめます。両者は補い合う関係です。</p></section>
+
+<section id="why" aria-labelledby="why-h"><h2 id="why-h">なぜユーザーを知るのか</h2>
+<h3>要望の奥にあるニーズ</h3>
+<p>「眠れないので睡眠薬をください」と言われて、そのまま薬を出す医師はいません。いつから、どんな風に、きっかけは、と聞いて原因を探ります。改修の要望も同じです。</p>
+<div class="case"><b>架空例：「ロビーを広くしてほしい」</b><br>いつ？ → 15時のチェックインに集中する。<br>どんな風に？ → 荷物を持った列が入口まで伸びる。<br>きっかけは？ → 団体バスの到着が重なる。<br>どう感じた？ → 「いつ呼ばれるか分からない」。<br><b>本当のニーズ</b>：待つ不安を減らしたい → 面積の拡張だけでなく、荷物の先預け、呼び出し表示、団体と個人の動線分離も候補になる。</div>
+<h3>課題の仮説 × 価値の仮説</h3>
+<p>狙うのは「課題が大きく、しかもきちんと解ける」領域です。困っていないことを立派に解いても、価値は生まれません。課題の仮説と価値の仮説は掛け算で効くため、課題を取り違えると、解決策をどれだけ磨いても結果は小さくなります（例：0.1 × 0.1 = 0.01、1 × 0.1 = 0.1）<span class="k case">架空例</span>。</p>
+<h3>早く知るほど安く直せる</h3>
+<p>利用者のことを知るのが遅れるほど、直す費用は大きくなります。企画なら紙の上で、設計なら図面で直せますが、施工中は手戻りや追加工事、開業後は営業を止める再改修になります。要件を決める前に、ユーザーを知りに行きます <span class="k spec">実務</span>。</p></section>
+
+<section id="plan" aria-labelledby="plan-h"><h2 id="plan-h">調査を設計する</h2>
+<h3>調査の手法を目的で選ぶ</h3>
+<div class="tw"><table><tr><th>目的</th><th>主な手法</th><th>改修CMで使える形</th></tr>
+<tr><td>探索：ニーズや機会を見つける</td><td>デプスインタビュー、行動観察（エスノグラフィ）、日記調査、文脈の中でのインタビュー</td><td>ピーク時の現地観察、スタッフへの同行、施設長・スタッフ・利用者へのヒアリング</td></tr>
+<tr><td>評価：仮説を確かめる</td><td>ユーザビリティテスト、コンセプト評価、アンケート、A/Bテスト</td><td>モックアップ・仮設サインでの確認、竣工後の満足度調査</td></tr></table></div>
+<h3>調査の5項目を1枚にそろえる</h3>
+<div class="tw"><table><tr><th>項目</th><th>書くこと</th><th>架空例：ホテル朝食会場の改修</th></tr>
+<tr><td>背景</td><td>今わかっている事実と問題意識</td><td>朝の混雑への不満が多いが、理由が分からない</td></tr>
+<tr><td>目的</td><td>調査で何を明らかにしたいか</td><td>並ぶ・座れない・席を離れる、が起きる場面とその理由</td></tr>
+<tr><td>手法</td><td>どのように調べるか</td><td>デプスインタビュー45分 ＋ 7時台の現地観察</td></tr>
+<tr><td>対象</td><td>誰に聞けば答えが出るか</td><td>直近1か月に子ども連れで朝食を利用した宿泊客、朝食担当のスタッフ</td></tr>
+<tr><td>成果</td><td>何を出し、何に使うか</td><td>分析結果を、改修の目的・優先順位・見積要項書に反映</td></tr></table></div>
+<p>デスクリサーチ（公開情報、過去の調査、社内のデータ）で分かることは先に埋め、インタビューの時間は、その人の文脈・経緯・価値観という「人に聞かないと分からないこと」に使います。</p>
+<h3>避けたい調査テーマ</h3>
+<ul><li><b>目的・範囲があいまい</b>：「朝食について調べる」。誰の・どの場面の・何を、まで絞る。</li>
+<li><b>仮説を確かめに行く</b>：「狭いから不満のはず」。仮説は立てるが、何が出たら覆るかも先に決める（確証バイアスを避ける）。</li>
+<li><b>いきなり解決策</b>：「席数を増やす方法を探る」。まず課題とニーズを理解する。</li>
+<li><b>「ふだん」で終わる</b>：一般論は平均化された答えになる。「直近でいつ？」と実際の出来事に引き戻す。</li></ul>
+<h3>対象者は行動で選ぶ</h3>
+<div class="tw"><table><tr><th>観点</th><th>架空例</th></tr>
+<tr><td>行動</td><td>直近1か月に朝食会場を使った／行き先や宿を自分で調べて決めた</td></tr>
+<tr><td>文脈</td><td>小学生以下の子どもと泊まることが多い</td></tr>
+<tr><td>頻度・幅</td><td>年数回の利用者と初めての利用者を混ぜる</td></tr>
+<tr><td>属性</td><td>年齢・世帯構成・居住地は参考にとどめる</td></tr>
+<tr><td>除外（理由つき）</td><td>業界の専門家（玄人の反応になる）、調査の常連（模範解答が出やすい）、同行しただけの人（決めた理由を語れない）</td></tr></table></div>
+<h3>インタビューの型</h3>
+<div class="tw"><table><tr><th>型</th><th>進め方</th><th>向いている場面</th></tr>
+<tr><td>構造化</td><td>質問と順番を固定する</td><td>公平な比較・検証</td></tr>
+<tr><td>半構造化</td><td>共通の質問を持ち、相手の話に合わせて追い質問をする</td><td>比べやすさと深さの両立。改修のヒアリングもこの型が使いやすい</td></tr>
+<tr><td>非構造化</td><td>会話の流れを優先する</td><td>テーマが固まる前の初期探索</td></tr></table></div></section>
+
+<section id="ask" aria-labelledby="ask-h"><h2 id="ask-h">インタビューで聞く</h2>
+<h3>質問の言い換え</h3>
+<div class="tw"><table><tr><th>ルール</th><th>△ 避けたい聞き方</th><th>◯ 言い換え</th></tr>
+<tr><td>手段を指定しない</td><td>口コミの評価をどう見ていますか？</td><td>何を参考にしましたか？</td></tr>
+<tr><td>仮定でなく実際</td><td>もし雨なら、どうしますか？</td><td>直近で雨のとき、実際どうしましたか？</td></tr>
+<tr><td>意向でなく行動</td><td>こんな設備があれば使いますか？</td><td>いま同じ困りごとに、どう対処していますか？</td></tr></table></div>
+<h3>3つの層を順に掘る</h3>
+<div class="tw"><table><tr><th>層</th><th>内容</th><th>架空例</th></tr>
+<tr><td>行動</td><td>観察できる事実</td><td>7時に朝食会場へ行き、15分並んだ</td></tr>
+<tr><td>態度・文脈・背景</td><td>行動の理由、いつ・どこで・誰と</td><td>9時に出発。子どもが待てない</td></tr>
+<tr><td>意識・価値観</td><td>理由のさらに奥にある本音</td><td>家族を慌てさせたくない</td></tr></table></div>
+<p>「なぜ」を先に聞くと、その場で理由が作られてしまいます。行動 → 文脈・背景 → 価値観の順に聞き、言い換えは最小限にして、使ったら「いまのはこういう意味で合っていますか」と確かめます。誘導はゼロにはできないため、どこで自分が介入したかを記録に残します。</p>
+<h3>質問の順番</h3>
+<ol class="flow"><li><b>導入</b>挨拶、個人情報の扱い、録音の同意</li><li><b>基本情報</b>利用頻度、同行者、決め方での役割</li><li><b>予期的UX</b>きっかけ、期待、比べた候補、決め手</li><li><b>瞬間的UX</b>当日に起きたこと、そのときの気持ち</li><li><b>エピソード的UX</b>印象に残った良い・悪い出来事</li><li><b>累積的UX</b>価値の感じ方、使えなかったときの対処、他との比較</li></ol>
+<p>質問ごとに「何を確かめる質問か」を書いておき、設計が終わったら身近な人でプレインタビューをして、時間配分と分かりにくい質問を直します。</p>
+<h3>深掘りと記録のコツ</h3>
+<ul><li><b>少しずつ掘る</b>：答えやすい閉じた質問と、自由に語ってもらう開いた質問を組み合わせ、具体と抽象を往復する。いきなり核心を聞かない。</li>
+<li><b>沈黙は3秒待つ</b>：相手が自分から続きを話し始めることが多い。</li>
+<li><b>3役に分ける</b>：聞き手・記録・観察。聞き手は自分の記憶に頼らず、録音と記録を使う。</li>
+<li><b>具体的な場面を聞く</b>：記憶は後から作られる。「ここ半年でいちばん大変だったとき」のように場面を絞ると思い出しやすい。</li>
+<li><b>実物を前に聞く</b>：言葉にしにくい手順は、使っている物や場所を一緒に見ながら説明してもらう。</li></ul>
+<h3>ペインとゲインを引き出す質問の例</h3>
+<div class="tw"><table><tr><th></th><th>質問例</th><th>ねらい</th></tr>
+<tr><td>ペイン</td><td>そのとき、いちばん手間がかかったのはどこでしたか？</td><td>具体的な摩擦点を見つける</td></tr>
+<tr><td>ペイン</td><td>その不満を減らすために、何か工夫していますか？</td><td>今の回避策（代わりの手段）を知る</td></tr>
+<tr><td>ペイン</td><td>やりたいと思っても、できなかったことはありますか？</td><td>潜在的な障壁を知る</td></tr>
+<tr><td>ゲイン</td><td>その体験がなかった回と比べて、何が違いましたか？</td><td>仮定ではなく実際の差からゲインを特定する</td></tr>
+<tr><td>ゲイン</td><td>その体験で、あなたにとって何が変わりましたか？</td><td>感情や行動の変化という本質的な価値を知る</td></tr></table></div></section>
+
+<section id="analyze" aria-labelledby="analyze-h"><h2 id="analyze-h">分析する：上位下位関係分析</h2>
+<p>集めた発話を、下に具体的な理由・背景、上に「なぜそれが大切か」を重ねて整理し、本質的な目的まで上がっていく分析です（ラダリングの考え方）。</p>
+<div class="tw"><table><tr><th>層</th><th>架空例：朝食会場</th><th>見分け方</th></tr>
+<tr><td>本質的な目的（Be）</td><td>家族で落ち着いて一日を始めたい</td><td>場面が変わっても残る</td></tr>
+<tr><td>上位の理由</td><td>出発前に慌てたくない／子どもから目を離したくない</td><td></td></tr>
+<tr><td>具体的な理由（Do）</td><td>7時台は並ぶ／子どもの席が取れない／料理を取りに何度も離れる</td><td>場面が変わると消える</td></tr>
+<tr><td>発話</td><td>「朝食会場が狭い」</td><td>本人が言った事実</td></tr></table></div>
+<h3>「決めつけ」にしない3条件</h3>
+<ol><li><b>出典がある</b>：誰の、どの発話から立てた解釈かを言える。</li>
+<li><b>一本の線でつながる</b>：背景 → 行動 → 意図 → 価値が飛んでいない。</li>
+<li><b>本人に伝えても違和感がない</b>：自分のこととして受け取れる言い方になっている。</li></ol>
+<p>推察を禁じるのではなく、いつでも事実まで降りられるようにしておくことが大切です。本質的な目的が、発話の言い換えで終わっていないかも確かめます。</p></section>
+
+<section id="vpc" aria-labelledby="vpc-h"><h2 id="vpc-h">価値を決める：VPCとUXコンセプト</h2>
+<h3>バリュープロポジションキャンバス（VPC）</h3>
+<div class="tw"><table><tr><th>提供する側</th><th>架空例</th><th>顧客の側</th><th>架空例</th></tr>
+<tr><td>製品・サービス</td><td>朝食会場の改修、子ども席ゾーン</td><td>ジョブ（やり遂げたいこと）</td><td>家族で落ち着いて朝を始める</td></tr>
+<tr><td>ペインリリーバー</td><td>混雑表示と席の事前確保</td><td>ペイン（困りごと）</td><td>並ぶ、座れない、席を離れる</td></tr>
+<tr><td>ゲインクリエイター</td><td>子どもが自分で取れる低いビュッフェ台</td><td>ゲイン（うれしいこと）</td><td>子どもが喜ぶ、時間どおり出発</td></tr></table></div>
+<p>まず顧客の側を、文脈つきのジョブ1つから埋めます。ジョブを妨げているものがペイン、前に進めるものがゲインです。提供側の各項目が、特定のペインやゲインに対応していれば価値がかみ合っています（フィット）。「あったら便利」な機能の羅列になっていないかを確かめます <span class="k law">考え方</span>。</p>
+<h3>バランスより一点に絞る</h3>
+<ul><li>ペインとゲインは数をそろえるものではなく、どこにフォーカスするかを決めるもの。<b>重要度が高く、いま満たされていない</b>ものから選ぶ。</li>
+<li>ひとつのやり遂げたいことを最後まで通す「一気通貫」なら、途中で止まる所をなくすために手段は多くてよい。別々の便利機能の「寄せ集め」は、どれも途中で止まる。</li>
+<li>外した案は「捨てる」のではなく「あとで」に回す。順番の話にすると合意しやすい。</li>
+<li>全部がペインだと不満は消えても選ぶ理由がなく、全部がゲインだと今の困りごとが抜け落ちる。片側が空になっていないかだけを見る。</li></ul>
+<h3>UXコンセプトは1文で言い切る</h3>
+<div class="case"><b>1文テスト（架空例）</b><br>この改修は、<b>子ども連れの宿泊客</b>が、<b>朝食を落ち着いて済ませ、予定どおり出発できる</b>ようにする。<br>体験価値：慌てない朝 ／ キーフレーズ：「7時の朝食も、ゆったり」 ／ 解決策の上位3つ：席の事前確保・子ども向けの台・混雑表示</div>
+<p>言い切れないなら、まだ決まっていません。コンセプトは、チームの方向をそろえ、設計案を評価する基準にもなります。</p></section>
+
+<section id="scenario" aria-labelledby="scenario-h"><h2 id="scenario-h">体験を描く：9コマシナリオ</h2>
+<p>シナリオは、ユーザーが製品やサービスを使って、どのようにゴールを達成するかの仮説を物語にしたものです。ペルソナが現状（As-Is）を表すのに対し、シナリオは将来（To-Be）を描きます。9コマシナリオは、体験を紙の上ですばやく形にする低コストな試作です。</p>
+<div class="tw"><table><tr><th>コマ</th><th>描くこと</th><th>架空例</th></tr>
+<tr><td>1</td><td>人物</td><td>共働き、子ども2人、年1回の家族旅行</td></tr>
+<tr><td>2</td><td>状況・課題</td><td>前回は朝食で30分待ち、出発が遅れた</td></tr>
+<tr><td>3</td><td>きっかけ</td><td>予約時に「朝食の席を確保」を選べた</td></tr>
+<tr><td>4〜7</td><td>利用中の体験</td><td>すぐ席へ／子どもが自分で取れる／混雑表示で戻る時間を決める／座ってコーヒー</td></tr>
+<tr><td>8</td><td>利用後</td><td>写真を家族に送り「また泊まろう」</td></tr>
+<tr><td>9</td><td>積み重なる価値</td><td>慌てない朝が、この宿の定番になる</td></tr></table></div>
+<ul><li>操作やボタンの説明ではなく、<b>何をして、どう感じたか</b>まで書く。「〇〇した」で終わらせず「〇〇できて、△△と感じた」まで。</li>
+<li>1〜2コマ目の困りごとが調査テーマの課題と一致し、9コマ目の体験がコンセプトの体験価値と一致しているかを確かめる。</li></ul>
+<h3>複数つくって、見せて、直す</h3>
+<p>コンセプトは間違えるものです。方向の違う2〜3案をつくり、インタビューした本人に見せて評価してもらい、外れた所を次の案に入れます。見直す観点は3つのフィットです。</p>
+<div class="tw"><table><tr><th>フィット</th><th>問い</th></tr>
+<tr><td>文脈のフィット</td><td>生活や業務の流れに自然に入るか。使う瞬間がはっきりしていて、わざわざ感がないか</td></tr>
+<tr><td>解決のフィット</td><td>本質的な課題を正面から解く仕組みか。今のやり方より有用か</td></tr>
+<tr><td>価値観のフィット</td><td>その人の「こうありたい」に合うか。面倒・不安・恥ずかしさの壁が低いか</td></tr></table></div>
+<p>シナリオで描いた体験からは、ユーザー要件が見えてきます。改修では、それを設計条件や見積要項書の要求事項へつなげます。</p></section>
+
+<section id="cm" aria-labelledby="cm-h"><h2 id="cm-h">建設CMに置き換える</h2>
+<div class="tw"><table><tr><th>UXデザインの道具</th><th>改修CMでは</th><th>ポイント</th></tr>
+<tr><td>デプスインタビュー</td><td>施設長・スタッフ・利用者へのヒアリング</td><td>要望ではなく直近の出来事を聞く</td></tr>
+<tr><td>行動観察</td><td>ピーク時の現地調査、動線の記録</td><td>混む時間帯・団体到着・搬入時間に合わせる</td></tr>
+<tr><td>上位下位関係分析</td><td>要望の奥にある改修の目的を整理</td><td>目的を1文にして関係者と合意する</td></tr>
+<tr><td>バリュープロポジションキャンバス</td><td>改修で何を解き、何を生むかの対応表</td><td>工事項目が特定のペイン・ゲインに対応しているか</td></tr>
+<tr><td>UXコンセプト</td><td>見積要項書・設計条件の冒頭に書く「改修の目的」</td><td>VE・減額の判断基準にもなる</td></tr>
+<tr><td>9コマシナリオ</td><td>改修後の利用シナリオ、パースの説明</td><td>お客さまと働く人の両方の1日を描く</td></tr>
+<tr><td>評価・テスト</td><td>モックアップ・仮設サインでの確認、竣工後の満足度調査</td><td>開業後の累積的UXまで追う</td></tr></table></div>
+<p>CMは発注者の側に立って判断を支える立場です。技術的な実現方法を考える前に、誰のどんな体験を良くする改修なのかをそろえておくと、設計・見積もり・VEの議論がぶれにくくなります。</p></section>
+
+<section id="talk" aria-labelledby="talk-h"><h2 id="talk-h">会話例</h2>
+<div class="case"><b>会話例（架空）</b><br><b>事業部：</b>朝食会場が狭いと言われるので、壁を抜いて広げたい。<br><b>CM：</b>承知しました。工事の範囲を決める前に、混む時間に一度見せてください。あわせて、子ども連れのお客さま2〜3組と、朝食担当の方に、直近の朝のことを伺えますか。<br><b>事業部：</b>アンケートでは「狭い」が多いけど、それでは足りない？<br><b>CM：</b>「狭い」の奥に、並ぶのが嫌なのか、席が取れないのか、何度も席を離れるのが嫌なのかで、効く対策が変わります。席の事前確保や配置の変更で解けるなら、壁を抜くより早く安く済むかもしれません。<br><b>事業部：</b>決まったら、何を業者に渡す？<br><b>CM：</b>「子ども連れのお客さまが、朝食を落ち着いて済ませ、予定どおり出発できるようにする」という目的を要項書の冒頭に書き、提案をその目的で比べます。</div></section>
+
+<section id="check" aria-labelledby="check-h"><h2 id="check-h">実践チェックリスト</h2>
+<div class="tw"><table><tr><th>段階</th><th>確認すること</th><th>済</th></tr>
+<tr><td>知る</td><td>背景・目的・手法・対象・成果の5項目を1枚にそろえたか</td><td>□</td></tr>
+<tr><td>知る</td><td>対象者を属性ではなく実際の行動で選び、除外条件と理由を決めたか</td><td>□</td></tr>
+<tr><td>知る</td><td>利用者だけでなく、利用者に接するスタッフにも聞いたか</td><td>□</td></tr>
+<tr><td>知る</td><td>質問が仮定・意向・手段の指定になっていないか</td><td>□</td></tr>
+<tr><td>知る</td><td>行動 → 文脈 → 価値観、予期 → 瞬間 → エピソード → 累積の順に並べたか</td><td>□</td></tr>
+<tr><td>決める</td><td>本質的な目的が、発話の言い換えで終わっていないか</td><td>□</td></tr>
+<tr><td>決める</td><td>解釈に出典があり、一本の線でつながり、本人が違和感を持たないか</td><td>□</td></tr>
+<tr><td>決める</td><td>VPCの提供側が、特定のペイン・ゲインに対応しているか</td><td>□</td></tr>
+<tr><td>決める</td><td>改修の目的を1文で言い切れるか</td><td>□</td></tr>
+<tr><td>描く</td><td>9コマが操作の説明ではなく、行動と感情を描いているか</td><td>□</td></tr>
+<tr><td>描く</td><td>複数案を本人や現場に見せ、3つのフィットで直したか</td><td>□</td></tr></table></div></section>
+
+<section id="limit" aria-labelledby="limit-h"><h2 id="limit-h">限界と注意</h2>
+<ul><li>本レポートは、公的資料と一般的に知られた手法をもとに学習用に再構成したものです。規格・手法の正確な定義や詳細は、出典の原典で確認してください。</li>
+<li>事例の施設・人物・時間・数値はすべて説明用の <span class="k case">架空例</span> で、基準値ではありません。</li>
+<li>お客さまや従業員へのインタビュー・観察・録音は、目的と利用範囲を説明し、同意を得て行ってください。個人情報の扱いは所属組織の規程に従います。</li>
+<li>調査で使うツール（生成AIを含む）は、所属組織が認めたものだけを使ってください。</li>
+<li>少人数のインタビューは仮説を見つけるためのもので、全体の割合を示すものではありません。量的な確認が必要な場合は、アンケートなどの評価手法と組み合わせます。</li></ul></section>
+
+<section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">出典</h2><ul class="src">
+<li><a href="https://www.iso.org/standard/77520.html" target="_blank" rel="noopener">ISO 9241-210:2019 Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems</a>（日本産業規格 JIS Z 8530「人間工学－インタラクティブシステムの人間中心設計」）</li>
+<li><a href="https://experience.aalto.fi/user-experience-white-paper/" target="_blank" rel="noopener">Roto, V., Law, E., Vermeeren, A., Hoonhout, J.（編）「User Experience White Paper」（2011）</a></li>
+<li><a href="https://www.digital.go.jp/resources/user-centered-approach-guidebook" target="_blank" rel="noopener">デジタル庁「行政サービスにおける利用者視点導入ガイドブック」</a></li>
+<li><a href="https://www.meti.go.jp/shingikai/economy/kodo_design/pdf/001_s01_00.pdf" target="_blank" rel="noopener">経済産業省・特許庁「『デザイン経営』宣言」（2018年）</a></li>
+<li>Osterwalder, A. ほか『Value Proposition Design』（2014）— バリュープロポジションキャンバスの考え方</li></ul>
+<p class="meta">資料は更新されることがあるため、利用時は最新版を確認してください。</p></section>
+</main>
+<footer>※UXデザインの考え方を学習用にまとめたものです。事例はすべて架空です。実際の調査・改修計画は所属組織の規程と契約に従います。<br><a href="index.html">CM知識一覧へ戻る</a> ｜ <a href="animations/ux_design_animation.html">動画解説</a> ｜ <a href="shorts/index.html#ux-design">3D短編</a></footer>
+</body>
+
+</html>

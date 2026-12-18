@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UXデザインと顧客理解｜アニメーション解説</title>
+<style>
+  /* すべて .hs- で名前空間化（既存サイトのCSSと衝突しないように） */
+  .hs-player{--hs-ink:#1f2430;--hs-accent:#d6336c;--hs-sub:#5b6474;--hs-line:#d9dee7;
+    max-width:960px;margin:24px auto;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:var(--hs-ink)}
+  .hs-stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(20,30,50,.18);background:#0f1724}
+  .hs-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:pointer}
+  .hs-cap{margin:10px 0 0;min-height:3.4em;padding:10px 14px;border-radius:10px;background:#1f2430;color:#fff;font-size:15px;line-height:1.7}
+  .hs-bar{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .hs-btn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--hs-accent);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .hs-snd{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--hs-line);background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .hs-snd:focus-visible,.hs-btn:focus-visible,.hs-chip:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+  .hs-track{position:relative;flex:1;height:10px;border-radius:5px;background:var(--hs-line);cursor:pointer}
+  .hs-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;background:var(--hs-accent)}
+  .hs-tick{position:absolute;top:-3px;width:2px;height:16px;background:#fff;opacity:.9}
+  .hs-time{flex:none;font-size:13px;color:var(--hs-sub);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+  .hs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+  .hs-chip{border:1px solid var(--hs-line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--hs-ink)}
+  .hs-chip[aria-current="true"]{background:var(--hs-ink);border-color:var(--hs-ink);color:#fff}
+  .hs-text{margin-top:14px;font-size:14px;line-height:1.8;color:var(--hs-sub)}
+  .hs-text summary{cursor:pointer;color:var(--hs-ink);font-weight:700}
+  .hs-text ol{padding-left:1.4em}
+  .hs-src{font-size:12px;color:var(--hs-sub);margin-top:8px}
+  /* hs-ext v1 */
+  .hs-bar{flex-wrap:wrap}
+  .hs-track{flex:1 1 180px}
+  .hs-bgm,.hs-fs{flex:none;height:40px;border-radius:20px;border:1px solid var(--hs-line);background:#fff;color:var(--hs-ink);font-size:14px;font-weight:700;cursor:pointer;padding:0 14px}
+  .hs-fs{width:40px;padding:0;font-size:18px;display:grid;place-items:center}
+  .hs-bgm.hs-off{color:var(--hs-sub);text-decoration:line-through;background:#eef1f6}
+  .hs-rate{flex:none;height:40px;border-radius:20px;border:1px solid var(--hs-line);background:#fff;color:var(--hs-ink);font-size:14px;font-weight:700;padding:0 10px;cursor:pointer}
+  .hs-bgm:focus-visible,.hs-fs:focus-visible,.hs-rate:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+  .hs-player:fullscreen,.hs-player.hs-full{max-width:none;margin:0;padding:16px;background:#0f1724;overflow:auto;box-sizing:border-box}
+  .hs-player:-webkit-full-screen{max-width:none;margin:0;padding:16px;background:#0f1724;overflow:auto;box-sizing:border-box}
+  .hs-player.hs-full{position:fixed;inset:0;z-index:2147483000}
+  .hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,
+  .hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:calc((100vh - 190px) * 16 / 9);margin-left:auto;margin-right:auto}
+  .hs-player:fullscreen .hs-chips,.hs-player:fullscreen .hs-text,.hs-player.hs-full .hs-chips,.hs-player.hs-full .hs-text{display:none}
+  .hs-player:fullscreen .hs-time,.hs-player.hs-full .hs-time{color:#cfd6e4}
+.lesson-nav{max-width:960px;margin:20px auto;display:flex;gap:24px;flex-wrap:wrap;padding:0 12px;font:600 16px/1.6 Inter,"Yu Gothic UI",Meiryo,sans-serif}.lesson-nav a{color:#96e8d5;text-underline-offset:4px}body{margin:0;padding:0 16px;background:#0a1220}.hs-player{--hs-ink:#edf4ff;--hs-sub:#b6c6da;--hs-line:#35475f}.hs-chip{color:#1f2430}.hs-voice-label{color:#b6c6da;font-size:14px}.hs-voice{max-width:240px;height:40px;border-radius:20px;border:1px solid #d9dee7;background:#fff;color:#1f2430;font:14px "Yu Gothic UI",sans-serif;padding:0 8px}.hs-cap{font-size:16px}.hs-text{font-size:16px}.hs-src{font-size:14px}.hs-player:fullscreen,.hs-player.hs-full{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.hs-player:fullscreen .hs-stage,.hs-player.hs-full .hs-stage{flex:1;min-height:0;display:grid;place-items:center;width:100%;box-shadow:none}.hs-player:fullscreen canvas,.hs-player.hs-full canvas{width:100%;height:100%;object-fit:contain}.hs-player:fullscreen .hs-cap,.hs-player.hs-full .hs-cap{flex:none;min-height:0;margin-top:8px}.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-bar{flex:none;margin-top:8px}.hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:1280px;width:100%}@media(max-width:600px){.lesson-nav{gap:16px}.hs-player{margin:12px auto}.hs-voice{max-width:190px}.hs-cap{font-size:15px}.hs-bar{gap:8px}}.hs-snd,.hs-bgm,.hs-fs,.hs-rate{color:#1f2430}.hs-chip[aria-current="true"]{background:#c4eadf;border-color:#81c8b7;color:#16392f}
+/* hud-up v1 */
+body{background:#02060d!important;color:#e4f6ff}
+.lesson-nav a{color:#9ff4ff}
+.hs-player{--hs-ink:#e4f6ff;--hs-sub:#8fb4c9;--hs-line:rgba(57,215,255,.35);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;color:#e4f6ff}
+.hs-stage{background:#02060d;box-shadow:0 0 0 1px rgba(57,215,255,.35),0 0 40px rgba(57,215,255,.18)!important;border:0;border-radius:6px}
+.hs-cap{background:rgba(6,22,38,.95)!important;color:#e4f6ff!important;border:1px solid rgba(57,215,255,.35);border-left:4px solid #39d7ff;border-radius:4px;font-size:18px}
+.hs-btn{background:linear-gradient(90deg,#39d7ff,#9ff4ff)!important;color:#02121f!important;border:0}
+.hs-snd,.hs-fs,.hs-voice,.hs-rate,.hs-bgm,.hs-captions{background:#061626!important;color:#e4f6ff!important;border:1px solid rgba(57,215,255,.4)!important;border-radius:8px!important}
+.hs-bgm.hs-off{color:#8fb4c9!important}
+.hs-voice-label,.hs-time{color:#8fb4c9!important}
+.hs-track{background:rgba(57,215,255,.15)!important}.hs-fill{background:linear-gradient(90deg,#39d7ff,#9ff4ff)!important;box-shadow:0 0 10px rgba(57,215,255,.7)}
+.hs-chip{background:#061626!important;color:#bfe9f7!important;border:1px solid rgba(57,215,255,.35)!important}.hs-chip[aria-current="true"]{background:#39d7ff!important;border-color:#39d7ff!important;color:#02121f!important}
+.hs-tick{background:rgba(2,6,13,.85)!important;width:2px!important}
+.hs-text summary{color:#9ff4ff}.hs-text,.hs-src{color:#8fb4c9}.hs-text a,.hs-src a{color:#9ff4ff}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Noto+Sans+JP:wght@500;600;700;800;900&display=swap" rel="stylesheet"></head>
+<body>
+<nav class="lesson-nav" aria-label="教材の移動"><a href="../index.html">CM知識一覧</a><a href="../ux-design-report.html">詳細レポートを読む</a></nav>
+
+<section class="hs-player" id="hs-ux_design" aria-label="UXデザインと顧客理解 アニメーション解説">
+  <div class="hs-stage">
+    <canvas width="1280" height="720" role="img" aria-label="UXデザインと顧客理解を説明するアニメーション。下の「テキストで読む」に同じ内容があります。"></canvas>
+  </div>
+  <p class="hs-cap" aria-live="polite"></p>
+  <div class="hs-bar">
+    <button class="hs-btn" type="button" aria-label="再生">▶</button>
+    <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
+    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="読み上げの声（女性・男性）"><option>音声を確認中</option></select></label>
+    <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
+    <div class="hs-time">0:00 / 0:00</div>
+    <button class="hs-bgm" type="button" aria-pressed="true" aria-label="BGMのオン・オフ">BGM オン</button>
+    <select class="hs-rate" aria-label="再生速度" title="再生速度"><option value="0.8">0.8倍</option><option value="0.9">0.9倍</option><option value="1" selected>1.0倍</option><option value="1.1">1.1倍</option><option value="1.25">1.25倍</option></select>
+    <button class="hs-fs" type="button" aria-label="全画面">⛶</button>
+  </div>
+  <ul class="hs-chips"></ul>
+
+  <details class="hs-text">
+    <summary>テキストで読む</summary>
+    <ol>
+      <li><b>タイトル：</b>UXデザインと顧客理解。使う人を深く知り、届けたい価値を決め、その価値が生まれる体験を描く。この流れを、ホテルや店舗の改修を担当するCMの目線で解説します。</li>
+      <li><b>ヒヤリハット：</b>まず架空のヒヤリハットです。ロビーが狭いという要望を受けて、壁を移してロビーを広げる改修をしました。ところが、いつ、誰が、なぜ困っているのかを聞かず、団体の到着や荷物の動線も調べていなかったため、開業後もチェックインの列は入口まで続き、荷物置き場とスタッフの動線がぶつかりました。工事の前に、誰に何を聞けばよかったのか、考えながら見ていきましょう。</li>
+      <li><b>3つの段階：</b>流れは3つの段階です。まず、知る。インタビューを設計して実施し、行動の奥にある本音をつかみます。次に、決める。分析で本質的な目的を見つけ、どの課題に絞るかを決めます。最後に、描く。9コマシナリオで体験を物語にし、見せて直します。</li>
+      <li><b>UXは線：</b>UXは、画面や完成した瞬間だけの話ではありません。ホテルなら、探して期待する利用前、到着して過ごす利用中、写真を見返して人に話す利用後、そして何度も泊まって積み重なる全体。体験は点ではなく、線で見ます。</li>
+      <li><b>UXとUI：</b>UIは、使う人とサービスの接点です。予約サイト、外観とサイン、フロント、客室のスイッチ、スタッフの声かけ。その接点を通じて得る体験の全体がUXです。改修CMにとっては、建物、動線、設備も大切な接点です。</li>
+      <li><b>人間中心設計：</b>国際規格のISO 9241-210、日本ではJIS Z 8530が、人間中心設計の進め方を示しています。利用状況を把握する。ユーザーの要求を明確にする。解決策をつくる。要求に照らして評価する。合わなければ適切な段階へ戻って、繰り返します。</li>
+      <li><b>デザイン思考：</b>デザイン思考は、共感、問題定義、発想、試作、テストの5つの段階で進みます。一方向ではなく、何度も行き来します。デザイン思考で可能性を広げ、ロジカルシンキングで絞って確かめる。両方を往復して使います。</li>
+      <li><b>声の奥のニーズ：</b>言われたことを、そのまま形にするのが顧客理解ではありません。眠れないから薬がほしい、と言う人に、いつ、どんな風に、きっかけは、と聞く医師のように掘ります。ロビーを広くしたい、という要望も、掘ると、本当のニーズは待つ不安を減らすことかもしれません。</li>
+      <li><b>課題と価値の仮説：</b>狙うのは、課題が大きく、しかもきちんと解ける領域です。課題の仮説と価値の仮説は、掛け算で効きます。どちらも外れていれば、0.1かける0.1で0.01。課題を正しくつかめば、同じ解決策でも結果は10倍になります。</li>
+      <li><b>早く知るほど安い：</b>利用者のことを知るのが遅れるほど、直す費用は大きくなります。企画の段階なら紙の上で直せますが、施工中なら手戻り、開業後なら営業を止める改修になります。だから、要件を決める前に、ユーザーを知りに行きます。</li>
+      <li><b>調査の手法：</b>調査には目的に応じた手法があります。ニーズや機会を見つける探索には、デプスインタビュー、行動観察、日記調査。仮説を確かめる評価には、ユーザビリティテスト、アンケート、ABテスト。改修なら、ピーク時の現地観察や、模型や仮設サインでの確認も使えます。</li>
+      <li><b>調査の5項目：</b>調査を始める前に、5つの項目を1枚にそろえます。架空の朝食会場の改修で見ると、背景、目的、手法、対象、そして成果。何を明らかにし、結果を何に使うのかを、先に言葉にしておきます。</li>
+      <li><b>NGな調査テーマ：</b>避けたい調査テーマが4つあります。目的や範囲があいまい。仮説を確かめに行ってしまう。いきなり解決策を探る。そして、ふだんはどうですか、と一般論を聞いて終わる。直近の具体的な出来事に引き戻して聞きます。</li>
+      <li><b>対象者は行動で選ぶ：</b>対象者は、年代や性別などの属性ではなく、実際にした行動で選びます。直近1か月に朝食会場を使った人、子ども連れで泊まった人。業界の専門家、調査に慣れた常連、同行しただけで決めていない人は、理由を語れないので外します。</li>
+      <li><b>半構造化インタビュー：</b>インタビューには3つの型があります。質問と順番を固定する構造化は、比較向き。会話の流れに任せる非構造化は、初期の探索向き。共通の質問を持ちながら、相手の話に合わせて追いかける半構造化が、比べやすさと深さを両立します。</li>
+      <li><b>質問の言い換え：</b>質問は言い換えで質が変わります。手段を指定しない。口コミの評価をどう見ますか、ではなく、何を参考にしましたか。仮定ではなく、実際にあったことを聞く。使いたいですか、という意向ではなく、いまどう対処しているかという行動を聞きます。</li>
+      <li><b>行動→文脈→価値観：</b>インタビューでは、3つの層を掘ります。目に見える行動。その理由となる態度や背景。さらに奥にある、安心したい、自分らしくいたい、という価値観です。なぜ、を先に聞くと理由がその場で作られるので、行動、文脈、価値観の順に聞きます。</li>
+      <li><b>UXの4つの時間軸：</b>質問の順番には、UXの4つの時間軸が使えます。利用前の期待を聞く予期的UX。その場で何が起きたかを聞く瞬間的UX。印象に残った出来事を聞くエピソード的UX。全体を振り返り、次の選び方が変わったかを聞く累積的UXです。</li>
+      <li><b>深掘りと記録：</b>深掘りは、答えやすい質問と、自由に語ってもらう質問を組み合わせ、具体と抽象を往復します。沈黙は3秒待つ。聞き手、記録、観察の3役に分ける。記憶は作られるので、ここ半年でいちばん大変だった場面のように、具体的な出来事を思い出してもらいます。</li>
+      <li><b>上位下位関係分析：</b>集めた発話は、上位下位関係分析で整理します。朝食会場が狭い、という発話の下に、7時台は並ぶ、子どもの席が取れない、という具体的な理由を置き、上へ、なぜを重ねます。場面が変わると消えるのが、したいこと。変わっても残る、家族で落ち着いて一日を始めたい、が本質的な目的です。</li>
+      <li><b>バリュープロポジション：</b>バリュープロポジションキャンバスでは、右に顧客を置きます。やり遂げたいこと、ペイン、ゲイン。左に、提供する製品とサービス、ペインを取り除く仕組み、ゲインを生む仕組み。左右が対応していれば、価値がかみ合っています。</li>
+      <li><b>一点に絞る：</b>ペインとゲインは、数をそろえるのではなく、どこに絞るかを決めます。重要度が高く、いま満たされていないものから選びます。ひとつのやり遂げたいことを最後まで通す一気通貫なら、手段は多くてよい。別々の便利機能の寄せ集めは、どれも途中で止まります。</li>
+      <li><b>UXコンセプト：</b>コンセプトは1文で言い切ります。この改修は、誰が、何をやり遂げられるようにするのか。例えば、子ども連れの宿泊客が、朝食を落ち着いて済ませ、予定どおり出発できるようにする。言い切れないなら、まだ決まっていません。</li>
+      <li><b>9コマシナリオ：</b>9コマシナリオは、コンセプトを体験の物語にする、低コストな試作です。人物と状況、きっかけ、利用中の体験、利用後、そして積み重なった価値。操作の説明ではなく、何をして、どう感じたかまで書きます。9コマ目が、コンセプトの価値と一致しているかを確かめます。</li>
+      <li><b>試して直す：</b>コンセプトは間違えるものです。方向の違う2〜3案をつくり、インタビューした本人に見せて、外れた所を直します。見直すのは3つのフィット。生活の流れに自然に入るか。本質的な課題を正面から解くか。その人の、こうありたい姿に合うかです。</li>
+      <li><b>CMに置き換える：</b>この流れは、改修CMの仕事にそのまま使えます。デプスインタビューは施設長、スタッフ、利用者へのヒアリング。行動観察はピーク時の現地調査。バリュープロポジションキャンバスは改修目的の整理。9コマシナリオは改修後の利用シナリオ。評価は竣工後の満足度調査です。</li>
+      <li><b>ホテル・店舗改修での使い方：</b>ホテルと店舗の改修での使い方です。ホテルでは、チェックインや朝食の混む時間に現地を観察し、利用者とスタッフに直近の出来事を聞きます。店舗では、お客さまだけでなく、品出しや清掃、レジを担う働く人の動線と困りごとも同じ深さで聞きます。CMとしては、要望の奥にある目的を整理して1文で合意し、見積要項書の冒頭に改修の目的として書きます。</li>
+      <li><b>確認クイズ①：</b>クイズです。インタビューでは、最初に「なぜそうしたのですか？」と理由から聞くと、本音を引き出しやすい。　まるか、ばつか、考えてみましょう。</li>
+      <li><b>確認クイズ①（答え）：</b>正解はばつです。理由を先に聞くと、その場で理由が作られます。行動、文脈・背景、価値観の順に聞きます。</li>
+      <li><b>確認クイズ②：</b>クイズです。インタビューの対象者は、年代や性別よりも、実際にその行動をした人かどうかで選ぶ。　まるか、ばつか、考えてみましょう。</li>
+      <li><b>確認クイズ②（答え）：</b>正解はまるです。答えられるのは実際に行動した人です。属性は参考にとどめ、行動・文脈・頻度で選びます。</li>
+      <li><b>まとめ：</b>まとめです。要点は3つ。体験は、利用前から利用後、全体までの線で見ること。インタビューでは、行動から文脈、価値観の順に、奥まで聞くこと。そして、本質的な目的から一点に絞ってコンセプトを1文で言い切り、描いて、見せて、直すことです。</li>
+    </ol>
+    <p class="hs-src">音声は端末のMicrosoft日本語女性音声から選択できます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：ISO 9241-210:2019／JIS Z 8530:2019（人間中心設計）／Roto・Law・Vermeeren・Hoonhout編「User Experience White Paper」（2011）／デジタル庁「行政サービスにおける利用者視点導入ガイドブック」／経済産業省・特許庁「『デザイン経営』宣言」（2018）／Osterwalder ほか「Value Proposition Design」（2014）をもとに、改修CMの目線で再構成。事例・施設・人物はすべて架空例です。※解説用に要点を簡略化しています。</p>
+  </details>
+</section>
+
+<script>
+/* CM知識 HUD共通シーン（ヒヤリハット・注意点・確認クイズ・要点3つ・暗色化）
+   使い方: const HX = CMHUD(ctx, 1280, 720, '防火・避難｜排煙設備'); S.push(HX.hiyari(cfg.hiyari)); … */
+function CMHUD(ctx, W, H, SERIES) {
+  'use strict';
+  const JP = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif', HF = '"Orbitron","Noto Sans JP",sans-serif';
+  const F = (w, s) => `${w} ${s}px ${JP}`;
+  const CY = '#39d7ff', CY2 = '#9ff4ff', AM = '#ffb547', TX = '#e4f6ff', SB = '#8fb4c9', OK = '#5dffb0', NG = '#ff5a5a', PAPER = 'rgba(8,28,46,.92)';
+  const TAGC = {'ホテル': CY, '店舗': AM, '共通': OK, 'CM': '#c792ff'};
+  const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), lerp = (a, b, k) => a + (b - a) * k;
+  let ms = 7; const mr = () => (ms = (ms * 16807) % 2147483647) / 2147483647;
+  const STARS = Array.from({length: 80}, () => [mr() * W, mr() * H, .4 + mr() * 1.4, mr() * 6.28, (mr() - .5) * 8, (mr() - .5) * 8]);
+  let clock = 0;
+  function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+  function wrap(text, maxW, font) {
+    ctx.font = font; const out = [];
+    for (const para of String(text).split('\n')) {
+      let line = '';
+      for (const ch of para) { if (ctx.measureText(line + ch).width > maxW && line) { if ('、。）」』'.includes(ch)) { line += ch; continue; } out.push(line); line = ch; } else line += ch; }
+      out.push(line);
+    }
+    return out;
+  }
+  function textBox(text, x, y, maxW, size, col, wt = 600, lh = 1.5, align = 'left') {
+    const ls = wrap(text, maxW, F(wt, size)); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'top';
+    ls.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh)); return ls.length * size * lh;
+  }
+  function brackets(x, y, w, h, c = CY, L = 16) {
+    ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.moveTo(x, y + L); ctx.lineTo(x, y); ctx.lineTo(x + L, y); ctx.moveTo(x + w - L, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - L); ctx.stroke();
+  }
+  function panel(x, y, w, h, c = 'rgba(57,215,255,.35)') {
+    ctx.save(); ctx.fillStyle = PAPER; ctx.shadowColor = 'rgba(57,215,255,.18)'; ctx.shadowBlur = 20; rr(x, y, w, h, 4); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = c; ctx.lineWidth = 1.2; rr(x, y, w, h, 4); ctx.stroke();
+  }
+  function bg(t) {
+    clock = t;
+    ctx.fillStyle = '#02060d'; ctx.fillRect(0, 0, W, H);
+    const rg = ctx.createRadialGradient(W * .7, H * .2, 0, W * .7, H * .2, W * .6); rg.addColorStop(0, 'rgba(57,215,255,.13)'); rg.addColorStop(1, 'rgba(57,215,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(57,215,255,.06)'; ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (const [x, y, r, p, vx, vy] of STARS) { const xx = (x + vx * t + W * 9) % W, yy = (y + vy * t + H * 9) % H; ctx.fillStyle = `rgba(150,235,255,${.25 + .25 * Math.sin(t * 1.3 + p)})`; ctx.fillRect(xx, yy, r, r); }
+    overlay(t);
+  }
+  // 全場面共通の枠（四隅のブラケット・走査線・シリーズ名）
+  function overlay(t) {
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const sx = ctx.canvas.width / W; ctx.scale(sx, sx);
+    const sy = ((t || 0) * 60) % (H + 200) - 100, sg = ctx.createLinearGradient(0, sy - 60, 0, sy + 60);
+    sg.addColorStop(0, 'rgba(57,215,255,0)'); sg.addColorStop(.5, 'rgba(57,215,255,.045)'); sg.addColorStop(1, 'rgba(57,215,255,0)'); ctx.fillStyle = sg; ctx.fillRect(0, sy - 60, W, 120);
+    ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.lineWidth = 2;
+    [[16, 16, 1, 1], [W - 16, 16, -1, 1], [16, H - 16, 1, -1], [W - 16, H - 16, -1, -1]].forEach(([x, y, a, b]) => { ctx.beginPath(); ctx.moveTo(x, y + 28 * b); ctx.lineTo(x, y); ctx.lineTo(x + 28 * a, y); ctx.stroke(); });
+    ctx.font = `600 11px ${HF}`; ctx.fillStyle = 'rgba(143,180,201,.75)'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('CMIS ▸ ' + (SERIES || ''), W - 30, H - 26);
+    ctx.restore();
+  }
+  // 明るい図解を暗いHUD調に反転（色相は保つ）
+  let scratch = null; const canFilter = 'filter' in ctx;
+  const lumCache = {}; let tiny = null;
+  function isLight(key) {
+    if (key in lumCache && lumCache[key].n > 2) return lumCache[key].v;
+    if (!tiny) { tiny = document.createElement('canvas'); tiny.width = 16; tiny.height = 9; }
+    const tc = tiny.getContext('2d', {willReadFrequently: true}); tc.drawImage(ctx.canvas, 0, 0, 16, 9);
+    const d = tc.getImageData(0, 0, 16, 9).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+    const v = s / (d.length / 4) / 255 > .42; const c = lumCache[key] || (lumCache[key] = {n: 0, v}); c.n++; c.v = v; return v;
+  }
+  function darken(key) {
+    if (key !== undefined && !isLight(key)) return;
+    const cv = ctx.canvas; if (!scratch) { scratch = document.createElement('canvas'); }
+    if (scratch.width !== cv.width) { scratch.width = cv.width; scratch.height = cv.height; }
+    const s2 = scratch.getContext('2d'); s2.globalCompositeOperation = 'copy'; s2.drawImage(cv, 0, 0);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (canFilter) { ctx.globalCompositeOperation = 'copy'; ctx.filter = 'invert(1) hue-rotate(180deg) saturate(1.25)'; ctx.drawImage(scratch, 0, 0); ctx.filter = 'none'; }
+    else { ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); }
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#9fc6dc'; ctx.fillRect(0, 0, cv.width, cv.height);   // 青みを足して背景をさらに暗く
+    ctx.globalCompositeOperation = 'screen'; ctx.strokeStyle = 'rgba(57,215,255,.07)'; ctx.lineWidth = 1; const k = cv.width / W;
+    for (let x = 0; x <= cv.width; x += 40 * k) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cv.height); ctx.stroke(); }
+    for (let y = 0; y <= cv.height; y += 40 * k) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cv.width, y); ctx.stroke(); }
+    ctx.restore();
+  }
+  function headline(text, t, y = 64, size = 34, col = TX) {
+    ctx.save(); ctx.globalAlpha = cl(t / .8); ctx.font = F(800, size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const yy = y + (1 - eo(t)) * 10; ctx.shadowColor = 'rgba(57,215,255,.6)'; ctx.shadowBlur = 12; ctx.fillStyle = col; ctx.fillText(text, W / 2, yy); ctx.shadowBlur = 0;
+    const tw = ctx.measureText(text).width, lw = (tw / 2 + 40) * eo(t / 1.2);
+    ctx.strokeStyle = CY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - lw, yy + size * .8); ctx.lineTo(W / 2 + lw, yy + size * .8); ctx.stroke();
+    ctx.fillStyle = CY; ctx.fillRect(W / 2 - lw - 8, yy + size * .8 - 3, 6, 6); ctx.fillRect(W / 2 + lw + 2, yy + size * .8 - 3, 6, 6);
+    ctx.restore();
+  }
+  function chip(text, x, y, col, a = 1, size = 16) {
+    if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = F(800, size); const w = ctx.measureText(text).width + 22, h = size + 12;
+    ctx.fillStyle = col; rr(x, y, w, h, 3); ctx.fill(); ctx.fillStyle = '#02121f'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, x + 11, y + h / 2 + 1); ctx.restore(); return w;
+  }
+  // 建物のアイコン（ホテル＝高層、店舗＝商業施設の店先）
+  function building(kind, x, y, s, t) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 2 / s;
+    if (kind === 'store') {
+      ctx.strokeStyle = AM; ctx.fillStyle = 'rgba(255,181,71,.08)'; ctx.fillRect(-170, -150, 340, 150); ctx.strokeRect(-170, -150, 340, 150);
+      for (let k = 0; k < 3; k++) { const x0 = -160 + k * 110; ctx.strokeStyle = 'rgba(255,181,71,.7)'; ctx.strokeRect(x0, -120, 100, 110);
+        ctx.fillStyle = k === 1 ? 'rgba(255,90,90,.35)' : 'rgba(57,215,255,.12)'; ctx.fillRect(x0 + 6, -90, 88, 74);
+        for (let j = 0; j < 5; j++) { ctx.fillStyle = j % 2 ? 'rgba(255,181,71,.55)' : 'rgba(255,181,71,.25)'; ctx.fillRect(x0 + j * 20, -120, 20, 22); } }
+      ctx.fillStyle = 'rgba(57,215,255,.18)'; ctx.fillRect(-190, 0, 380, 8);
+      ctx.font = F(800, 16); ctx.fillStyle = AM; ctx.textAlign = 'center'; ctx.fillText('商業施設・店舗', 0, 34);
+    } else {
+      ctx.strokeStyle = CY; ctx.fillStyle = 'rgba(57,215,255,.07)'; ctx.fillRect(-90, -300, 180, 300); ctx.strokeRect(-90, -300, 180, 300);
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const lit = (r * 7 + c * 3) % 5 !== 0, warn = r === 5 && c === 2;
+        ctx.fillStyle = warn ? `rgba(255,90,90,${.5 + .4 * Math.sin(t * 6)})` : lit ? 'rgba(159,244,255,.35)' : 'rgba(57,215,255,.1)'; ctx.fillRect(-74 + c * 40, -284 + r * 30, 26, 16); }
+      ctx.fillStyle = 'rgba(57,215,255,.25)'; ctx.fillRect(-130, -40, 260, 40); ctx.strokeRect(-130, -40, 260, 40);
+      ctx.font = F(800, 16); ctx.fillStyle = CY2; ctx.textAlign = 'center'; ctx.fillText('ホテル', 0, 26);
+    }
+    ctx.restore();
+  }
+  function warnSign(x, y, r, t) {
+    const p = .6 + .4 * Math.sin(t * 5); ctx.save(); ctx.globalAlpha = p; ctx.strokeStyle = NG; ctx.lineWidth = 4; ctx.beginPath();
+    ctx.moveTo(x, y - r); ctx.lineTo(x + r * .9, y + r * .6); ctx.lineTo(x - r * .9, y + r * .6); ctx.closePath(); ctx.stroke();
+    ctx.font = F(900, r * .9); ctx.fillStyle = NG; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', x, y + r * .12); ctx.restore();
+    ctx.save(); ctx.globalAlpha = .25 * (1 - ((t * .8) % 1)); ctx.strokeStyle = NG; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r * (1.2 + ((t * .8) % 1)), 0, 7); ctx.stroke(); ctx.restore();
+  }
+  // ---------- 場面 ----------
+  function hiyari(c) {
+    const kind = c.place === 'store' ? 'store' : 'hotel';
+    return {name: 'ヒヤリハット', d: 24, raw: true, draw(t) {
+      bg(t); headline('ヒヤリハット：' + c.title, t);
+      ctx.save(); ctx.globalAlpha = cl(t / .8); building(kind, 250, kind === 'store' ? 520 : 560, 1.15, t); ctx.restore();
+      if (t > 2) warnSign(kind === 'store' ? 250 : 400, kind === 'store' ? 290 : 220, 34, t);
+      chip('架空の事例', 90, 120, AM, cl((t - .5) / .6));
+      c.steps.forEach(([lab, body], i) => {
+        const tt = t - 2.5 - i * 3.2; if (tt <= 0) return; const a = eo(tt / .7), y = 130 + i * 150, x = 520 + (1 - a) * 30;
+        ctx.save(); ctx.globalAlpha = a; const col = i === 0 ? AM : i === 1 ? NG : CY;
+        panel(x, y, 680, 128, col); ctx.fillStyle = col; ctx.fillRect(x, y, 5, 128);
+        ctx.font = `800 14px ${HF}`; ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(String(i + 1).padStart(2, '0'), x + 22, y + 16);
+        ctx.font = F(800, 20); ctx.fillText(lab, x + 60, y + 13);
+        textBox(body, x + 22, y + 48, 636, 19, TX, 600, 1.45);
+        if (i < c.steps.length - 1) { ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.beginPath(); ctx.moveTo(x + 340, y + 128); ctx.lineTo(x + 340, y + 150); ctx.stroke(); }
+        ctx.restore(); });
+      if (c.ask) { const a = cl((t - 13) / .8); if (a > 0) { ctx.save(); ctx.globalAlpha = a; panel(90, 610, 1100, 56, AM); ctx.font = F(800, 20); ctx.fillStyle = AM; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('問いかけ ▸ ' + c.ask, 116, 638); ctx.restore(); } }
+    }};
+  }
+  function points(c) {
+    const items = c.items, n = items.length;
+    return {name: c.head || 'ホテル・店舗改修での注意', d: 26, raw: true, draw(t) {
+      bg(t); headline(c.head || 'ホテル・店舗改修での注意', t);
+      const gap = 24, w = (1100 - gap * (n - 1)) / n, x0 = 90;
+      items.forEach(([tag, title, body], i) => {
+        const tt = t - 1.2 - i * 2.4; if (tt <= 0) return; const a = eo(tt / .7), x = x0 + i * (w + gap), y = 140 + (1 - a) * 24, col = TAGC[tag] || CY;
+        ctx.save(); ctx.globalAlpha = a; panel(x, y, w, 470, col); brackets(x - 1, y - 1, w + 2, 472, col);
+        // アイコン
+        ctx.save(); ctx.translate(x + w / 2, y + 100); if (tag === '店舗') building('store', 0, 40, .42, t); else if (tag === 'ホテル') building('hotel', 0, 60, .3, t);
+        else { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.stroke(); ctx.font = `800 26px ${HF}`; ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tag === 'CM' ? 'CM' : '✓', 0, 2); }
+        ctx.restore();
+        chip(tag, x + 20, y + 186, col, 1, 15);
+        const hh = textBox(title, x + 20, y + 226, w - 40, 23, TX, 800, 1.35);
+        textBox(body, x + 20, y + 236 + hh, w - 40, 18, SB, 600, 1.55);
+        ctx.restore(); });
+    }};
+  }
+  function quiz(head, q, ok, reason, reveal) {
+    return {name: head, d: reveal ? 12 : 12, raw: true, draw(t) {
+      bg(t); headline(head, t);
+      panel(110, 130, 1060, 200); chip('確認クイズ ○×', 110, 112, CY, 1, 15);
+      textBox(q, 150, 168, 980, 27, TX, 700, 1.55);
+      if (!reveal) {
+        const k = cl(t / 8); ctx.fillStyle = 'rgba(57,215,255,.15)'; rr(240, 420, 800, 10, 5); ctx.fill(); ctx.fillStyle = AM; rr(240, 420, 800 * (1 - k), 10, 5); ctx.fill();
+        ctx.font = F(800, 30); ctx.fillStyle = TX; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('○ か × か、考えてみましょう', W / 2, 500);
+        ['○', '×'].forEach((m, j) => { const x = W / 2 + (j ? 1 : -1) * 260, p = .5 + .5 * Math.sin(t * 3 + j * 3); ctx.save(); ctx.globalAlpha = .35 + .3 * p; ctx.font = F(900, 90); ctx.fillStyle = j ? NG : OK; ctx.fillText(m, x, 590); ctx.restore(); });
+      } else {
+        const a = eo(t / .6), col = ok ? OK : NG;
+        ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 12;
+        if (ok) { ctx.beginPath(); ctx.arc(230, 500, 62 * a, 0, 7); ctx.stroke(); } else { ctx.beginPath(); ctx.moveTo(180, 450); ctx.lineTo(180 + 100 * a, 450 + 100 * a); ctx.moveTo(280, 450); ctx.lineTo(280 - 100 * a, 450 + 100 * a); ctx.stroke(); }
+        panel(340, 380, 830, 230, col); ctx.font = F(800, 26); ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('正解は ' + (ok ? '○' : '×'), 370, 402);
+        textBox(reason, 370, 450, 770, 21, TX, 600, 1.55); ctx.restore();
+      }
+    }};
+  }
+  function summary(items, src) {
+    return {name: 'まとめ', d: 22, raw: true, draw(t) {
+      bg(t); headline('要点は3つ', t, 70, 38);
+      items.forEach(([title, body], i) => {
+        const tt = t - 1 - i * 1.8; if (tt <= 0) return; const a = eo(tt / .7), x = 110 + i * 366, y = 150 + (1 - a) * 24;
+        ctx.save(); ctx.globalAlpha = a; panel(x, y, 330, 380); brackets(x - 1, y - 1, 332, 382);
+        ctx.strokeStyle = CY; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 165, y + 64, 32, 0, 7); ctx.stroke();
+        ctx.font = `800 28px ${HF}`; ctx.fillStyle = CY2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x + 165, y + 66);
+        const ls = wrap(title, 290, F(800, 26)); ctx.font = F(800, 26); ctx.fillStyle = TX; ls.forEach((l, k) => ctx.fillText(l, x + 165, y + 135 + k * 34));
+        const bl = wrap(body, 286, F(600, 19)); ctx.font = F(600, 19); ctx.fillStyle = SB; bl.forEach((l, k) => ctx.fillText(l, x + 165, y + 150 + ls.length * 34 + k * 30));
+        ctx.restore(); });
+      if (src) { ctx.save(); ctx.globalAlpha = cl((t - 6) / 1); ctx.font = F(500, 13); ctx.fillStyle = SB; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; String(src).split('\n').forEach((l, k) => ctx.fillText(l, W / 2, 580 + k * 20)); ctx.restore(); }
+    }};
+  }
+  function title(main, sub, list) {
+    return {name: 'タイトル', d: 10, raw: true, draw(t) {
+      bg(t); const a = eo(t / .8);
+      ctx.save(); ctx.globalAlpha = a; ctx.font = `600 13px ${HF}`; ctx.fillStyle = CY; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('CM KNOWLEDGE ▸ ' + (SERIES || ''), 90, 150);
+      ctx.font = F(900, 64); ctx.fillStyle = TX; ctx.shadowColor = 'rgba(57,215,255,.7)'; ctx.shadowBlur = 18; ctx.fillText(main, 90, 230); ctx.shadowBlur = 0;
+      ctx.strokeStyle = CY; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(90, 280); ctx.lineTo(90 + 380 * eo(t / 1.2), 280); ctx.stroke();
+      ctx.font = F(800, 26); ctx.fillStyle = CY2; ctx.fillText(sub || '', 90, 322);
+      if (list) textBox(list, 90, 380, 600, 17, SB, 600, 1.6);
+      ctx.restore();
+      const cx = 960, cy = 360; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(57,215,255,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 170, t * .4, t * .4 + 4.8); ctx.stroke();
+      ctx.strokeStyle = AM; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, 150, -t * .7, -t * .7 + .9); ctx.stroke();
+      for (let k = 0; k < 60; k++) { const an = k / 60 * 6.283; ctx.strokeStyle = k % 5 ? 'rgba(57,215,255,.25)' : CY; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * 120, cy + Math.sin(an) * 120); ctx.lineTo(cx + Math.cos(an) * (k % 5 ? 126 : 132), cy + Math.sin(an) * (k % 5 ? 126 : 132)); ctx.stroke(); }
+      ctx.restore();
+    }};
+  }
+  // 台本からナレーション文を作る
+  function caps(c) {
+    const out = {};
+    if (c.hiyari) out.hiyari = c.hiyari.cap;
+    if (c.points) out.points = c.points.cap;
+    if (c.quiz) out.quiz = c.quiz.map(z => ['クイズです。' + z.q + '　まるか、ばつか、考えてみましょう。', (z.ok ? '正解はまるです。' : '正解はばつです。') + z.reason]);
+    if (c.summary) out.summary = c.summary.cap;
+    return out;
+  }
+  // 台本から場面の並びを作る：[ヒヤリハット], [注意点, クイズ…, まとめ]
+  function build(c) {
+    const head = [], tail = [], ch = caps(c), hc = [], tc = [];
+    if (c.hiyari) { head.push(hiyari(c.hiyari)); hc.push(ch.hiyari); }
+    if (c.points) { tail.push(points(c.points)); tc.push(ch.points); }
+    (c.quiz || []).forEach((z, i) => { const hd = '確認クイズ' + '①②③'[i]; tail.push(quiz(hd, z.q, z.ok, z.reason, false), quiz(hd, z.q, z.ok, z.reason, true)); tc.push(...ch.quiz[i]); });
+    if (c.summary) { tail.push(summary(c.summary.items, c.summary.src || '')); tc.push(ch.summary); }
+    [[head, hc], [tail, tc]].forEach(([s, cp]) => s.forEach((x, i) => { x.d = Math.max(x.d, cp[i].length / 6.5 + 2.5); }));
+    return {head, tail, headCaps: hc, tailCaps: tc};
+  }
+  return {bg, overlay, darken, headline, panel, hiyari, points, quiz, summary, title, build, caps, wrap};
+}
+if (typeof module !== 'undefined') module.exports = CMHUD;
+
+</script>
+<script>
+(() => {
+  const root = document.getElementById('hs-ux_design');
+  const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  const W = 1280, H = 720;
+  const FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif';
+  const INK = '#1f2430', RED = '#e8432f', YEL = '#ffd84a';
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+
+  // ---------- utils ----------
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const eo = x => 1 - Math.pow(1 - cl(x), 3);
+  const eio = x => { x = cl(x); return x * x * (3 - 2 * x); };
+  const eb = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const PUFFS = Array.from({length: 46}, () => [rnd(), rnd(), rnd()]);
+  const f = (w, s) => `${w} ${s}px ${FONT}`;
+
+  // ---------- building section ----------
+  const CEIL = 172, FLOOR = 620, LW = 80, RW = 1200;
+  function room(opts = {}) {
+    const g = ctx.createLinearGradient(0, CEIL, 0, FLOOR);
+    g.addColorStop(0, '#f4efe6'); g.addColorStop(1, '#e6dccb');
+    ctx.fillStyle = '#cfe6f2'; ctx.fillRect(0, 0, W, H);           // sky / outside
+    ctx.fillStyle = g; ctx.fillRect(LW, CEIL, RW - LW, FLOOR - CEIL);
+    ctx.fillStyle = '#8a8f99';
+    ctx.fillRect(40, CEIL - 22, W - 80, 22);                         // ceiling slab
+    ctx.fillRect(40, FLOOR, W - 80, 24);                             // floor slab
+    ctx.fillStyle = '#9aa0aa';
+    ctx.fillRect(60, CEIL - 22, LW - 60, FLOOR - CEIL + 46);         // left wall
+    if (!opts.noRightWall) ctx.fillRect(RW, CEIL - 22, 20, FLOOR - CEIL + 46);
+    ctx.fillStyle = '#6f7580'; ctx.fillRect(40, FLOOR + 24, W - 80, 40);
+    // door + exit sign on left wall
+    if (opts.door) {
+      ctx.fillStyle = '#7a8a99'; ctx.fillRect(LW, FLOOR - 190, 14, 190);
+      ctx.fillStyle = '#1e9e5a'; rr(LW + 18, FLOOR - 250, 120, 40, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = f(800, 22); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('非常口', LW + 78, FLOOR - 229);
+    }
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+  function fire(x, t, s = 1) {
+    for (let i = 0; i < 3; i++) {
+      const fl = Math.sin(t * 12 + i * 2) * 6;
+      const hh = (70 - i * 18) * s + fl, ww = (34 - i * 9) * s;
+      ctx.fillStyle = ['#ff6a2b', '#ffa531', '#ffe27a'][i];
+      ctx.beginPath();
+      ctx.moveTo(x - ww, FLOOR);
+      ctx.quadraticCurveTo(x - ww * 0.9, FLOOR - hh * 0.5, x + Math.sin(t * 9) * 5, FLOOR - hh);
+      ctx.quadraticCurveTo(x + ww * 0.9, FLOOR - hh * 0.5, x + ww, FLOOR);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#5b3a2a'; ctx.fillRect(x - 46 * s, FLOOR - 10, 92 * s, 10);
+  }
+
+  // smoke layer under ceiling: x0..x1, depth px
+  function smokeLayer(x0, x1, depth, t, a = 1) {
+    if (depth <= 1) return;
+    const g = ctx.createLinearGradient(0, CEIL, 0, CEIL + depth + 20);
+    g.addColorStop(0, `rgba(60,62,72,${0.92 * a})`); g.addColorStop(1, `rgba(110,112,124,${0.55 * a})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, CEIL);
+    for (let x = x0; x <= x1; x += 16) ctx.lineTo(x, CEIL + depth + Math.sin(x / 45 + t * 2) * 7 + Math.sin(x / 19 - t * 3) * 3);
+    ctx.lineTo(x1, CEIL); ctx.closePath(); ctx.fill();
+    // billows
+    ctx.fillStyle = `rgba(150,152,162,${0.35 * a})`;
+    for (let i = 0; i < 12; i++) {
+      const x = x0 + ((i * 97 + t * 25) % (x1 - x0));
+      const r = 18 + (i % 4) * 8;
+      ctx.beginPath(); ctx.arc(x, CEIL + depth - r * 0.3 + Math.sin(t * 2 + i) * 4, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // rising plume from fire to target y
+  function plume(x, topY, t, a = 1, rate = 0.45, n = 26) {
+    for (let i = 0; i < n; i++) {
+      const [r1, r2, r3] = PUFFS[i];
+      const ph = (t * rate + i / n) % 1;
+      const y = lerp(FLOOR - 60, topY + 20, ph);
+      const xx = x + Math.sin(ph * 6 + r1 * 6) * (10 + ph * 60) * (r2 - 0.5) * 2;
+      const r = 14 + ph * 40 * (0.6 + r3);
+      ctx.fillStyle = `rgba(90,92,102,${(0.5 - ph * 0.25) * a})`;
+      ctx.beginPath(); ctx.arc(xx, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function person(x, t, crouch = 0, dir = -1, walking = true) {
+    const y = FLOOR, s = 1 - crouch * 0.28;
+    const ph = walking ? Math.sin(t * 9) : 0;
+    ctx.strokeStyle = '#2b4c7e'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    const hip = [x, y - 62 * s], neck = [x + dir * crouch * 22, y - 118 * s];
+    ctx.beginPath(); ctx.moveTo(hip[0], hip[1]); ctx.lineTo(hip[0] + ph * 16, y - 4);
+    ctx.moveTo(hip[0], hip[1]); ctx.lineTo(hip[0] - ph * 16, y - 4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(...hip); ctx.lineTo(...neck); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(neck[0], neck[1] + 10); ctx.lineTo(neck[0] + dir * 26, neck[1] + 30 + crouch * 10);
+    ctx.moveTo(neck[0], neck[1] + 10); ctx.lineTo(neck[0] - ph * 14, neck[1] + 46); ctx.stroke();
+    ctx.fillStyle = '#2b4c7e'; ctx.beginPath(); ctx.arc(neck[0] + dir * 4, neck[1] - 20, 15, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ---------- text ----------
+  function segs(s) { const out = []; let cur = '', hl = false;
+    for (const ch of s) { if (ch === '[' || ch === ']') { if (cur) out.push([cur, hl]); cur = ''; hl = ch === '['; } else cur += ch; }
+    if (cur) out.push([cur, hl]); return out; }
+  function headline(text, t, y = 76, size = 38) {
+    const lines = text.split('\n');
+    ctx.font = f(900, size);
+    const ws = lines.map(l => segs(l).reduce((a, [s]) => a + ctx.measureText(s).width, 0));
+    const lh = size * 1.32, bw = Math.max(...ws) + 72, bh = lh * lines.length + 26;
+    const sc = 0.7 + 0.3 * eb(t / 0.35), al = cl(t / 0.15);
+    ctx.save(); ctx.globalAlpha = al; ctx.translate(W / 2, y); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(40,30,20,.25)'; rr(-bw / 2 + 5, -bh / 2 + 7, bw, bh, 22); ctx.fill();
+    ctx.fillStyle = '#fffaf0'; rr(-bw / 2, -bh / 2, bw, bh, 22); ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = '#f5ae28'; ctx.stroke();
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    lines.forEach((l, i) => {
+      let x = -ws[i] / 2; const yy = -bh / 2 + 13 + lh * (i + 0.5);
+      for (const [s, hl] of segs(l)) {
+        const w = ctx.measureText(s).width;
+        if (hl) { ctx.fillStyle = YEL; ctx.fillRect(x, yy + size * 0.3, w, size * 0.22); }
+        ctx.fillStyle = hl ? RED : INK; ctx.fillText(s, x, yy); x += w;
+      }
+    });
+    ctx.restore();
+  }
+  function pill(text, x, y, t, opt = {}) {
+    if (t <= 0) return;
+    const a = eo(t / 0.3), size = opt.size || 24;
+    ctx.save(); ctx.globalAlpha = a; ctx.font = f(700, size);
+    const w = ctx.measureText(text).width + 32, h = size + 22;
+    const bx = opt.align === 'right' ? x - w : opt.align === 'center' ? x - w / 2 : x;
+    ctx.fillStyle = opt.bg || 'rgba(25,35,60,.92)'; rr(bx, y - h / 2, w, h, h / 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = opt.color || '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + 16, y + 1); ctx.restore();
+  }
+  function fx(text, x, y, size, color, t = 1, align = 'center') {
+    if (t <= 0) return;
+    const s = eb(t / 0.3);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.font = f(900, size); ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8; ctx.strokeStyle = '#1f2430'; ctx.lineJoin = 'round'; ctx.strokeText(text, 0, 0);
+    ctx.fillStyle = color; ctx.fillText(text, 0, 0); ctx.restore();
+  }
+  function dimV(x, y0, y1, t, label, side = 1) {           // vertical dimension
+    if (t <= 0) return;
+    const k = eo(t / 0.4), yy = lerp(y0, y1, k);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x - 12, y0); ctx.lineTo(x + 12, y0); ctx.moveTo(x, y0); ctx.lineTo(x, yy);
+    if (k > .98) { ctx.moveTo(x - 12, y1); ctx.lineTo(x + 12, y1); } ctx.stroke();
+    if (k > .9) fx(label, x + side * 18, (y0 + y1) / 2, 26, YEL, (t - .35) * 3, side > 0 ? 'left' : 'right');
+  }
+  function dimH(x0, x1, y, t, label) {
+    if (t <= 0) return;
+    const k = eo(t / 0.5), xx = lerp(x0, x1, k);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 4; ctx.setLineDash([14, 10]);
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(xx, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, y - 12); ctx.lineTo(x0, y + 12); ctx.stroke();
+    if (k > .98) { ctx.beginPath(); ctx.moveTo(x1, y - 12); ctx.lineTo(x1, y + 12); ctx.stroke(); }
+    if (k > .9) fx(label, (x0 + x1) / 2, y - 30, 28, YEL, (t - .45) * 3);
+  }
+  function card(x, y, w, h, num, title, body, t, color = RED) {
+    if (t <= 0) return;
+    const s = 0.85 + 0.15 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(4, 6, w, h, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, 10, h, [16, 0, 0, 16]); ctx.fill();
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(52, 48, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(num, 52, 49);
+    ctx.fillStyle = INK; ctx.font = f(900, 27); ctx.textAlign = 'left'; ctx.fillText(title, 90, 49);
+    ctx.fillStyle = '#4a5262'; ctx.font = f(500, 22);
+    body.split('\n').forEach((l, i) => ctx.fillText(l, 34, 100 + i * 34));
+    ctx.restore();
+  }
+
+  // ---------- extra helpers ----------
+  function plain(c = '#eef1f6') { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); }
+  function cardSm(x, y, w, h, num, title, body, t, color) {
+    if (t <= 0) return;
+    const dx = (1 - eo(t / 0.4)) * 40;
+    ctx.save(); ctx.globalAlpha = cl(t / 0.25); ctx.translate(x + dx, y);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(3, 5, w, h, 14); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 14); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, 9, h, [14, 0, 0, 14]); ctx.fill();
+    ctx.beginPath(); ctx.arc(46, h / 2, 21, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 22); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(num, 46, h / 2 + 1);
+    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = f(900, 25); ctx.fillText(title, 84, h * 0.33);
+    ctx.fillStyle = '#4a5262'; ctx.font = f(500, 20); ctx.fillText(body, 84, h * 0.71);
+    ctx.restore();
+  }
+  function box(x, y, w, h, lines, t) {           // lines: [text, size, weight, color]
+    if (t <= 0) return;
+    const s = 0.9 + 0.1 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(4, 6, w, h, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill(); ctx.strokeStyle = '#f5ae28'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let yy = 0; const tot = lines.reduce((a, l) => a + l[1] * 1.45, 0); yy = (h - tot) / 2;
+    for (const [tx, sz, wt, col] of lines) { ctx.font = f(wt || 700, sz); ctx.fillStyle = col || INK; ctx.fillText(tx, w / 2, yy + sz * 0.72); yy += sz * 1.45; }
+    ctx.restore();
+  }
+  function miniSmoke(x0, x1, y0, depth, t) {
+    if (depth <= 1) return;
+    ctx.fillStyle = 'rgba(70,72,84,.82)'; ctx.beginPath(); ctx.moveTo(x0, y0);
+    for (let x = x0; x <= x1; x += 10) ctx.lineTo(x, y0 + depth + Math.sin(x / 25 + t * 2.5) * 5);
+    ctx.lineTo(x1, y0); ctx.closePath(); ctx.fill();
+  }
+  function scaled(x, y, s, fn) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.translate(-x, -y); fn(); ctx.restore(); }
+
+  const ACC = '#d6336c';
+  // ---------- HVAC helpers ----------
+  const BLUE = '#2b7de9', HOT = '#e8432f', GRN = '#1e9e5a', COOL = '#3aa0ff', WARM = '#ff7a3a';
+  function poly(pts, color, w = 8, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore();
+  }
+  function polyLen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
+  function along(pts, d) {
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], l = Math.hypot(x1 - x0, y1 - y0);
+      if (d <= l) return [lerp(x0, x1, d / l), lerp(y0, y1, d / l)]; d -= l;
+    }
+    return pts[pts.length - 1];
+  }
+  function flow(pts, t, color, n = 10, speed = 90, r = 7) {   // 管の中を流れる粒
+    const L = polyLen(pts); ctx.fillStyle = color;
+    for (let i = 0; i < n; i++) { const [x, y] = along(pts, (t * speed + i * L / n) % L); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  }
+  function arrow(x0, y0, x1, y1, color, w = 6, t = 1) {
+    if (t <= 0) return; const k = eo(t / 0.4), xe = lerp(x0, x1, k), ye = lerp(y0, y1, k), a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xe - Math.cos(a) * w * 2, ye - Math.sin(a) * w * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xe, ye); ctx.lineTo(xe - Math.cos(a - .45) * w * 3.6, ye - Math.sin(a - .45) * w * 3.6);
+    ctx.lineTo(xe - Math.cos(a + .45) * w * 3.6, ye - Math.sin(a + .45) * w * 3.6); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function unit(x, y, w, h, label, t = 1, opt = {}) {           // 機器の箱
+    if (t <= 0) return; const s = 0.85 + 0.15 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.16)'; rr(3, 5, w, h, 12); ctx.fill();
+    ctx.fillStyle = opt.bg || '#fff'; rr(0, 0, w, h, 12); ctx.fill(); ctx.strokeStyle = opt.line || '#5b6474'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = opt.color || INK; ctx.font = f(800, opt.size || 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    label.split('\n').forEach((l, i, a) => ctx.fillText(l, w / 2, h / 2 + (i - (a.length - 1) / 2) * (opt.size || 24) * 1.3));
+    ctx.restore();
+  }
+  function fanIcon(x, y, r, t, color = '#5b6474') {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * 6); ctx.fillStyle = color;
+    for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(r * .45, 0, r * .5, r * .2, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  function thermo(x, y, val, color, label, t = 1) {           // 温度の札
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3);
+    ctx.fillStyle = color; rr(x - 62, y - 30, 124, 60, 14); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 30); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(val, x, y + 1);
+    if (label) { ctx.fillStyle = INK; ctx.font = f(700, 20); ctx.fillText(label, x, y + 52); }
+    ctx.restore();
+  }
+  function sun(x, y, t) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * .4); ctx.fillStyle = '#ffb627';
+    for (let k = 0; k < 12; k++) { ctx.rotate(Math.PI / 6); ctx.fillRect(46, -4, 22, 8); }
+    ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function bubble(text, x, y, t, color = HOT) {
+    if (t <= 0) return; const s = eb(t / .35); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.font = f(900, 26); const w = ctx.measureText(text).width + 36;
+    ctx.fillStyle = '#fff'; rr(-w / 2, -28, w, 56, 28); ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-14, 26); ctx.lineTo(-30, 50); ctx.lineTo(4, 27); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 1); ctx.restore();
+  }
+  function fcu(x, y, t, on = true, w = 150, h = 54) {          // 天井のファンコイル
+    ctx.fillStyle = '#dfe4ec'; rr(x, y, w, h, 8); ctx.fill(); ctx.strokeStyle = '#5b6474'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = f(800, 18); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FCU', x + w / 2, y + h / 2);
+    if (on) fanIcon(x + 22, y + h / 2, 16, t);
+  }
+
+
+  // ---------- generic scene builders ----------
+  const DARK = '#1f2430';
+  function foot(text, t, color = DARK) { if (text && t > 0) pill(text, W / 2, 660, t, {align: 'center', bg: color, size: 21}); }
+  const sc = {
+    title(big, sub, keys, label, color = ACC) {
+      return t => {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16304f'); g.addColorStop(1, '#0b1626');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 22; i++) { const [a, b, c] = PUFFS[i], ph = (t * .1 + a) % 1;
+          ctx.fillStyle = `rgba(255,255,255,${.10 * (1 - ph)})`; ctx.beginPath(); ctx.arc(ph * W, b * H + Math.sin(t + i) * 20, 10 + c * 26, 0, Math.PI * 2); ctx.fill(); }
+        pill(label, W / 2, 205, t, {align: 'center', bg: color, size: 28});
+        const s = eb((t - .25) / .5);
+        if (s > 0) { ctx.save(); ctx.translate(W / 2, 330); ctx.scale(s, s); ctx.font = f(900, big.length > 7 ? 92 : 112);
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 12; ctx.strokeStyle = '#fff'; ctx.strokeText(big, 0, 0);
+          ctx.fillStyle = color; ctx.fillText(big, 0, 0); ctx.restore(); }
+        if (t > .8) { ctx.globalAlpha = eo((t - .8) / .4); ctx.font = f(800, 42); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(sub, W / 2, 460); ctx.globalAlpha = 1; }
+        if (t > 1.4) { ctx.globalAlpha = eo((t - 1.4) / .4); ctx.font = f(500, 23); ctx.fillStyle = '#b9c2d3'; ctx.fillText(keys, W / 2, 530); ctx.globalAlpha = 1; }
+      };
+    },
+    cards(head, list, ft, fcol) {           // list: [title, body, color?] ×4
+      return t => {
+        plain(); const cw = 560, ch = 200, x0 = 70, y0 = 170, g = 40;
+        list.forEach(([a, b, c], i) => card(x0 + (i % 2) * (cw + g), y0 + Math.floor(i / 2) * (ch + 22), cw, ch, String(i + 1), a, b, t - .4 - i * 2.1, c || ACC));
+        foot(ft, t - (list.length * 2.1 + .6), fcol); headline(head, t);
+      };
+    },
+    compare(head, cols, ft) {               // cols: [label, title, items[], color]
+      return t => {
+        plain(); const n = cols.length, gap = 25, cw = (1190 - gap * (n - 1)) / n, x0 = 45, y0 = 160, h = 410;
+        cols.forEach(([lab, ttl, items, col], i) => {
+          const tt = t - .4 - i * 2.6; if (tt <= 0) return; const x = x0 + i * (cw + gap), s = .85 + .15 * eb(tt / .35);
+          ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + cw / 2, y0 + h / 2); ctx.scale(s, s); ctx.translate(-cw / 2, -h / 2);
+          ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(4, 6, cw, h, 16); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, cw, h, 16); ctx.fill();
+          ctx.fillStyle = col; rr(0, 0, cw, 70, [16, 16, 0, 0]); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          if (lab) { ctx.font = f(900, 26); ctx.fillText(lab, 22, 36); }
+          ctx.font = f(800, 22); ctx.fillText(ttl, lab ? 22 + ctx.measureText(lab).width + 50 : 22, 36);
+          ctx.font = f(600, 21);
+          items.forEach((it, k) => { if (tt > .6 + k * .5) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(28, 120 + k * 80, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = INK; it.split('\n').forEach((l, j) => ctx.fillText(l, 46, 121 + k * 80 + j * 28)); } });
+          ctx.restore();
+        });
+        foot(ft, t - (n * 2.6 + 1)); headline(head, t);
+      };
+    },
+    table(head, cols, rows, ft, widths) {   // rows appear one by one
+      return t => {
+        plain(); const x0 = 90, wAll = 1100, ws = widths || cols.map(() => wAll / cols.length), y0 = 160, rh = Math.min(84, 380 / rows.length);
+        ctx.fillStyle = DARK; rr(x0, y0, wAll, 60, [14, 14, 0, 0]); ctx.fill();
+        ctx.font = f(800, 22); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        let x = x0; cols.forEach((c, k) => { ctx.fillText(c, x + 24, y0 + 31); x += ws[k]; });
+        rows.forEach((r, i) => { const tt = t - .8 - i * 1.4; if (tt <= 0) return; const y = y0 + 60 + i * rh;
+          ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(x0, y, wAll, rh);
+          let xx = x0; r.forEach((c, k) => { ctx.fillStyle = k === 0 ? INK : (k === r.length - 1 ? ACC : '#3a4252'); ctx.font = f(k === 0 ? 800 : 600, 22);
+            c.split('\n').forEach((l, j, a) => ctx.fillText(l, xx + 24, y + rh / 2 + (j - (a.length - 1) / 2) * 26)); xx += ws[k]; });
+          ctx.globalAlpha = 1; });
+        foot(ft, t - (rows.length * 1.4 + 1.2)); headline(head, t);
+      };
+    },
+    flow(head, steps, ft, color = ACC) {    // 縦に並ぶ手順
+      return t => {
+        plain(); const n = steps.length, bh = Math.min(92, (440 - (n - 1) * 22) / n), x = 230, w = 820, y0 = 160;
+        steps.forEach(([a, b], i) => { const tt = t - .5 - i * 1.8; if (tt <= 0) return; const y = y0 + i * (bh + 22), dx = (1 - eo(tt / .4)) * 50;
+          ctx.save(); ctx.globalAlpha = cl(tt / .25); ctx.translate(dx, 0);
+          ctx.fillStyle = 'rgba(0,0,0,.12)'; rr(x + 3, y + 5, w, bh, 14); ctx.fill(); ctx.fillStyle = '#fff'; rr(x, y, w, bh, 14); ctx.fill();
+          ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x + 46, y + bh / 2, 24, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x + 46, y + bh / 2 + 1);
+          ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = f(900, 26); ctx.fillText(a, x + 90, y + bh / 2 - (b ? 14 : 0));
+          if (b) { ctx.fillStyle = '#4a5262'; ctx.font = f(500, 20); ctx.fillText(b, x + 90, y + bh / 2 + 18); }
+          ctx.restore();
+          if (i < n - 1 && tt > .5) arrow(x + 46, y + bh + 2, x + 46, y + bh + 20, color, 4, tt - .5);
+        });
+        foot(ft, t - (n * 1.8 + .8)); headline(head, t);
+      };
+    },
+    term(word, desc, notes) {               // 用語の説明
+      return t => {
+        plain('#eef3f7'); pill('ことば', W / 2, 150, t, {align: 'center', bg: ACC, size: 24});
+        const s = eb((t - .3) / .5); if (s > 0) { ctx.save(); ctx.translate(W / 2, 255); ctx.scale(s, s); ctx.font = f(900, 76); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = 10; ctx.strokeStyle = '#fff'; ctx.strokeText(word, 0, 0); ctx.fillStyle = ACC; ctx.fillText(word, 0, 0); ctx.restore(); }
+        if (t > 1.2) box(140, 330, 1000, 110, [[desc, desc.length > 30 ? 26 : 30, 800, INK]], t - 1.2);
+        (notes || []).forEach((n, i) => pill(n, W / 2, 500 + i * 62, t - 3 - i * 1.4, {align: 'center', bg: DARK, size: 22}));
+      };
+    },
+    quiz(q, opts, correct, expl) {          // 事例で考える（A／B）
+      return t => {
+        plain(); pill('事例で考える', W / 2, 60, t, {align: 'center', bg: ACC, size: 26});
+        box(90, 105, 1100, 110, [[q, q.length > 34 ? 25 : 29, 800, INK]], t - .3);
+        const reveal = t > 7;
+        opts.forEach((o, i) => { const tt = t - 2 - i * 1.2; if (tt <= 0) return; const y = 250 + i * 120, ok = i === correct;
+          ctx.save(); ctx.globalAlpha = cl(tt / .25) * (reveal && !ok ? .45 : 1);
+          ctx.fillStyle = '#fff'; rr(150, y, 980, 96, 16); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = reveal ? (ok ? GRN : '#c4ccd8') : '#c4ccd8'; ctx.stroke();
+          ctx.fillStyle = reveal && ok ? GRN : '#5b6474'; ctx.beginPath(); ctx.arc(205, y + 48, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, 28); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AB'[i], 205, y + 49);
+          ctx.fillStyle = INK; ctx.font = f(700, o.length > 30 ? 22 : 25); ctx.textAlign = 'left'; ctx.fillText(o, 255, y + 49); ctx.restore();
+          if (reveal && ok) check(1090, y + 46, t - 7); });
+        if (t > 8.5) pill(expl, W / 2, 530 + 120 * (opts.length - 2), t - 8.5, {align: 'center', bg: GRN, size: 21});
+      };
+    },
+    ng(head, list, ft) {                    // よくある失敗
+      return t => {
+        plain('#fbf1ef'); const cw = 560, ch = 200, x0 = 70, y0 = 170, g = 40;
+        list.forEach(([a, b], i) => card(x0 + (i % 2) * (cw + g), y0 + Math.floor(i / 2) * (ch + 22), cw, ch, '✕', a, b, t - .4 - i * 2.2, HOT));
+        foot(ft, t - (list.length * 2.2 + .6)); headline(head, t);
+      };
+    },
+    summary(tiles, note) {                  // tiles: [word, body, color] ×4
+      return t => {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16304f'); g.addColorStop(1, '#0b1626');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        tiles.forEach(([a, b, col], i) => { const tt = t - .5 - i * .9; if (tt <= 0) return;
+          const x = 70 + i * 290, y = 190, s = .8 + .2 * eb(tt / .35);
+          ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + 130, y + 150); ctx.scale(s, s); ctx.translate(-130, -150);
+          ctx.fillStyle = '#fff'; rr(0, 0, 260, 300, 22); ctx.fill(); ctx.fillStyle = col; rr(0, 0, 260, 110, [22, 22, 0, 0]); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, a.length > 4 ? 36 : 44); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(a, 130, 57);
+          ctx.fillStyle = INK; ctx.font = f(700, 25); b.split('\n').forEach((l, k) => ctx.fillText(l, 130, 170 + k * 42)); ctx.restore(); });
+        if (t > 4.5) { ctx.globalAlpha = eo((t - 4.5) / .5); ctx.font = f(500, 18); ctx.fillStyle = '#b9c2d3'; ctx.textAlign = 'center'; ctx.fillText(note, W / 2, 640); ctx.globalAlpha = 1; }
+        pill('まとめ', W / 2, 110, t, {align: 'center', bg: ACC, size: 30});
+      };
+    },
+  };
+  function building(x, y, w, floors, fh, t, opt = {}) {   // 階の積み重ね（上から）
+    for (let i = 0; i < floors; i++) { const yy = y + i * fh, fl = floors - i;
+      ctx.fillStyle = (opt.fill && opt.fill(fl, t)) || '#dfe6f1'; ctx.fillRect(x, yy, w, fh - 4);
+      ctx.fillStyle = INK; ctx.font = f(800, 18); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fl + 'F', x - 12, yy + fh / 2); }
+  }
+  function docIcon(x, y, w, h, title, t, color = ACC) {
+    if (t <= 0) return; const s = .85 + .15 * eb(t / .35);
+    ctx.save(); ctx.globalAlpha = cl(t / .2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(3, 5, w, h, 10); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, w, h, 10); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, w, 44, [10, 10, 0, 0]); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(800, 20); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(title, w / 2, 23);
+    ctx.strokeStyle = '#c4ccd8'; ctx.lineWidth = 3; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(16, 66 + k * 22); ctx.lineTo(w - 16 - (k === 3 ? 30 : 0), 66 + k * 22); ctx.stroke(); }
+    ctx.restore();
+  }
+  function check(x, y, t, color = GRN) { if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.strokeStyle = color; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x - 14, y); ctx.lineTo(x - 3, y + 12); ctx.lineTo(x + 18, y - 14); ctx.stroke(); ctx.restore(); }
+  function camera(x, y, t) {                 // カメラ（写真で記録）
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.translate(x, y);
+    ctx.fillStyle = '#13285e'; rr(0, 14, 130, 86, 14); ctx.fill(); ctx.fillStyle = '#fff'; rr(42, 0, 46, 18, 4); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(65, 57, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#f5b942'; ctx.beginPath(); ctx.arc(65, 57, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+
+  // ---------- scenes ----------
+  const S = [];
+  // UXデザインと顧客理解（CMの実務スキル）— 公的資料・一般的な手法をもとに改修CMの目線で再構成。施設・人物はすべて架空
+  const P2 = '#5b6474', P3 = '#8a93a3', P4 = '#c4ccd8', ORG = '#e09a00', PUR = '#6c5ce7', TEAL = '#0f9d9a';
+  function txt(s, x, y, size, wt, col, align = 'left') { ctx.font = f(wt, size); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+  function lines(s, x, y, size, wt, col, align = 'left', lh) { s.split('\n').forEach((l, k) => txt(l, x, y + k * (lh || size * 1.4), size, wt, col, align)); }
+  function tag(s, t) { pill(s, 70, 150, t, {bg: ACC, size: 22}); }
+  function pop(t) { return t <= 0 ? 0 : .85 + .15 * eb(t / .35); }
+  function node(x, y, w, h, label, t, col = ACC, sub) {
+    if (t <= 0) return; const s = pop(t);
+    ctx.save(); ctx.globalAlpha = cl(t / .2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.14)'; rr(3, 5, w, h, 12); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, w, h, 12); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
+    txt(label, w / 2, sub ? h / 2 - 13 : h / 2 + 1, label.length > 12 ? 19 : 22, 800, INK, 'center'); if (sub) txt(sub, w / 2, h / 2 + 17, 17, 600, P2, 'center');
+    ctx.restore();
+  }
+  function head(x, y, w, h, title, col, t) {   // 見出し付きの白い枠
+    if (t <= 0) return; const s = pop(t);
+    ctx.save(); ctx.globalAlpha = cl(t / .2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.14)'; rr(4, 6, w, h, 16); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill();
+    ctx.fillStyle = col; rr(0, 0, w, 58, [16, 16, 0, 0]); ctx.fill(); txt(title, w / 2, 30, 24, 900, '#fff', 'center');
+    ctx.restore();
+  }
+  function quote(s, x, y, t, col = ACC, size = 22) {   // 吹き出し
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.font = f(800, size);
+    const w = ctx.measureText(s).width + 44, h = size + 30;
+    ctx.fillStyle = '#fff'; rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 14, y + h / 2 - 2); ctx.lineTo(x - 26, y + h / 2 + 16); ctx.lineTo(x + 2, y + h / 2 - 2); ctx.closePath(); ctx.fill();
+    txt(s, x, y + 1, size, 800, INK, 'center'); ctx.restore();
+  }
+  function stick(x, y, s, col, t) {   // 人の記号
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = cl(t / .25); ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(x, y - 34 * s, 13 * s, 0, Math.PI * 2); ctx.fill(); rr(x - 17 * s, y - 18 * s, 34 * s, 40 * s, [14 * s, 14 * s, 4 * s, 4 * s]); ctx.fill(); ctx.restore();
+  }
+
+  S.push({name: 'タイトル', d: 8, draw: sc.title('UXデザインと顧客理解', 'ユーザーを知る → 価値を決める → 体験を描く', 'UX ／ 人間中心設計 ／ デザイン思考 ／ インタビュー ／ 上位下位関係分析 ／ VPC ／ 9コマシナリオ', 'CM知識一覧｜実務スキル')});
+
+  S.push({name: '3つの段階', d: 16, draw(t) {
+    plain();
+    const L = [['知る', 'インタビューを設計し\n行動の奥の本音をつかむ', BLUE, '調査の5項目・対象者\n半構造化・質問の順番'],
+               ['決める', '本質的な目的を見つけ\nどの課題に絞るか決める', ORG, '上位下位関係分析\nVPC・UXコンセプト'],
+               ['描く', '体験を物語にして\n見せて直す', GRN, '9コマシナリオ\n3つのフィット・再評価']];
+    L.forEach(([a, b, c, d], i) => { const tt = t - .6 - i * 2.4; if (tt <= 0) return; const x = 90 + i * 380, y = 190, s = pop(tt);
+      ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + 165, y + 170); ctx.scale(s, s); ctx.translate(-165, -170);
+      ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(4, 6, 330, 340, 18); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, 330, 340, 18); ctx.fill();
+      ctx.fillStyle = c; rr(0, 0, 330, 80, [18, 18, 0, 0]); ctx.fill(); txt('STEP ' + (i + 1), 24, 40, 20, 900, '#fff'); txt(a, 306, 41, 34, 900, '#fff', 'right');
+      b.split('\n').forEach((l, k) => txt(l, 165, 130 + k * 36, 24, 800, INK, 'center'));
+      ctx.strokeStyle = P4; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(30, 210); ctx.lineTo(300, 210); ctx.stroke();
+      d.split('\n').forEach((l, k) => txt(l, 165, 250 + k * 34, 20, 600, P2, 'center'));
+      ctx.restore(); if (i < 2 && tt > .8) arrow(x + 336, y + 170, x + 374, y + 170, P3, 5, tt - .8); });
+    if (t > 8.5) { const k = eo((t - 8.5) / .6); ctx.strokeStyle = ACC; ctx.lineWidth = 4; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.moveTo(1040, 560); ctx.bezierCurveTo(1040, 610, 260, 610, 260, 560 + (1 - k) * 40); ctx.stroke(); ctx.setLineDash([]);
+      txt('外れたら戻る', 640, 618, 20, 800, ACC, 'center'); }
+    foot('前の段階の成果物が、次の段階の材料になる', t - 10);
+    headline('[知る → 決める → 描く]の3段階', t);
+  }});
+
+  S.push({name: 'UXは線', d: 17, draw(t) {
+    plain(); const x0 = 110, x1 = 1170, y = 330;
+    const P = [['利用前', '予期', '探す・比べる\n期待がふくらむ', BLUE], ['利用中', '瞬間', '到着・チェックイン\n客室・朝食', ACC], ['利用後', 'エピソード', '写真を見返す\n人に話す・口コミ', ORG], ['全体', '累積', '何度も泊まり\n「また来たい」', GRN]];
+    const k = eo(cl((t - .4) / 4)); ctx.strokeStyle = P4; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(lerp(x0, x1, k), y); ctx.stroke();
+    P.forEach(([a, b, c, col], i) => { const tt = t - .6 - i * 1.1; if (tt <= 0) return; const x = x0 + 120 + i * 280;
+      ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+      txt(a, x, y - 70, 30, 900, col, 'center'); txt(b + 'のUX', x, y - 38, 18, 700, P2, 'center');
+      if (tt > .5) { ctx.globalAlpha = eo((tt - .5) / .3); ctx.fillStyle = '#fff'; rr(x - 120, y + 50, 240, 100, 14); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke(); lines(c, x, y + 84, 20, 700, INK, 'center', 32); ctx.globalAlpha = 1; } });
+    if (t > 1.5) { const px = lerp(x0 + 120, x0 + 960, (Math.sin((t - 1.5) * .7 - Math.PI / 2) + 1) / 2); ctx.fillStyle = HOT; ctx.beginPath(); ctx.arc(px, y, 10, 0, Math.PI * 2); ctx.fill(); }
+    if (t > 7) { ctx.globalAlpha = eo((t - 7) / .4); ctx.fillStyle = 'rgba(232,67,47,.12)'; rr(x0 + 290, y - 112, 180, 280, 16); ctx.fill(); ctx.strokeStyle = HOT; ctx.lineWidth = 3; ctx.setLineDash([8, 6]); ctx.stroke(); ctx.setLineDash([]);
+      txt('ここだけ見ても', x0 + 380, y + 196, 20, 800, HOT, 'center'); txt('UXは分からない', x0 + 380, y + 222, 20, 800, HOT, 'center'); ctx.globalAlpha = 1; }
+    foot('架空例：ホテルに泊まる。竣工の瞬間や画面1枚ではなく、前後を含めた線で見る', t - 10);
+    headline('体験は[点ではなく線]', t);
+  }});
+
+  S.push({name: 'UXとUI', d: 17, draw(t) {
+    plain(); const cx = 400, cy = 390;
+    if (t > .3) { const r = 250 * eo(cl((t - .3) / .6)); ctx.fillStyle = 'rgba(214,51,108,.10)'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = ACC; ctx.lineWidth = 4; ctx.stroke(); }
+    if (t > .8) { txt('UX', cx, cy - 18, 64, 900, ACC, 'center'); txt('体験の全体', cx, cy + 34, 22, 800, INK, 'center'); }
+    const U = ['予約サイト', '外観・サイン', 'フロント', '客室スイッチ', 'スタッフの声', '館内アプリ'];
+    U.forEach((u, i) => { const a = -Math.PI / 2 + i * Math.PI / 3, tt = t - 2 - i * .6; const x = cx + Math.cos(a) * 185, y = cy + Math.sin(a) * 175; node(x - 78, y - 26, 156, 52, u, tt, BLUE); });
+    if (t > 6) { txt('UI ＝ ユーザーとの接点', cx, 668, 22, 800, BLUE, 'center'); }
+    box(720, 170, 480, 150, [['UXデザイン', 30, 900, ACC], ['良い体験をしてもらうための設計', 22, 700, INK], ['使いやすさ・速さ・満足・親しみ', 19, 600, '#4a5262']], t - 7.5);
+    box(720, 350, 480, 170, [['改修CMでは', 28, 900, INK], ['建物・動線・設備・サインも', 22, 700, INK], ['利用者とスタッフの「接点」', 22, 700, INK], ['働く人の体験（EX）も同じ見方で', 19, 600, '#4a5262']], t - 10.5);
+    headline('[UI]は接点、[UX]は体験の全体', t);
+  }});
+
+  S.push({name: '人間中心設計', d: 19, draw(t) {
+    plain(); const cx = 640, cy = 390, R = 190;
+    const N = [['① 利用状況の把握', '誰が・どこで・何のために'], ['② 要求事項の明確化', 'ユーザーと事業の要求'], ['③ 解決策の作成', '案を形にする'], ['④ 要求に照らして評価', '使ってもらって確かめる']];
+    const ang = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+    if (t > .5) { ctx.strokeStyle = P4; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * eo(cl((t - .5) / 3))); ctx.stroke(); }
+    if (t > 4) { const a = (t - 4) * 1.1; ctx.fillStyle = ACC; for (let k = 0; k < 6; k++) { const b = a + k * Math.PI / 3; ctx.beginPath(); ctx.arc(cx + Math.cos(b) * R, cy + Math.sin(b) * R, 7, 0, Math.PI * 2); ctx.fill(); } }
+    N.forEach(([a, b], i) => { const x = cx + Math.cos(ang[i]) * (R + (i % 2 ? 150 : 0)), y = cy + Math.sin(ang[i]) * R; node(x - 140, y - 40, 280, 80, a, t - 1 - i * 1.6, [BLUE, ORG, GRN, ACC][i], b); });
+    if (t > 7.5) { ctx.globalAlpha = eo((t - 7.5) / .4); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 92, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = ACC; ctx.lineWidth = 3; ctx.stroke();
+      txt('ユーザーを', cx, cy - 16, 22, 900, INK, 'center'); txt('起点に', cx, cy + 16, 22, 900, INK, 'center'); ctx.globalAlpha = 1; }
+    pill('計画', 120, 170, t - .3, {bg: DARK, size: 20});
+    if (t > 11) { arrow(1010, 600, 1180, 600, GRN, 6, t - 11); txt('要求を満たす → 実装', 1180, 640, 20, 800, GRN, 'right'); }
+    if (t > 12.5) { txt('合わなければ、適切な段階へ戻る', 120, 610, 22, 800, ACC); }
+    headline('人間中心設計は[4つの活動]を繰り返す', t);
+  }});
+
+  S.push({name: 'デザイン思考', d: 16, draw(t) {
+    plain(); const S5 = [['共感', 'ユーザーを知る'], ['問題定義', '本当の課題を言葉に'], ['発想', '案を広く出す'], ['試作', '早く安く形に'], ['テスト', '使ってもらう']];
+    S5.forEach(([a, b], i) => { const tt = t - .5 - i * 1; if (tt <= 0) return; const x = 170 + i * 235, y = 230, s = pop(tt);
+      ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = i === 0 ? ACC : '#fff'; ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = ACC; ctx.lineWidth = 5; ctx.stroke(); txt(a, 0, -6, a.length > 3 ? 25 : 30, 900, i === 0 ? '#fff' : INK, 'center'); txt(String(i + 1), 0, 32, 18, 800, i === 0 ? '#fff' : P3, 'center'); ctx.restore();
+      txt(b, x, y + 108, 19, 700, P2, 'center');
+      if (i < 4 && tt > .4) arrow(x + 82, y, x + 150, y, P3, 4, tt - .4); });
+    if (t > 6) { ctx.strokeStyle = ORG; ctx.lineWidth = 4; ctx.setLineDash([9, 7]); ctx.globalAlpha = eo((t - 6) / .4);
+      ctx.beginPath(); ctx.moveTo(1110, 372); ctx.bezierCurveTo(1110, 420, 640, 420, 405, 372); ctx.stroke(); ctx.beginPath(); ctx.moveTo(875, 372); ctx.bezierCurveTo(875, 412, 220, 412, 170, 372); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      txt('何度も行き来する', 640, 428, 20, 800, ORG, 'center'); }
+    if (t > 8) { const a = eo((t - 8) / .4); ctx.globalAlpha = a;
+      ctx.fillStyle = '#fff'; rr(150, 462, 470, 140, 16); ctx.fill(); ctx.strokeStyle = ACC; ctx.lineWidth = 4; ctx.stroke(); txt('デザイン思考', 385, 500, 26, 900, ACC, 'center'); txt('人の体験から問いを見つけ', 385, 540, 20, 700, INK, 'center'); txt('選択肢を広げる', 385, 572, 20, 700, INK, 'center');
+      ctx.fillStyle = '#fff'; rr(660, 462, 470, 140, 16); ctx.fill(); ctx.strokeStyle = BLUE; ctx.stroke(); txt('ロジカルシンキング', 895, 500, 26, 900, BLUE, 'center'); txt('事実と因果で仮説を絞り', 895, 540, 20, 700, INK, 'center'); txt('妥当性を確かめる', 895, 572, 20, 700, INK, 'center');
+      ctx.globalAlpha = 1; txt('⇄', 640, 532, 40, 900, P2, 'center'); }
+    headline('[広げる]と[確かめる]を往復する', t);
+  }});
+
+  S.push({name: '声の奥のニーズ', d: 21, draw(t) {
+    plain(); stick(150, 300, 1.4, P2, t - .3); quote('ロビーを広くしてほしい', 330, 200, t - .6, P2, 24);
+    if (t > 2.5) { node(120, 360, 330, 72, '言われたまま → 面積を増やす', t - 2.5, P3); if (t > 3.5) { txt('費用は大きいのに', 285, 470, 20, 800, HOT, 'center'); txt('列は残るかもしれない', 285, 500, 20, 800, HOT, 'center'); } }
+    const Q = [['いつ？', '15時のチェックインに集中'], ['どんな風に？', '荷物を持った列が入口まで'], ['きっかけは？', '団体バスの到着が重なる'], ['どう感じた？', '「いつ呼ばれるか分からない」']];
+    Q.forEach(([a, b], i) => { const tt = t - 5 - i * 1.6; if (tt <= 0) return; const y = 175 + i * 82; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = ACC; rr(560, y, 170, 62, [12, 0, 0, 12]); ctx.fill(); txt(a, 645, y + 32, 22, 900, '#fff', 'center');
+      ctx.fillStyle = '#fff'; rr(730, y, 450, 62, [0, 12, 12, 0]); ctx.fill(); txt(b, 750, y + 32, 21, 700, INK); ctx.globalAlpha = 1; });
+    if (t > 12) box(560, 520, 620, 100, [['本当のニーズ：待つ不安を減らしたい', 25, 900, ACC], ['→ 荷物の先預け・呼び出し表示・動線の分離も候補に', 19, 700, '#4a5262']], t - 12);
+    if (t > 12.5) arrow(1180 - 300, 505, 1180 - 300, 520, ACC, 5, t - 12.5);
+    foot('医師が「眠れない、薬を」に、いつ・どんな風に・きっかけを聞くのと同じ', t - 15.5);
+    headline('要望の[奥にあるニーズ]を掘る', t);
+  }});
+
+  S.push({name: '課題と価値の仮説', d: 17, draw(t) {
+    plain(); const x0 = 120, y0 = 160, s = 380;
+    if (t > .3) { ctx.globalAlpha = eo((t - .3) / .4); ctx.fillStyle = '#fff'; ctx.fillRect(x0, y0, s, s); ctx.strokeStyle = P4; ctx.lineWidth = 2; ctx.strokeRect(x0, y0, s, s);
+      ctx.beginPath(); ctx.moveTo(x0 + s / 2, y0); ctx.lineTo(x0 + s / 2, y0 + s); ctx.moveTo(x0, y0 + s / 2); ctx.lineTo(x0 + s, y0 + s / 2); ctx.stroke(); ctx.globalAlpha = 1; }
+    if (t > .3) { ctx.save(); ctx.translate(x0 - 30, y0 + s / 2); ctx.rotate(-Math.PI / 2); txt('課題の大きさ →', 0, 0, 18, 800, P2, 'center'); ctx.restore(); txt('解決の質 →', x0 + s / 2, y0 + s + 28, 18, 800, P2, 'center'); }
+    if (t > 2) { const a = eo((t - 2) / .4); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(214,51,108,.18)'; ctx.fillRect(x0 + s / 2 + 3, y0 + 3, s / 2 - 6, s / 2 - 6); ctx.globalAlpha = 1; txt('解決すべき課題', x0 + s * .75, y0 + s * .25 - 12, 22, 900, ACC, 'center'); txt('大きい × 解ける', x0 + s * .75, y0 + s * .25 + 18, 18, 700, INK, 'center'); }
+    if (t > 3) { txt('困っていないのに', x0 + s * .75, y0 + s * .75 - 12, 18, 700, P3, 'center'); txt('立派に解いている', x0 + s * .75, y0 + s * .75 + 14, 18, 700, P3, 'center'); txt('大きいが', x0 + s * .25, y0 + s * .25 - 12, 18, 700, P3, 'center'); txt('解けていない', x0 + s * .25, y0 + s * .25 + 14, 18, 700, P3, 'center'); }
+    const R = [['課題 0.1', '価値 0.1', '0.01', P3], ['課題 1', '価値 0.1', '0.1', ORG], ['課題 1', '価値 1', '1', ACC]];
+    R.forEach(([a, b, c, col], i) => { const tt = t - 5 - i * 2.2; if (tt <= 0) return; const y = 190 + i * 130; ctx.globalAlpha = eo(tt / .3);
+      txt(a, 600, y + 20, 24, 800, INK); txt('×', 735, y + 20, 26, 900, P2, 'center'); txt(b, 765, y + 20, 24, 800, INK); txt('=', 905, y + 20, 26, 900, P2, 'center');
+      const w = 230 * Math.max(.04, +c) * eo(cl(tt / .8)); ctx.fillStyle = col; rr(940, y + 2, Math.max(8, w), 36, 8); ctx.fill(); txt(c, 950 + Math.max(8, w), y + 20, 24, 900, col); ctx.globalAlpha = 1; });
+    foot('課題を正しくつかむと、同じ解決策でも結果は10倍に', t - 12);
+    headline('[課題の仮説 × 価値の仮説]は掛け算', t);
+  }});
+
+  S.push({name: '早く知るほど安い', d: 15, draw(t) {
+    plain(); const B = [['企画', '紙の上で直す', 20, GRN], ['設計', '図面を直す', 60, BLUE], ['施工中', '手戻り・追加工事', 150, ORG], ['開業後', '営業を止めて改修', 330, HOT]];
+    ctx.strokeStyle = P4; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(160, 560); ctx.lineTo(1120, 560); ctx.stroke();
+    B.forEach(([a, b, h, col], i) => { const tt = t - .6 - i * 1.4; if (tt <= 0) return; const x = 210 + i * 230, hh = h * eo(cl(tt / .7));
+      ctx.fillStyle = col; rr(x, 560 - hh, 140, hh, [10, 10, 0, 0]); ctx.fill(); txt(a, x + 70, 592, 24, 900, INK, 'center'); if (tt > .6) txt(b, x + 70, 548 - hh, 19, 800, col, 'center'); });
+    if (t > 6.5) { arrow(220, 215, 1060, 165, HOT, 5, t - 6.5); txt('後になるほど、直す費用は大きい', 760, 150, 24, 900, HOT, 'center'); }
+    if (t > 9) box(170, 270, 520, 90, [['要件を決める前に、ユーザーを知りに行く', 21, 900, ACC]], t - 9);
+    txt('（費用の大小を示す目安の図）', 1120, 626, 16, 600, P3, 'right');
+    headline('ユーザーを[早く知るほど]安く直せる', t);
+  }});
+
+  S.push({name: '調査の手法', d: 19, draw: sc.compare('目的で[調査の手法]を選ぶ', [
+    ['探索', 'ニーズ・機会を見つける', ['デプスインタビュー', '行動観察（エスノグラフィ）', '日記調査'], ACC],
+    ['評価', '仮説を確かめる', ['ユーザビリティテスト', 'アンケート', 'A/Bテスト'], BLUE],
+    ['改修', 'CMで使える形', ['ピーク時の現地観察', 'スタッフへの同行', '模型・仮設サインで確認'], GRN]], '探索は少人数を深く、評価は案を見せて確かめる')});
+
+  S.push({name: '調査の5項目', d: 17, draw: sc.table('調査は[5項目]を1枚にそろえる', ['項目', '架空例｜ホテル朝食会場の改修'], [
+    ['背景', '朝の混雑への不満が多いが、理由が分からない'],
+    ['目的', '並ぶ・座れない・離れる、が起きる場面と理由'],
+    ['手法', 'デプスインタビュー45分 ＋ 7時台の現地観察'],
+    ['対象', '直近1か月に子ども連れで朝食を使った宿泊客'],
+    ['成果', '分析結果を改修の目的・優先順位・要項に反映']], '何を明らかにし、結果を何に使うかを先に言葉にする', [220, 880])});
+
+  S.push({name: 'NGな調査テーマ', d: 17, draw: sc.ng('避けたい[調査テーマ]4つ', [
+    ['目的・範囲があいまい', '「朝食について調べる」\n誰の・どの場面の・何を、まで絞る'],
+    ['仮説を確かめに行く', '「狭いから不満のはず」\n何が出たら覆るかも先に決める'],
+    ['いきなり解決策', '「席数を増やす方法を探る」\nまず課題とニーズを理解する'],
+    ['「ふだん」で終わる', '一般論は平均化された答えに\n「直近でいつ？」に引き戻す']], '仮説は立てる。ただし反証できる形で')});
+
+  S.push({name: '対象者は行動で選ぶ', d: 18, draw(t) {
+    plain();
+    head(90, 160, 480, 300, '属性で選ぶ', P3, t - .4);
+    if (t > 1) { ctx.globalAlpha = .75; lines('30代・女性・都内在住\n年収・家族構成…', 330, 280, 24, 700, P2, 'center', 44); ctx.globalAlpha = 1; }
+    if (t > 2.5) { ctx.strokeStyle = HOT; ctx.lineWidth = 8; const k = eo(cl((t - 2.5) / .4)); ctx.beginPath(); ctx.moveTo(150, 250); ctx.lineTo(150 + 360 * k, 250 + 120 * k); ctx.stroke(); }
+    head(710, 160, 480, 300, '行動で選ぶ', ACC, t - 3);
+    ['直近1か月に朝食会場を使った', '子ども連れで泊まった', '行き先を自分で決めた'].forEach((s, i) => { if (t > 4 + i * 1) { check(745, 262 + i * 62, t - 4 - i, GRN); txt(s, 790, 262 + i * 62, 22, 800, INK); } });
+    const X = [['業界の専門家', '玄人の反応になる'], ['調査の常連', '模範解答が出やすい'], ['同行しただけ', '決めた理由を語れない']];
+    X.forEach(([a, b], i) => { const tt = t - 9 - i * 1.2; if (tt <= 0) return; const x = 90 + i * 375; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = '#fbe9e6'; rr(x, 500, 350, 96, 14); ctx.fill(); txt('✕ ' + a, x + 20, 532, 22, 900, HOT); txt(b, x + 20, 568, 19, 700, INK); ctx.globalAlpha = 1; });
+    headline('対象者は[実際にした行動]で選ぶ', t);
+  }});
+
+  S.push({name: '半構造化インタビュー', d: 18, draw(t) {
+    plain(); const T = [['構造化', 'ツアー旅行', '質問と順番を固定\n比較・検証に向く', BLUE], ['半構造化', '出張', '共通の質問＋追い質問\n比べやすさと深さ', ACC], ['非構造化', '気ままな旅', '会話の流れを優先\n初期の探索に向く', ORG]];
+    if (t > .3) { ctx.strokeStyle = P4; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(140, 520); ctx.lineTo(1140, 520); ctx.stroke(); txt('固定', 140, 556, 18, 800, P2, 'center'); txt('自由', 1140, 556, 18, 800, P2, 'center'); }
+    T.forEach(([a, b, c, col], i) => { const tt = t - .8 - i * 2; const x = 140 + i * 365, hi = i === 1;
+      head(x, hi ? 160 : 190, 300, hi ? 300 : 270, a, col, tt); if (tt <= .3) return;
+      txt('旅で例えると：' + b, x + 150, (hi ? 160 : 190) + 98, 19, 700, P2, 'center'); lines(c, x + 150, (hi ? 160 : 190) + 160, 22, 800, INK, 'center', 36);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + 150, 520, hi ? 16 : 11, 0, Math.PI * 2); ctx.fill(); });
+    if (t > 7.5) pill('改修のヒアリングもこの型で', 640, 610, t - 7.5, {align: 'center', bg: ACC, size: 22});
+    headline('[半構造化]で、比べられて深く聞ける', t);
+  }});
+
+  S.push({name: '質問の言い換え', d: 20, draw(t) {
+    plain(); const R = [['手段を指定しない', '口コミの評価をどう見ますか？', '何を参考にしましたか？'], ['仮定でなく実際', 'もし雨なら、どうしますか？', '直近で雨のとき、実際どうしましたか？'], ['意向でなく行動', 'こんな設備があれば使いますか？', 'いま同じ困りごとに、どう対処していますか？']];
+    R.forEach(([a, b, c], i) => { const tt = t - .5 - i * 3.2; if (tt <= 0) return; const y = 165 + i * 150;
+      ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = DARK; rr(70, y, 230, 120, 14); ctx.fill(); lines(a.replace('でなく', 'でなく\n'), 185, y + (a.includes('でなく') ? 44 : 60), 22, 900, '#fff', 'center', 32);
+      ctx.fillStyle = '#fbe9e6'; rr(320, y, 420, 120, 14); ctx.fill(); txt('△', 350, y + 60, 30, 900, HOT, 'center'); txt(b, 380, y + 60, 20, 700, INK); ctx.globalAlpha = 1;
+      if (tt > 1.2) { arrow(745, y + 60, 790, y + 60, P3, 5, tt - 1.2); ctx.globalAlpha = eo((tt - 1.4) / .3); ctx.fillStyle = '#e6f6ee'; rr(795, y, 420, 120, 14); ctx.fill(); txt('◯', 825, y + 60, 30, 900, GRN, 'center'); lines(c.length > 17 ? c.replace('、', '、\n') : c, 855, y + (c.length > 17 ? 44 : 60), 20, 800, INK, 'left', 32); ctx.globalAlpha = 1; } });
+    headline('質問は[言い換え]で質が変わる', t);
+  }});
+
+  S.push({name: '行動→文脈→価値観', d: 19, draw(t) {
+    plain(); const L = [['行動', '観察できる事実', '7時に朝食会場へ行き、15分並んだ', BLUE, 330], ['態度・背景', '行動の理由', '出発が9時。子どもが待てない', ORG, 450], ['価値観', '奥にある本音', '家族を慌てさせたくない', ACC, 570]];
+    if (t > .3) { ctx.globalAlpha = eo((t - .3) / .4); ctx.strokeStyle = '#7fb3e6'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(130, 338); ctx.lineTo(960, 338); ctx.stroke(); txt('▲ 見える', 960, 318, 18, 800, '#2b7de9', 'right'); txt('▼ 見えない', 960, 360, 18, 800, P2, 'right'); ctx.globalAlpha = 1; }
+    L.forEach(([a, b, c, col, y], i) => { const tt = t - .8 - i * 2.4; if (tt <= 0) return; const w = 420 + i * 170, x = 640 - w / 2 - 120;
+      ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x + 40, y - 105 + (i ? 10 : 0)); ctx.lineTo(x + w - 40, y - 105 + (i ? 10 : 0)); ctx.lineTo(x + w, y); ctx.lineTo(x, y); ctx.closePath(); ctx.globalAlpha *= .9; ctx.fill(); ctx.globalAlpha = eo(tt / .3);
+      txt(a, x + w / 2, y - 64, 28, 900, '#fff', 'center'); txt(b, x + w / 2, y - 30, 19, 700, '#fff', 'center');
+      ctx.fillStyle = '#fff'; rr(980, y - 96, 260, 84, 12); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke(); const cc = c.replace('。', '。\n').replace('、', '、\n'); lines(cc, 998, y - (cc.includes('\n') ? 68 : 54), 18, 800, INK, 'left', 28); ctx.globalAlpha = 1; });
+    if (t > 9) { arrow(100, 210, 100, 560, ACC, 6, t - 9); ctx.save(); ctx.translate(70, 390); ctx.rotate(-Math.PI / 2); txt('この順に聞く', 0, 0, 20, 900, ACC, 'center'); ctx.restore(); }
+    foot('「なぜ」を先に聞くと、理由がその場で作られる', t - 12);
+    headline('[行動 → 文脈・背景 → 価値観]の順に掘る', t);
+  }});
+
+  S.push({name: 'UXの4つの時間軸', d: 20, draw(t) {
+    plain(); const C = [['予期的UX', '利用前', '何を期待して\n選びましたか？', BLUE], ['瞬間的UX', '利用中', 'その場で\n何が起きましたか？', ACC], ['エピソード的UX', '利用後', '帰ってから\nどんな話をしましたか？', ORG], ['累積的UX', '全体', '次の選び方は\n変わりましたか？', GRN]];
+    if (t > .3) { const k = eo(cl((t - .3) / 2)); ctx.strokeStyle = P4; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(90, 560); ctx.lineTo(90 + 1100 * k, 560); ctx.stroke(); }
+    C.forEach(([a, b, c, col], i) => { const tt = t - .8 - i * 2.2; const x = 80 + i * 285;
+      head(x, 170, 265, 340, a, col, tt); if (tt <= .3) return; txt(b, x + 132, 260, 24, 900, col, 'center');
+      lines(c, x + 132, 330, 21, 800, INK, 'center', 34);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + 132, 560, 12, 0, Math.PI * 2); ctx.fill(); if (i < 3) arrow(x + 150, 560, x + 270, 560, col, 4, tt - .3); });
+    if (t > 10.5) pill('属性 → 予期 → 瞬間 → エピソード → 累積、の順に質問を並べる', 640, 620, t - 10.5, {align: 'center', bg: DARK, size: 20});
+    txt('出典の考え方：User Experience White Paper（2011）', 1190, 140, 15, 600, P3, 'right');
+    headline('質問の順番は[UXの時間軸]で組む', t);
+  }});
+
+  S.push({name: '深掘りと記録', d: 21, draw(t) {
+    plain(); const cx = 360, cy = 370;
+    node(cx - 140, cy - 36, 280, 72, '大浴場はお好きですか？', t - .4, ACC);
+    const Q = ['いつ入りますか？', '誰と入りますか？', '最高だったのは？', '選ぶ基準は？', 'それはなぜ？', '他に好きな所は？'];
+    Q.forEach((q, i) => { const a = -Math.PI * .85 + i * (Math.PI * 1.7 / 5), tt = t - 1.5 - i * .5; if (tt <= 0) return; const x = cx + Math.cos(a) * 205, y = cy + Math.sin(a) * 175;
+      ctx.globalAlpha = eo(tt / .3); ctx.strokeStyle = P4; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke(); ctx.globalAlpha = 1; node(x - 90, y - 24, 180, 48, q, tt, i === 4 ? ORG : BLUE); });
+    node(cx - 140, cy - 36, 280, 72, '大浴場はお好きですか？', t - .4, ACC);
+    const T = [['沈黙は3秒待つ', '相手が自分から続きを話し始める'], ['3役に分ける', '聞き手・記録・観察。記憶に頼らない'], ['具体的な場面を聞く', '「ここ半年でいちばん大変だったとき」']];
+    T.forEach(([a, b], i) => { const tt = t - 7 - i * 2.4; if (tt <= 0) return; const y = 180 + i * 140; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = '#fff'; rr(700, y, 500, 116, 14); ctx.fill(); ctx.fillStyle = ACC; rr(700, y, 12, 116, [14, 0, 0, 14]); ctx.fill();
+      txt(a, 734, y + 40, 25, 900, INK); txt(b, 734, y + 80, 19, 700, '#4a5262'); ctx.globalAlpha = 1; });
+    foot('答えやすい質問と、自由に語る質問を組み合わせ、具体と抽象を往復する', t - 15);
+    headline('[深掘り]は少しずつ、[記録]は役割で', t);
+  }});
+
+  S.push({name: '上位下位関係分析', d: 23, draw(t) {
+    plain(); const L = [[530, '本質的な目的（Be）', ACC], [400, '上位の理由', ORG], [270, '具体的な理由', BLUE], [150, '発話', P2]];
+    const yBe = 180, yU = 300, yR = 420, yS = 540;
+    node(430, yS - 34, 340, 68, '「朝食会場が狭い」', t - .4, P2);
+    const R = [[120, '7時台は並ぶ'], [430, '子どもの席が取れない'], [740, '料理を取りに何度も離れる']];
+    R.forEach(([x, s], i) => { const tt = t - 2 - i * .9; if (tt > 0) { arrow(600, yS - 36, x + 140, yR + 36, P4, 3, tt); node(x, yR - 30, 280, 60, s, tt, BLUE); } });
+    const U = [[240, '出発前に慌てたくない'], [620, '子どもから目を離したくない']];
+    U.forEach(([x, s], i) => { const tt = t - 6.5 - i * 1.2; if (tt > 0) { arrow(i ? x + 260 : x + 20, yR - 32, x + 140, yU + 32, P4, 3, tt); node(x, yU - 30, 280, 60, s, tt, ORG); } });
+    if (t > 10) { arrow(380, yU - 32, 560, yBe + 38, ACC, 4, t - 10); arrow(760, yU - 32, 640, yBe + 38, ACC, 4, t - 10); }
+    node(360, yBe - 38, 480, 76, '家族で落ち着いて一日を始めたい', t - 10.5, ACC);
+    const side = [[yBe, '目的（Be）', ACC, '場面が変わっても残る'], [yU, '上位の理由', ORG, ''], [yR, 'したいこと（Do）', BLUE, '場面が変わると消える'], [yS, '発話', P2, '']];
+    side.forEach(([y, a, col, b], i) => { if (t > 13 + i * .4) { txt(a, 1230, y - (b ? 10 : 0), 18, 900, col, 'right'); if (b) txt(b, 1230, y + 16, 15, 700, P2, 'right'); } });
+    foot('決めつけない：誰の発話からの解釈か言える・一本の線でつながる・本人が違和感を持たない', t - 16);
+    headline('[上位下位関係分析]で本質的な目的へ', t);
+  }});
+
+  S.push({name: 'バリュープロポジション', d: 19, draw(t) {
+    plain(); const sx = 110, sy = 170, ss = 400, ccx = 960, ccy = 380, cr = 210;
+    if (t > .4) { ctx.globalAlpha = eo((t - .4) / .4); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ccx, ccy, cr, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = ACC; ctx.lineWidth = 4; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx - cr, ccy); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx + cr * Math.cos(-Math.PI / 3), ccy + cr * Math.sin(-Math.PI / 3)); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx + cr * Math.cos(Math.PI / 3), ccy + cr * Math.sin(Math.PI / 3)); ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
+      txt('顧客', ccx, sy - 22, 24, 900, ACC, 'center'); }
+    const CU = [['ジョブ', '家族で落ち着いて\n朝を始める', ccx + 110, ccy, ACC], ['ゲイン', '子どもが喜ぶ\n時間どおり出発', ccx - 70, ccy - 105, GRN], ['ペイン', '並ぶ・座れない\n席を離れる', ccx - 70, ccy + 105, HOT]];
+    CU.forEach(([a, b, x, y, col], i) => { const tt = t - 1.4 - i * 1.3; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3); txt(a, x, y - 30, 21, 900, col, 'center'); lines(b, x, y + 2, 17, 700, INK, 'center', 24); ctx.globalAlpha = 1; });
+    if (t > 5.5) { ctx.globalAlpha = eo((t - 5.5) / .4); ctx.fillStyle = '#fff'; ctx.fillRect(sx, sy, ss, ss); ctx.strokeStyle = BLUE; ctx.lineWidth = 4; ctx.strokeRect(sx, sy, ss, ss);
+      ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx + ss / 2, sy); ctx.lineTo(sx + ss / 2, sy + ss); ctx.moveTo(sx + ss / 2, sy + ss / 2); ctx.lineTo(sx + ss, sy + ss / 2); ctx.stroke(); ctx.globalAlpha = 1; txt('提供するもの', sx + ss / 2, sy - 22, 24, 900, BLUE, 'center'); }
+    const OF = [['製品・サービス', '朝食会場の改修\n子ども席ゾーン', sx + ss / 4, sy + ss / 2, BLUE], ['ゲインを生む', 'キッズ向けの\n低いビュッフェ台', sx + ss * .75, sy + ss / 4, GRN], ['ペインを除く', '混雑表示と\n席の事前確保', sx + ss * .75, sy + ss * .75, HOT]];
+    OF.forEach(([a, b, x, y, col], i) => { const tt = t - 6.5 - i * 1.3; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3); txt(a, x, y - 32, 20, 900, col, 'center'); lines(b, x, y + 2, 17, 700, INK, 'center', 24); ctx.globalAlpha = 1; });
+    if (t > 11) { arrow(sx + ss + 10, sy + ss / 4, ccx - cr * .75, ccy - 105, GRN, 5, t - 11); arrow(sx + ss + 10, sy + ss * .75, ccx - cr * .75, ccy + 105, HOT, 5, t - 11.4); txt('フィット', 650, 380, 26, 900, ACC, 'center'); }
+    foot('左右が1対1で対応しているか。「あったら便利」の羅列になっていないか', t - 13.5);
+    headline('[バリュープロポジションキャンバス]で価値をかみ合わせる', t, 76, 34);
+  }});
+
+  S.push({name: '一点に絞る', d: 20, draw(t) {
+    plain();
+    head(80, 160, 540, 380, '一気通貫', ACC, t - .4);
+    if (t > 1.2) { ['席を事前に確保', '子ども向けの台', '混雑を表示'].forEach((s, i) => { node(110, 250 + i * 80, 220, 56, s, t - 1.2 - i * .6, ACC); arrow(335, 278 + i * 80, 420, 378, ACC, 4, t - 1.6 - i * .6); });
+      node(420, 340, 180, 76, 'やり遂げる', t - 3.4, GRN, '落ち着いた朝食'); }
+    if (t > 4.5) txt('手段は多くてよい。途切れを消すため', 350, 510, 18, 800, ACC, 'center');
+    head(660, 160, 540, 380, '寄せ集め', P3, t - 5.5);
+    [['A：夜のバー改装', 250], ['B：ジム新設', 340], ['C：客室タブレット', 430]].forEach(([s, y], i) => { const tt = t - 6.3 - i * .6; if (tt <= 0) return; node(690, y - 28, 260, 56, s, tt, P3);
+      ctx.globalAlpha = eo(tt / .3); ctx.strokeStyle = P4; ctx.lineWidth = 4; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(955, y); ctx.lineTo(1060, y); ctx.stroke(); ctx.setLineDash([]); txt('✕', 1090, y, 26, 900, HOT, 'center'); ctx.globalAlpha = 1; });
+    if (t > 9) txt('どれも途中で止まる', 930, 510, 18, 800, HOT, 'center');
+    if (t > 11) pill('絞り方：重要度が高く × いま満たされていない', 640, 600, t - 11, {align: 'center', bg: DARK, size: 22});
+    headline('ペインとゲインは[バランスより一点に絞る]', t);
+  }});
+
+  S.push({name: 'UXコンセプト', d: 18, draw(t) {
+    plain(); tag('1文テスト', t);
+    if (t > .8) { ctx.globalAlpha = eo((t - .8) / .4); ctx.fillStyle = '#fff'; rr(90, 190, 1100, 180, 18); ctx.fill(); ctx.strokeStyle = ACC; ctx.lineWidth = 4; ctx.stroke(); ctx.globalAlpha = 1;
+      txt('この改修は、', 130, 240, 28, 800, INK);
+      if (t > 2) { ctx.fillStyle = 'rgba(30,158,90,.15)'; rr(300, 216, 330, 48, 10); ctx.fill(); txt('子ども連れの宿泊客', 315, 240, 28, 900, GRN); txt('が、', 640, 240, 28, 800, INK); }
+      if (t > 3.5) { ctx.fillStyle = 'rgba(214,51,108,.14)'; rr(130, 286, 830, 48, 10); ctx.fill(); txt('朝食を落ち着いて済ませ、予定どおり出発できる', 145, 310, 28, 900, ACC); txt('ように', 975, 310, 28, 800, INK); txt('する。', 1065, 310, 28, 800, INK); } }
+    const F = [['体験価値', '慌てない朝'], ['キーフレーズ', '「7時の朝食も、ゆったり」'], ['人物・状況', '子ども2人・9時出発'], ['ペイン・ゲイン', '並ぶ・離れる／喜ぶ顔'], ['解決策の上位3つ', '事前確保・子ども台・混雑表示']];
+    F.forEach(([a, b], i) => { const tt = t - 7 - i * .8; if (tt <= 0) return; const x = 90 + (i % 3) * 370, y = 410 + Math.floor(i / 3) * 104; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = '#fff'; rr(x, y, 350, 88, 12); ctx.fill(); txt(a, x + 18, y + 28, 18, 900, ACC); txt(b, x + 18, y + 60, 19, 700, INK); ctx.globalAlpha = 1; });
+    if (t > 11.5) txt('言い切れないなら、まだ決まっていない', 1190, 620, 20, 900, HOT, 'right');
+    headline('コンセプトは[1文]で言い切る', t);
+  }});
+
+  S.push({name: '9コマシナリオ', d: 22, draw(t) {
+    plain(); const P = [['人物', '共働き・子ども2人\n年1回の家族旅行'], ['状況・課題', '前回は朝食で30分\n待ち、出発が遅れた'], ['きっかけ', '予約時に「朝食の\n席を確保」を選べた'], ['利用中①', '会場に入るとすぐ席へ\n「探さなくていい」'], ['利用中②', '子どもが自分で\n取れて誇らしげ'], ['利用中③', '混雑表示を見て\n戻る時間を決めた'], ['利用中④', 'コーヒーを\n座って飲めた'], ['利用後', '写真を家族に送り\n「また泊まろう」'], ['積み重なる価値', '慌てない朝が\nこの宿の定番に']];
+    P.forEach(([a, b], i) => { const tt = t - .5 - i * 1.15; if (tt <= 0) return; const x = 110 + (i % 3) * 360, y = 140 + Math.floor(i / 3) * 160, s = pop(tt);
+      ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + 165, y + 70); ctx.scale(s, s); ctx.translate(-165, -70);
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; rr(3, 5, 330, 140, 12); ctx.fill(); ctx.fillStyle = i === 8 ? '#fff0f5' : '#fff'; rr(0, 0, 330, 140, 12); ctx.fill(); ctx.strokeStyle = i === 8 ? ACC : P4; ctx.lineWidth = i === 8 ? 4 : 2; ctx.stroke();
+      ctx.fillStyle = i < 2 ? P2 : i === 8 ? ACC : i === 7 ? ORG : BLUE; ctx.beginPath(); ctx.arc(30, 30, 18, 0, Math.PI * 2); ctx.fill(); txt(String(i + 1), 30, 31, 18, 900, '#fff', 'center');
+      txt(a, 60, 31, 19, 900, INK); lines(b, 20, 76, 19, 700, '#3a4252', 'left', 30); ctx.restore(); });
+    if (t > 12) { ctx.globalAlpha = eo((t - 12) / .4); ctx.fillStyle = '#fbe9e6'; rr(110, 630, 520, 46, 23); ctx.fill(); txt('✕ ボタンを押して日付を選んだ（操作の説明）', 370, 653, 18, 800, HOT, 'center');
+      ctx.fillStyle = '#e6f6ee'; rr(650, 630, 520, 46, 23); ctx.fill(); txt('◯ 席が取れて「まず試せる」と感じた（行動＋感情）', 910, 653, 18, 800, GRN, 'center'); ctx.globalAlpha = 1; }
+    headline('[9コマシナリオ]で体験を物語にする', t, 70, 34);
+  }});
+
+  S.push({name: '試して直す', d: 20, draw(t) {
+    plain(); const cx = 300, cy = 400, R = 165;
+    const L = [['複数つくる', '方向の違う2〜3案', -Math.PI / 2, BLUE], ['見せる', 'インタビューした本人に', Math.PI / 6, ORG], ['直す', '外れた所を次の案へ', Math.PI * 5 / 6, GRN]];
+    if (t > .4) { ctx.strokeStyle = P4; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2 * eo(cl((t - .4) / 2))); ctx.stroke(); }
+    if (t > 2.5) { const a = (t - 2.5) * 1.3; ctx.fillStyle = ACC; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 9, 0, Math.PI * 2); ctx.fill(); }
+    L.forEach(([a, b, ang, col], i) => node(cx + Math.cos(ang) * R - 105, cy + Math.sin(ang) * R - 36, 210, 72, a, t - .8 - i * 1, col, b));
+    const F = [['文脈のフィット', '生活の流れに自然に入るか\n使う瞬間がはっきりしているか', BLUE], ['解決のフィット', '本質的な課題を正面から解くか\n今のやり方より良いか', ORG], ['価値観のフィット', '「こうありたい」に合うか\n面倒・不安の壁が低いか', ACC]];
+    F.forEach(([a, b, col], i) => { const tt = t - 6 - i * 2.4; if (tt <= 0) return; const y = 170 + i * 150; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = col; rr(600, y, 200, 124, [14, 0, 0, 14]); ctx.fill(); lines(a.replace('の', 'の\n'), 700, y + 44, 23, 900, '#fff', 'center', 34);
+      ctx.fillStyle = '#fff'; rr(800, y, 400, 124, [0, 14, 14, 0]); ctx.fill(); lines(b, 822, y + 44, 19, 700, INK, 'left', 34); ctx.globalAlpha = 1; });
+    headline('完璧を目指さず[複数つくって、見せて、直す]', t, 76, 34);
+  }});
+
+  S.push({name: 'CMに置き換える', d: 22, draw: sc.table('改修CMの仕事に[置き換える]', ['UXデザインの道具', '改修CMでは'], [
+    ['デプスインタビュー', '施設長・スタッフ・利用者へのヒアリング'],
+    ['行動観察', 'ピーク時の現地調査・動線の記録'],
+    ['上位下位関係分析', '要望の奥にある改修の目的を整理'],
+    ['バリュープロポジション', '改修で何を解き、何を生むかの対応表'],
+    ['9コマシナリオ', '改修後の利用シナリオ・パースの説明'],
+    ['評価（ユーザビリティ）', 'モックアップ確認・竣工後の満足度調査']], 'お客さまと、お客さまに接する働く人の両方を「ユーザー」として見る', [400, 700])});
+
+  S.push({name: 'まとめ', d: 12, draw: sc.summary([['線で見る', '利用前から\n全体まで', BLUE], ['奥まで聞く', '行動→文脈\n→価値観', ORG], ['一点に絞る', '本質的な\n目的から', ACC], ['描いて直す', '9コマと\n3つのフィット', GRN]], '事例・施設・人物はすべて架空例です')});
+
+  if (S.length !== 26) console.error('scene/caption count mismatch', S.length, 26);
+
+  const HX = CMHUD(ctx, W, H, "実務スキル｜UXデザインと顧客理解");
+  const HB = HX.build({"series": "実務スキル｜UXデザインと顧客理解", "hiyari": {"place": "hotel", "title": "要望どおりロビーを広げたのに、列が消えない", "steps": [["発生", "「ロビーが狭い」という要望を受け、壁を移してロビーを広げる改修を行った。"], ["原因", "いつ・誰が・なぜ困っているかを聞かず、団体の到着と荷物の動線を調べていなかった。"], ["結果", "開業後もチェックインの列は入口まで続き、荷物置き場とスタッフの動線がぶつかった。"]], "ask": "工事の前に、誰に何を聞けばよかったか？", "cap": "まず架空のヒヤリハットです。ロビーが狭いという要望を受けて、壁を移してロビーを広げる改修をしました。ところが、いつ、誰が、なぜ困っているのかを聞かず、団体の到着や荷物の動線も調べていなかったため、開業後もチェックインの列は入口まで続き、荷物置き場とスタッフの動線がぶつかりました。工事の前に、誰に何を聞けばよかったのか、考えながら見ていきましょう。"}, "points": {"head": "ホテル・店舗改修での使い方", "items": [["ホテル", "ピーク時を見て聞く", "チェックインや朝食の混む時間に現地を観察し、利用者とスタッフに直近の出来事を聞く。"], ["店舗", "働く人もユーザー", "売場のお客さまだけでなく、品出し・清掃・レジの動線と困りごとも同じ深さで聞く。"], ["CM", "目的を1文で合意", "要望の奥の目的を上位下位関係分析で整理し、要項書の冒頭に改修の目的として書く。"]], "cap": "ホテルと店舗の改修での使い方です。ホテルでは、チェックインや朝食の混む時間に現地を観察し、利用者とスタッフに直近の出来事を聞きます。店舗では、お客さまだけでなく、品出しや清掃、レジを担う働く人の動線と困りごとも同じ深さで聞きます。CMとしては、要望の奥にある目的を整理して1文で合意し、見積要項書の冒頭に改修の目的として書きます。"}, "quiz": [{"q": "インタビューでは、最初に「なぜそうしたのですか？」と理由から聞くと、本音を引き出しやすい。", "ok": false, "reason": "理由を先に聞くと、その場で理由が作られます。行動、文脈・背景、価値観の順に聞きます。"}, {"q": "インタビューの対象者は、年代や性別よりも、実際にその行動をした人かどうかで選ぶ。", "ok": true, "reason": "答えられるのは実際に行動した人です。属性は参考にとどめ、行動・文脈・頻度で選びます。"}], "summary": {"items": [["体験を線で見る", "利用前・中・後・全体"], ["行動の奥まで聞く", "行動→文脈→価値観"], ["一点に絞って直す", "1文で言い切り、見せて直す"]], "cap": "まとめです。要点は3つ。体験は、利用前から利用後、全体までの線で見ること。インタビューでは、行動から文脈、価値観の順に、奥まで聞くこと。そして、本質的な目的から一点に絞ってコンセプトを1文で言い切り、描いて、見せて、直すことです。"}});
+  S.splice(1, 0, ...HB.head);
+  S.splice(S.length - 1, 1, ...HB.tail);
+  // ---------- narration ----------
+  const CAP = ["UXデザインと顧客理解。使う人を深く知り、届けたい価値を決め、その価値が生まれる体験を描く。この流れを、ホテルや店舗の改修を担当するCMの目線で解説します。", "流れは3つの段階です。まず、知る。インタビューを設計して実施し、行動の奥にある本音をつかみます。次に、決める。分析で本質的な目的を見つけ、どの課題に絞るかを決めます。最後に、描く。9コマシナリオで体験を物語にし、見せて直します。", "UXは、画面や完成した瞬間だけの話ではありません。ホテルなら、探して期待する利用前、到着して過ごす利用中、写真を見返して人に話す利用後、そして何度も泊まって積み重なる全体。体験は点ではなく、線で見ます。", "UIは、使う人とサービスの接点です。予約サイト、外観とサイン、フロント、客室のスイッチ、スタッフの声かけ。その接点を通じて得る体験の全体がUXです。改修CMにとっては、建物、動線、設備も大切な接点です。", "国際規格のISO 9241-210、日本ではJIS Z 8530が、人間中心設計の進め方を示しています。利用状況を把握する。ユーザーの要求を明確にする。解決策をつくる。要求に照らして評価する。合わなければ適切な段階へ戻って、繰り返します。", "デザイン思考は、共感、問題定義、発想、試作、テストの5つの段階で進みます。一方向ではなく、何度も行き来します。デザイン思考で可能性を広げ、ロジカルシンキングで絞って確かめる。両方を往復して使います。", "言われたことを、そのまま形にするのが顧客理解ではありません。眠れないから薬がほしい、と言う人に、いつ、どんな風に、きっかけは、と聞く医師のように掘ります。ロビーを広くしたい、という要望も、掘ると、本当のニーズは待つ不安を減らすことかもしれません。", "狙うのは、課題が大きく、しかもきちんと解ける領域です。課題の仮説と価値の仮説は、掛け算で効きます。どちらも外れていれば、0.1かける0.1で0.01。課題を正しくつかめば、同じ解決策でも結果は10倍になります。", "利用者のことを知るのが遅れるほど、直す費用は大きくなります。企画の段階なら紙の上で直せますが、施工中なら手戻り、開業後なら営業を止める改修になります。だから、要件を決める前に、ユーザーを知りに行きます。", "調査には目的に応じた手法があります。ニーズや機会を見つける探索には、デプスインタビュー、行動観察、日記調査。仮説を確かめる評価には、ユーザビリティテスト、アンケート、ABテスト。改修なら、ピーク時の現地観察や、模型や仮設サインでの確認も使えます。", "調査を始める前に、5つの項目を1枚にそろえます。架空の朝食会場の改修で見ると、背景、目的、手法、対象、そして成果。何を明らかにし、結果を何に使うのかを、先に言葉にしておきます。", "避けたい調査テーマが4つあります。目的や範囲があいまい。仮説を確かめに行ってしまう。いきなり解決策を探る。そして、ふだんはどうですか、と一般論を聞いて終わる。直近の具体的な出来事に引き戻して聞きます。", "対象者は、年代や性別などの属性ではなく、実際にした行動で選びます。直近1か月に朝食会場を使った人、子ども連れで泊まった人。業界の専門家、調査に慣れた常連、同行しただけで決めていない人は、理由を語れないので外します。", "インタビューには3つの型があります。質問と順番を固定する構造化は、比較向き。会話の流れに任せる非構造化は、初期の探索向き。共通の質問を持ちながら、相手の話に合わせて追いかける半構造化が、比べやすさと深さを両立します。", "質問は言い換えで質が変わります。手段を指定しない。口コミの評価をどう見ますか、ではなく、何を参考にしましたか。仮定ではなく、実際にあったことを聞く。使いたいですか、という意向ではなく、いまどう対処しているかという行動を聞きます。", "インタビューでは、3つの層を掘ります。目に見える行動。その理由となる態度や背景。さらに奥にある、安心したい、自分らしくいたい、という価値観です。なぜ、を先に聞くと理由がその場で作られるので、行動、文脈、価値観の順に聞きます。", "質問の順番には、UXの4つの時間軸が使えます。利用前の期待を聞く予期的UX。その場で何が起きたかを聞く瞬間的UX。印象に残った出来事を聞くエピソード的UX。全体を振り返り、次の選び方が変わったかを聞く累積的UXです。", "深掘りは、答えやすい質問と、自由に語ってもらう質問を組み合わせ、具体と抽象を往復します。沈黙は3秒待つ。聞き手、記録、観察の3役に分ける。記憶は作られるので、ここ半年でいちばん大変だった場面のように、具体的な出来事を思い出してもらいます。", "集めた発話は、上位下位関係分析で整理します。朝食会場が狭い、という発話の下に、7時台は並ぶ、子どもの席が取れない、という具体的な理由を置き、上へ、なぜを重ねます。場面が変わると消えるのが、したいこと。変わっても残る、家族で落ち着いて一日を始めたい、が本質的な目的です。", "バリュープロポジションキャンバスでは、右に顧客を置きます。やり遂げたいこと、ペイン、ゲイン。左に、提供する製品とサービス、ペインを取り除く仕組み、ゲインを生む仕組み。左右が対応していれば、価値がかみ合っています。", "ペインとゲインは、数をそろえるのではなく、どこに絞るかを決めます。重要度が高く、いま満たされていないものから選びます。ひとつのやり遂げたいことを最後まで通す一気通貫なら、手段は多くてよい。別々の便利機能の寄せ集めは、どれも途中で止まります。", "コンセプトは1文で言い切ります。この改修は、誰が、何をやり遂げられるようにするのか。例えば、子ども連れの宿泊客が、朝食を落ち着いて済ませ、予定どおり出発できるようにする。言い切れないなら、まだ決まっていません。", "9コマシナリオは、コンセプトを体験の物語にする、低コストな試作です。人物と状況、きっかけ、利用中の体験、利用後、そして積み重なった価値。操作の説明ではなく、何をして、どう感じたかまで書きます。9コマ目が、コンセプトの価値と一致しているかを確かめます。", "コンセプトは間違えるものです。方向の違う2〜3案をつくり、インタビューした本人に見せて、外れた所を直します。見直すのは3つのフィット。生活の流れに自然に入るか。本質的な課題を正面から解くか。その人の、こうありたい姿に合うかです。", "この流れは、改修CMの仕事にそのまま使えます。デプスインタビューは施設長、スタッフ、利用者へのヒアリング。行動観察はピーク時の現地調査。バリュープロポジションキャンバスは改修目的の整理。9コマシナリオは改修後の利用シナリオ。評価は竣工後の満足度調査です。", "まとめです。体験を線で見る。行動の奥まで聞く。一点に絞る。描いて直す。以上、UXデザインと顧客理解でした。"];
+  const tts = s => s.replace(/UXデザイン/g, "ユーエックスデザイン").replace(/UXコンセプト/g, "ユーエックスコンセプト").replace(/UX/g, "ユーエックス").replace(/UI/g, "ユーアイ").replace(/ISO\ 9241\-210/g, "アイエスオー きゅうにいよんいち の にいいちぜろ").replace(/JIS\ Z\ 8530/g, "ジス ゼット はちごうさんぜろ").replace(/ABテスト/g, "エービーテスト").replace(/9コマ目/g, "きゅうコマめ").replace(/9コマ/g, "きゅうコマ").replace(/0\.1かける0\.1で0\.01/g, "れいてんいち かける れいてんいち で れいてんれいいち").replace(/10倍/g, "じゅうばい").replace(/5つ/g, "いつつ").replace(/5項目/g, "ごこうもく").replace(/1枚/g, "いちまい").replace(/1か月/g, "いっかげつ").replace(/3秒/g, "さんびょう").replace(/3役/g, "さんやく").replace(/7時台/g, "しちじだい").replace(/1文/g, "いちぶん").replace(/2〜3案/g, "にさんあん").replace(/一日/g, "いちにち").replace(/半年/g, "はんとし").replace(/口コミ/g, "くちコミ").replace(/架空/g, "かくう").replace(/CM/g, "シーエム").replace(/1つ/g, "ひとつ").replace(/2つ/g, "ふたつ").replace(/3つ/g, "みっつ").replace(/4つ/g, "よっつ").replace(/㎡/g, "平方メートル");
+  CAP.splice(1, 0, ...HB.headCaps); CAP.splice(CAP.length - 1, 1, ...HB.tailCaps);
+  /*CMYOMI*/var CMY = (() => { const P = [["自動火災報知設備","じどうかさいほうちせつび"],["陽極酸化皮膜","ようきょくさんかひまく"],["改良圧着張り","かいりょうあっちゃくばり"],["水平投影面積","すいへいとうえいめんせき"],["工事監理者","こうじかんりしゃ"],["主要構造部","しゅようこうぞうぶ"],["火気使用室","かきしようしつ"],["随時閉鎖式","ずいじへいさしき"],["既存不適格","きぞんふてきかく"],["屋外広告物","おくがいこうこくぶつ"],["親杭横矢板","おやぐいよこやいた"],["繊維飽和点","せんいほうわてん"],["改良圧着張","かいりょうあっちゃくばり"],["接着剤張り","せっちゃくざいばり"],["完全溶込み","かんぜんとけこみ"],["杭周固定液","くいしゅうこていえき"],["現場封かん","げんばふうかん"],["BATNA","バトナ"],["受入検査","うけいれけんさ"],["見積もり","みつもり"],["原状回復","げんじょうかいふく"],["間仕切り","まじきり"],["間仕切壁","まじきりかべ"],["吹き抜け","ふきぬけ"],["防煙区画","ぼうえんくかく"],["直通階段","ちょくつうかいだん"],["存置期間","そんちきかん"],["場所打ち","ばしょうち"],["一側足場","ひとかわあしば"],["素地調整","そじちょうせい"],["溶融亜鉛","ようゆうあえん"],["立上がり","たちあがり"],["耐火被覆","たいかひふく"],["異種金属","いしゅきんぞく"],["囲い込み","かこいこみ"],["検査済証","けんさずみしょう"],["確認済証","かくにんずみしょう"],["施行規則","しこうきそく"],["施行区域","せこうくいき"],["溶接焼け","ようせつやけ"],["気乾比重","きかんひじゅう"],["圧着張り","あっちゃくばり"],["密着張り","みっちゃくばり"],["接着剤張","せっちゃくざいばり"],["封孔処理","ふうこうしょり"],["電着塗装","でんちゃくとそう"],["焼付塗装","やきつけとそう"],["押出形材","おしだしかたざい"],["隅肉溶接","すみにくようせつ"],["完全溶込","かんぜんとけこみ"],["異形棒鋼","いけいぼうこう"],["一次締め","いちじじめ"],["回転貫入","かいてんかんにゅう"],["予備打ち","よびうち"],["簡易宿所","かんいしゅくしょ"],["可使時間","かしじかん"],["排水立て","はいすいたて"],["水和反応","すいわはんのう"],["天井吊り","てんじょうづり"],["分家住宅","ぶんけじゅうたく"],["顔合わせ","かおあわせ"],["JASS","ジャス"],["ZOPA","ゾーパ"],["SBAR","エスバー"],["見積もる","みつもる"],["見積もれ","みつもれ"],["見積もら","みつもら"],["天井高さ","てんじょうたかさ"],["出来高","できだか"],["出来形","できがた"],["手戻り","てもどり"],["段取り","だんどり"],["値引き","ねびき"],["先送り","さきおくり"],["仮置き","かりおき"],["要領書","ようりょうしょ"],["見積り","みつもり"],["繁忙期","はんぼうき"],["間仕切","まじきり"],["天井裏","てんじょううら"],["天井高","てんじょうだか"],["吹抜け","ふきぬけ"],["防火戸","ぼうかど"],["防煙壁","ぼうえんへき"],["排煙口","はいえんこう"],["排煙機","はいえんき"],["進入口","しんにゅうこう"],["対象物","たいしょうぶつ"],["無窓階","むそうかい"],["避難階","ひなんかい"],["誘導灯","ゆうどうとう"],["感知器","かんちき"],["受信機","じゅしんき"],["蓄電池","ちくでんち"],["準不燃","じゅんふねん"],["昇降機","しょうこうき"],["上下階","じょうげかい"],["階段室","かいだんしつ"],["点検口","てんけんこう"],["開口部","かいこうぶ"],["貫通部","かんつうぶ"],["熱割れ","ねつわれ"],["網入り","あみいり"],["支保工","しほこう"],["山留め","やまどめ"],["根切り","ねぎり"],["埋戻し","うめもどし"],["締固め","しめかため"],["打込み","うちこみ"],["場所打","ばしょうち"],["既製杭","きせいぐい"],["杭工事","くいこうじ"],["支持層","しじそう"],["支持力","しじりょく"],["本締め","ほんじめ"],["締付け","しめつけ"],["本足場","ほんあしば"],["筋交い","すじかい"],["筋かい","すじかい"],["上塗り","うわぬり"],["中塗り","なかぬり"],["下塗り","したぬり"],["塗布量","とふりょう"],["付着量","ふちゃくりょう"],["雨仕舞","あまじまい"],["水切り","みずきり"],["立上り","たちあがり"],["吹付け","ふきつけ"],["防湿層","ぼうしつそう"],["雨漏り","あまもり"],["含水率","がんすいりつ"],["面接着","めんせっちゃく"],["墨出し","すみだし"],["見切り","みきり"],["のり面","のりめん"],["嵩上げ","かさあげ"],["蹴上げ","けあげ"],["垂れ壁","たれかべ"],["根巻き","ねまき"],["車寄せ","くるまよせ"],["模様替","もようがえ"],["工作物","こうさくぶつ"],["建築物","けんちくぶつ"],["竣工図","しゅんこうず"],["施行者","せこうしゃ"],["打継ぎ","うちつぎ"],["余盛り","よもり"],["根入れ","ねいれ"],["根固め","ねがため"],["盛替え","もりかえ"],["段切り","だんぎり"],["床付け","とこづけ"],["土止め","どどめ"],["鋼矢板","こうやいた"],["鉄骨梁","てっこつばり"],["羽目板","はめいた"],["引違い","ひきちがい"],["内開き","うちびらき"],["間取り","まどり"],["敷均し","しきならし"],["練混ぜ","ねりまぜ"],["荷卸し","におろし"],["打換え","うちかえ"],["打替え","うちかえ"],["張替え","はりかえ"],["溶接焼","ようせつやけ"],["錆汚れ","さびよごれ"],["錆割れ","さびわれ"],["御影石","みかげいし"],["花崗岩","かこうがん"],["凝灰岩","ぎょうかいがん"],["粘板岩","ねんばんがん"],["安山岩","あんざんがん"],["本磨き","ほんみがき"],["水磨き","みずみがき"],["磁器質","じきしつ"],["陶器質","とうきしつ"],["先付け","さきづけ"],["圧着張","あっちゃくばり"],["密着張","みっちゃくばり"],["石張り","いしばり"],["板張り","いたばり"],["結束線","けっそくせん"],["供試体","きょうしたい"],["密粒度","みつりゅうど"],["粗粒度","そりゅうど"],["開粒度","かいりゅうど"],["初転圧","しょてんあつ"],["針入度","しんにゅうど"],["軟化点","なんかてん"],["山形鋼","やまがたこう"],["溝形鋼","みぞがたこう"],["一次締","いちじじめ"],["突合せ","つきあわせ"],["抜取り","ぬきとり"],["建入れ","たていれ"],["引抜き","ひきぬき"],["杭打機","くいうちき"],["鋼管杭","こうかんぐい"],["試験杭","しけんぐい"],["支持杭","しじぐい"],["摩擦杭","まさつぐい"],["予備打","よびうち"],["吹込み","ふきこみ"],["自火報","じかほう"],["雑種地","ざっしゅち"],["遊技場","ゆうぎじょう"],["寄宿舎","きしゅくしゃ"],["別置型","べっちがた"],["中廊下","なかろうか"],["据付け","すえつけ"],["丸投げ","まるなげ"],["面格子","めんごうし"],["亜鉛末","あえんまつ"],["腐朽菌","ふきゅうきん"],["水回り","みずまわり"],["造膜型","ぞうまくがた"],["雨養生","あめようじょう"],["研磨目","けんまめ"],["圧延縁","あつえんえん"],["排水立","はいすいたて"],["観測井","かんそくせい"],["細粒分","さいりゅうぶん"],["手直し","てなおし"],["天井吊","てんじょうづり"],["搬出入","はんしゅつにゅう"],["引渡し","ひきわたし"],["取付け","とりつけ"],["SUS","サス"],["JIS","ジス"],["JAS","ジャス"],["立上げ","たちあげ"],["吹抜き","ふきぬき"],["仕掛り","しかかり"],["引張り","ひっぱり"],["受入れ","うけいれ"],["施工","せこう"],["施主","せしゅ"],["竣工","しゅんこう"],["手戻","てもどり"],["段取","だんどり"],["稟議","りんぎ"],["値引","ねびき"],["先送","さきおくり"],["仮置","かりおき"],["残土","ざんど"],["産廃","さんぱい"],["特記","とっき"],["受入","うけいれ"],["見積","みつもり"],["一式","いっしき"],["割増","わりまし"],["目地","めじ"],["下地","したじ"],["打設","だせつ"],["躯体","くたい"],["什器","じゅうき"],["吹抜","ふきぬけ"],["竪穴","たてあな"],["火気","かき"],["無窓","むそう"],["難燃","なんねん"],["架台","かだい"],["充填","じゅうてん"],["熱割","ねつわれ"],["網入","あみいり"],["山留","やまどめ"],["根切","ねぎり"],["埋戻","うめもどし"],["型枠","かたわく"],["側圧","そくあつ"],["締固","しめかため"],["打込","うちこみ"],["杭頭","くいとう"],["高力","こうりょく"],["柱脚","ちゅうきゃく"],["座金","ざがね"],["余長","よちょう"],["継手","つぎて"],["配筋","はいきん"],["建方","たてかた"],["締付","しめつけ"],["建地","たてじ"],["親綱","おやづな"],["単管","たんかん"],["素地","そじ"],["上塗","うわぬり"],["中塗","なかぬり"],["下塗","したぬり"],["塗膜","とまく"],["膜厚","まくあつ"],["白華","はっか"],["孔食","こうしょく"],["鋳鉄","ちゅうてつ"],["防錆","ぼうせい"],["打診","だしん"],["剥離","はくり"],["笠木","かさぎ"],["立上","たちあがり"],["入隅","いりすみ"],["出隅","ですみ"],["湿式","しっしき"],["乾式","かんしき"],["吹付","ふきつけ"],["被覆","ひふく"],["冷媒","れいばい"],["給湯","きゅうとう"],["塩害","えんがい"],["雨漏","あまもり"],["漏水","ろうすい"],["樹種","じゅしゅ"],["路盤","ろばん"],["鋼種","こうしゅ"],["鋼板","こうはん"],["溶剤","ようざい"],["引張","ひっぱり"],["追従","ついじゅう"],["金物","かなもの"],["下端","したば"],["上端","うわば"],["天端","てんば"],["役物","やくもの"],["見切","みきり"],["巾木","はばき"],["廻縁","まわりぶち"],["野縁","のぶち"],["胴縁","どうぶち"],["垂木","たるき"],["竪樋","たてどい"],["斫り","はつり"],["間知","けんち"],["法面","のりめん"],["小口","こぐち"],["不陸","ふりく"],["勾配","こうばい"],["段鼻","だんばな"],["蹴上","けあげ"],["踏面","ふみづら"],["手摺","てすり"],["袖壁","そでかべ"],["軒裏","のきうら"],["土間","どま"],["現し","あらわし"],["車寄","くるまよせ"],["含有","がんゆう"],["飛散","ひさん"],["負圧","ふあつ"],["石綿","いしわた"],["幅員","ふくいん"],["角地","かどち"],["盛土","もりど"],["切土","きりど"],["擁壁","ようへき"],["地目","ちもく"],["延べ","のべ"],["遮煙","しゃえん"],["遮炎","しゃえん"],["地階","ちかい"],["雨水","うすい"],["内法","うちのり"],["一棟","いっとう"],["CM","シーエム"],["架空","かくう"],["仕口","しぐち"],["打継","うちつぎ"],["余盛","よもり"],["根入","ねいれ"],["根固","ねがため"],["杭伏","くいぶせ"],["盛替","もりかえ"],["段切","だんぎり"],["床付","とこづけ"],["土止","どどめ"],["矢板","やいた"],["切梁","きりばり"],["大梁","おおばり"],["梁下","はりした"],["間柱","まばしら"],["腰壁","こしかべ"],["引違","ひきちがい"],["内開","うちびらき"],["間口","まぐち"],["間取","まどり"],["付室","ふしつ"],["豆板","じゃんか"],["敷均","しきならし"],["練混","ねりまぜ"],["荷卸","におろし"],["打換","うちかえ"],["打替","うちかえ"],["張替","はりかえ"],["穿孔","せんこう"],["溶断","ようだん"],["柾目","まさめ"],["板目","いため"],["木表","きおもて"],["錆汚","さびよごれ"],["錆割","さびわれ"],["剥落","はくらく"],["雲母","うんも"],["本磨","ほんみがき"],["水磨","みずみがき"],["割肌","わりはだ"],["粗面","そめん"],["先付","さきづけ"],["石張","いしばり"],["板張","いたばり"],["治具","じぐ"],["幅木","はばき"],["帆布","はんぷ"],["圧接","あっせつ"],["主筋","しゅきん"],["調質","ちょうしつ"],["早強","そうきょう"],["材齢","ざいれい"],["暑中","しょちゅう"],["寒中","かんちゅう"],["路床","ろしょう"],["乳剤","にゅうざい"],["切削","せっさく"],["受板","うけいた"],["階高","かいだか"],["平場","ひらば"],["端部","たんぶ"],["形鋼","かたこう"],["突合","つきあわせ"],["抜取","ぬきとり"],["建入","たていれ"],["孔壁","こうへき"],["引抜","ひきぬき"],["本杭","ほんぐい"],["熱橋","ねっきょう"],["吹込","ふきこみ"],["給気","きゅうき"],["発報","はっぽう"],["縦管","たてかん"],["窓台","まどだい"],["据付","すえつけ"],["仕掛","しかけ"],["湧水","ゆうすい"],["丸投","まるなげ"],["析出","せきしゅつ"],["脱脂","だっし"],["水栓","すいせん"],["端面","たんめん"],["顔料","がんりょう"],["木部","もくぶ"],["水回","みずまわり"],["軸受","じくうけ"],["筋目","すじめ"],["基剤","きざい"],["泥水","でいすい"],["天窓","てんまど"],["常閉","じょうへい"],["手直","てなおし"],["出水","しゅっすい"],["掲出","けいしゅつ"],["引渡","ひきわたし"],["取付","とりつけ"],["附属","ふぞく"],["顔合","かおあわせ"],["m³","立方メートル"],["kW","キロワット"],["錆び","さび"],["框","かまち"],["樋","とい"],["㎡","平方メートル"],["梁","はり"],["錆","さび"],["杭","くい"],["㎥","立方メートル"]]; return s => { s = String(s); for (const [a, b] of P) s = s.split(a).join(b); return s; }; })();/*/CMYOMI*/
+  const NARR = CAP.map(s => tts(CMY(s)));
+  S.forEach((s, i) => { s.d = Math.max(s.d, Math.ceil(CAP[i].length / 7.2) + 2); });   // 読み上げの長さに合わせる
+  const FANI = -1;
+
+  // ---------- player ----------
+  /* hs-ext v1 */
+  let RATE = 1, bgmOn = true;   // 再生速度・BGMのオン／オフ
+  const starts = []; let total = 0; for (const s of S) { starts.push(total); total += s.d; }
+  const btn = root.querySelector('.hs-btn'), snd = root.querySelector('.hs-snd'), track = root.querySelector('.hs-track'), fill = root.querySelector('.hs-fill');
+  const time = root.querySelector('.hs-time'), chips = root.querySelector('.hs-chips'), cap = root.querySelector('.hs-cap');
+  starts.slice(1).forEach(s => { const k = document.createElement('div'); k.className = 'hs-tick'; k.style.left = (s / total * 100) + '%'; track.appendChild(k); });
+  const chipEls = S.map((s, i) => { const li = document.createElement('li'); const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${s.name}`;
+    b.onclick = () => { unlock(); T = starts[i]; scene = -1; play(); };
+    li.appendChild(b); chips.appendChild(li); return b; });
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let T = 0, playing = false, last = 0, scene = -1;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const sceneAt = T => { let i = starts.findIndex((s, k) => T >= s && T < s + S[k].d); return i < 0 ? S.length - 1 : i; };
+
+  // ---------- sound (Web Audio + Web Speech, 音声ファイル不要) ----------
+  const TTS = 'speechSynthesis' in window;
+  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
+  const voiceSelect = root.querySelector('.hs-voice');
+  const savedVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
+  const MALE_RE = /(Keita|Ichiro|Daichi|Naoki|Otoya|Hattori|Kenji|Takumi|Shota|Hiroshi|男性|\bMale\b)/i;
+  const FEM_ORDER = ['Haruka', 'Nanami', 'Ayumi', 'Sayaka', 'Mayu', 'Aoi', 'Shiori', 'Kyoko', 'O-ren', 'Google'];
+  function voiceLabel(v) { const n = v.name.replace(/^Microsoft\s*/, '').replace(/\s*(Online|Desktop).*$/, '').replace(/\s*-\s*Japanese.*$/, '').replace(/\s*\(.*\)$/, ''); return (MALE_RE.test(v.name) ? '男性｜' : '女性｜') + n; }
+  function pickVoice() {
+    const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|_|$)/i.test(v.lang)) : [];
+    const rank = v => { if (MALE_RE.test(v.name)) return 100; const i = FEM_ORDER.findIndex(p => v.name.includes(p)); return i < 0 ? 50 : i; };
+    const voices = japanese.slice().sort((a, b) => rank(a) - rank(b));
+    const preferred = voiceSelect.value || savedVoice;
+    voiceSelect.replaceChildren();
+    for (const voice of voices) voiceSelect.add(new Option(voiceLabel(voice), voice.voiceURI));
+    jaVoice = voices.find(v => v.voiceURI === preferred) || voices[0] || null;
+    if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
+    else voiceSelect.add(new Option('日本語の音声を利用できません', ''));
+    voiceSelect.disabled = !jaVoice;
+  }
+  voiceSelect.addEventListener('change', () => {
+    jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === voiceSelect.value) || null;
+    try { localStorage.setItem('cmKnowledgeJapaneseVoice', voiceSelect.value); } catch {}
+    if (playing && soundOn) speak(sceneAt(T));
+  });
+  if (TTS) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } else pickVoice();
+  function unlock() {                       // ユーザー操作の中で一度だけ音を有効化
+    if (soundOn) return;
+    soundOn = true; setSnd();
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      AC.resume();
+      if (!master) { master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+        bgmGain = AC.createGain(); bgmGain.gain.value = 0.0; bgmGain.connect(master); }
+    } catch (e) { AC = null; }
+    if (TTS) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }   // iOSの解錠
+  }
+  function mute() { soundOn = false; setSnd(); stopSpeech(); stopBgm(); fan(false); }
+  function setSnd() { snd.textContent = soundOn ? '🔊' : '🔇'; snd.setAttribute('aria-label', soundOn ? '音声をオフ' : '音声をオン'); snd.setAttribute('aria-pressed', soundOn); }
+
+  // BGM：静かなシンセパッドと低いパルス（控えめ）
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  const CH = [[50, 57, 62, 69], [46, 53, 58, 65], [48, 55, 60, 67], [45, 52, 57, 64]];   // Dm – Bb – C – Am
+  let rev = null;
+  function makeRev() {
+    if (rev) return rev;
+    const len = AC.sampleRate * 3, ir = AC.createBuffer(2, len, AC.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    rev = AC.createConvolver(); rev.buffer = ir; const g = AC.createGain(); g.gain.value = .6; rev.connect(g); g.connect(bgmGain); return rev;
+  }
+  function padv(t, notes, dur) {
+    notes.forEach(n => { const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+      o.type = 'sawtooth'; o2.type = 'sawtooth'; o.frequency.value = hz(n); o2.frequency.value = hz(n) * 1.004;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.010, t + 1.6); g.gain.linearRampToValueAtTime(.008, t + dur - 1); g.gain.linearRampToValueAtTime(0, t + dur);
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(bgmGain); g.connect(makeRev()); o.start(t); o2.start(t); o.stop(t + dur + .1); o2.stop(t + dur + .1); });
+  }
+  function pulse(t, freq, v) { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .35); o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + .4); }
+  const STEP = 0.5;
+  function sched() {
+    while (nextBeat < AC.currentTime + 0.6) {
+      const bar = Math.floor(beatIdx / 8), k = beatIdx % 8, ch = CH[bar % 4];
+      if (k === 0) padv(nextBeat, ch, STEP * 8 + .5);
+      if (k % 2 === 0) pulse(nextBeat, hz(ch[0] - 12), .035);
+      if (k === 3 || k === 7) pulse(nextBeat, hz(ch[3] + 12), .012);
+      nextBeat += STEP; beatIdx++;
+    }
+  }
+  function startBgm() {
+    if (!AC || !soundOn || !bgmOn || schedTimer) return;
+    makeRev(); nextBeat = AC.currentTime + .05; beatIdx = 0; sched(); schedTimer = setInterval(sched, 120);
+    duck();
+  }
+  function stopBgm() { if (schedTimer) { clearInterval(schedTimer); schedTimer = null; } if (bgmGain) bgmGain.gain.setTargetAtTime(0, AC.currentTime, .3); }
+  function duck() { if (bgmGain && soundOn) bgmGain.gain.setTargetAtTime(speaking ? 0.07 : 0.16, AC.currentTime, .6); }
+
+  // 効果音
+  function pop() {
+    if (!AC || !soundOn) return; const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(1500, t + .09);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + .15);
+  }
+  function fan(on) {                         // 送風の場面の音
+    if (!AC) return;
+    if (on && soundOn && !fanNode) {
+      const n = AC.sampleRate * 2, buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+      const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
+      const g = AC.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(.07, AC.currentTime, .4);
+      src.connect(lp); lp.connect(g); g.connect(master); src.start(); fanNode = {src, g};
+    } else if (!on && fanNode) {
+      const {src, g} = fanNode; g.gain.setTargetAtTime(0, AC.currentTime, .15); src.stop(AC.currentTime + .6); fanNode = null;
+    }
+  }
+
+  // ナレーション
+  let utt = null;
+  function speak(i) {
+    stopSpeech();
+    if (!TTS || !soundOn || !jaVoice) return;
+    const u = new SpeechSynthesisUtterance(NARR[i]);
+    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1.0; u.volume = 1;
+    u.onstart = () => { speaking = true; duck(); };
+    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
+    utt = u; speaking = true; duck();
+    speechSynthesis.speak(u);
+  }
+  function stopSpeech() { if (TTS) { utt = null; speaking = false; speechSynthesis.cancel(); duck(); } }
+
+  // ---------- render & loop ----------
+  function frame(T) {
+    const i = sceneAt(T);
+    ctx.save(); ctx.clearRect(0, 0, W, H); S[i].draw(Math.min(T - starts[i], S[i].d)); ctx.restore(); if (!S[i].raw) HX.darken(i); HX.overlay(T);
+    for (let k = 0; k < S.length; k++) { ctx.fillStyle = k <= i ? '#d6336c' : 'rgba(255,255,255,.55)';
+      ctx.beginPath(); ctx.roundRect(W - 30 - (S.length - k) * 34, 18, 26, 8, 4); ctx.fill(); }
+    if (!soundOn) {                          // 音声オフ時のヒント
+      ctx.font = f(700, 20); const tx = '🔇 タップで音声つき再生'; const w = ctx.measureText(tx).width + 28;
+      ctx.fillStyle = 'rgba(15,20,30,.72)'; rr(18, 14, w, 36, 18); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tx, 32, 33);
+    }
+    fill.style.width = (T / total * 100) + '%'; track.setAttribute('aria-valuenow', Math.round(T / total * 100));
+    time.textContent = `${fmt(T)} / ${fmt(total)}`;
+    chipEls.forEach((c, k) => c.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    if (cap.dataset.i !== String(i)) { cap.dataset.i = i; cap.textContent = CAP[i]; }
+  }
+  function enterScene(i) {
+    scene = i; pop(); speak(i); fan(i === FANI);
+  }
+  function loop(now) {
+    if (!playing) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const i = sceneAt(T), end = starts[i] + S[i].d;
+    // ナレーションが続いている間はシーンの最後で待つ（最大6秒）
+    const holding = soundOn && speaking && T + dt * RATE >= end - 0.02 && (holdT += dt) < 6;
+    if (!holding) { holdT = 0; T += dt * RATE; }
+    if (T >= total) { T = total - 0.001; playing = false; stopBgm(); fan(false); setBtn(); }
+    const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
+    frame(T); if (playing) requestAnimationFrame(loop);
+  }
+  let holdT = 0;
+  function setBtn() { btn.textContent = playing ? '❚❚' : (T >= total - .01 ? '↻' : '▶'); btn.setAttribute('aria-label', playing ? '一時停止' : '再生'); }
+  function play() {
+    if (T >= total - .01) { T = 0; scene = -1; }
+    if (!playing) { playing = true; last = performance.now(); startBgm();
+      const i = sceneAt(T);
+      if (scene !== i || T - starts[i] < 1) enterScene(i); else fan(i === FANI);
+      requestAnimationFrame(loop); }
+    setBtn();
+  }
+  function pause() { playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); frame(T); }
+  btn.onclick = () => { unlock(); playing ? pause() : play(); };
+  cv.onclick = () => {                       // 初回タップ：音声オンにして今のシーンの頭から
+    if (!soundOn) { unlock(); const i = sceneAt(T); T = starts[i]; scene = -1; if (playing) { startBgm(); enterScene(i); } else play(); return; }
+    playing ? pause() : play();
+  };
+  snd.onclick = () => {
+    if (soundOn) { mute(); frame(T); return; }
+    unlock(); const i = sceneAt(T);
+    if (playing) { T = starts[i]; startBgm(); enterScene(i); } else frame(T);
+  };
+  const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === FANI); frame(T); };
+  track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
+  track.addEventListener('pointerup', () => track.onpointermove = null);
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
+  window.__cmHud = {get total() { return total; }, starts, frame: t => { T = t; scene = sceneAt(T); frame(T); }};
+  // 再生は利用者の操作で開始します。
+  /* hs-ext v1 */
+  const bgmBtn = root.querySelector('.hs-bgm'), rateSel = root.querySelector('.hs-rate'), fsBtn = root.querySelector('.hs-fs');
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
+  bgmOn = store('hs-bgm') !== 'off';
+  const r0 = parseFloat(store('hs-rate')); if (r0 >= .8 && r0 <= 1.25) RATE = r0; rateSel.value = String(RATE);
+  function setBgmBtn() { bgmBtn.textContent = bgmOn ? 'BGM オン' : 'BGM オフ'; bgmBtn.setAttribute('aria-pressed', bgmOn); bgmBtn.classList.toggle('hs-off', !bgmOn); }
+  bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing && soundOn) startBgm(); };
+  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); };
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function setFsBtn() { const on = !!fsEl() || root.classList.contains('hs-full'); fsBtn.textContent = on ? '✕' : '⛶'; fsBtn.setAttribute('aria-label', on ? '全画面を終了' : '全画面'); }
+  function fakeFull(on) { root.classList.toggle('hs-full', on); setFsBtn(); }
+  fsBtn.onclick = () => {
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (root.classList.contains('hs-full')) { fakeFull(false); return; }
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!req) { fakeFull(true); return; }
+    try { const p = req.call(root); if (p && p.catch) p.catch(() => fakeFull(true)); } catch (e) { fakeFull(true); }
+  };
+  document.addEventListener('fullscreenchange', setFsBtn); document.addEventListener('webkitfullscreenchange', setFsBtn);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('hs-full')) fakeFull(false); });
+  setBgmBtn(); setFsBtn();
+  setSnd();
+  const readyFonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  readyFonts.then(() => frame(reduce ? starts[1] + 8 : 0));
+  window.__hsux_design = {frame: x => { T = x; frame(x); }, total, starts};   // プレビュー用
+})();
+</script>
+</body>
+</html>

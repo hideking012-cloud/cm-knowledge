@@ -6,7 +6,7 @@ const p = await b.newPage({ viewport: { width: 1920, height: 1080 }, deviceScale
 const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 await p.goto('http://127.0.0.1:8765/short.html'); await p.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
 await p.evaluate(() => document.fonts.ready);
-const times = list ? list.split(',').map(Number) : Array.from({ length: Math.round(70 * fps) }, (_, i) => i / fps);
+const times = list ? list.split(',').map(Number) : Array.from({ length: Math.round((await p.evaluate(() => window.TOTAL || 70)) * fps) }, (_, i) => i / fps);
 const t0 = Date.now();
 for (let i = 0; i < times.length; i++) {
   await p.evaluate(t => window.render(t), times[i]);

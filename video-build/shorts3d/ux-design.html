@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#d8cfc2;font-family:"Noto Sans CJK JP","Noto Sans JP",sans-serif}
+#c{position:absolute;inset:0}
+.top{position:absolute;left:0;right:0;top:22px;text-align:center}
+.ttl{display:inline-block;background:#ffd23a;color:#1d1d1d;font-weight:900;font-size:46px;padding:8px 30px;border-radius:14px;letter-spacing:.02em}
+.en{margin-top:8px;font-size:22px;font-weight:700;color:#2b2b2b;text-shadow:0 0 6px rgba(255,255,255,.8)}
+.chips{margin-top:10px;display:flex;gap:12px;justify-content:center}
+.chip{font-size:20px;font-weight:800;padding:4px 14px;border-radius:9px;background:#3a3f47;color:#fff;opacity:.92}
+.chip.on{background:#ffd23a;color:#1d1d1d}
+.chip.done{background:#e9cf74;color:#1d1d1d}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}
+.j1,.j2{font-size:56px;font-weight:900;line-height:1.22;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 4px #000,0 0 10px rgba(0,0,0,.9),3px 3px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000}
+.j2{color:#ff3b30}
+.e{margin-top:6px;font-size:24px;font-weight:700;color:#fff;text-shadow:0 0 4px #000,2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:26px;font-weight:900;color:#fff;padding:4px 16px;border-radius:999px;border:3px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div class="top"><div class="ttl">UXデザインと顧客理解</div><div class="en">UX Design &amp; Understanding Users</div>
+<div class="chips" id="chips"></div></div>
+<div id="labels"></div>
+<div class="sub"><div class="j1" id="j1"></div><div class="j2" id="j2"></div><div class="e" id="e"></div></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const W = 1920, H = 1080;
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#d8cfc2');
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 200);
+scene.add(new THREE.HemisphereLight('#ffffff', '#8a8070', 1.6));
+const sun = new THREE.DirectionalLight('#ffffff', 2.2); sun.position.set(6, 12, 8); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50}); scene.add(sun);
+const M = c => new THREE.MeshStandardMaterial({color: c, roughness: .85, flatShading: true});
+function box(w, h, d, c, x, y, z, parent = scene) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+function cyl(r, h, c, x, y, z, seg = 10, parent = scene, r2) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r2 ?? r, h, seg), M(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+const PINK = '#d6336c', BLUE = '#2f7de1', ORG = '#e09a00', GRN = '#1e9e5a', GRAY = '#8a93a3', RED = '#e0443a';
+
+// ---- hotel room（朝食会場とロビー） ----
+box(30, .2, 22, '#d9cdb8', 0, -.1, 0);                                   // floor
+for (let i = 0; i < 6; i++) box(4.6, .02, 22, i % 2 ? '#d2c5ae' : '#ddd2bf', -12.5 + i * 5, .01, 0); // floor planks
+box(30, 9, .3, '#e3dbcf', 0, 4.5, -8);                                    // back wall
+box(.3, 9, 22, '#d8d0c3', -13, 4.5, 3); box(.3, 9, 22, '#d8d0c3', 13, 4.5, 3);
+[-9.5, 9.5].forEach(x => { box(4.2, 4.6, .12, '#bcd7ee', x, 4.6, -7.82); box(4.4, .2, .3, '#ffffff', x, 2.25, -7.7); box(.12, 4.6, .16, '#ffffff', x, 4.6, -7.74); }); // windows
+const wall = box(10.4, 5.6, .15, '#f4f1ea', 0, 5.3, -7.8);                   // display wall（9コマ用）
+function person(x, z, col, face = 0, parent = scene) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = face; parent.add(g);
+  cyl(.5, 1.5, '#2e333b', 0, .75, 0, 6, g); cyl(.4, .9, col, 0, 1.9, 0, 12, g); const hd = new THREE.Mesh(new THREE.IcosahedronGeometry(.34, 0), M('#d8b9a0')); hd.position.y = 2.68; hd.castShadow = true; g.add(hd); return g; }
+function child(x, z, col, face = 0, parent = scene) { const g = person(x, z, col, face, parent); g.scale.setScalar(.62); return g; }
+
+// ---- chapter props ----
+const G = {}; ['line', 'talk', 'watch', 'ladder', 'vpc', 'story'].forEach(k => { G[k] = new THREE.Group(); scene.add(G[k]); });
+// 1 体験の線：4つの台と、歩く人と、伸びる帯
+const ST = [[-7.5, BLUE, '利用前'], [-2.5, PINK, '利用中'], [2.5, ORG, '利用後'], [7.5, GRN, '全体']];
+const stands = ST.map(([x, c]) => cyl(1.1, .5, c, x, .25, 1.5, 24, G.line));
+const icons = [];
+icons.push(box(.7, 1.2, .12, '#2e333b', -7.5, 1.3, 1.5, G.line));                 // スマホ（探す）
+{ const g = new THREE.Group(); g.position.set(-2.5, .5, 1.5); G.line.add(g); box(1.4, 1.8, 1.2, '#f0e6d6', 0, .9, 0, g); box(1.5, .2, 1.3, PINK, 0, 1.9, 0, g); box(.4, .6, .05, '#6b4b33', 0, .3, .62, g); icons.push(g); } // ホテル
+{ const g = new THREE.Group(); g.position.set(2.5, .5, 1.5); G.line.add(g); box(1.3, 1, .1, '#ffffff', 0, .8, 0, g); box(1.1, .8, .05, '#8fc1e3', 0, .8, .06, g); icons.push(g); } // 写真
+{ const g = new THREE.Group(); g.position.set(7.5, .5, 1.5); G.line.add(g); for (let i = 0; i < 4; i++) box(1.1 - i * .15, .25, 1.1 - i * .15, i % 2 ? '#a8e0bf' : GRN, 0, .13 + i * .27, 0, g); icons.push(g); } // 積み重ね
+const ribbon = box(16, .06, .5, PINK, 0, .03, 3.4, G.line);
+const walker = person(-9.5, 3.4, '#4a5262', Math.PI / 2, G.line);
+// 2 聞く：向かい合う2人と、深くなる3つの層
+const desk = box(3.4, .2, 1.6, '#7b5a3e', 0, 1.4, -.6, G.talk); [[-1.5, -1.2], [1.5, -1.2], [-1.5, 0], [1.5, 0]].forEach(([x, z]) => box(.18, 1.3, .18, '#4a3a2c', x, .7, z, G.talk));
+const ask = person(-2.6, -.6, PINK, Math.PI / 2, G.talk), guest = person(2.6, -.6, BLUE, -Math.PI / 2, G.talk);
+const note = person(-4.2, .8, GRAY, 2.2, G.talk);
+const layers = [[BLUE, 4.7, 6.8], [ORG, 3.95, 5.6], [PINK, 3.2, 4.4]].map(([c, y, w], i) => { const m = box(w, .35, 2.2, c, 0, y, -4.2, G.talk); m.material.transparent = true; return m; });
+// 3 観る・選ぶ：ビュッフェ台と行列、観察する人
+const buffet = box(6, 1.1, 1.3, '#7b5a3e', -2.5, .55, -3.2, G.watch); for (let i = 0; i < 5; i++) cyl(.4, .25, '#f4f4f4', -4.7 + i * 1.1, 1.25, -3.2, 14, G.watch);
+const queue = []; [[BLUE, 0], [GRN, 1], [ORG, 0], [RED, 0], [GRAY, 1], [PINK, 0]].forEach(([c, kid], i) => { const p = kid ? child(0, 0, c, Math.PI, G.watch) : person(0, 0, c, Math.PI, G.watch); queue.push(p); });
+const clock = new THREE.Group(); G.watch.add(clock); clock.position.set(6.2, 4.0, -7.6); cyl(.9, .12, '#ffffff', 0, 0, 0, 32, clock).rotation.x = Math.PI / 2; const hand = box(.08, .7, .06, '#2e333b', 0, .3, .1, clock); const hand2 = box(.08, .5, .06, '#2e333b', .2, 0, .1, clock); hand2.rotation.z = -Math.PI / 2;
+const observer = person(5.4, 2.6, PINK, -2.3, G.watch); const board = box(.6, .8, .06, '#ffffff', 5.0, 2.1, 2.3, G.watch); board.rotation.y = -.8;
+const pickRing = cyl(.8, .06, GRN, 0, .05, 0, 24, G.watch);
+// 4 上位下位関係分析：下から積み上がる段
+const LAD = [[0, [0], '#8a93a3', 3.0], [1, [-3.2, 0, 3.2], BLUE, 2.5], [2, [-1.7, 1.7], ORG, 2.7], [3, [0], PINK, 3.8]];
+const LY = lv => .35 + lv * 1.35;
+const lad = []; LAD.forEach(([lv, xs, c, w]) => xs.forEach(x => lad.push({m: box(w, .7, 1.2, c, x, LY(lv), 0, G.ladder), lv})));
+const ladRods = []; [[0, [-1, 0, 1].map(k => k * 1.1), 0], [1, [-1.7, 1.7], 1], [2, [-.8, .8], 2]].forEach(([lv, xs]) => xs.forEach(x => { const r = box(.12, .65, .12, '#6b7280', x, LY(lv) + .67, 0, G.ladder); r.userData.lv = lv; ladRods.push(r); }));
+const crown = cyl(.45, .5, '#ffd23a', 0, LY(3) + .75, 0, 6, G.ladder, .2);
+// 5 VPC：四角（提供）と円（顧客）がかみ合う
+const sq = new THREE.Group(), ci = new THREE.Group(); G.vpc.add(sq, ci);
+box(3.2, .3, 3.2, BLUE, 0, 0, 0, sq); box(1.5, .34, 3, '#ffffff', -.8, .02, 0, sq); box(1.4, .34, 1.4, '#d9f2e3', .82, .02, -.78, sq); box(1.4, .34, 1.4, '#ffd9d4', .82, .02, .78, sq);
+cyl(1.8, .3, PINK, 0, 0, 0, 36, ci); const wedge = [GRN, RED, '#ffffff'].map((c, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, .34, 24, 1, false, i * Math.PI * 2 / 3, Math.PI * 2 / 3 - .06), M(c)); m.castShadow = true; m.position.y = .02; ci.add(m); return m; });
+const spark = []; for (let i = 0; i < 10; i++) spark.push(box(.18, .18, .18, '#ffd23a', 0, 0, 0, G.vpc));
+// 6 9コマ：壁に3×3のパネル
+const panels = []; for (let i = 0; i < 9; i++) { const m = box(2.9, 1.4, .1, i === 8 ? '#ffd9e6' : '#ffffff', -3.2 + (i % 3) * 3.2, 7.2 - Math.floor(i / 3) * 1.65, -7.6, G.story);
+  box(2.5, .7, .04, ['#cfe0f6', '#cfe0f6', '#f6e3c4', '#f6d0dd', '#f6d0dd', '#f6d0dd', '#f6d0dd', '#f6e3c4', PINK][i], 0, .1, .07, m); box(1.8, .1, .04, '#6b7280', -.2, -.45, .07, m); panels.push(m); }
+const family = [person(-1.6, -1.6, BLUE, -.3, G.story), person(-.4, -1.4, GRN, -.2, G.story), child(.7, -1.7, ORG, .1, G.story), child(1.5, -1.5, PINK, .2, G.story)];
+const tbl = box(3.6, .2, 1.4, '#7b5a3e', 0, 1.3, -2.8, G.story); [[-1.6, -3.3], [1.6, -3.3], [-1.6, -2.3], [1.6, -2.3]].forEach(([x, z]) => box(.16, 1.2, .16, '#4a3a2c', x, .65, z, G.story));
+
+// ---- labels (DOM overlay projected) ----
+const LBL = []; const lroot = document.getElementById('labels');
+function label(text, color, obj, dy = .8, on = [0, 999]) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = text; d.style.background = color; lroot.appendChild(d); LBL.push({d, obj, dy, on}); }
+ST.forEach(([x, c, s], i) => label(s, c, stands[i], 2.6, [1.2 + i * 1.6, 13]));
+label('体験は点ではなく線', PINK, ribbon, .9, [8.6, 13]);
+label('行動', BLUE, layers[0], .8, [15.5, 26]); label('文脈・背景', ORG, layers[1], .8, [17.5, 26]); label('価値観（本音）', PINK, layers[2], .8, [19.5, 26]);
+label('聞き手・記録・観察', GRAY, note, 3.4, [21.5, 26]);
+label('7時台のピークを観察', '#4a5262', clock, 1.3, [28, 39]); label('実際に使った人を選ぶ', GRN, queue[1], 2.4, [32, 39]);
+label('「朝食会場が狭い」', GRAY, lad[0].m, .9, [40.5, 52]); label('具体的な理由（Do）', BLUE, lad[3].m, .9, [42.5, 52]); label('上位の理由', ORG, lad[5].m, .9, [44.5, 52]);
+label('家族で落ち着いて一日を始めたい（Be）', PINK, lad[6].m, 1.45, [46.5, 52]);
+label('提供するもの', BLUE, sq, 1.0, [53.2, 65]); label('顧客：ジョブ・ペイン・ゲイン', PINK, ci, 1.0, [54, 65]); label('かみ合う＝フィット', '#c99a00', spark[0], .9, [59.5, 65]);
+label('9コマシナリオ', PINK, panels[1], 1.1, [66.5, 78]); label('積み重なる価値', PINK, panels[8], -1.1, [70, 78]); label('改修後の朝', GRN, family[1], 3.2, [72, 78]);
+const v = new THREE.Vector3();
+function placeLabels(t) { for (const L of LBL) { const show = t >= L.on[0] && t < L.on[1]; L.d.style.display = show ? 'block' : 'none'; if (!show) continue;
+  L.obj.getWorldPosition(v); v.y += L.dy; v.project(cam); L.d.style.left = ((v.x + 1) / 2 * W) + 'px'; L.d.style.top = ((1 - v.y) / 2 * H) + 'px'; L.d.style.opacity = Math.min(1, (t - L.on[0]) / .4); } }
+
+// ---- timeline ----
+const CH = ['体験は線', '奥まで聞く', '観て選ぶ', '本質的な目的', '価値をかみ合わせる', '描いて直す'];
+const SEG = [0, 13, 26, 39, 52, 65, 78];
+const SUBS = [
+  ['UXは利用前・利用中・利用後・全体', '画面や竣工の瞬間だけでは分からない', 'UX spans before, during and after use, and the whole stay, not just one moment.'],
+  ['質問は直近の具体的な出来事から', '行動→文脈・背景→価値観の順に掘る', 'Ask about a recent real event, then dig from action to context to values.'],
+  ['ピーク時の現地を観察し', '対象者は属性ではなく行動で選ぶ', 'Observe the site at peak time, and recruit people by what they actually did.'],
+  ['発話の上に「なぜ」を重ね', '場面が変わっても残る目的を見つける', 'Stack the reasons above each remark to reach the goal that holds in any scene.'],
+  ['ペインとゲインに提供側を対応させ', '重要で満たされていない一点に絞る', 'Match each offer to a pain or gain, and focus on what matters most and is unmet.'],
+  ['9コマシナリオで体験を物語にし', '複数案を見せて直す。改修の目的は1文で', 'Tell the experience in nine panels, show several drafts, fix them, and agree the goal in one sentence.']];
+const chips = document.getElementById('chips'); CH.forEach(c => { const d = document.createElement('span'); d.className = 'chip'; d.textContent = c; chips.appendChild(d); });
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), eio = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const eb = x => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const L3 = (a, b, k) => new THREE.Vector3().lerpVectors(new THREE.Vector3(...a), new THREE.Vector3(...b), k);
+const S = x => Math.max(.001, x);
+// camera keys per chapter: [pos0, look0, pos1, look1]
+const CAM = [
+  [[-6, 6.0, 13.5], [-3.5, 1.2, 1.5], [5, 6.8, 14.5], [2, 1.2, 1.5]],
+  [[-5, 4.4, 11], [0, 2.6, -1.5], [4, 5.0, 11.5], [0, 2.6, -2]],
+  [[7, 5.6, 12], [1, 2.2, -1], [-3, 6.4, 13], [1.5, 2.4, -1.5]],
+  [[-7, 3.6, 12], [0, 2.4, 0], [5, 4.6, 13.5], [0, 3.0, 0]],
+  [[0, 9.5, 8.5], [0, .5, 0], [2.5, 7, 8], [0, 1, 0]],
+  [[0, 5.2, 10], [0, 5.4, -7], [3, 5.6, 14], [0, 3.6, -4]]];
+let lastCh = -1;
+window.render = function (t) {
+  let ch = SEG.findIndex((s, i) => t >= s && t < SEG[i + 1]); if (ch < 0) ch = 5;
+  const lt = t - SEG[ch], dur = SEG[ch + 1] - SEG[ch], k = eio(lt / dur);
+  const [p0, l0, p1, l1] = CAM[ch]; cam.position.copy(L3(p0, p1, k)); cam.lookAt(L3(l0, l1, k));
+  G.line.visible = ch === 0; G.talk.visible = ch === 1; G.watch.visible = ch === 2; G.ladder.visible = ch === 3; G.vpc.visible = ch === 4; G.story.visible = ch === 5;
+  // 1 line
+  stands.forEach((s, i) => { const a = eo((lt - .6 - i * 1.6) / .5); s.scale.set(S(a), 1, S(a)); });
+  icons.forEach((g, i) => { const a = eb((lt - 1 - i * 1.6) / .6); g.scale.setScalar(S(a)); g.rotation.y = i === 0 ? 0 : Math.sin(lt * .8 + i) * .2; });
+  { const a = eo((lt - .8) / 7.5); ribbon.scale.x = S(a); ribbon.position.x = -8 + 8 * a; walker.position.x = -9.5 + 18.5 * eio(cl((lt - .8) / 9)); walker.position.y = Math.abs(Math.sin(lt * 7)) * .08; }
+  // 2 talk
+  layers.forEach((m, i) => { const a = eo((lt - 2.2 - i * 2) / .7); m.scale.set(S(a), 1, S(a)); m.material.opacity = .95; m.position.y = [4.7, 3.95, 3.2][i] + (1 - a) * .8; });
+  [ask, guest].forEach((p, i) => { p.children[2].position.y = 2.68 + Math.max(0, Math.sin(t * 5 + i * 3)) * .05; });
+  // 3 watch
+  queue.forEach((p, i) => { const a = eo((lt - .4 - i * .35) / .8); const tx = -.8 + i * 1.15, tz = -1.6 + i * .55; p.position.set(tx + (1 - a) * 8, 0, tz + (1 - a) * 3); p.rotation.y = -2.6; p.visible = a > .01; });
+  hand.rotation.z = -lt * .6; pickRing.position.set(-.8 + 1.15, .05, -1.6 + .55); pickRing.scale.setScalar(S(eb((lt - 6) / .5))); pickRing.material.emissive = new THREE.Color(GRN); pickRing.material.emissiveIntensity = .3 + .3 * Math.sin(t * 6);
+  observer.rotation.y = -2.3 + Math.sin(lt * .7) * .25;
+  // 4 ladder
+  lad.forEach((o, i) => { const a = eb((lt - .6 - o.lv * 2.2 - (i % 3) * .3) / .6); o.m.scale.set(S(a), S(a), S(a)); });
+  ladRods.forEach(r => { r.scale.y = S(eo((lt - 1.6 - r.userData.lv * 2.2) / .5)); });
+  { const a = eb((lt - 7.6) / .6); crown.scale.setScalar(S(a)); crown.rotation.y = lt * 1.2; lad[6].m.material.emissive = new THREE.Color(PINK); lad[6].m.material.emissiveIntensity = lt > 7.6 ? .25 + .2 * Math.sin(t * 5) : 0; }
+  // 5 vpc
+  { const a = eio((lt - 1.5) / 4.5); sq.position.set(-5.2 + a * 3.4, .5, 0); ci.position.set(5.2 - a * 3.4, .5, 0); sq.rotation.y = (1 - a) * .6; ci.rotation.y = -(1 - a) * .8 + lt * .05;
+    wedge.forEach((w, i) => { w.position.y = .02 + (lt > .8 + i * .5 ? 0 : 2); });
+    spark.forEach((s, i) => { const b = cl((lt - 6.2) / 1.4); const ang = i / 10 * Math.PI * 2; s.position.set(Math.cos(ang) * b * 2.4, 1 + b * 1.5 - b * b * 1.2, Math.sin(ang) * b * 2.4); s.visible = b > 0 && b < 1; s.rotation.set(lt * 3, lt * 2, 0); });
+    spark[0].visible = true; if (lt < 6.2) spark[0].position.set(0, 1, 0); }
+  // 6 story
+  panels.forEach((p, i) => { const a = eo((lt - .5 - i * .55) / .5); p.rotation.y = (1 - a) * Math.PI / 2; p.scale.setScalar(S(a)); });
+  family.forEach((p, i) => { p.children[2].position.y = 2.68 + Math.abs(Math.sin(t * 3 + i)) * .04; });
+  renderer.render(scene, cam);
+  placeLabels(t);
+  if (ch !== lastCh) { [...chips.children].forEach((c, i) => c.className = 'chip' + (i === ch ? ' on' : i < ch ? ' done' : '')); const [a, b, e] = SUBS[ch];
+    document.getElementById('j1').textContent = a; document.getElementById('j2').textContent = b; document.getElementById('e').textContent = e; lastCh = ch; }
+  const so = Math.min(1, lt / .35) * Math.min(1, (dur - lt) / .3 + (ch === 5 ? 1 : 0)); document.querySelector('.sub').style.opacity = cl(so);
+};
+window.TOTAL = 78; window.ready = true;
+</script></body></html>
