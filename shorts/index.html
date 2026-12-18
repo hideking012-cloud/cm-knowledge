@@ -57,7 +57,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
       <h2 id="ttl"></h2>
       <p id="dsc"></p>
       <div class="links"><a id="lfull" href="#">詳しい動画を見る</a><a id="lrep" href="#">レポートを読む</a></div>
-      <div class="meta" id="voice-note"></div><div class="meta" id="listen-hint">全短編に男性ナレーションを収録。会議では消音したまま、映像内の字幕でも視聴できます。BGM：オリジナル。</div>
+      <div class="meta" id="voice-note"></div><div class="meta" id="listen-hint">映像内の字幕でも視聴できます。BGM：オリジナル。</div>
     </aside>
   </section>
   <h3 class="sec" id="list">LIBRARY<small>テーマを選ぶと再生します</small></h3>
@@ -136,9 +136,11 @@ const SHORTS = [
   { slug: 'drainage-pipe', title: '汚水・雑排水と塩ビ管（VP・VU）', dur: '2:04', desc: '排水の呼び名の違いと、VP・VUの使い分け、勾配、区画貫通、満水試験。', full: '../animations/haisui_animation.html', report: '../drainage-pipe-report.html' },
   { slug: 'retroactive-application', title: '既存遡及と法改正の変遷', dur: '2:10', desc: '古い建物の不適合は既存不適格か違反か。見分け方と証明、きっかけの工事、緩和、消防法、1950年からの年表。', full: '../animations/sokyu_animation.html', report: '../retroactive-application-report.html' },
 ];
-const RECORDED = new Set(["accessibility-renovation", "aluminum", "article-8-12", "asbestos-maintenance", "asphalt", "building-area-ratios", "building-confirmation", "building-services-renewal", "cliff-ordinance", "cm-basics", "column-base", "communication", "concrete", "development-certificate", "development-permission", "drainage-pipe", "earth-retaining", "earthworks-development", "emergency-elevator", "emergency-lighting", "evacuation-facilities", "existing-building-conversion", "facade-maintenance", "facilitation", "farmland-conversion", "fire-compartment", "fire-resistance", "fire-safety-cm", "fire-zones", "firefighting-equipment", "formwork", "glass", "ground-investigation", "hvac-renewal", "insulation", "interior-fire-limits", "landscape-ordinance", "live-hotel-renovation", "long-term-repair-budget", "natural-parks", "negotiation", "painting", "pile-work", "plating", "pm-jissen", "pmp-cm", "presentation", "priority", "rebar-work", "renovation-cost-changes", "resin", "retroactive-application", "road-access", "roof-waterproofing", "scaffolding", "sealing", "seismic-retrofit", "smoke-control", "stainless", "steel-bolt", "steel-connections", "steel-material", "stone", "task-management", "tile", "time-management", "vecd", "wood"]);
+const RECORDED = new Set(["dx-rfp", "accessibility-renovation", "aluminum", "article-8-12", "asbestos-maintenance", "asphalt", "building-area-ratios", "building-confirmation", "building-services-renewal", "cliff-ordinance", "cm-basics", "column-base", "communication", "concrete", "development-certificate", "development-permission", "drainage-pipe", "earth-retaining", "earthworks-development", "emergency-elevator", "emergency-lighting", "evacuation-facilities", "existing-building-conversion", "facade-maintenance", "facilitation", "farmland-conversion", "fire-compartment", "fire-resistance", "fire-safety-cm", "fire-zones", "firefighting-equipment", "formwork", "glass", "ground-investigation", "hvac-renewal", "insulation", "interior-fire-limits", "landscape-ordinance", "live-hotel-renovation", "long-term-repair-budget", "natural-parks", "negotiation", "painting", "pile-work", "plating", "pm-jissen", "pmp-cm", "presentation", "priority", "rebar-work", "renovation-cost-changes", "resin", "retroactive-application", "road-access", "roof-waterproofing", "scaffolding", "sealing", "seismic-retrofit", "smoke-control", "stainless", "steel-bolt", "steel-connections", "steel-material", "stone", "task-management", "tile", "time-management", "vecd", "wood"]);
 const READINGS_UPDATED = new Set(["asphalt", "cliff-ordinance", "column-base", "earth-retaining", "earthworks-development", "facade-maintenance", "formwork", "rebar-work", "scaffolding", "steel-bolt", "steel-connections", "tile"]);
 const $ = id => document.getElementById(id), v = $('v');
+const allRecorded = SHORTS.every(s => RECORDED.has(s.slug));
+$('listen-hint').textContent = (allRecorded ? '全短編に男性ナレーションを収録。' : '音声の有無は各動画に表示しています。') + '消音時も映像内の字幕で視聴できます。BGM：オリジナル。';
 let cur = 0;
 function refreshSound() {
   const off = v.muted || v.volume === 0;
@@ -159,7 +161,7 @@ $('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" d
 const cards = [...document.querySelectorAll('.card')];
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg';
+  v.src = s.slug + '.mp4' + (s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg';
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report;
   cards.forEach((c, k) => c.setAttribute('aria-current', k === cur ? 'true' : 'false'));
