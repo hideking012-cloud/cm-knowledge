@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#cfc8bd;font-family:"Noto Sans CJK JP","Noto Sans JP",sans-serif}
+#c{position:absolute;inset:0}
+.top{position:absolute;left:0;right:0;top:22px;text-align:center}
+.ttl{display:inline-block;background:#ffd23a;color:#1d1d1d;font-weight:900;font-size:46px;padding:8px 30px;border-radius:14px;letter-spacing:.02em}
+.en{margin-top:8px;font-size:22px;font-weight:700;color:#2b2b2b;text-shadow:0 0 6px rgba(255,255,255,.8)}
+.chips{margin-top:10px;display:flex;gap:12px;justify-content:center}
+.chip{font-size:20px;font-weight:800;padding:4px 14px;border-radius:9px;background:#3a3f47;color:#fff;opacity:.92}
+.chip.on{background:#ffd23a;color:#1d1d1d}
+.chip.done{background:#e9cf74;color:#1d1d1d}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}
+.j1,.j2{font-size:56px;font-weight:900;line-height:1.22;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 4px #000,0 0 10px rgba(0,0,0,.9),3px 3px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000}
+.j2{color:#ff3b30}
+.e{margin-top:6px;font-size:24px;font-weight:700;color:#fff;text-shadow:0 0 4px #000,2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:26px;font-weight:900;color:#fff;padding:4px 16px;border-radius:999px;border:3px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div class="top"><div class="ttl">DX企画とシステムRFP</div><div class="en">DX Planning &amp; System RFP</div>
+<div class="chips" id="chips"></div></div>
+<div id="labels"></div>
+<div class="sub"><div class="j1" id="j1"></div><div class="j2" id="j2"></div><div class="e" id="e"></div></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const W = 1920, H = 1080;
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#cfc8bd');
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 200);
+scene.add(new THREE.HemisphereLight('#ffffff', '#8a8070', 1.6));
+const sun = new THREE.DirectionalLight('#ffffff', 2.2); sun.position.set(6, 12, 8); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50}); scene.add(sun);
+const M = c => new THREE.MeshStandardMaterial({color: c, roughness: .85, flatShading: true});
+function box(w, h, d, c, x, y, z, parent = scene) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+function cyl(r, h, c, x, y, z, seg = 10, parent = scene) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), M(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+
+// ---- room ----
+box(30, .2, 22, '#d9cdb8', 0, -.1, 0);                         // floor
+box(30, 9, .3, '#d6cfc4', 0, 4.5, -8);                          // back wall
+box(.3, 9, 22, '#cfc7bb', -13, 4.5, 3); box(.3, 9, 22, '#cfc7bb', 13, 4.5, 3);
+// whiteboard
+const wb = box(9, 4.6, .15, '#f2f2ef', -3.2, 4.6, -7.8); box(9.2, .18, .5, '#7b8594', -3.2, 2.2, -7.6);
+// monitor
+box(4.6, 2.7, .18, '#1d2430', 5.6, 4.7, -7.8); const scr = box(4.3, 2.4, .05, '#2d5fa8', 5.6, 4.7, -7.68);
+// table
+const table = new THREE.Group(); scene.add(table);
+box(12, .3, 3.6, '#7b5a3e', 0, 1.6, 1.5, table); [[-5.4, .4], [5.4, .4], [-5.4, 2.6], [5.4, 2.6]].forEach(([x, z]) => box(.3, 1.5, .3, '#4a3a2c', x, .8, z, table));
+// people
+function person(x, z, col, face = 0) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = face; scene.add(g);
+  cyl(.55, 1.6, '#2e333b', 0, .8, 0, 6, g); cyl(.42, .9, col, 0, 1.95, 0, 12, g); const hd = new THREE.Mesh(new THREE.IcosahedronGeometry(.36, 0), M('#d8b9a0')); hd.position.y = 2.75; hd.castShadow = true; g.add(hd);
+  cyl(.38, .2, '#f4f4f4', 0, 3.08, 0, 10, g); return g; }
+const people = [person(-3.6, -.9, '#2f7de1'), person(0, -.9, '#1e9e5a'), person(3.6, -.9, '#f08a1c'), person(-3.6, 4.1, '#7c4dcc', Math.PI), person(0, 4.1, '#e0443a', Math.PI), person(3.6, 4.1, '#4a5262', Math.PI)];
+
+// ---- chapter props ----
+const G = {}; ['flow', 'moscow', 'nfr', 'funnel', 'eval', 'docs'].forEach(k => { G[k] = new THREE.Group(); scene.add(G[k]); });
+// 1 flow on whiteboard: nodes + loop
+const flowNodes = [[-6.6, 5.6, '#2f7de1'], [-4.2, 5.6, '#2f7de1'], [-1.8, 5.6, '#e09a00'], [.6, 5.6, '#1e9e5a'], [-1.8, 3.6, '#e0443a']].map(([x, y, c]) => box(1.7, .8, .14, c, x, y, -7.62, G.flow));
+const flowArrows = [[-5.4, 5.6], [-3, 5.6], [-.6, 5.6]].map(([x, y]) => box(.6, .12, .1, '#4a5262', x, y, -7.62, G.flow));
+const loopBar = box(.12, 1.1, .1, '#e0443a', -1.8, 4.6, -7.62, G.flow);
+// 2 MoSCoW stacks on table
+const MC = ['#e0443a', '#e09a00', '#2f7de1', '#8a93a3'], mosCards = [];
+MC.forEach((c, k) => { for (let i = 0; i < [4, 3, 2, 2][k]; i++) mosCards.push({m: box(1.6, .08, 1.1, c, -4.2 + k * 2.8, 1.8 + i * .1, 1.5, G.moscow), k, i}); });
+// 3 NFR pillars
+const pillars = [['#6c5ce7', 2.6], ['#1e9e5a', 2.0], ['#2f7de1', 2.3], ['#e09a00', 1.6]].map(([c, h], i) => { const m = box(1.2, 1, 1.2, c, -4.5 + i * 3, 0, 1.5, G.nfr); m.userData.h = h; return m; });
+const check = new THREE.Group(); G.nfr.add(check); box(.35, 1.0, .35, '#1e9e5a', -.3, 0, 0, check).rotation.z = .7; box(.35, 2.0, .35, '#1e9e5a', .55, .35, 0, check).rotation.z = -.55; check.position.set(5.6, 4.0, -7.2);
+// 4 funnel: cubes long list -> short list -> RFP docs
+const cubes = []; for (let i = 0; i < 12; i++) cubes.push(box(.6, .6, .6, '#8a93a3', -5.5 + (i % 6) * .9, 2.1, .6 + Math.floor(i / 6) * .9, G.funnel));
+const rfpDocs = [0, 1].map(i => box(1.5, .06, 2, '#ffffff', 3.4 + i * 2.1, 1.8, 1.5, G.funnel));
+// 5 eval: two stands + ruler + score bars
+const standX = box(2.4, 2.2, 1.4, '#3a3f47', -2.6, 1.1, 1.5, G.eval), standY = box(2.4, 2.2, 1.4, '#3a3f47', 2.6, 1.1, 1.5, G.eval);
+const barsX = [], barsY = []; for (let i = 0; i < 5; i++) { barsX.push(box(.34, 1, .34, '#6c5ce7', -3.5 + i * .45, 2.2, 1.5, G.eval)); barsY.push(box(.34, 1, .34, '#1e9e5a', 1.7 + i * .45, 2.2, 1.5, G.eval)); }
+const ruler = box(7.5, .3, .9, '#ffd23a', 0, 6, 1.5, G.eval); for (let i = 0; i < 15; i++) box(.06, .1, .5, '#3a3f47', -3.5 + i * .5, .2, -.1, ruler);
+// 6 docs on table (final)
+const finalDocs = ['#ffffff', '#fff1c4', '#d8e6ff', '#d9f2e3', '#ffd9d4'].map((c, i) => box(1.5, .06, 1.9, c, -4.8 + i * 2.4, 1.78, 1.5, G.docs));
+
+// ---- labels (DOM overlay projected) ----
+const LBL = []; const lroot = document.getElementById('labels');
+function label(text, color, obj, dy = .8, on = [0, 999]) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = text; d.style.background = color; lroot.appendChild(d); LBL.push({d, obj, dy, on}); }
+label('5W1H・業務フロー', '#2f7de1', flowNodes[0], 1.0, [1.2, 11]); label('差戻しループ', '#e0443a', flowNodes[4], -.9, [4.5, 11]);
+['Must', 'Should', 'Could', "Won't"].forEach((s, k) => label(s, MC[k], mosCards.find(c => c.k === k).m, 1.1, [13 + k * .5, 22]));
+[['稼働率 99.9%', 0], ['3秒以内', 1], ['国内保存', 2], ['SSO', 3]].forEach(([s, i]) => label(s, ['#6c5ce7', '#1e9e5a', '#2f7de1', '#e09a00'][i], pillars[i], 1.0, [25 + i * .6, 33]));
+label('受け入れテスト', '#1e9e5a', check, 1.6, [29, 33]);
+label('RFI：候補を広く', '#5b6474', cubes[2], 1.1, [34.5, 44]); label('RFP：提案依頼', '#6c5ce7', rfpDocs[0], .9, [39.5, 44]);
+label('ものさし（配点・5/3/1点）', '#c99a00', ruler, .7, [45.5, 55]); label('X社', '#6c5ce7', standX, 2.2, [47.5, 55]); label('Y社', '#1e9e5a', standY, 2.2, [47.5, 55]);
+label('必須条件で確認', '#e0443a', barsX[3], 1.0, [51.5, 55]);
+['プロジェクト概要', '機能一覧', '非機能要件', '評価基準と配点', 'フィードバック'].forEach((s, i) => label(s, ['#5b6474', '#6c5ce7', '#2f7de1', '#1e9e5a', '#e0443a'][i], finalDocs[i], .9, [57 + i * .5, 70]));
+const v = new THREE.Vector3();
+function placeLabels(t) { for (const L of LBL) { const show = t >= L.on[0] && t < L.on[1]; L.d.style.display = show ? 'block' : 'none'; if (!show) continue;
+  L.obj.getWorldPosition(v); v.y += L.dy; v.project(cam); L.d.style.left = ((v.x + 1) / 2 * W) + 'px'; L.d.style.top = ((1 - v.y) / 2 * H) + 'px'; L.d.style.opacity = Math.min(1, (t - L.on[0]) / .4); } }
+
+// ---- timeline ----
+const CH = ['業務を見る', '要求を書く', '非機能・テスト', 'RFIとRFP', '提案を評価', 'CMでの使い方'];
+const SEG = [0, 11, 22, 33, 44, 55, 70];
+const SUBS = [
+  ['業務を5W1Hと業務フロー図で見える化', '目的・理想・指標を1枚にそろえる', 'Map the work with 5W1H and a flow chart, then align the goal, ideal state and KPIs.'],
+  ['要求を分けてMoSCoWで優先度をつけ', '曖昧な言葉を数値と条件に書き換える', 'Split requirements, prioritise with MoSCoW, and turn vague words into numbers and conditions.'],
+  ['非機能要求も数字で書き', '要求ごとに受け入れテストを用意する', 'Write non-functional needs in numbers and prepare an acceptance test for each requirement.'],
+  ['RFIで候補を絞り', 'RFPで方法・費用・日程の提案をもらう', 'Narrow the field with an RFI, then request proposals on method, cost and schedule with an RFP.'],
+  ['読む前にものさしを決め', '合計点だけでなく必須条件で選ぶ', 'Set the scoring yardstick before reading, and choose on mandatory conditions, not totals alone.'],
+  ['良い点を認め、事実→理由→依頼で伝える', '見積要項書と業者選定にもそのまま使える', 'Recognise strengths and give feedback as fact, reason and request. The same works for tender documents.']];
+const chips = document.getElementById('chips'); CH.forEach(c => { const d = document.createElement('span'); d.className = 'chip'; d.textContent = c; chips.appendChild(d); });
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), eio = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const L3 = (a, b, k) => new THREE.Vector3().lerpVectors(new THREE.Vector3(...a), new THREE.Vector3(...b), k);
+// camera keys per chapter: [pos0, look0, pos1, look1]
+const CAM = [
+  [[-3.2, 4.8, 3.2], [-3.2, 4.6, -7.8], [-2.6, 4.9, 1.6], [-2.8, 4.6, -7.8]],
+  [[0, 8.5, 9.5], [0, 1.6, 1.5], [1.2, 7.2, 7.8], [-.4, 1.6, 1.2]],
+  [[-2, 6.2, 12.5], [.5, 2.8, 0], [2, 5.6, 11], [1, 3.2, -1]],
+  [[-6, 7, 9], [0, 2, 1.5], [4, 6.5, 8.5], [1.5, 1.8, 1.5]],
+  [[0, 6.0, 12], [0, 2.8, 1.5], [0, 5.2, 10], [0, 3.0, 1.5]],
+  [[0, 5.2, 7.5], [0, 2, 1.5], [0, 10.5, 17], [0, 3.5, -2]]];
+let lastCh = -1;
+window.render = function (t) {
+  const ch = Math.min(5, SEG.findIndex((s, i) => t >= s && t < SEG[i + 1]) < 0 ? 5 : SEG.findIndex((s, i) => t >= s && t < SEG[i + 1]));
+  const lt = t - SEG[ch], dur = SEG[ch + 1] - SEG[ch], k = eio(lt / dur);
+  const [p0, l0, p1, l1] = CAM[ch]; cam.position.copy(L3(p0, p1, k)); cam.lookAt(L3(l0, l1, k));
+  // visibility of prop groups
+  G.flow.visible = true; G.moscow.visible = ch === 1; G.nfr.visible = ch === 2; G.funnel.visible = ch === 3; G.eval.visible = ch === 4; G.docs.visible = ch === 5;
+  // flow build
+  flowNodes.forEach((n, i) => { const s = eo((t - .5 - i * .8) / .5); n.scale.set(Math.max(.001, s), Math.max(.001, s), 1); });
+  flowArrows.forEach((n, i) => { n.scale.x = Math.max(.001, eo((t - 1.1 - i * .8) / .4)); });
+  const lp = eo((t - 4.2) / .5); loopBar.scale.y = Math.max(.001, lp); loopBar.material.emissive = new THREE.Color('#e0443a'); loopBar.material.emissiveIntensity = t > 4.7 ? .3 + .3 * Math.sin(t * 6) : 0;
+  // moscow cards drop
+  mosCards.forEach((c, j) => { const tt = lt - .6 - j * .35; const y0 = 6, y1 = 1.8 + c.i * .1; c.m.position.y = ch === 1 ? (tt <= 0 ? 50 : y0 + (y1 - y0) * Math.min(1, tt * tt * 3)) : y1; });
+  // nfr pillars rise
+  pillars.forEach((p, i) => { const s = ch === 2 ? eo((lt - .6 - i * .7) / .8) : 0; const h = Math.max(.001, p.userData.h * s * .95); p.scale.y = h; p.position.y = 1.75 + h / 2; });
+  { const s = ch === 2 ? eo((lt - 6.5) / .6) : 0; check.scale.setScalar(Math.max(.001, s)); check.rotation.y = lt * .6; }
+  // funnel: cubes drop out to 3, then docs
+  cubes.forEach((c, i) => { const keep = [1, 4, 8].includes(i); const out = ch === 3 && !keep ? eo((lt - 3 - i * .12) / .5) : 0; c.position.y = 2.1 - out * 4; c.material.color.set(ch === 3 && keep && lt > 4 ? '#2f7de1' : '#8a93a3');
+    const sIn = ch === 3 ? eo((lt - .3 - i * .08) / .4) : 0; c.scale.setScalar(Math.max(.001, sIn)); });
+  rfpDocs.forEach((d, i) => { const s = ch === 3 ? eo((lt - 6.2 - i * .5) / .5) : 0; d.scale.set(Math.max(.001, s), 1, Math.max(.001, s)); d.position.y = 1.8 + (1 - s) * 1.5; d.rotation.y = (1 - s) * 1.2; });
+  // eval: ruler descends first, then bars grow
+  { const s = ch === 4 ? eo((lt - .8) / 1.2) : 0; ruler.position.y = 8 - s * 3.6; ruler.visible = s > 0; }
+  const sx = [5, 4, 5, 2, 4], sy = [4, 5, 3, 5, 4];
+  barsX.forEach((b, i) => { const s = ch === 4 ? eo((lt - 3.2 - i * .3) / .6) : 0; const h = Math.max(.001, sx[i] * .35 * s); b.scale.y = h; b.position.y = 2.2 + h / 2; b.material.color.set(i === 3 && lt > 7.5 ? '#e0443a' : '#6c5ce7'); });
+  barsY.forEach((b, i) => { const s = ch === 4 ? eo((lt - 3.4 - i * .3) / .6) : 0; const h = Math.max(.001, sy[i] * .35 * s); b.scale.y = h; b.position.y = 2.2 + h / 2; });
+  // final docs
+  finalDocs.forEach((d, i) => { const s = ch === 5 ? eo((lt - .5 - i * .4) / .5) : 0; d.scale.set(Math.max(.001, s), 1, Math.max(.001, s)); d.position.y = 1.78 + (1 - s) * 2; });
+  // people idle bob
+  people.forEach((p, i) => { p.children[2].position.y = 2.75 + Math.sin(t * 2 + i) * .03; });
+  scr.material.color.set(['#2d5fa8', '#3a3f8f', '#1e6b52', '#5b3c9a', '#2d5fa8', '#1e6b52'][ch]);
+  renderer.render(scene, cam);
+  placeLabels(t);
+  // chips + subs
+  if (ch !== lastCh) { [...chips.children].forEach((c, i) => c.className = 'chip' + (i === ch ? ' on' : i < ch ? ' done' : '')); const [a, b, e] = SUBS[ch];
+    document.getElementById('j1').textContent = a; document.getElementById('j2').textContent = b; document.getElementById('e').textContent = e; lastCh = ch; }
+  const so = Math.min(1, lt / .35) * Math.min(1, (dur - lt) / .3 + (ch === 5 ? 1 : 0)); document.querySelector('.sub').style.opacity = cl(so);
+};
+window.TOTAL = 70; window.ready = true;
+</script></body></html>

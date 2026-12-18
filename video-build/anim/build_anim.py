@@ -7,7 +7,9 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 root = here.parent.parent
-src = (root / 'animations' / 'haien_animation.html').read_text(encoding='utf8')
+# haien_animation.html は HUD 化済みのため、未加工の元ファイル（hud/orig-anim）があればそちらを土台にする
+_orig = root / 'video-build' / 'hud' / 'orig-anim' / 'haien_animation.html'
+src = (_orig if _orig.exists() else root / 'animations' / 'haien_animation.html').read_text(encoding='utf8')
 lib = (here / 'lib.js').read_text(encoding='utf8')
 COMMON_READ = [('架空', 'かくう'), ('CM', 'シーエム'), ('1つ', 'ひとつ'), ('2つ', 'ふたつ'), ('3つ', 'みっつ'), ('4つ', 'よっつ'), ('㎡', '平方メートル')]
 

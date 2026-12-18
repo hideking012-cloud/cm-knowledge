@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DX企画とシステムRFP：業務を見て、要求を数値で書き、提案を物差しで選ぶ｜詳細レポート</title>
+<meta name="description" content="テクノロジー活用実践研修（全8日）の内容を建設CMの目線で再構成。5W1H・業務フロー・MoSCoW・SMART・非機能要求・受け入れテスト・RFI/RFP・提案評価とフィードバックを、架空の修繕案件管理アプリの例で整理します。">
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#142237;--panel2:#0f1b2e;--ink:#edf4ff;--sub:#adbed4;--line:#304159;--accent:#8ee1d0;--warn:#ff8a7a;--law:#6aa6ff;--spec:#8ee1d0;--case:#b79cff;--yel:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Inter,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px 10px;z-index:9}
+header.top{border-bottom:1px solid var(--line);padding:14px 22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1160px;margin:auto}
+header.top a{font-weight:700;font-size:15px}
+header.top .nav{display:flex;gap:20px;flex-wrap:wrap}
+main{max-width:1160px;margin:0 auto;padding:24px 22px 60px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;margin:10px 0 8px}
+.kicker{display:inline-block;background:var(--accent);color:#0a1220;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
+.lead{color:var(--sub);font-size:1.05rem}
+.meta{font-size:13px;color:var(--sub)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0}
+nav.toc ol{list-style:none;margin:6px 0 0;padding-left:0;columns:2;column-gap:28px;font-size:14.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 24px 20px;margin:20px 0}
+h2{font-size:1.35rem;border-left:6px solid var(--accent);padding-left:12px;margin:18px 0 10px}
+h3{font-size:1.08rem;margin:18px 0 6px;color:var(--accent)}
+p,li{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;background:var(--panel2)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#1c2f4d;color:var(--accent);white-space:nowrap}
+.tw{overflow-x:auto}
+.note{background:#1d2b1f;border:1px solid #3f6b47;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.warn{background:#3a1f22;border:1px solid #8a3b33;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.case{background:#231d3d;border:1px solid #5c4d99;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+.flow li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;flex:1 1 150px}
+.flow li b{display:block;color:var(--yel)}
+.k{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;color:#0a1220;margin:0 3px;vertical-align:1px}
+.k.law{background:var(--law)}.k.spec{background:var(--spec)}.k.case{background:var(--case)}
+figure{margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.src li{margin:4px 0;font-size:14.5px}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+a:focus-visible{outline:3px solid #efbe77;outline-offset:3px}
+@media (max-width:640px){nav.toc ol{columns:1}section{padding:4px 14px 16px}}
+@media print{body{background:#fff;color:#000}section,nav.toc{background:#fff;color:#000}header.top,nav.toc{display:none}}
+table,.note,.warn,.case,.flow li,.src li,nav.toc ol{font-size:16px}figcaption{font-size:14px}td,th{font-size:16px}
+:root{color-scheme:dark;--ink:#edf4ff;--sub:#b7c7dd;--line:#34465f;--accent:#ffac82;--bg:#0a1220;--blue:#8ed6ff;--green:#8ee1c4}header.top{background:#142237}nav.toc,section{background:#142237}th,.flow li{background:#223550}.note{background:#352e1d;border-color:#756137}.warn{background:#3e2529;border-color:#87505a}.case{background:#28253f;border-color:#5c568c}.meta,footer{font-size:14px}table,.note,.warn,.case,.src li{font-size:16px}.flow li{font-size:15px}.skip:focus{background:#223550;color:#fff}@media print{:root{color-scheme:light;--ink:#172133;--sub:#45546a;--line:#b5c2d2;--bg:white;--blue:#155ba1}body,section,nav.toc{background:white}.note,.warn,.case,th,.flow li{background:#eef2f7}}</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><a href="index.html">CM知識一覧 ｜ DX企画とシステムRFP</a>
+<div class="nav"><a href="index.html">CM知識一覧へ戻る</a><a href="animations/dx_rfp_animation.html">動画解説</a></div></header>
+<main id="main">
+<span class="kicker">詳細レポート</span>
+<h1>DX企画とシステムRFP：業務を見て、要求を数値で書き、提案を物差しで選ぶ</h1>
+<p class="lead">受講した「テクノロジー活用実践研修」（全8日）の内容を、建設CMの目線で再構成しました。業務の見える化 → 要求定義 → RFP（提案依頼書）→ 提案の評価までを、発注者の立場で順に整理します。</p>
+<p class="meta">最終確認：2026年12月18日。研修資料の記述をもとに自分の言葉でまとめたもので、資料の転載ではありません。事例の会社・金額・件数は説明用の架空のものです。<br>値の区別：<span class="k law">研修内容</span>研修で学んだ考え方　<span class="k spec">実務</span>改修CMでの使い方　<span class="k case">架空例</span>説明用の架空の例</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#scope">結論</a></li>
+<li><a href="#map">全体の流れ（8日間）</a></li>
+<li><a href="#see">業務を見る：AsIs から ToBe へ</a></li>
+<li><a href="#think">考える道具：クリティカルシンキング</a></li>
+<li><a href="#req">要求を書く：要求定義</a></li>
+<li><a href="#nfr">非機能要求と受け入れテスト</a></li>
+<li><a href="#doc">要求定義書と見直しチェック</a></li>
+<li><a href="#build">作り方を選ぶ：SaaS・個別開発・オンプレミス</a></li>
+<li><a href="#rfp">RFI と RFP</a></li>
+<li><a href="#cost">費用と契約</a></li>
+<li><a href="#eval">届いた提案を評価する</a></li>
+<li><a href="#case">架空例：2社の提案を比べる</a></li>
+<li><a href="#fb">対等なフィードバック</a></li>
+<li><a href="#cm">建設CMに置き換える</a></li>
+<li><a href="#talk">会話例</a></li>
+<li><a href="#check">実践チェックリスト</a></li>
+<li><a href="#limit">限界と注意</a></li>
+<li><a href="#sources">出典</a></li></ol></nav>
+
+<section id="scope" aria-labelledby="scope-h"><h2 id="scope-h">結論</h2>
+<div class="note"><b>要点（3つ）</b><ol>
+<li><b>業務を図にしてから道具を選ぶ</b>：5W1H と業務フロー図で現状（AsIs）を見える化し、目的・理想（ToBe）・指標を1枚にそろえる。手続きそのものが要るかを先に疑う。</li>
+<li><b>要求は「誰がどう測るか」まで書く</b>：MoSCoW で優先度をつけ、Must の要求から曖昧な言葉を数値と条件に置き換える。非機能要求も数字で書き、要求ごとに受け入れテストを用意する。</li>
+<li><b>提案は読む前に物差しを決める</b>：RFP に評価基準と配点を書き、5点・3点・1点の線を先に引く。合計点だけで決めず、必須条件と「修正で解決できるか」を見て選び、事実 → 理由 → 依頼で対等に伝える。</li></ol></div>
+<p>研修全体のゴールは「業務課題の発見から、システム提案の評価まで、自部署の変革を自分の手で動かせる状態」になることでした。技術は協力企業やツールで補えても、組織の何が課題でどこへ向かうかは自分たちにしか決められない、というのが一貫したメッセージです <span class="k law">研修内容</span>。</p></section>
+
+<section id="map" aria-labelledby="map-h"><h2 id="map-h">全体の流れ（8日間）</h2>
+<div class="tw"><table><tr><th>段階</th><th>日</th><th>テーマ</th><th>できあがるもの</th></tr>
+<tr><td rowspan="3">業務を見る</td><td>1</td><td>業務変革ワークショップ（前半）</td><td>対象業務の 5W1H、AsIs の業務フロー図</td></tr>
+<tr><td>2</td><td>業務変革ワークショップ（後半）</td><td>DXの目的・ToBe・指標、構成図、段階的な導入計画</td></tr>
+<tr><td>3</td><td>DXクリティカルシンキング</td><td>MECE・ロジックツリー・マトリクスで構造化した企画</td></tr>
+<tr><td rowspan="2">要求を書く</td><td>4</td><td>要求定義実践（前半）</td><td>要求の 5W1H 分解、追加ヒアリング項目、MoSCoW の優先度</td></tr>
+<tr><td>5</td><td>要求定義実践（後半）</td><td>SMART で具体化した要求、非機能要求、受け入れテスト、要求定義書</td></tr>
+<tr><td rowspan="3">RFPで選ぶ</td><td>6</td><td>システムRFP作成WS（前半）</td><td>構成方針、ユースケース図、機能一覧（FM・FS）</td></tr>
+<tr><td>7</td><td>システムRFP作成WS（後半）</td><td>簡易RFP（概要・機能・非機能・前提・提案依頼・見積条件・評価基準）</td></tr>
+<tr><td>8</td><td>最終発表会</td><td>2社の提案の評価、選定理由、協力企業へのフィードバック</td></tr></table></div>
+<p>前の日の成果物が、そのまま次の日の材料になる構成でした。要求定義書は RFP の本文に、機能一覧は RFP の別紙に、RFP の評価基準は提案評価の物差しになります。</p></section>
+
+<section id="see" aria-labelledby="see-h"><h2 id="see-h">業務を見る：AsIs から ToBe へ</h2>
+<h3>変化と変革</h3>
+<div class="tw"><table><tr><th></th><th>変化（フォアキャスト）</th><th>変革（バックキャスト）</th></tr>
+<tr><td>考え方</td><td>現状から課題を見つけ、積み上げて直す</td><td>理想の姿を先に描き、逆算して道筋を決める</td></tr>
+<tr><td>使う道具</td><td>5W1H、業務フロー図、なぜなぜ分析</td><td>DXの目的、ToBe、指標、構成図、段階的な導入計画</td></tr></table></div>
+<p>どちらか一方ではなく、現状の把握と理想の言語化の両方が出発点になります <span class="k law">研修内容</span>。</p>
+<h3>業務改善の流れ</h3>
+<ol class="flow"><li><b>対象業務の決定</b>データが貯まっている／時間がかかっている業務から</li><li><b>AsIs の整理</b>5W1H と業務フロー図</li><li><b>ToBe の設定</b>DXの目的・理想・指標</li><li><b>課題一覧</b>なぜなぜ分析・ロジックツリー</li><li><b>施策の立案と選定</b>成果の大きさ×実現可能性</li><li><b>計画の策定</b>段階的な導入と定着</li></ol>
+<p>最大のリスクは「定着しないこと」とされ、関係者を早めに巻き込むことが強調されていました。推進役自身が企画に腹落ちしていることが前提です。</p>
+<h3>5W1H で業務を言葉にし、ツッコミを入れる</h3>
+<div class="tw"><table><tr><th>5W1H</th><th>架空例：定例会議の議事録づくり</th><th>ツッコミ</th></tr>
+<tr><td>What</td><td>決定事項・宿題・発言要旨の記録</td><td>この記録は本当に使われているか</td></tr>
+<tr><td>When</td><td>会議後に下書き → 確認 → 配布まで3日</td><td>どこまで短くしたいか</td></tr>
+<tr><td>Who</td><td>担当者が作り、参加者全員が確認</td><td>確認する人を減らせないか</td></tr>
+<tr><td>Why</td><td>決定と宿題を明確にし、次の行動につなげる</td><td>この目的に最低限必要な情報は何か</td></tr>
+<tr><td>How</td><td>メモ → 下書き → 全員確認 → 修正 → 配布</td><td>録画や文字起こしのデータは使えないか</td></tr></table></div>
+<p>業務を言葉にすると、普段は気づかない「ツッコミどころ」が見え、課題のあたりがつきます。部門をまたぐ案件ほど、暗黙の前提をそろえる効果が大きくなります。</p>
+<h3>業務フロー図で見る所</h3>
+<ul><li><b>差戻しなどのループ</b>：1回は小さな手間でも、N回繰り返すと大きな負担になる。繰り返しの処理や、人の判断が入らない分岐は自動化の候補。</li>
+<li><b>データが貯まる所／使われていない所</b>：集める・まとめる・使うのどの段がある（ない）かを確かめる。</li>
+<li><b>描く過程そのもの</b>：担当者どうしで描くと、認識のずれが消える。</li></ul>
+<h3>データは「集める・まとめる・使う」</h3>
+<div class="tw"><table><tr><th>段</th><th>やること</th><th>例</th></tr>
+<tr><td>集める</td><td>入力の形を決める。ツールや IoT で記録をデジタル化する</td><td>フォーム、スマホ写真、センサー</td></tr>
+<tr><td>まとめる</td><td>ひとつの台帳・データベースへ。転記と重複をなくす</td><td>構造化データ（表）、データベース</td></tr>
+<tr><td>使う</td><td>可視化・通知・予測・推薦・生成・自動化</td><td>ダッシュボード、しきい値の通知</td></tr></table></div>
+<p>使う施策が増えると次のデータが集まり、施策の範囲が広がります。このサイクルを、安定したデータ収集から速く回すことが鍵とされていました。AI は「何を入れて何を出すか」を決め、1つの AI に1つの役割を与えるのが基本で、すべてを任せず人と協働する流れに組みます。</p>
+<div class="warn">生成AIの利用：研修でも、社内情報・個人情報・顧客情報を外部の生成AIに入力しないこと、利用は社内で認められたツールに限ること、出力は必ず人が確認することが前提とされていました。</div>
+<h3>DXの目的・ToBe・指標</h3>
+<p>DXの目的は、顧客体験（CX）と従業員体験（EX）を良くして、中長期の事業利益につなげることと整理されていました。目的・AsIs・ToBe・指標を1枚にそろえ、指標は「ビジネスの目線」と「現場が嬉しい目線」の両方で決めます。デジタル技術を使わない施策（業務の廃止、委託、フローの再設計）も施策に含まれます。</p>
+<div class="case"><span class="k case">架空例</span>修繕案件の管理（年約400件）。目的：進み具合がすぐ分かり、手配が早まる。AsIs：Excel台帳とメール、施設からの問い合わせ週15件、月次集計に2日。ToBe：登録 → 見積もり → 査定 → 稟議 → 発注を1画面で追える。指標：月次集計 2日 → 半日、問い合わせ ほぼ0件。</div>
+<h3>シナリオは大きく、検証は小さく</h3>
+<div class="tw"><table><tr><th>PoCで確かめること</th><th>問い</th></tr>
+<tr><td>価値検証</td><td>使われるか。その技術でなければ解決できないか。効果は出るか</td></tr>
+<tr><td>技術検証</td><td>仕組みとして実現できるか。精度やセキュリティの要件を満たすか。今のツールで代替できないか</td></tr>
+<tr><td>事業性検証</td><td>初期費用・運用費に対して、削減できる時間や効果が見合うか</td></tr></table></div>
+<p>推進のポイントは3つ。いきなり大きく変えずに一つずつ検証を重ねる、現場が恩恵を受ける所から始める、シナリオの合意を先に取っておく。</p></section>
+
+<section id="think" aria-labelledby="think-h"><h2 id="think-h">考える道具：クリティカルシンキング</h2>
+<p>DXの企画は、企画 → 実行 → PoC のサイクルを速く回すことが成功の鍵とされ、そのために仮説思考が勧められていました。仮説を支えるのが、枠を外して発想するラテラル思考、筋道を通すロジカル思考、前提を問い直すクリティカルシンキングの3つです <span class="k law">研修内容</span>。</p>
+<div class="tw"><table><tr><th>道具</th><th>使い方</th><th>改修CMでの例</th></tr>
+<tr><td>結論・根拠・方法の一貫性</td><td>話の重複・漏れ・ずれ、論理の飛びがないかを確かめる。相手に余計な作業をさせない</td><td>稟議資料で、結論と査定根拠と発注方法がつながっているか</td></tr>
+<tr><td>MECE（モレなくダブりなく）</td><td>3C・バリューチェーン・5W1H などの切り口でグループ分けする</td><td>増額要因を「数量・単価・仕様・範囲」に分ける</td></tr>
+<tr><td>ロジックツリー</td><td>問題を階層的に分解し、原因と打ち手を見つける</td><td>工期遅延の原因を工程・調達・承認・現場条件に分解</td></tr>
+<tr><td>影響度×実現性マトリクス</td><td>2軸に置き、すぐやる／主要／後回し／難題に分ける。なぜその位置かを根拠で説明する</td><td>改善要望を並べ、今期に入れる範囲を決める</td></tr>
+<tr><td>仮説思考</td><td>今ある情報で最も可能性の高い結論を置き、検証して直す。当たっている仮説より、仕事を前に進める仮説が良い仮説</td><td>「増額は仕様の上振れが主因」と置いて内訳で確かめる</td></tr></table></div>
+<div class="case"><span class="k case">架空例</span><b>道具の前に業務を疑う</b>：少額修繕の承認ルートが金額と施設の組み合わせで10通りあり、そのままアプリにしたら使われず、直接頼む人が増えた。記録を見ると少額案件の却下はゼロ。承認を「事後報告」に変えると、仕組みは数日でそろい、手配のリードタイムも短くなった。</div>
+<div class="warn">なんとなく起案したテーマは当たりにくい：データがあるから、要望があるから、で始めると、改善した工程以外に大きなボトルネックが残っていたり、効果が一部の人にしか届かなかったりします。全体のどこが詰まっているかを、データで確かめてから選びます。</div></section>
+
+<section id="req" aria-labelledby="req-h"><h2 id="req-h">要求を書く：要求定義</h2>
+<h3>要求と要件の違い</h3>
+<div class="tw"><table><tr><th></th><th>要求定義</th><th>要件定義</th></tr>
+<tr><td>内容</td><td>利用者がシステムに何を求めるかを明確にする（What）</td><td>要求をシステムで実現できる条件として定義する（How）</td></tr>
+<tr><td>主体</td><td>発注者（ビジネス上どう実現したいかは発注者にしか決められない）</td><td>協力企業が中心（技術的な実現方法）。ただし発注者もできるだけ具体的な How を伝える</td></tr></table></div>
+<p>V字モデルでは、左上の要求定義と右上の受け入れテストが発注者の主体です。単体・結合・システムテストは「コードに不具合がないか」は確かめられても、「発注者の意図どおりか」は確かめられません。下流ほど修正の費用が大きくなるため、要求を上流で具体化します <span class="k law">研修内容</span>。</p>
+<h3>要求の集め方</h3>
+<p>ヒアリング、ワークショップ、既存システムの調査、業務の実地調査、工程の調査、プロトタイプや絵コンテなどを組み合わせます。曖昧な要求は、AsIs と ToBe の差を埋めるには何が必要か、という形で要求に落とします。</p>
+<h3>5W1H で要求を分解する</h3>
+<p>部門ごとの要求を 5W1H に分け、埋まらない枠があれば聞き漏らしや業務理解の不足のサインとして、「誰に何を聞くか」を書き出します。5W1H は要求の具体化だけでなく、受け入れテストのケース作りにも使えます。</p>
+<h3>MoSCoW で優先度をつける</h3>
+<div class="tw"><table><tr><th>区分</th><th>意味</th><th>架空例（修繕案件の管理）</th></tr>
+<tr><td>Must</td><td>これがないと運用できない最低限</td><td>案件の登録、稟議の承認</td></tr>
+<tr><td>Should</td><td>必要性は高いが、なくても最低限は回る</td><td>現場写真の添付</td></tr>
+<tr><td>Could</td><td>利便性の向上。余裕があれば</td><td>施設別のグラフ</td></tr>
+<tr><td>Won't</td><td>今回は対応しない（次期以降に検討）</td><td>他社システムとの自動連携</td></tr></table></div>
+<p>1つの文に2つ以上の要求が入っていたり、粒度が粗すぎたりすると、ほぼすべてが Must になります。先に分割してから優先度をつけ、関係者で合意します。「これがないと、どの業務が止まりますか」と問うのが合意のコツです。</p>
+<h3>SMART と曖昧な言葉の書き換え</h3>
+<p>具体的（Specific）・測れる（Measurable）・達成できる（Achievable）・目的に関係する（Relevant）・期限がある（Time-bound）の観点で、Must の要求から具体化します。</p>
+<div class="tw"><table><tr><th>具体化したい言葉</th><th>書き換え方</th><th>定義に注意する言葉</th><th>決めること</th></tr>
+<tr><td>簡単に</td><td>何クリック／何ステップ以内で</td><td>登録・記録</td><td>範囲、どこに何が反映されるか、確認方法</td></tr>
+<tr><td>すぐに</td><td>何秒以内、どの操作の完了以降</td><td>集計</td><td>対象・期間・方法・タイミング・使い道</td></tr>
+<tr><td>効率的に</td><td>どの作業をなくし、システム内で完結させるか</td><td>連携</td><td>連携元・連携先・方法・内容</td></tr>
+<tr><td>自動で</td><td>自動化する作業と範囲</td><td>把握・確認</td><td>何を見て、その後どう動くか</td></tr>
+<tr><td>通知する</td><td>対象者・タイミング・手段・内容</td><td>承認</td><td>承認プロセス・ロジック・承認時の動き</td></tr></table></div>
+<p>例：「出社・在宅を問わず簡単に記録したい」→「PCかスマホから3クリック以内で記録できる」。「その数字は、誰がどうやって測りますか」に答えられれば、確かめられる要求です。生成AIで言い換え案を出すこともできますが、社内で認められたツールに限り、元の意図に沿っているかを必ず照合します。</p></section>
+
+<section id="nfr" aria-labelledby="nfr-h"><h2 id="nfr-h">非機能要求と受け入れテスト</h2>
+<h3>機能要求と非機能要求</h3>
+<p>機能要求は「システムが何をするか」、非機能要求は「どのように動作するか」（性能・信頼性・セキュリティ・保守など）です。研修では FURPS＋ で抜けを確かめ、協力企業がよく使う IPA「非機能要求グレード」の大項目と対応させて読み替えていました <span class="k law">研修内容</span>。</p>
+<div class="tw"><table><tr><th>FURPS＋</th><th>非機能要求グレードの大項目</th><th>書き方の例（架空）</th></tr>
+<tr><td>機能性（Functionality）</td><td>セキュリティ</td><td>社内ID基盤とシングルサインオン（SSO）で連携。通信は TLS1.2 以上で暗号化</td></tr>
+<tr><td>使いやすさ（Usability）</td><td>対応する大項目なし（条件として書く）</td><td>初めての人が説明書なしで案件を登録できる</td></tr>
+<tr><td>信頼性（Reliability）</td><td>可用性</td><td>月間稼働率 99.9%以上。障害は2時間以内に復旧。毎日バックアップ</td></tr>
+<tr><td>性能（Performance）</td><td>性能・拡張性</td><td>朝のピークも95%の操作で3秒以内。利用者1.5倍でも同じ性能</td></tr>
+<tr><td>保守性（Supportability）</td><td>運用・保守性／移行性</td><td>平日9〜18時の問い合わせ窓口。過去3年分の台帳を移行</td></tr>
+<tr><td>＋（その他の制約）</td><td>システム環境・エコロジー</td><td>データは国内のデータセンターに保存</td></tr></table></div>
+<p>非機能要求は技術やインフラの知識が要るため、発注者がすべての数値を決め切るのは難しいとされます。業務上必要な水準を仮置きで書き、「誰が見ても合否を判定できる粒度」にしておき、協力企業の提案で現実的な水準にすり合わせます <span class="k spec">実務</span>。</p>
+<h3>受け入れテスト</h3>
+<div class="tw"><table><tr><th>項目</th><th>架空例：現場から修繕案件を登録する</th></tr>
+<tr><td>前提条件</td><td>施設担当のアカウントでログイン済み</td></tr>
+<tr><td>手順</td><td>スマホで「新規案件」を押し、写真を撮って登録する</td></tr>
+<tr><td>期待結果</td><td>案件一覧に表示され、CM担当に通知が届く</td></tr>
+<tr><td>合否基準</td><td>3クリック以内で完了。通知は10秒以内。月次の集計に反映される</td></tr></table></div>
+<p>要求とテストを番号で紐づけておくと（トレーサビリティ）、遅延時にテストケース単位ではなく要求単位で状況を見られ、Must の要求が動くことを最優先にできます。受け入れテストは要件定義の後に作るのが一般的ですが、要求定義の段階から作って共有すると、見落としの防止と合意形成に役立ちます。</p></section>
+
+<section id="doc" aria-labelledby="doc-h"><h2 id="doc-h">要求定義書と見直しチェック</h2>
+<p>要求定義書は、関係者の合意形成（言った・言わないの防止）、後工程の判断基準、抜け漏れの防止、契約・発注の根拠になります。基本項目は、背景・目的／プロジェクト体制／システム化の範囲／利用者と利害関係者／ユーザー要求一覧／非機能要求／要求の優先度／受け入れテスト／合意事項・承認です。</p>
+<div class="tw"><table><tr><th>観点</th><th>見直すポイント</th></tr>
+<tr><td>5W1H</td><td>「誰が」「なぜ」が曖昧な要求が残っていないか</td></tr>
+<tr><td>MoSCoW</td><td>Won't（今回やらないこと）が決まっているか。Must が全体の半分を超えていないか</td></tr>
+<tr><td>SMART</td><td>Must の要求に「簡単に」「すぐに」が残っていないか</td></tr>
+<tr><td>FURPS＋</td><td>1件も入っていない観点はないか。あれば本当に要らないのか</td></tr>
+<tr><td>受け入れテスト</td><td>Must の要求にテスト番号がついているか。誰がやっても同じ判定になるか</td></tr></table></div></section>
+
+<section id="build" aria-labelledby="build-h"><h2 id="build-h">作り方を選ぶ：SaaS・個別開発・オンプレミス</h2>
+<p>RFP は、ゴールの明確化 → 現状調査 → 構想 → 要求定義のあと、協力企業や製品を選ぶ段階で使います。システムを「使う人」と現状と理想を整理し、「作る人」と要件を具体化するのが、システムを「作らせる人」＝発注者の役割です。</p>
+<div class="tw"><table><tr><th>観点</th><th>SaaS を使う</th><th>クラウド上で個別開発</th><th>オンプレミス</th></tr>
+<tr><td>稼働までの期間</td><td>設定中心で短い</td><td>開発・テストに時間</td><td>機器の調達から必要</td></tr>
+<tr><td>初期費用</td><td>小さい（利用料が中心）</td><td>開発費が大きい</td><td>機器と開発の費用</td></tr>
+<tr><td>運用の手間</td><td>事業者に任せられる</td><td>基盤は任せ、アプリは保守</td><td>すべて自社</td></tr>
+<tr><td>業務への合わせやすさ</td><td>標準機能の範囲内</td><td>自由に作れる</td><td>自由に作れる</td></tr>
+<tr><td>既存システムとの連携</td><td>出力形式などを要確認</td><td>合わせて作れる</td><td>合わせて作れる</td></tr></table></div>
+<p>正解は1つではなく、期限・予算・運用体制で決まります。SaaS を軸にする場合も、標準機能で合わない部分（既存の連携形式、独自の承認ルートなど）は、RFP で「どう実現するか」を提案してもらいます。開発の進め方は、計画どおり進めやすいウォーターフォールと、変更に柔軟なアジャイルのトレードオフです。</p>
+<h3>ユースケース図と機能一覧（FM・FS）</h3>
+<ul><li><b>ユースケース図</b>：アクター（使う人・つながる外部システム）ごとに「〜する」を書き、システムの枠の中に置いて線で結ぶ。Must の要求がどれかのユースケースに入っているかを確かめる。</li>
+<li><b>機能一覧（ファンクショナリティマトリクス）</b>：機能を種類ごとに並べ、重要度 H（必須）／M（対応可否と追加費用を提案してもらう）／L（今回は対象外の候補）をつける。機能名は利用者が分かる6〜8文字が目安。重要度は使用頻度・使用時間・使用人数で判断する。</li>
+<li><b>機能詳細（FS）</b>：H の機能から、何ができればよいかを短く書く。完璧さより短時間で仕上げることを優先する。</li></ul></section>
+
+<section id="rfp" aria-labelledby="rfp-h"><h2 id="rfp-h">RFI と RFP</h2>
+<div class="tw"><table><tr><th></th><th>RFI（情報提供依頼書）</th><th>RFP（提案依頼書）</th></tr>
+<tr><td>目的</td><td>情報収集</td><td>具体的な提案の募集</td></tr>
+<tr><td>時期</td><td>プロジェクトの初期</td><td>概要・要求が決まった後</td></tr>
+<tr><td>内容</td><td>概要レベル</td><td>詳細な要件と条件</td></tr>
+<tr><td>相手</td><td>ロングリスト（候補を広く）</td><td>ショートリスト（RFIの回答で数社に絞る）</td></tr></table></div>
+<h3>RFPに書く項目</h3>
+<div class="tw"><table><tr><th>No</th><th>項目</th><th>書くこと</th></tr>
+<tr><td>1</td><td>プロジェクト概要</td><td>背景・目的・期待する効果（数字で）。最初に Why を書く。目的が伝わらないと的外れな提案が来る</td></tr>
+<tr><td>2</td><td>機能要件</td><td>機能一覧（FM・FS）と ToBe の業務の流れ。既存システムとのつなぎ方は提案を求める</td></tr>
+<tr><td>3</td><td>非機能要件</td><td>稼働時間・稼働率・性能・セキュリティ・データ移行・保存場所</td></tr>
+<tr><td>4</td><td>前提・制約</td><td>利用者数、連携する既存システム、稼働期限、運用体制、予算</td></tr>
+<tr><td>5</td><td>提案依頼内容</td><td>実現方式と理由、各機能への対応（標準／設定／追加開発／不可）、体制、移行、サポート、操作説明</td></tr>
+<tr><td>6</td><td>見積もりの条件</td><td>初期費用と運用費を分けた内訳、5年総額、H のみ／H＋M の2パターン、追加料金が発生する条件</td></tr>
+<tr><td>7</td><td>評価基準と配点</td><td>評価項目・見るポイント・配点（合計100点）</td></tr>
+<tr><td>8</td><td>通則</td><td>RFP発行、質問の受付と回答の共有、提出期限、提案説明会、選定結果の通知の日程</td></tr></table></div>
+<p>配点を RFP で開示すると、発注者が何を重視しているかが協力企業に伝わります。各社の採点表とコメントは社内用で、開示しません <span class="k law">研修内容</span>。</p></section>
+
+<section id="cost" aria-labelledby="cost-h"><h2 id="cost-h">費用と契約</h2>
+<div class="tw"><table><tr><th></th><th>イニシャルコスト（初期費用）</th><th>ランニングコスト（運用費）</th></tr>
+<tr><td>中身</td><td>開発費、初期セットアップ、導入支援（マニュアル・研修）</td><td>利用料、ユーザーサポート、アップデート対応</td></tr>
+<tr><td>見方</td><td>予算を超えたら、重要度の低い機能や複雑な機能から範囲を見直す</td><td>会社ごとの差が大きい。含まれる内容と追加料金の条件まで確認する</td></tr>
+<tr><td>削りすぎると</td><td>欲しい機能がない</td><td>障害が多いなど性能面の不満</td></tr></table></div>
+<p>データ移行の主役は、協力企業ではなく発注者側、特に業務担当者とされていました。どのデータが必要で、どれが不要かは業務のプロにしか判断できないためです。</p>
+<div class="tw"><table><tr><th></th><th>請負契約</th><th>準委任契約</th></tr>
+<tr><td>約束するもの</td><td>成果物の完成</td><td>業務の遂行</td></tr>
+<tr><td>責任</td><td>納期・品質の責任は協力企業</td><td>進め方・品質の判断は発注者が主体</td></tr>
+<tr><td>向く場面</td><td>最終成果物と納期が初期に明確</td><td>成果物や納期に不確実性があり、調整しながら進める</td></tr></table></div>
+<p>請負で契約する前には、要件を固め、双方の合意内容を明確にしておくことが重要です。契約条項の考え方は、IPA・経済産業省の「情報システム・モデル取引・契約書」が参考になります。スケジュールは、遅延に備えたバッファ、要件定義や準備の期間、発注者側の受け入れテストと修正の期間まで含めて組みます。</p></section>
+
+<section id="eval" aria-labelledby="eval-h"><h2 id="eval-h">届いた提案を評価する</h2>
+<ol class="flow"><li><b>1 判断基準を決める</b>読む前に、何を満たせば何点か</li><li><b>2 論点を見つける</b>分担して読み、良い点と論点を書く</li><li><b>3 論点を整理する</b>必須条件か、修正で解決できるか</li><li><b>4 採点して選ぶ</b>理由をもって1社を選ぶ</li><li><b>5 フィードバック</b>良い点と、確認・修正の依頼</li></ol>
+<h3>判断基準（例：運用・サポート）</h3>
+<div class="tw"><table><tr><th>点数</th><th>満たすこと</th></tr>
+<tr><td>5点</td><td>窓口・障害時の対応・操作説明が具体的で、発注者の運用負担が増えない</td></tr>
+<tr><td>3点</td><td>窓口と操作説明はあるが、障害時の対応や対応時間などが一部あいまい</td></tr>
+<tr><td>1点</td><td>窓口・障害対応・操作説明のどれかがない、または多くの運用作業を発注者に任せている</td></tr></table></div>
+<p>3点＝「おおむね満たす」を基準に、5点と1点の線を数字や言葉で引くと、評価者の間で点がそろいます。読んでから基準を決めると、提案に引っ張られます。</p>
+<h3>論点の3つの種類</h3>
+<div class="tw"><table><tr><th>種類</th><th>状態</th><th>例</th></tr>
+<tr><td>抜けている</td><td>RFPで頼んだのに答えていない</td><td>依頼した操作ログの保管期間が書かれていない</td></tr>
+<tr><td>あいまい</td><td>書いてあるが判断できない</td><td>「セキュリティに十分配慮します」だけ</td></tr>
+<tr><td>条件と合わない</td><td>RFPの条件と違う</td><td>応答「5秒以内」（RFPは3秒以内）</td></tr></table></div>
+<div class="warn">書いていないことは、良い方に解釈しません。確かめられないことは「満たしていない」として採点し、質疑や提案説明会での確認に回します。</div>
+<h3>選ぶときに見る3つ</h3>
+<ol><li><b>合計点</b>：差は参考にとどめる。</li><li><b>必須条件</b>：期限・予算・SSO連携・国内保存など、満たさないと使えない条件を満たすか。</li><li><b>修正で解決できるか</b>：満たさない点が、協力企業の修正や交渉で解決できそうか。</li></ol>
+<p>理由は「合計点が高いから」ではなく、「一番重視する○○を満たし、心配な△△は条件として確かめる」のように、上司や協力企業に説明できる形で残します。</p></section>
+
+<section id="case" aria-labelledby="case-h"><h2 id="case-h">架空例：2社の提案を比べる</h2>
+<p><span class="k case">架空例</span>ホテル・レジャー施設を運営する会社が、修繕案件の管理アプリを導入する想定です。RFPの主な条件：稼働期限は来年9月末、予算は初期800万円・運用費年240万円以内、SSOは稼働時から、会計システムへは既存の形式のCSVで連携、稼働率99.9%以上、過去3年分の台帳を移行、社内のシステム担当は3名。</p>
+<div class="tw"><table><tr><th>確認する条件</th><th>X社（SaaS）</th><th>Y社（個別開発）</th></tr>
+<tr><td>5年総額</td><td>1,200万円（初期300万円＋年180万円×5）</td><td>2,280万円（初期780万円＋年300万円×5）</td></tr>
+<tr><td>運用費 年240万円以内</td><td>満たす</td><td><b>条件と合わない</b>（年300万円）</td></tr>
+<tr><td>SSO（稼働時から）</td><td><b>条件と合わない</b>（稼働の半年後に対応予定）</td><td>稼働時から対応</td></tr>
+<tr><td>会計CSV（既存の形式）</td><td><b>条件と合わない</b>（自社標準の形式）</td><td>既存の形式に合わせる</td></tr>
+<tr><td>データ移行（3年分）</td><td><b>抜けている</b>（別途見積もり）</td><td>3年分・移行リハーサル2回</td></tr>
+<tr><td>稼働率 99.9%以上</td><td><b>条件と合わない</b>（99.5%）</td><td>99.9%</td></tr>
+<tr><td>追加料金の条件</td><td><b>あいまい</b>（別途協議）</td><td><b>あいまい</b>（運用費は「保守・運用一式」）</td></tr>
+<tr><td>運用の負担</td><td>事業者が運用</td><td><b>条件と合わない</b>（稼働後のOS・ミドルウェア更新を発注者に依頼。体制3名では難しい）</td></tr>
+<tr><td>期待する効果</td><td><b>あいまい</b>（「業務効率の向上」のみ）</td><td>RFPの指標に数字で回答</td></tr></table></div>
+<div class="case"><b>判断の例</b>：合計点だけならX社が有利でも、SSOと会計CSVは必須条件です。X社には、SSOの前倒しと既存形式のCSV出力が可能か、移行費用と追加料金の条件を確認します。Y社は条件への回答が具体的なので、運用費を年240万円以内に収める案（M機能の見直し、保守範囲の明確化）と、OS更新を保守範囲に含めることを条件に、第一候補とする判断がありえます。チームで意見が分かれた点は、何を重く見たかとあわせて記録します。</div></section>
+
+<section id="fb" aria-labelledby="fb-h"><h2 id="fb-h">対等なフィードバック</h2>
+<p>協力企業は、一緒にプロジェクトを進めるパートナーです。評価を一方的に伝えるのではなく、相手が次に動ける形で伝え、発注者側で補うこと（RFPで伝えきれていなかった情報、先に決めること）も引き受けます。必須条件にかかわるものから伝えます。</p>
+<div class="tw"><table><tr><th>ポイント</th><th>伝わりにくい</th><th>伝わる（架空例）</th></tr>
+<tr><td>決めつけない</td><td>「この性能では使えません」</td><td>「朝の始業前に約150名が同時に登録します。そのときの応答時間の見込みを示してください」</td></tr>
+<tr><td>丸投げしない</td><td>「いい感じに直してください」</td><td>「人事異動で承認者が年2回、約20名変わります。まとめて変更する方法と手順書の案をください」</td></tr>
+<tr><td>良い点も伝える</td><td>（指摘だけを並べる）</td><td>「ピーク時を想定した性能試験を計画に入れていただいている点は心強いです」</td></tr></table></div>
+<p>型は「事実（提案書のどこに何がある／ない）→ 理由（どの条件にかかわるか）→ 依頼（何を、いつまでに示してほしいか）」。選ばなかった会社にも、理由と評価した点を、次の機会につながる形で伝えます。</p></section>
+
+<section id="cm" aria-labelledby="cm-h"><h2 id="cm-h">建設CMに置き換える</h2>
+<div class="tw"><table><tr><th>システム発注</th><th>改修工事のCMでは</th><th>使い方 <span class="k spec">実務</span></th></tr>
+<tr><td>業務フロー図・AsIs/ToBe</td><td>施設の運用動線、改修前後の業務</td><td>工事中の営業制約や、改修後の運用変更を先に描く</td></tr>
+<tr><td>要求定義（What）</td><td>発注者要望書・基本計画</td><td>「きれいに」「使いやすく」を寸法・性能・期限に書き換える</td></tr>
+<tr><td>MoSCoW</td><td>必須工事／要望工事／次期へ回す工事</td><td>Won't を議事録に残し、次期の修繕計画へつなぐ</td></tr>
+<tr><td>非機能要求</td><td>性能・保証・営業中の制約の特記</td><td>騒音の時間帯、停電・断水の可否、保証年数を数字で書く</td></tr>
+<tr><td>受け入れテスト</td><td>竣工検査・試運転の合格基準</td><td>誰が見ても同じ判定になる検査項目にする</td></tr>
+<tr><td>RFI／RFP</td><td>事前の業者ヒアリング／見積要項書・現場説明書</td><td>前提をそろえ、見積もりの内訳様式と質疑の期限を示す</td></tr>
+<tr><td>評価基準と配点</td><td>業者選定の評価表・査定の根拠</td><td>読む前に基準を決め、「一式」「別途」を質疑で確かめる</td></tr>
+<tr><td>請負／準委任</td><td>工事請負契約／CM業務の委託</td><td>どちらが成果と進め方の責任を持つかを意識して説明する</td></tr></table></div>
+<p>CMは発注者の側に立って判断を支える立場です。システム導入でも工事でも、要求を確かめられる形にし、物差しを先に決め、提案者と対等に話す、という型は共通しています。</p></section>
+
+<section id="talk" aria-labelledby="talk-h"><h2 id="talk-h">会話例</h2>
+<div class="case"><b>会話例（架空）</b><br><b>事業部：</b>案件管理のアプリを入れたい。いちばん安い所でいいよね。<br><b>CM：</b>安さも大事ですが、まず「これがないと運用できない」条件を決めさせてください。社内IDでのログインと、会計への既存形式での連携は必須だと考えています。<br><b>事業部：</b>速さの条件も要る？<br><b>CM：</b>朝に施設からの登録が集中するので、ピーク時に3秒以内、と数字で書きます。数字は仮置きで、提案を見て調整します。<br><b>事業部：</b>提案が来たらどう比べる？<br><b>CM：</b>読む前に配点と5点・3点・1点の線を決めておきます。書いていないことは満たしていない扱いにして、質疑で確かめます。</div></section>
+
+<section id="check" aria-labelledby="check-h"><h2 id="check-h">実践チェックリスト</h2>
+<div class="tw"><table><tr><th>段階</th><th>確認すること</th><th>済</th></tr>
+<tr><td>業務を見る</td><td>対象業務を5W1Hで書き、ツッコミを入れたか</td><td>□</td></tr>
+<tr><td>業務を見る</td><td>業務フロー図で、ループと使われていないデータを見つけたか</td><td>□</td></tr>
+<tr><td>業務を見る</td><td>目的・AsIs・ToBe・指標を1枚にそろえ、道具の前に手続きの要否を問うたか</td><td>□</td></tr>
+<tr><td>要求を書く</td><td>要求を分割し、MoSCoWで優先度とWon'tを合意したか</td><td>□</td></tr>
+<tr><td>要求を書く</td><td>Mustの要求に「簡単に」「すぐに」が残っていないか</td><td>□</td></tr>
+<tr><td>要求を書く</td><td>非機能要求を数字で書き、FURPS＋で抜けを確かめたか</td><td>□</td></tr>
+<tr><td>要求を書く</td><td>Mustの要求に受け入れテストの番号がついているか</td><td>□</td></tr>
+<tr><td>RFP</td><td>Whyから書き、見積条件（初期・運用・5年総額・追加料金）と評価基準・配点を入れたか</td><td>□</td></tr>
+<tr><td>提案評価</td><td>読む前に5点・3点・1点の線を決めたか</td><td>□</td></tr>
+<tr><td>提案評価</td><td>抜け・あいまい・不一致を、必須条件と修正可否で整理したか</td><td>□</td></tr>
+<tr><td>伝える</td><td>良い点と、事実→理由→依頼（何を・いつまでに）で伝えたか</td><td>□</td></tr></table></div></section>
+
+<section id="limit" aria-labelledby="limit-h"><h2 id="limit-h">限界と注意</h2>
+<ul><li>本レポートは研修内容を学習用に要約・再構成したもので、研修資料の転載ではありません。用語の定義や手法の詳細は、出典の公的資料で確認してください。</li>
+<li>事例の会社・金額・件数・稼働率・期限はすべて説明用の <span class="k case">架空例</span> で、基準値ではありません。</li>
+<li>実際の発注・契約・システム導入の手続き、利用できるツール（生成AIを含む）は、所属組織の規程と決裁に従ってください。</li>
+<li>契約形態（請負・準委任）の選択と条項は、法務部門などの確認を経て決めてください。</li></ul></section>
+
+<section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">出典</h2><ul class="src">
+<li>受講した社外研修「テクノロジー活用実践研修」（全8日）の講義資料（受講資料。自分の言葉で再構成）</li>
+<li><a href="https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/youkenteigi20190912.html" target="_blank" rel="noopener">IPA「ユーザのための要件定義ガイド 第2版」（2019年）</a></li>
+<li><a href="https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/index.html" target="_blank" rel="noopener">IPA「非機能要求グレード2018」</a></li>
+<li><a href="https://www.ipa.go.jp/digital/model/review-point.html" target="_blank" rel="noopener">IPA・経済産業省「情報システム・モデル取引・契約書」からの見直しのポイント</a></li>
+<li><a href="https://www.ipa.go.jp/jinzai/skill-standard/dss/rcu1hd000000j76k-att/dss_ver2.0.pdf" target="_blank" rel="noopener">経済産業省・IPA「デジタルスキル標準」ver.2.0</a></li></ul>
+<p class="meta">資料は更新されることがあるため、利用時は最新版を確認してください。</p></section>
+</main>
+<footer>※研修内容の要点を学習用にまとめたものです。事例はすべて架空です。実際の発注・契約は所属組織の規程と契約に従います。<br><a href="index.html">CM知識一覧へ戻る</a> ｜ <a href="animations/dx_rfp_animation.html">動画解説</a></footer>
+</body>
+
+</html>

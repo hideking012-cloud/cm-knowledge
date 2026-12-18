@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DX企画とシステムRFP｜アニメーション解説</title>
+<style>
+  /* すべて .hs- で名前空間化（既存サイトのCSSと衝突しないように） */
+  .hs-player{--hs-ink:#1f2430;--hs-accent:#6c5ce7;--hs-sub:#5b6474;--hs-line:#d9dee7;
+    max-width:960px;margin:24px auto;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:var(--hs-ink)}
+  .hs-stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(20,30,50,.18);background:#0f1724}
+  .hs-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:pointer}
+  .hs-cap{margin:10px 0 0;min-height:3.4em;padding:10px 14px;border-radius:10px;background:#1f2430;color:#fff;font-size:15px;line-height:1.7}
+  .hs-bar{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .hs-btn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--hs-accent);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .hs-snd{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--hs-line);background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .hs-snd:focus-visible,.hs-btn:focus-visible,.hs-chip:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+  .hs-track{position:relative;flex:1;height:10px;border-radius:5px;background:var(--hs-line);cursor:pointer}
+  .hs-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;background:var(--hs-accent)}
+  .hs-tick{position:absolute;top:-3px;width:2px;height:16px;background:#fff;opacity:.9}
+  .hs-time{flex:none;font-size:13px;color:var(--hs-sub);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+  .hs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+  .hs-chip{border:1px solid var(--hs-line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--hs-ink)}
+  .hs-chip[aria-current="true"]{background:var(--hs-ink);border-color:var(--hs-ink);color:#fff}
+  .hs-text{margin-top:14px;font-size:14px;line-height:1.8;color:var(--hs-sub)}
+  .hs-text summary{cursor:pointer;color:var(--hs-ink);font-weight:700}
+  .hs-text ol{padding-left:1.4em}
+  .hs-src{font-size:12px;color:var(--hs-sub);margin-top:8px}
+  /* hs-ext v1 */
+  .hs-bar{flex-wrap:wrap}
+  .hs-track{flex:1 1 180px}
+  .hs-bgm,.hs-fs{flex:none;height:40px;border-radius:20px;border:1px solid var(--hs-line);background:#fff;color:var(--hs-ink);font-size:14px;font-weight:700;cursor:pointer;padding:0 14px}
+  .hs-fs{width:40px;padding:0;font-size:18px;display:grid;place-items:center}
+  .hs-bgm.hs-off{color:var(--hs-sub);text-decoration:line-through;background:#eef1f6}
+  .hs-rate{flex:none;height:40px;border-radius:20px;border:1px solid var(--hs-line);background:#fff;color:var(--hs-ink);font-size:14px;font-weight:700;padding:0 10px;cursor:pointer}
+  .hs-bgm:focus-visible,.hs-fs:focus-visible,.hs-rate:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+  .hs-player:fullscreen,.hs-player.hs-full{max-width:none;margin:0;padding:16px;background:#0f1724;overflow:auto;box-sizing:border-box}
+  .hs-player:-webkit-full-screen{max-width:none;margin:0;padding:16px;background:#0f1724;overflow:auto;box-sizing:border-box}
+  .hs-player.hs-full{position:fixed;inset:0;z-index:2147483000}
+  .hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,
+  .hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:calc((100vh - 190px) * 16 / 9);margin-left:auto;margin-right:auto}
+  .hs-player:fullscreen .hs-chips,.hs-player:fullscreen .hs-text,.hs-player.hs-full .hs-chips,.hs-player.hs-full .hs-text{display:none}
+  .hs-player:fullscreen .hs-time,.hs-player.hs-full .hs-time{color:#cfd6e4}
+.lesson-nav{max-width:960px;margin:20px auto;display:flex;gap:24px;flex-wrap:wrap;padding:0 12px;font:600 16px/1.6 Inter,"Yu Gothic UI",Meiryo,sans-serif}.lesson-nav a{color:#96e8d5;text-underline-offset:4px}body{margin:0;padding:0 16px;background:#0a1220}.hs-player{--hs-ink:#edf4ff;--hs-sub:#b6c6da;--hs-line:#35475f}.hs-chip{color:#1f2430}.hs-voice-label{color:#b6c6da;font-size:14px}.hs-voice{max-width:240px;height:40px;border-radius:20px;border:1px solid #d9dee7;background:#fff;color:#1f2430;font:14px "Yu Gothic UI",sans-serif;padding:0 8px}.hs-cap{font-size:16px}.hs-text{font-size:16px}.hs-src{font-size:14px}.hs-player:fullscreen,.hs-player.hs-full{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.hs-player:fullscreen .hs-stage,.hs-player.hs-full .hs-stage{flex:1;min-height:0;display:grid;place-items:center;width:100%;box-shadow:none}.hs-player:fullscreen canvas,.hs-player.hs-full canvas{width:100%;height:100%;object-fit:contain}.hs-player:fullscreen .hs-cap,.hs-player.hs-full .hs-cap{flex:none;min-height:0;margin-top:8px}.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-bar{flex:none;margin-top:8px}.hs-player:fullscreen .hs-stage,.hs-player:fullscreen .hs-cap,.hs-player:fullscreen .hs-bar,.hs-player.hs-full .hs-stage,.hs-player.hs-full .hs-cap,.hs-player.hs-full .hs-bar{max-width:1280px;width:100%}@media(max-width:600px){.lesson-nav{gap:16px}.hs-player{margin:12px auto}.hs-voice{max-width:190px}.hs-cap{font-size:15px}.hs-bar{gap:8px}}.hs-snd,.hs-bgm,.hs-fs,.hs-rate{color:#1f2430}.hs-chip[aria-current="true"]{background:#c4eadf;border-color:#81c8b7;color:#16392f}</style>
+</head>
+<body>
+<nav class="lesson-nav" aria-label="教材の移動"><a href="../index.html">CM知識一覧</a><a href="../dx-rfp-report.html">詳細レポートを読む</a></nav>
+
+<section class="hs-player" id="hs-dx_rfp" aria-label="DX企画とシステムRFP アニメーション解説">
+  <div class="hs-stage">
+    <canvas width="1280" height="720" role="img" aria-label="DX企画とシステムRFPを説明するアニメーション。下の「テキストで読む」に同じ内容があります。"></canvas>
+  </div>
+  <p class="hs-cap" aria-live="polite"></p>
+  <div class="hs-bar">
+    <button class="hs-btn" type="button" aria-label="再生">▶</button>
+    <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
+    <label class="hs-voice-label">音声 <select class="hs-voice" aria-label="ナレーションの声"><option>音声を確認中</option></select></label>
+    <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
+    <div class="hs-time">0:00 / 0:00</div>
+    <button class="hs-bgm" type="button" aria-pressed="true" aria-label="BGMのオン・オフ">BGM オン</button>
+    <select class="hs-rate" aria-label="再生速度"><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select>
+    <button class="hs-fs" type="button" aria-label="全画面">⛶</button>
+  </div>
+  <ul class="hs-chips"></ul>
+
+  <details class="hs-text">
+    <summary>テキストで読む</summary>
+    <ol>
+      <li><b>タイトル：</b>DX企画とシステムRFP。業務の見える化から、要求定義、提案依頼書、そして届いた提案の評価まで、システムを発注する側の進め方を解説します。全8日間の研修内容を、建設CMの目線で整理し直しました。</li>
+      <li><b>3つの段階：</b>流れは大きく3つの段階です。まず、業務を見る。現状を図にして、目的と理想の姿を決めます。次に、要求を書く。何が必要かを、数値と条件で確かめられる形にします。最後に、RFPで選ぶ。提案を依頼し、先に決めた物差しで比べて選びます。</li>
+      <li><b>変化と変革：</b>最初に、変化と変革の違いです。今の業務から課題を拾い、少しずつ直していくのが変化。積み上げる考え方です。理想の姿を先に描き、そこから逆算して道筋を決めるのが変革。現状の把握と、理想の言語化。この両方が出発点になります。</li>
+      <li><b>5W1Hで言語化：</b>対象の業務を、5W1Hで言葉にします。架空の例として、定例会議の議事録づくりを見ます。誰が、何を、いつ、どこで、なぜ、どのように。書き出したら、その作業は本当に要るか、もっと短くできないかと、自分でツッコミを入れます。目的が分かると、削れる作業が見えてきます。</li>
+      <li><b>業務フロー図：</b>次に、業務フロー図です。登場人物を並べ、作業を矢印でつなぎます。注目するのは2か所。差戻しのループと、データが貯まっているのに使われていない所です。1回なら小さな手間でも、年に400回繰り返せば大きな時間になります。図を描く過程で、担当者どうしの認識もそろいます。</li>
+      <li><b>集める・まとめる・使う：</b>データとデジタル技術の使い方は、集める、まとめる、使う、の3段で考えます。入力の形を決めて集め、ひとつにまとめ、可視化や通知、予測に使います。使う施策が増えると、次のデータも集まります。このサイクルを、安定したデータ収集から速く回すことが鍵です。</li>
+      <li><b>目的と指標：</b>DXの目的は、顧客の体験と従業員の体験を良くして、中長期の利益につなげることです。目的、現状、理想の姿、指標を1枚にそろえます。例えば、月次の集計を2日から半日に。指標は、ビジネスの目線と、現場が嬉しい目線の両方で決めます。</li>
+      <li><b>小さく検証：</b>理想を一度に作ろうとすると、目的も実現性も見えにくくなります。シナリオは大きく、検証は小さく。価値、技術、事業性の3つを、PoCで確かめながら段階的に広げます。現場が恩恵を受ける所から始め、先にシナリオの合意を取っておきます。</li>
+      <li><b>道具より業務：</b>架空の事例です。少額修繕の承認ルートが、金額と施設の組み合わせで10通りありました。それをそのままアプリにしたら、使われませんでした。記録を見ると、少額案件が却下された例はゼロ。承認を事後報告に変えると、仕組みは数日でそろい、手配もすぐになりました。道具の前に、業務そのものを疑います。</li>
+      <li><b>MECEと優先度：</b>問題は、モレなくダブりなく分けます。例えば、DXが進まない原因を、戦略、人、手段、環境に分けて並べます。次に、影響度と実現性の2つの軸に置くと、すぐやる所と、計画して進める所が見えます。なぜその位置なのかを、根拠で説明できるようにします。</li>
+      <li><b>要求と要件：</b>ここから要求定義です。要求は、何を実現したいかというワット。要件は、それをシステムでどう実現するかというハウです。V字モデルで見ると、要求定義は発注者が主体で、最後の受け入れテストも発注者が行います。下流に行くほど直す費用は大きくなるので、上流で具体化します。</li>
+      <li><b>MoSCoW：</b>集めた要求には、MoSCoWで優先度をつけます。マストは、ないと運用できないもの。シュッドは、必要だが代わりがあるもの。クッドは、余裕があれば。ウォントは、今回はやらないもの。ひとつの文に2つの要求が入っていると全部マストになるので、先に分けてから並べます。</li>
+      <li><b>曖昧語を数値に：</b>マストの要求から、曖昧な言葉を数値と条件に書き換えます。簡単に、はPCかスマホから3クリック以内で。すぐに、は申請から10秒以内に一覧へ表示。連携する、なら連携元、連携先、方法、タイミングまで。誰がどう測るかに答えられれば、確かめられる要求です。</li>
+      <li><b>非機能要求：</b>機能以外の要求も書きます。使いやすさ、信頼性、性能、保守性、そしてセキュリティや保存場所などの制約です。稼働率は99.9パーセント以上、ピーク時も95パーセントの操作で3秒以内、のように数字で書きます。数字は仮置きでよく、協力企業の提案を受けて現実的な水準にすり合わせます。</li>
+      <li><b>受け入れテスト：</b>要求ごとに、受け入れテストを用意します。前提条件、手順、期待結果、合否基準。誰がやっても同じ判定になるように書きます。要求とテストを番号で紐づけておくと、遅れが出たときも、マストの要求が動くことを最優先で確かめられます。</li>
+      <li><b>作り方を選ぶ：</b>作り方は、主に3つです。SaaSは、設定中心で早く安く、運用も事業者に任せられますが、標準機能の範囲内です。クラウドで個別に開発すれば業務に合わせられますが、費用と期間がかかります。オンプレミスは自由度が高い反面、機器も運用も自社です。期限、予算、運用体制で選びます。</li>
+      <li><b>RFIとRFP：</b>協力企業は、段階を踏んで選びます。まず候補を広く並べたロングリストを作り、情報提供依頼書、RFIで実績や概算を聞きます。数社に絞ったショートリストに、提案依頼書、RFPを送り、実現方法、費用、スケジュールの提案をもらいます。</li>
+      <li><b>RFPの中身：</b>RFPには、最初になぜを書きます。背景、目的、期待する効果を数字で。続いて、機能一覧と業務の流れ、非機能要件、前提と制約、提案してほしいこと、見積もりの条件、そして評価基準と配点です。配点を開示すると、発注者が何を重視しているかが伝わります。</li>
+      <li><b>費用と契約：</b>費用は、初期費用と運用費に分け、5年間の総額で比べます。運用費は会社ごとの差が大きいので、含まれる内容と追加料金の条件まで確認します。契約は、成果物の完成に責任を持つ請負と、作業の遂行を約束する準委任。準委任では、進め方と品質の判断が発注者側に残ります。</li>
+      <li><b>先にものさし：</b>提案書が届いたら、読む前にものさしを決めます。評価項目ごとに、何を満たせば5点か、3点か、1点か。次に論点を探します。頼んだのに答えていない、抜け。書いてあるが判断できない、あいまい。RFPの条件と違う、不一致。書いていないことは、良い方に解釈しません。</li>
+      <li><b>2社の提案：</b>架空の2社で見てみます。X社はSaaSで、5年総額1200万円。安く早い一方、シングルサインオンは稼働の半年後、会計との連携は自社標準の形式、データ移行は別途見積もりです。Y社は個別開発で2280万円。条件にはほぼ数字で答えていますが、運用費が年300万円で予算を超え、サーバーの更新作業を発注者に求めています。</li>
+      <li><b>選び方と伝え方：</b>合計点だけでは決めません。必須条件を満たすか、修正や交渉で解決できるかを見て、条件つきで第一候補を決めます。協力企業には、良い点を認めたうえで、事実、理由、依頼の順に伝えます。決めつけず、丸投げせず、何をいつまでに示してほしいかまで書きます。</li>
+      <li><b>CMに置き換える：</b>この流れは、建設CMの仕事にそのまま重なります。RFPは見積要項書、RFIは事前の業者ヒアリング。マストの整理は必須工事と要望工事の区分、非機能要求は性能や保証の特記、受け入れテストは竣工検査の合格基準、提案の評価は業者選定と査定の根拠です。</li>
+      <li><b>まとめ：</b>まとめです。業務を図にする。要求は数値で書く。先にものさしを決める。良い点も伝える。以上、DX企画とシステムRFPでした。</li>
+    </ol>
+    <p class="hs-src">音声は端末のMicrosoft日本語女性音声から選択できます。字幕は消音時も表示します。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：社外研修「テクノロジー活用実践研修」（全8日）の受講内容を自分の言葉で再構成／IPA「ユーザのための要件定義ガイド 第2版」「非機能要求グレード2018」／IPA・経済産業省「情報システム・モデル取引・契約書」／経済産業省・IPA「デジタルスキル標準」。会社・金額・件数はすべて架空例です。※解説用に要点を簡略化しています。</p>
+  </details>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('hs-dx_rfp');
+  const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  const W = 1280, H = 720;
+  const FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif';
+  const INK = '#1f2430', RED = '#e8432f', YEL = '#ffd84a';
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+
+  // ---------- utils ----------
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const eo = x => 1 - Math.pow(1 - cl(x), 3);
+  const eio = x => { x = cl(x); return x * x * (3 - 2 * x); };
+  const eb = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const PUFFS = Array.from({length: 46}, () => [rnd(), rnd(), rnd()]);
+  const f = (w, s) => `${w} ${s}px ${FONT}`;
+
+  // ---------- building section ----------
+  const CEIL = 172, FLOOR = 620, LW = 80, RW = 1200;
+  function room(opts = {}) {
+    const g = ctx.createLinearGradient(0, CEIL, 0, FLOOR);
+    g.addColorStop(0, '#f4efe6'); g.addColorStop(1, '#e6dccb');
+    ctx.fillStyle = '#cfe6f2'; ctx.fillRect(0, 0, W, H);           // sky / outside
+    ctx.fillStyle = g; ctx.fillRect(LW, CEIL, RW - LW, FLOOR - CEIL);
+    ctx.fillStyle = '#8a8f99';
+    ctx.fillRect(40, CEIL - 22, W - 80, 22);                         // ceiling slab
+    ctx.fillRect(40, FLOOR, W - 80, 24);                             // floor slab
+    ctx.fillStyle = '#9aa0aa';
+    ctx.fillRect(60, CEIL - 22, LW - 60, FLOOR - CEIL + 46);         // left wall
+    if (!opts.noRightWall) ctx.fillRect(RW, CEIL - 22, 20, FLOOR - CEIL + 46);
+    ctx.fillStyle = '#6f7580'; ctx.fillRect(40, FLOOR + 24, W - 80, 40);
+    // door + exit sign on left wall
+    if (opts.door) {
+      ctx.fillStyle = '#7a8a99'; ctx.fillRect(LW, FLOOR - 190, 14, 190);
+      ctx.fillStyle = '#1e9e5a'; rr(LW + 18, FLOOR - 250, 120, 40, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = f(800, 22); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('非常口', LW + 78, FLOOR - 229);
+    }
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+  function fire(x, t, s = 1) {
+    for (let i = 0; i < 3; i++) {
+      const fl = Math.sin(t * 12 + i * 2) * 6;
+      const hh = (70 - i * 18) * s + fl, ww = (34 - i * 9) * s;
+      ctx.fillStyle = ['#ff6a2b', '#ffa531', '#ffe27a'][i];
+      ctx.beginPath();
+      ctx.moveTo(x - ww, FLOOR);
+      ctx.quadraticCurveTo(x - ww * 0.9, FLOOR - hh * 0.5, x + Math.sin(t * 9) * 5, FLOOR - hh);
+      ctx.quadraticCurveTo(x + ww * 0.9, FLOOR - hh * 0.5, x + ww, FLOOR);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#5b3a2a'; ctx.fillRect(x - 46 * s, FLOOR - 10, 92 * s, 10);
+  }
+
+  // smoke layer under ceiling: x0..x1, depth px
+  function smokeLayer(x0, x1, depth, t, a = 1) {
+    if (depth <= 1) return;
+    const g = ctx.createLinearGradient(0, CEIL, 0, CEIL + depth + 20);
+    g.addColorStop(0, `rgba(60,62,72,${0.92 * a})`); g.addColorStop(1, `rgba(110,112,124,${0.55 * a})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, CEIL);
+    for (let x = x0; x <= x1; x += 16) ctx.lineTo(x, CEIL + depth + Math.sin(x / 45 + t * 2) * 7 + Math.sin(x / 19 - t * 3) * 3);
+    ctx.lineTo(x1, CEIL); ctx.closePath(); ctx.fill();
+    // billows
+    ctx.fillStyle = `rgba(150,152,162,${0.35 * a})`;
+    for (let i = 0; i < 12; i++) {
+      const x = x0 + ((i * 97 + t * 25) % (x1 - x0));
+      const r = 18 + (i % 4) * 8;
+      ctx.beginPath(); ctx.arc(x, CEIL + depth - r * 0.3 + Math.sin(t * 2 + i) * 4, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // rising plume from fire to target y
+  function plume(x, topY, t, a = 1, rate = 0.45, n = 26) {
+    for (let i = 0; i < n; i++) {
+      const [r1, r2, r3] = PUFFS[i];
+      const ph = (t * rate + i / n) % 1;
+      const y = lerp(FLOOR - 60, topY + 20, ph);
+      const xx = x + Math.sin(ph * 6 + r1 * 6) * (10 + ph * 60) * (r2 - 0.5) * 2;
+      const r = 14 + ph * 40 * (0.6 + r3);
+      ctx.fillStyle = `rgba(90,92,102,${(0.5 - ph * 0.25) * a})`;
+      ctx.beginPath(); ctx.arc(xx, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function person(x, t, crouch = 0, dir = -1, walking = true) {
+    const y = FLOOR, s = 1 - crouch * 0.28;
+    const ph = walking ? Math.sin(t * 9) : 0;
+    ctx.strokeStyle = '#2b4c7e'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    const hip = [x, y - 62 * s], neck = [x + dir * crouch * 22, y - 118 * s];
+    ctx.beginPath(); ctx.moveTo(hip[0], hip[1]); ctx.lineTo(hip[0] + ph * 16, y - 4);
+    ctx.moveTo(hip[0], hip[1]); ctx.lineTo(hip[0] - ph * 16, y - 4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(...hip); ctx.lineTo(...neck); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(neck[0], neck[1] + 10); ctx.lineTo(neck[0] + dir * 26, neck[1] + 30 + crouch * 10);
+    ctx.moveTo(neck[0], neck[1] + 10); ctx.lineTo(neck[0] - ph * 14, neck[1] + 46); ctx.stroke();
+    ctx.fillStyle = '#2b4c7e'; ctx.beginPath(); ctx.arc(neck[0] + dir * 4, neck[1] - 20, 15, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ---------- text ----------
+  function segs(s) { const out = []; let cur = '', hl = false;
+    for (const ch of s) { if (ch === '[' || ch === ']') { if (cur) out.push([cur, hl]); cur = ''; hl = ch === '['; } else cur += ch; }
+    if (cur) out.push([cur, hl]); return out; }
+  function headline(text, t, y = 76, size = 38) {
+    const lines = text.split('\n');
+    ctx.font = f(900, size);
+    const ws = lines.map(l => segs(l).reduce((a, [s]) => a + ctx.measureText(s).width, 0));
+    const lh = size * 1.32, bw = Math.max(...ws) + 72, bh = lh * lines.length + 26;
+    const sc = 0.7 + 0.3 * eb(t / 0.35), al = cl(t / 0.15);
+    ctx.save(); ctx.globalAlpha = al; ctx.translate(W / 2, y); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(40,30,20,.25)'; rr(-bw / 2 + 5, -bh / 2 + 7, bw, bh, 22); ctx.fill();
+    ctx.fillStyle = '#fffaf0'; rr(-bw / 2, -bh / 2, bw, bh, 22); ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = '#f5ae28'; ctx.stroke();
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    lines.forEach((l, i) => {
+      let x = -ws[i] / 2; const yy = -bh / 2 + 13 + lh * (i + 0.5);
+      for (const [s, hl] of segs(l)) {
+        const w = ctx.measureText(s).width;
+        if (hl) { ctx.fillStyle = YEL; ctx.fillRect(x, yy + size * 0.3, w, size * 0.22); }
+        ctx.fillStyle = hl ? RED : INK; ctx.fillText(s, x, yy); x += w;
+      }
+    });
+    ctx.restore();
+  }
+  function pill(text, x, y, t, opt = {}) {
+    if (t <= 0) return;
+    const a = eo(t / 0.3), size = opt.size || 24;
+    ctx.save(); ctx.globalAlpha = a; ctx.font = f(700, size);
+    const w = ctx.measureText(text).width + 32, h = size + 22;
+    const bx = opt.align === 'right' ? x - w : opt.align === 'center' ? x - w / 2 : x;
+    ctx.fillStyle = opt.bg || 'rgba(25,35,60,.92)'; rr(bx, y - h / 2, w, h, h / 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = opt.color || '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + 16, y + 1); ctx.restore();
+  }
+  function fx(text, x, y, size, color, t = 1, align = 'center') {
+    if (t <= 0) return;
+    const s = eb(t / 0.3);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.font = f(900, size); ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8; ctx.strokeStyle = '#1f2430'; ctx.lineJoin = 'round'; ctx.strokeText(text, 0, 0);
+    ctx.fillStyle = color; ctx.fillText(text, 0, 0); ctx.restore();
+  }
+  function dimV(x, y0, y1, t, label, side = 1) {           // vertical dimension
+    if (t <= 0) return;
+    const k = eo(t / 0.4), yy = lerp(y0, y1, k);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x - 12, y0); ctx.lineTo(x + 12, y0); ctx.moveTo(x, y0); ctx.lineTo(x, yy);
+    if (k > .98) { ctx.moveTo(x - 12, y1); ctx.lineTo(x + 12, y1); } ctx.stroke();
+    if (k > .9) fx(label, x + side * 18, (y0 + y1) / 2, 26, YEL, (t - .35) * 3, side > 0 ? 'left' : 'right');
+  }
+  function dimH(x0, x1, y, t, label) {
+    if (t <= 0) return;
+    const k = eo(t / 0.5), xx = lerp(x0, x1, k);
+    ctx.strokeStyle = YEL; ctx.lineWidth = 4; ctx.setLineDash([14, 10]);
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(xx, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, y - 12); ctx.lineTo(x0, y + 12); ctx.stroke();
+    if (k > .98) { ctx.beginPath(); ctx.moveTo(x1, y - 12); ctx.lineTo(x1, y + 12); ctx.stroke(); }
+    if (k > .9) fx(label, (x0 + x1) / 2, y - 30, 28, YEL, (t - .45) * 3);
+  }
+  function card(x, y, w, h, num, title, body, t, color = RED) {
+    if (t <= 0) return;
+    const s = 0.85 + 0.15 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(4, 6, w, h, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, 10, h, [16, 0, 0, 16]); ctx.fill();
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(52, 48, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(num, 52, 49);
+    ctx.fillStyle = INK; ctx.font = f(900, 27); ctx.textAlign = 'left'; ctx.fillText(title, 90, 49);
+    ctx.fillStyle = '#4a5262'; ctx.font = f(500, 22);
+    body.split('\n').forEach((l, i) => ctx.fillText(l, 34, 100 + i * 34));
+    ctx.restore();
+  }
+
+  // ---------- extra helpers ----------
+  function plain(c = '#eef1f6') { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); }
+  function cardSm(x, y, w, h, num, title, body, t, color) {
+    if (t <= 0) return;
+    const dx = (1 - eo(t / 0.4)) * 40;
+    ctx.save(); ctx.globalAlpha = cl(t / 0.25); ctx.translate(x + dx, y);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(3, 5, w, h, 14); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 14); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, 9, h, [14, 0, 0, 14]); ctx.fill();
+    ctx.beginPath(); ctx.arc(46, h / 2, 21, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 22); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(num, 46, h / 2 + 1);
+    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = f(900, 25); ctx.fillText(title, 84, h * 0.33);
+    ctx.fillStyle = '#4a5262'; ctx.font = f(500, 20); ctx.fillText(body, 84, h * 0.71);
+    ctx.restore();
+  }
+  function box(x, y, w, h, lines, t) {           // lines: [text, size, weight, color]
+    if (t <= 0) return;
+    const s = 0.9 + 0.1 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(4, 6, w, h, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(0, 0, w, h, 16); ctx.fill(); ctx.strokeStyle = '#f5ae28'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let yy = 0; const tot = lines.reduce((a, l) => a + l[1] * 1.45, 0); yy = (h - tot) / 2;
+    for (const [tx, sz, wt, col] of lines) { ctx.font = f(wt || 700, sz); ctx.fillStyle = col || INK; ctx.fillText(tx, w / 2, yy + sz * 0.72); yy += sz * 1.45; }
+    ctx.restore();
+  }
+  function miniSmoke(x0, x1, y0, depth, t) {
+    if (depth <= 1) return;
+    ctx.fillStyle = 'rgba(70,72,84,.82)'; ctx.beginPath(); ctx.moveTo(x0, y0);
+    for (let x = x0; x <= x1; x += 10) ctx.lineTo(x, y0 + depth + Math.sin(x / 25 + t * 2.5) * 5);
+    ctx.lineTo(x1, y0); ctx.closePath(); ctx.fill();
+  }
+  function scaled(x, y, s, fn) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.translate(-x, -y); fn(); ctx.restore(); }
+
+  const ACC = '#6c5ce7';
+  // ---------- HVAC helpers ----------
+  const BLUE = '#2b7de9', HOT = '#e8432f', GRN = '#1e9e5a', COOL = '#3aa0ff', WARM = '#ff7a3a';
+  function poly(pts, color, w = 8, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore();
+  }
+  function polyLen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
+  function along(pts, d) {
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], l = Math.hypot(x1 - x0, y1 - y0);
+      if (d <= l) return [lerp(x0, x1, d / l), lerp(y0, y1, d / l)]; d -= l;
+    }
+    return pts[pts.length - 1];
+  }
+  function flow(pts, t, color, n = 10, speed = 90, r = 7) {   // 管の中を流れる粒
+    const L = polyLen(pts); ctx.fillStyle = color;
+    for (let i = 0; i < n; i++) { const [x, y] = along(pts, (t * speed + i * L / n) % L); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  }
+  function arrow(x0, y0, x1, y1, color, w = 6, t = 1) {
+    if (t <= 0) return; const k = eo(t / 0.4), xe = lerp(x0, x1, k), ye = lerp(y0, y1, k), a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xe - Math.cos(a) * w * 2, ye - Math.sin(a) * w * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xe, ye); ctx.lineTo(xe - Math.cos(a - .45) * w * 3.6, ye - Math.sin(a - .45) * w * 3.6);
+    ctx.lineTo(xe - Math.cos(a + .45) * w * 3.6, ye - Math.sin(a + .45) * w * 3.6); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function unit(x, y, w, h, label, t = 1, opt = {}) {           // 機器の箱
+    if (t <= 0) return; const s = 0.85 + 0.15 * eb(t / 0.35);
+    ctx.save(); ctx.globalAlpha = cl(t / 0.2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.16)'; rr(3, 5, w, h, 12); ctx.fill();
+    ctx.fillStyle = opt.bg || '#fff'; rr(0, 0, w, h, 12); ctx.fill(); ctx.strokeStyle = opt.line || '#5b6474'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = opt.color || INK; ctx.font = f(800, opt.size || 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    label.split('\n').forEach((l, i, a) => ctx.fillText(l, w / 2, h / 2 + (i - (a.length - 1) / 2) * (opt.size || 24) * 1.3));
+    ctx.restore();
+  }
+  function fanIcon(x, y, r, t, color = '#5b6474') {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * 6); ctx.fillStyle = color;
+    for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(r * .45, 0, r * .5, r * .2, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  function thermo(x, y, val, color, label, t = 1) {           // 温度の札
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3);
+    ctx.fillStyle = color; rr(x - 62, y - 30, 124, 60, 14); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(900, 30); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(val, x, y + 1);
+    if (label) { ctx.fillStyle = INK; ctx.font = f(700, 20); ctx.fillText(label, x, y + 52); }
+    ctx.restore();
+  }
+  function sun(x, y, t) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * .4); ctx.fillStyle = '#ffb627';
+    for (let k = 0; k < 12; k++) { ctx.rotate(Math.PI / 6); ctx.fillRect(46, -4, 22, 8); }
+    ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function bubble(text, x, y, t, color = HOT) {
+    if (t <= 0) return; const s = eb(t / .35); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.font = f(900, 26); const w = ctx.measureText(text).width + 36;
+    ctx.fillStyle = '#fff'; rr(-w / 2, -28, w, 56, 28); ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-14, 26); ctx.lineTo(-30, 50); ctx.lineTo(4, 27); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 1); ctx.restore();
+  }
+  function fcu(x, y, t, on = true, w = 150, h = 54) {          // 天井のファンコイル
+    ctx.fillStyle = '#dfe4ec'; rr(x, y, w, h, 8); ctx.fill(); ctx.strokeStyle = '#5b6474'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = f(800, 18); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FCU', x + w / 2, y + h / 2);
+    if (on) fanIcon(x + 22, y + h / 2, 16, t);
+  }
+
+
+  // ---------- generic scene builders ----------
+  const DARK = '#1f2430';
+  function foot(text, t, color = DARK) { if (text && t > 0) pill(text, W / 2, 660, t, {align: 'center', bg: color, size: 21}); }
+  const sc = {
+    title(big, sub, keys, label, color = ACC) {
+      return t => {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16304f'); g.addColorStop(1, '#0b1626');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 22; i++) { const [a, b, c] = PUFFS[i], ph = (t * .1 + a) % 1;
+          ctx.fillStyle = `rgba(255,255,255,${.10 * (1 - ph)})`; ctx.beginPath(); ctx.arc(ph * W, b * H + Math.sin(t + i) * 20, 10 + c * 26, 0, Math.PI * 2); ctx.fill(); }
+        pill(label, W / 2, 205, t, {align: 'center', bg: color, size: 28});
+        const s = eb((t - .25) / .5);
+        if (s > 0) { ctx.save(); ctx.translate(W / 2, 330); ctx.scale(s, s); ctx.font = f(900, big.length > 7 ? 92 : 112);
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 12; ctx.strokeStyle = '#fff'; ctx.strokeText(big, 0, 0);
+          ctx.fillStyle = color; ctx.fillText(big, 0, 0); ctx.restore(); }
+        if (t > .8) { ctx.globalAlpha = eo((t - .8) / .4); ctx.font = f(800, 42); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(sub, W / 2, 460); ctx.globalAlpha = 1; }
+        if (t > 1.4) { ctx.globalAlpha = eo((t - 1.4) / .4); ctx.font = f(500, 23); ctx.fillStyle = '#b9c2d3'; ctx.fillText(keys, W / 2, 530); ctx.globalAlpha = 1; }
+      };
+    },
+    cards(head, list, ft, fcol) {           // list: [title, body, color?] ×4
+      return t => {
+        plain(); const cw = 560, ch = 200, x0 = 70, y0 = 170, g = 40;
+        list.forEach(([a, b, c], i) => card(x0 + (i % 2) * (cw + g), y0 + Math.floor(i / 2) * (ch + 22), cw, ch, String(i + 1), a, b, t - .4 - i * 2.1, c || ACC));
+        foot(ft, t - (list.length * 2.1 + .6), fcol); headline(head, t);
+      };
+    },
+    compare(head, cols, ft) {               // cols: [label, title, items[], color]
+      return t => {
+        plain(); const n = cols.length, gap = 25, cw = (1190 - gap * (n - 1)) / n, x0 = 45, y0 = 160, h = 410;
+        cols.forEach(([lab, ttl, items, col], i) => {
+          const tt = t - .4 - i * 2.6; if (tt <= 0) return; const x = x0 + i * (cw + gap), s = .85 + .15 * eb(tt / .35);
+          ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + cw / 2, y0 + h / 2); ctx.scale(s, s); ctx.translate(-cw / 2, -h / 2);
+          ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(4, 6, cw, h, 16); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, cw, h, 16); ctx.fill();
+          ctx.fillStyle = col; rr(0, 0, cw, 70, [16, 16, 0, 0]); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          if (lab) { ctx.font = f(900, 26); ctx.fillText(lab, 22, 36); }
+          ctx.font = f(800, 22); ctx.fillText(ttl, lab ? 22 + ctx.measureText(lab).width + 50 : 22, 36);
+          ctx.font = f(600, 21);
+          items.forEach((it, k) => { if (tt > .6 + k * .5) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(28, 120 + k * 80, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = INK; it.split('\n').forEach((l, j) => ctx.fillText(l, 46, 121 + k * 80 + j * 28)); } });
+          ctx.restore();
+        });
+        foot(ft, t - (n * 2.6 + 1)); headline(head, t);
+      };
+    },
+    table(head, cols, rows, ft, widths) {   // rows appear one by one
+      return t => {
+        plain(); const x0 = 90, wAll = 1100, ws = widths || cols.map(() => wAll / cols.length), y0 = 160, rh = Math.min(84, 380 / rows.length);
+        ctx.fillStyle = DARK; rr(x0, y0, wAll, 60, [14, 14, 0, 0]); ctx.fill();
+        ctx.font = f(800, 22); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        let x = x0; cols.forEach((c, k) => { ctx.fillText(c, x + 24, y0 + 31); x += ws[k]; });
+        rows.forEach((r, i) => { const tt = t - .8 - i * 1.4; if (tt <= 0) return; const y = y0 + 60 + i * rh;
+          ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(x0, y, wAll, rh);
+          let xx = x0; r.forEach((c, k) => { ctx.fillStyle = k === 0 ? INK : (k === r.length - 1 ? ACC : '#3a4252'); ctx.font = f(k === 0 ? 800 : 600, 22);
+            c.split('\n').forEach((l, j, a) => ctx.fillText(l, xx + 24, y + rh / 2 + (j - (a.length - 1) / 2) * 26)); xx += ws[k]; });
+          ctx.globalAlpha = 1; });
+        foot(ft, t - (rows.length * 1.4 + 1.2)); headline(head, t);
+      };
+    },
+    flow(head, steps, ft, color = ACC) {    // 縦に並ぶ手順
+      return t => {
+        plain(); const n = steps.length, bh = Math.min(92, (440 - (n - 1) * 22) / n), x = 230, w = 820, y0 = 160;
+        steps.forEach(([a, b], i) => { const tt = t - .5 - i * 1.8; if (tt <= 0) return; const y = y0 + i * (bh + 22), dx = (1 - eo(tt / .4)) * 50;
+          ctx.save(); ctx.globalAlpha = cl(tt / .25); ctx.translate(dx, 0);
+          ctx.fillStyle = 'rgba(0,0,0,.12)'; rr(x + 3, y + 5, w, bh, 14); ctx.fill(); ctx.fillStyle = '#fff'; rr(x, y, w, bh, 14); ctx.fill();
+          ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x + 46, y + bh / 2, 24, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, 24); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x + 46, y + bh / 2 + 1);
+          ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = f(900, 26); ctx.fillText(a, x + 90, y + bh / 2 - (b ? 14 : 0));
+          if (b) { ctx.fillStyle = '#4a5262'; ctx.font = f(500, 20); ctx.fillText(b, x + 90, y + bh / 2 + 18); }
+          ctx.restore();
+          if (i < n - 1 && tt > .5) arrow(x + 46, y + bh + 2, x + 46, y + bh + 20, color, 4, tt - .5);
+        });
+        foot(ft, t - (n * 1.8 + .8)); headline(head, t);
+      };
+    },
+    term(word, desc, notes) {               // 用語の説明
+      return t => {
+        plain('#eef3f7'); pill('ことば', W / 2, 150, t, {align: 'center', bg: ACC, size: 24});
+        const s = eb((t - .3) / .5); if (s > 0) { ctx.save(); ctx.translate(W / 2, 255); ctx.scale(s, s); ctx.font = f(900, 76); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = 10; ctx.strokeStyle = '#fff'; ctx.strokeText(word, 0, 0); ctx.fillStyle = ACC; ctx.fillText(word, 0, 0); ctx.restore(); }
+        if (t > 1.2) box(140, 330, 1000, 110, [[desc, desc.length > 30 ? 26 : 30, 800, INK]], t - 1.2);
+        (notes || []).forEach((n, i) => pill(n, W / 2, 500 + i * 62, t - 3 - i * 1.4, {align: 'center', bg: DARK, size: 22}));
+      };
+    },
+    quiz(q, opts, correct, expl) {          // 事例で考える（A／B）
+      return t => {
+        plain(); pill('事例で考える', W / 2, 60, t, {align: 'center', bg: ACC, size: 26});
+        box(90, 105, 1100, 110, [[q, q.length > 34 ? 25 : 29, 800, INK]], t - .3);
+        const reveal = t > 7;
+        opts.forEach((o, i) => { const tt = t - 2 - i * 1.2; if (tt <= 0) return; const y = 250 + i * 120, ok = i === correct;
+          ctx.save(); ctx.globalAlpha = cl(tt / .25) * (reveal && !ok ? .45 : 1);
+          ctx.fillStyle = '#fff'; rr(150, y, 980, 96, 16); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = reveal ? (ok ? GRN : '#c4ccd8') : '#c4ccd8'; ctx.stroke();
+          ctx.fillStyle = reveal && ok ? GRN : '#5b6474'; ctx.beginPath(); ctx.arc(205, y + 48, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, 28); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AB'[i], 205, y + 49);
+          ctx.fillStyle = INK; ctx.font = f(700, o.length > 30 ? 22 : 25); ctx.textAlign = 'left'; ctx.fillText(o, 255, y + 49); ctx.restore();
+          if (reveal && ok) check(1090, y + 46, t - 7); });
+        if (t > 8.5) pill(expl, W / 2, 530 + 120 * (opts.length - 2), t - 8.5, {align: 'center', bg: GRN, size: 21});
+      };
+    },
+    ng(head, list, ft) {                    // よくある失敗
+      return t => {
+        plain('#fbf1ef'); const cw = 560, ch = 200, x0 = 70, y0 = 170, g = 40;
+        list.forEach(([a, b], i) => card(x0 + (i % 2) * (cw + g), y0 + Math.floor(i / 2) * (ch + 22), cw, ch, '✕', a, b, t - .4 - i * 2.2, HOT));
+        foot(ft, t - (list.length * 2.2 + .6)); headline(head, t);
+      };
+    },
+    summary(tiles, note) {                  // tiles: [word, body, color] ×4
+      return t => {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16304f'); g.addColorStop(1, '#0b1626');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        tiles.forEach(([a, b, col], i) => { const tt = t - .5 - i * .9; if (tt <= 0) return;
+          const x = 70 + i * 290, y = 190, s = .8 + .2 * eb(tt / .35);
+          ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + 130, y + 150); ctx.scale(s, s); ctx.translate(-130, -150);
+          ctx.fillStyle = '#fff'; rr(0, 0, 260, 300, 22); ctx.fill(); ctx.fillStyle = col; rr(0, 0, 260, 110, [22, 22, 0, 0]); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = f(900, a.length > 4 ? 36 : 44); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(a, 130, 57);
+          ctx.fillStyle = INK; ctx.font = f(700, 25); b.split('\n').forEach((l, k) => ctx.fillText(l, 130, 170 + k * 42)); ctx.restore(); });
+        if (t > 4.5) { ctx.globalAlpha = eo((t - 4.5) / .5); ctx.font = f(500, 18); ctx.fillStyle = '#b9c2d3'; ctx.textAlign = 'center'; ctx.fillText(note, W / 2, 640); ctx.globalAlpha = 1; }
+        pill('まとめ', W / 2, 110, t, {align: 'center', bg: ACC, size: 30});
+      };
+    },
+  };
+  function building(x, y, w, floors, fh, t, opt = {}) {   // 階の積み重ね（上から）
+    for (let i = 0; i < floors; i++) { const yy = y + i * fh, fl = floors - i;
+      ctx.fillStyle = (opt.fill && opt.fill(fl, t)) || '#dfe6f1'; ctx.fillRect(x, yy, w, fh - 4);
+      ctx.fillStyle = INK; ctx.font = f(800, 18); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fl + 'F', x - 12, yy + fh / 2); }
+  }
+  function docIcon(x, y, w, h, title, t, color = ACC) {
+    if (t <= 0) return; const s = .85 + .15 * eb(t / .35);
+    ctx.save(); ctx.globalAlpha = cl(t / .2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(3, 5, w, h, 10); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, w, h, 10); ctx.fill();
+    ctx.fillStyle = color; rr(0, 0, w, 44, [10, 10, 0, 0]); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = f(800, 20); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(title, w / 2, 23);
+    ctx.strokeStyle = '#c4ccd8'; ctx.lineWidth = 3; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(16, 66 + k * 22); ctx.lineTo(w - 16 - (k === 3 ? 30 : 0), 66 + k * 22); ctx.stroke(); }
+    ctx.restore();
+  }
+  function check(x, y, t, color = GRN) { if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.strokeStyle = color; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x - 14, y); ctx.lineTo(x - 3, y + 12); ctx.lineTo(x + 18, y - 14); ctx.stroke(); ctx.restore(); }
+  function camera(x, y, t) {                 // カメラ（写真で記録）
+    if (t <= 0) return; ctx.save(); ctx.globalAlpha = eo(t / .3); ctx.translate(x, y);
+    ctx.fillStyle = '#13285e'; rr(0, 14, 130, 86, 14); ctx.fill(); ctx.fillStyle = '#fff'; rr(42, 0, 46, 18, 4); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(65, 57, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#f5b942'; ctx.beginPath(); ctx.arc(65, 57, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+
+  // ---------- scenes ----------
+  const S = [];
+  // DX企画とシステムRFP（CMの実務スキル）— 研修内容の再構成。会社・金額はすべて架空
+  const P2 = '#5b6474', P3 = '#8a93a3', P4 = '#c4ccd8', ORG = '#e09a00', PUR = '#6c5ce7';
+  function txt(s, x, y, size, wt, col, align = 'left') { ctx.font = f(wt, size); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+  function tag(s, t) { pill(s, 70, 150, t, {bg: ACC, size: 22}); }
+  function node(x, y, w, h, label, t, col = ACC, sub) {
+    if (t <= 0) return; const s = .85 + .15 * eb(t / .35);
+    ctx.save(); ctx.globalAlpha = cl(t / .2); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-w / 2, -h / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.14)'; rr(3, 5, w, h, 12); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, w, h, 12); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
+    txt(label, w / 2, sub ? h / 2 - 13 : h / 2 + 1, 22, 800, INK, 'center'); if (sub) txt(sub, w / 2, h / 2 + 17, 17, 600, P2, 'center');
+    ctx.restore();
+  }
+
+  S.push({name: 'タイトル', d: 8, draw: sc.title('DX企画とシステムRFP', '業務を見る → 要求を書く → 提案を比べて選ぶ', '5W1H ／ 業務フロー ／ MoSCoW ／ 非機能要求 ／ 受け入れテスト ／ RFI・RFP ／ 提案評価', 'CM知識一覧｜実務スキル')});
+
+  S.push({name: '3つの段階', d: 15, draw(t) {
+    plain();
+    const L = [['業務を見る', '現状を図にし\n目的・理想・指標を決める', BLUE, '5W1H・業務フロー\nAsIs／ToBe・PoC'],
+               ['要求を書く', '必要なことを\n数値と条件で書く', ORG, 'MoSCoW・SMART\n非機能・受け入れテスト'],
+               ['RFPで選ぶ', '提案を依頼し\n物差しで比べて選ぶ', GRN, 'RFI・RFP・費用と契約\n配点・論点・フィードバック']];
+    L.forEach(([a, b, c, d], i) => { const tt = t - .6 - i * 2.4; if (tt <= 0) return; const x = 90 + i * 380, y = 190, s = .85 + .15 * eb(tt / .35);
+      ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + 165, y + 170); ctx.scale(s, s); ctx.translate(-165, -170);
+      ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(4, 6, 330, 340, 18); ctx.fill(); ctx.fillStyle = '#fff'; rr(0, 0, 330, 340, 18); ctx.fill();
+      ctx.fillStyle = c; rr(0, 0, 330, 80, [18, 18, 0, 0]); ctx.fill(); txt('STEP ' + (i + 1), 24, 40, 20, 900, '#fff'); txt(a, 306, 41, 30, 900, '#fff', 'right');
+      b.split('\n').forEach((l, k) => txt(l, 165, 130 + k * 36, 24, 800, INK, 'center'));
+      ctx.strokeStyle = P4; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(30, 210); ctx.lineTo(300, 210); ctx.stroke();
+      d.split('\n').forEach((l, k) => txt(l, 165, 250 + k * 34, 20, 600, P2, 'center'));
+      ctx.restore(); if (i < 2 && tt > .8) arrow(x + 336, y + 170, x + 374, y + 170, P3, 5, tt - .8); });
+    foot('研修8日間の流れ。後の工程ほど、前の成果物を材料に使う', t - 9);
+    headline('[業務 → 要求 → 選定]の3段階', t);
+  }});
+
+  S.push({name: '変化と変革', d: 15, draw(t) {
+    plain(); const y0 = 520, x0 = 170, x1 = 1110;
+    node(x0 - 80, y0 - 40, 170, 80, '現状 AsIs', t - .3, P2);
+    node(x1 - 90, 170, 180, 80, '理想 ToBe', t - .6, ACC);
+    if (t > 1.2) { const k = eo((t - 1.2) / 3); ctx.strokeStyle = P3; ctx.lineWidth = 6; ctx.setLineDash([12, 10]); ctx.beginPath(); ctx.moveTo(x0 + 90, y0);
+      for (let i = 1; i <= 6; i++) { const xx = lerp(x0 + 90, 760, i / 6); if (i / 6 > k) break; ctx.lineTo(xx, y0 - i * 22 + (i % 2) * 16); } ctx.stroke(); ctx.setLineDash([]);
+      if (t > 3) txt('変化：今から積み上げる（フォアキャスト）', 120, y0 + 75, 24, 800, P2); }
+    if (t > 5) { arrow(x1, 252, x1 - 360, 420, ACC, 7, t - 5); arrow(x1 - 360, 420, x0 + 100, y0 - 10, ACC, 7, t - 6); }
+    if (t > 6.5) txt('変革：理想から逆算する（バックキャスト）', 560, 250, 24, 900, ACC, 'center');
+    if (t > 9) box(760, 470, 440, 110, [['両方を使う', 28, 900, INK], ['現状の把握 ＋ 理想の言語化', 22, 700, '#4a5262']], t - 9);
+    headline('理想から[逆算]して道筋を決める', t);
+  }});
+
+  S.push({name: '5W1Hで言語化', d: 20, draw(t) {
+    plain(); tag('架空例｜定例会議の議事録づくり', t);
+    const R = [['Who', '担当者が作り、参加者全員が確認', ''], ['What', '決定事項・宿題・発言要旨の記録', 'この記録、要る？'],
+      ['When', '会議後に下書き → 確認 → 3日で配布', 'もっと短く？'], ['Where', '会議室とオンライン。PCで作成', ''],
+      ['Why', '決定と宿題を明確にし、次の行動へ', '最低限の情報は？'], ['How', 'メモ → 下書き → 全員確認 → 修正', '確認を減らせない？']];
+    R.forEach(([a, b, c], i) => { const tt = t - .6 - i * .9; if (tt <= 0) return; const y = 190 + i * 66;
+      ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; rr(110, y, 760, 58, 10); ctx.fill();
+      txt(a, 140, y + 30, 24, 900, ACC); txt(b, 250, y + 30, 22, 700, INK); ctx.globalAlpha = 1;
+      if (c && t > 7 + i * .5) { const k = t - 7 - i * .5; ctx.globalAlpha = eo(k / .3); ctx.fillStyle = '#fff3d6'; rr(900, y + 6, 280, 46, 23); ctx.fill(); ctx.strokeStyle = ORG; ctx.lineWidth = 3; ctx.stroke(); txt(c, 1040, y + 30, 20, 800, '#8a5a00', 'center'); ctx.globalAlpha = 1; } });
+    foot('書き出したら、自分でツッコミを入れる。目的が分かると削れる作業が見える', t - 12);
+    headline('[5W1H]で業務を言葉にする', t);
+  }});
+
+  S.push({name: '業務フロー図', d: 21, draw(t) {
+    plain(); const lanes = ['施設担当', 'CM担当', '承認者'], ly = [200, 330, 460], lh = 110;
+    lanes.forEach((l, i) => { ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(60, ly[i] - 10, 1160, lh); ctx.fillStyle = DARK; ctx.fillRect(60, ly[i] - 10, 150, lh); txt(l, 135, ly[i] + 45, 22, 800, '#fff', 'center'); });
+    const N = [[240, 0, '修繕依頼'], [430, 1, '見積もり依頼'], [620, 1, '査定'], [810, 2, '稟議'], [1010, 1, '発注']];
+    N.forEach(([x, l, s], i) => node(x, ly[l] + 14, 160, 64, s, t - .5 - i * .8, i === 2 || i === 3 ? ORG : ACC));
+    for (let i = 0; i < N.length - 1; i++) { const [xa, la] = N[i], [xb, lb] = N[i + 1]; if (t > 1.2 + i * .8) arrow(xa + 162, ly[la] + 46, xb - 4, ly[lb] + 46, P2, 4, t - 1.2 - i * .8); }
+    if (t > 6) { const a = eo((t - 6) / .4), pulseW = 4 + Math.sin(t * 6) * 1.5; ctx.globalAlpha = a; ctx.strokeStyle = HOT; ctx.lineWidth = pulseW; ctx.setLineDash([10, 8]);
+      ctx.beginPath(); ctx.moveTo(890, ly[2] + 80); ctx.bezierCurveTo(890, 640, 700, 640, 700, ly[1] + 80); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      fx('差戻しループ ×N回', 1050, 610, 26, HOT, t - 6.3); }
+    if (t > 9) { ctx.globalAlpha = eo((t - 9) / .4); ctx.fillStyle = '#e6f0ff'; rr(440, ly[1] + 84, 300, 36, 18); ctx.fill(); txt('Excel台帳にデータは貯まるが使われない', 590, ly[1] + 102, 17, 800, BLUE, 'center'); ctx.globalAlpha = 1; }
+    if (t > 12) box(820, 160, 400, 30, [['年400件なら、1回の手間 ×400', 20, 900, HOT]], t - 12);
+    foot('見る所は2つ：繰り返し（ループ）と、貯まっているのに使われないデータ', t - 14);
+    headline('[業務フロー図]で時間とデータの所を探す', t);
+  }});
+
+  S.push({name: '集める・まとめる・使う', d: 18, draw(t) {
+    plain('#eef3f7'); const cx = 640, cy = 390, R = 175;
+    const P = [['集める', '入力の形を決める\nフォーム・スマホ写真', BLUE, -90], ['まとめる', 'ひとつの台帳・DBへ\n重複と転記をなくす', ORG, 30], ['使う', '可視化・通知・予測\n自動化・生成', GRN, 150]];
+    if (t > .5) { const k = eo((t - .5) / 1.2); ctx.strokeStyle = P4; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); ctx.stroke(); }
+    if (t > 2) { for (let i = 0; i < 9; i++) { const a = (t * .9 + i / 9 * Math.PI * 2); ctx.fillStyle = ACC; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 7, 0, Math.PI * 2); ctx.fill(); } }
+    P.forEach(([a, b, c, ang], i) => { const tt = t - 1 - i * 1.5; const x = cx + Math.cos(ang * Math.PI / 180) * R, y = cy + Math.sin(ang * Math.PI / 180) * R;
+      if (tt <= 0) return; const s = eb(tt / .35); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.fill(); txt(a, 0, 2, 28, 900, '#fff', 'center'); ctx.restore();
+      const bx = i === 0 ? x + 90 : i === 1 ? x + 85 : x - 85; const al = i === 2 ? 'right' : 'left';
+      b.split('\n').forEach((l, k) => { ctx.globalAlpha = eo((tt - .4) / .3); txt(l, bx, y - 14 + k * 30, 21, 700, INK, al); ctx.globalAlpha = 1; }); });
+    if (t > 7) box(cx - 150, cy - 50, 300, 100, [['使う施策が増える', 22, 900, INK], ['→ 次のデータが集まる', 20, 700, ACC]], t - 7);
+    foot('鍵は、安定したデータ収集から、このサイクルを速く回すこと', t - 11);
+    headline('データは[集める・まとめる・使う]', t);
+  }});
+
+  S.push({name: '目的と指標', d: 17, draw: sc.table('[目的・現状・理想・指標]を1枚に', ['項目', '架空例：修繕案件の管理'], [
+    ['DXの目的', '進み具合がすぐ分かり、手配が早まる（顧客体験・従業員体験）'],
+    ['現状 AsIs', 'Excel台帳とメール。施設からの問い合わせ 週15件'],
+    ['理想 ToBe', '登録 → 見積もり → 査定 → 稟議 → 発注を1画面で追える'],
+    ['指標', '月次集計 2日 → 半日 ／ 問い合わせ ほぼ0件']], '指標は「ビジネスの目線」と「現場が嬉しい目線」の両方で', [250, 850])});
+
+  S.push({name: '小さく検証', d: 17, draw(t) {
+    plain(); tag('PoC（概念実証）で3つを確かめる', t);
+    [['価値', '使われるか・効果は出るか', BLUE], ['技術', '仕組みで実現できるか', ORG], ['事業性', '費用に見合うか', GRN]].forEach(([a, b, c], i) => {
+      const tt = t - .5 - i * .8; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = c; rr(70, 200 + i * 100, 400, 80, 14); ctx.fill();
+      txt(a, 96, 240 + i * 100, 28, 900, '#fff'); txt(b, 210, 240 + i * 100, 20, 700, '#fff'); ctx.globalAlpha = 1; });
+    const st = ['① 台帳を集める', '② 書き出して分析', '③ 通知を足す', '④ ダッシュボード'];
+    st.forEach((s, i) => { const tt = t - 4 - i * 1.3; if (tt <= 0) return; const x = 520 + i * 180, h = 90 + i * 70, y = 540 - h;
+      ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = i === 3 ? ACC : ['#cfc8ff', '#b7adff', '#9d90ff'][i]; rr(x, y, 160, h, 10); ctx.fill();
+      txt(s, x + 80, y - 18, 19, 800, INK, 'center'); ctx.globalAlpha = 1; if (i < 3 && tt > .4) arrow(x + 120, y - 40, x + 200, y - 100, P3, 3, tt - .4); });
+    foot('いきなり大きく変えず、現場が恩恵を受ける所から。シナリオの合意は先に取る', t - 10);
+    headline('シナリオは大きく、[検証は小さく]', t);
+  }});
+
+  S.push({name: '道具より業務', d: 21, draw(t) {
+    plain(); tag('架空例｜少額修繕の承認', t);
+    const lx = 90, rx = 690;
+    if (t > .5) { ctx.globalAlpha = eo((t - .5) / .3); ctx.fillStyle = '#fbeceb'; rr(lx, 190, 500, 380, 16); ctx.fill(); txt('Before：承認ルート10通り', lx + 250, 220, 24, 900, HOT, 'center'); ctx.globalAlpha = 1;
+      for (let i = 0; i < 10; i++) { const y = 260 + (i % 5) * 52, x = lx + 30 + Math.floor(i / 5) * 235; if (t < 1 + i * .15) continue;
+        node(x, y, 70, 38, '申請', 1, P3); arrow(x + 74, y + 19, x + 104, y + 19, P3, 3, 1); node(x + 108, y, 50, 38, '課', 1, P3); arrow(x + 162, y + 19, x + 182, y + 19, P3, 3, 1); node(x + 184, y, 40, 38, i % 3 ? '部' : '長', 1, P3); } }
+    if (t > 5) fx('アプリ化しても使われない', lx + 250, 540, 26, HOT, t - 5);
+    if (t > 8) { box(rx, 190, 500, 110, [['記録を見ると', 22, 700, '#4a5262'], ['少額の却下は 0件', 34, 900, ACC]], t - 8); }
+    if (t > 11) { ctx.globalAlpha = eo((t - 11) / .3); ctx.fillStyle = '#e6f5ee'; rr(rx, 320, 500, 250, 16); ctx.fill(); txt('After：事後報告に変更', rx + 250, 350, 24, 900, GRN, 'center'); ctx.globalAlpha = 1;
+      node(rx + 40, 400, 120, 56, '申請', t - 11.5, GRN); arrow(rx + 164, 428, rx + 214, 428, GRN, 4, t - 12); node(rx + 218, 400, 120, 56, '手配', t - 12.3, GRN);
+      node(rx + 218, 480, 240, 56, '上長へ通知・記録', t - 12.8, P2); if (t > 13.5) { txt('仕組みは数日で完成', rx + 250, 555, 20, 800, GRN, 'center'); } }
+    foot('「その手続きは本当に要るか」を先に問う。道具の前に、業務を見直す', t - 15);
+    headline('[道具の前に]業務を疑う', t);
+  }});
+
+  S.push({name: 'MECEと優先度', d: 18, draw(t) {
+    plain(); const G = [['戦略', '目的が不明確・経営の理解不足', BLUE], ['人', '推進人材・現場のITリテラシー', ORG], ['手段', '予算・意思決定の遅さ', GRN], ['環境', '縦割り・既存システムの制約', P2]];
+    G.forEach(([a, b, c], i) => { const tt = t - .5 - i * .7; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = c; rr(70, 180 + i * 98, 120, 80, 12); ctx.fill(); txt(a, 130, 220 + i * 98, 26, 900, '#fff', 'center');
+      ctx.fillStyle = '#fff'; rr(200, 180 + i * 98, 330, 80, 12); ctx.fill(); txt(b, 216, 220 + i * 98, 18, 700, INK); ctx.globalAlpha = 1; });
+    if (t > 4) { const x0 = 640, y0 = 175, w = 560, h = 400; ctx.globalAlpha = eo((t - 4) / .4);
+      ctx.fillStyle = '#fff'; ctx.fillRect(x0, y0, w, h); ctx.strokeStyle = P3; ctx.lineWidth = 2; ctx.strokeRect(x0, y0, w, h); ctx.beginPath(); ctx.moveTo(x0 + w / 2, y0); ctx.lineTo(x0 + w / 2, y0 + h); ctx.moveTo(x0, y0 + h / 2); ctx.lineTo(x0 + w, y0 + h / 2); ctx.stroke();
+      txt('すぐやる', x0 + 20, y0 + 26, 19, 800, GRN); txt('主要プロジェクト', x0 + w - 20, y0 + 26, 19, 800, ACC, 'right'); txt('後回し', x0 + 20, y0 + h - 22, 19, 800, P3); txt('難題・慎重に計画', x0 + w - 20, y0 + h - 22, 19, 800, HOT, 'right');
+      txt('影響度 →', x0 + w / 2, y0 + h + 22, 18, 700, P2, 'center'); ctx.save(); ctx.translate(x0 - 20, y0 + h / 2); ctx.rotate(-Math.PI / 2); txt('実現性 →', 0, 0, 18, 700, P2, 'center'); ctx.restore(); ctx.globalAlpha = 1;
+      [['部門間の連携', .2, .25, GRN], ['経営の理解', .72, .3, BLUE], ['人材不足', .7, .75, ORG], ['既存システム', .85, .82, P2]].forEach(([s, px, py, c], i) => { const tt = t - 6 - i * .8; if (tt <= 0) return; const x = x0 + px * w, y = y0 + py * h;
+        ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill(); txt(s, x, y - 26, 18, 800, INK, 'center'); ctx.globalAlpha = 1; }); }
+    foot('「なぜその位置か」を根拠で説明できるようにする', t - 11);
+    headline('[モレなくダブりなく]分けて、2軸に置く', t);
+  }});
+
+  S.push({name: '要求と要件', d: 20, draw(t) {
+    plain(); const L = [['要求定義', 210], ['要件定義', 290], ['基本設計', 370], ['詳細設計', 450]], R = [['受け入れテスト', 210], ['システムテスト', 290], ['結合テスト', 370], ['単体テスト', 450]];
+    L.forEach(([s, y], i) => node(150 + i * 70, y - 28, 210, 56, s, t - .4 - i * .4, i === 0 ? ORG : P3));
+    node(500, 500, 280, 56, '製造（コーディング）', t - 2, P3);
+    R.forEach(([s, y], i) => node(920 - i * 70, y - 28, 210, 56, s, t - 2.4 - (3 - i) * .4, i === 0 ? ORG : P3));
+    if (t > 4.5) { for (let i = 0; i < 4; i++) { ctx.strokeStyle = 'rgba(108,92,231,.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(364 + i * 70, L[i][1]); ctx.lineTo(916 - i * 70, R[i][1]); ctx.stroke(); ctx.setLineDash([]); } }
+    if (t > 6) { pill('発注者が主体', 255, 168, t - 6, {align: 'center', bg: ORG, size: 20}); pill('発注者が確かめる', 1025, 168, t - 6, {align: 'center', bg: ORG, size: 20}); }
+    if (t > 8) { box(90, 590, 520, 70, [['要求＝What　何を実現したいか', 23, 900, INK]], t - 8); box(670, 590, 520, 70, [['要件＝How　システムでどう実現するか', 23, 900, INK]], t - 8.6); }
+    if (t > 11) fx('下流ほど直す費用が増える', 640, 400, 26, HOT, t - 11);
+    headline('[要求]を具体化して、上流で決める', t);
+  }});
+
+  S.push({name: 'MoSCoW', d: 18, draw(t) {
+    plain(); const C = [['Must', 'ないと運用できない', '案件の登録・稟議の承認', HOT], ['Should', '必要だが代わりがある', '写真の添付', ORG], ['Could', '余裕があれば', '施設別のグラフ', BLUE], ["Won't", '今回はやらない', '他社システムとの自動連携', P3]];
+    C.forEach(([a, b, c, col], i) => { const tt = t - .5 - i * 1.1; if (tt <= 0) return; const x = 70 + i * 290, s = .85 + .15 * eb(tt / .35);
+      ctx.save(); ctx.globalAlpha = cl(tt / .2); ctx.translate(x + 130, 330); ctx.scale(s, s); ctx.translate(-130, -150);
+      ctx.fillStyle = '#fff'; rr(0, 0, 260, 300, 18); ctx.fill(); ctx.fillStyle = col; rr(0, 0, 260, 90, [18, 18, 0, 0]); ctx.fill();
+      txt(a, 130, 46, 38, 900, '#fff', 'center'); txt(b, 130, 135, 21, 800, INK, 'center'); txt('例', 130, 190, 18, 700, P3, 'center'); txt(c, 130, 225, 18, 700, '#4a5262', 'center'); ctx.restore(); });
+    if (t > 6) box(170, 510, 940, 100, [['「登録して、承認状況も見たい」→ 2つに分けてから並べる', 24, 900, INK], ['1文に2つの要求があると、全部Mustになってしまう', 20, 700, '#4a5262']], t - 6);
+    headline('[MoSCoW]で優先度をつける', t);
+  }});
+
+  S.push({name: '曖昧語を数値に', d: 20, draw: sc.table('[曖昧な言葉]を、数値と条件に', ['曖昧な言葉', '書き換えの例'], [
+    ['簡単に', 'PCかスマホから 3クリック以内で'],
+    ['すぐに', '申請から 10秒以内に承認待ち一覧へ表示'],
+    ['連携する', '連携元・連携先・方法・タイミングを書く'],
+    ['把握したい', '誰が・いつ・何を見て・次に何をするか'],
+    ['自動で', '自動にする作業と範囲を明確にする']], '「その数字は、誰がどうやって測りますか」に答えられれば合格', [260, 840])});
+
+  S.push({name: '非機能要求', d: 21, draw: sc.table('機能以外も[数字で]書く（FURPS＋）', ['観点', '書き方の例（架空）'], [
+    ['使いやすさ', '初めての人が説明書なしで登録できる'],
+    ['信頼性', '稼働率 99.9%以上。障害は2時間以内に復旧'],
+    ['性能', '朝のピークも95%の操作で3秒以内'],
+    ['保守性', '問い合わせ窓口 平日9〜18時。操作ログ1年'],
+    ['＋制約', 'SSOで社内IDと連携。データは国内に保存']], '数字は仮置きでよい。協力企業の提案で現実的な水準にすり合わせる', [240, 860])});
+
+  S.push({name: '受け入れテスト', d: 18, draw(t) {
+    plain(); tag('要求 → テストを番号で紐づける', t);
+    const rows = [['前提', '施設担当のアカウントでログイン済み'], ['手順', 'スマホで「新規案件」→ 写真を撮る → 登録'], ['期待結果', '案件一覧に表示され、CM担当に通知が届く'], ['合否基準', '3クリック以内／通知は10秒以内']];
+    rows.forEach(([a, b], i) => { const tt = t - .6 - i * .9; if (tt <= 0) return; const y = 200 + i * 78; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = DARK; rr(110, y, 170, 62, [12, 0, 0, 12]); ctx.fill(); txt(a, 195, y + 32, 22, 900, '#fff', 'center');
+      ctx.fillStyle = '#fff'; rr(280, y, 560, 62, [0, 12, 12, 0]); ctx.fill(); txt(b, 300, y + 32, 21, 700, INK); ctx.globalAlpha = 1; });
+    if (t > 5) { [['要求1 Must', 'T1 OK', 'T2 NG'], ['要求2 Should', 'T3 OK', ''], ['要求3 Could', 'T4 未', '']].forEach(([a, b, c], i) => { const tt = t - 5 - i * .6; if (tt <= 0) return; const y = 200 + i * 105;
+      ctx.globalAlpha = eo(tt / .3); node(900, y, 170, 50, a, 1, i === 0 ? HOT : P3); txt(b, 1090, y + 15, 18, 800, b.includes('OK') ? GRN : P3); if (c) txt(c, 1090, y + 40, 18, 900, HOT); ctx.globalAlpha = 1; }); }
+    if (t > 9) box(110, 540, 1060, 70, [['遅れたときは、Must の要求が動くことを最優先で確かめる', 24, 900, INK]], t - 9);
+    headline('[誰がやっても同じ判定]になるテスト', t);
+  }});
+
+  S.push({name: '作り方を選ぶ', d: 20, draw: sc.compare('作り方は[期限・予算・運用体制]で選ぶ', [
+    ['A', 'SaaS', ['設定中心で早く・安い', '運用は事業者に任せられる', '標準機能の範囲内'], GRN],
+    ['B', 'クラウドで個別開発', ['業務に合わせて作れる', '基盤は任せ、アプリは保守', '費用と期間がかかる'], ORG],
+    ['C', 'オンプレミス', ['自由度が高い', '機器の調達から必要', '運用もすべて自社'], P2]], '正解は1つではない。合わない部分は「どう実現するか」をRFPで提案してもらう')});
+
+  S.push({name: 'RFIとRFP', d: 17, draw(t) {
+    plain(); const st = [['ロングリスト', '候補を広く', 12, P3], ['RFI', '情報提供依頼\n実績・概算を聞く', 6, BLUE], ['ショートリスト', '数社に絞る', 3, ORG], ['RFP', '提案依頼\n方法・費用・日程', 2, ACC]];
+    st.forEach(([a, b, n, c], i) => { const tt = t - .5 - i * 1.6; if (tt <= 0) return; const x = 80 + i * 295, y = 200;
+      ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = '#fff'; rr(x, y, 260, 330, 16); ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 4; ctx.stroke();
+      txt(a, x + 130, y + 40, 26, 900, c, 'center'); b.split('\n').forEach((l, k) => txt(l, x + 130, y + 90 + k * 30, 20, 700, INK, 'center'));
+      for (let k = 0; k < n; k++) { const bx = x + 30 + (k % 4) * 52, by = y + 170 + Math.floor(k / 4) * 46; ctx.fillStyle = c; rr(bx, by, 40, 34, 6); ctx.fill(); }
+      ctx.globalAlpha = 1; if (i < 3 && tt > .6) arrow(x + 264, y + 165, x + 292, y + 165, P3, 4, tt - .6); });
+    foot('RFIは情報集め、RFPは具体的な提案集め。RFPは要求定義のあとに出す', t - 8);
+    headline('[RFI]で絞り、[RFP]で提案をもらう', t);
+  }});
+
+  S.push({name: 'RFPの中身', d: 19, draw(t) {
+    plain(); const it = [['1', 'プロジェクト概要', '背景・目的・効果を数字で（Why）', HOT], ['2', '機能要件', '機能一覧（重要度H/M/L）と業務の流れ', ACC], ['3', '非機能要件', '稼働率・性能・SSO・保存場所・移行', ACC], ['4', '前提・制約', '利用者数・連携先・期限・予算・体制', P2],
+      ['5', '提案依頼内容', '実現方式・体制・移行・サポート', P2], ['6', '見積もり条件', '初期と運用を分け、5年総額で', ORG], ['7', '評価基準と配点', '合計100点。重視する所に厚く', GRN], ['8', '日程と提出方法', '質問期限・提出期限・説明会', P3]];
+    it.forEach(([n, a, b, c], i) => { const tt = t - .5 - i * .7; const x = 80 + (i % 2) * 570, y = 180 + Math.floor(i / 2) * 104; if (tt <= 0) return;
+      ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = '#fff'; rr(x, y, 540, 88, 12); ctx.fill(); ctx.fillStyle = c; rr(x, y, 10, 88, [12, 0, 0, 12]); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 46, y + 44, 20, 0, Math.PI * 2); ctx.fill(); txt(n, x + 46, y + 45, 20, 900, '#fff', 'center');
+      txt(a, x + 80, y + 30, 23, 900, INK); txt(b, x + 80, y + 62, 18, 600, '#4a5262'); ctx.globalAlpha = 1; });
+    if (t > 7) { ctx.strokeStyle = '#ffd84a'; ctx.lineWidth = 6; rr(76, 176, 548, 96, 14); ctx.stroke(); }
+    headline('RFPは[なぜ]から書く', t);
+  }});
+
+  S.push({name: '費用と契約', d: 20, draw: sc.compare('費用は[5年総額]、契約は[責任の所在]で見る', [
+    ['', '初期費用', ['開発・初期設定', '導入支援・マニュアル', '超えたらMの機能から\n範囲を見直す'], BLUE],
+    ['', '運用費', ['利用料・サポート・更新', '含まれる内容を確認', '追加料金の条件まで聞く'], ORG],
+    ['', '請負と準委任', ['請負：成果物の完成に責任', '準委任：作業の遂行を約束', '準委任は進め方と品質の\n判断が発注者側に残る'], P2]], '「一式」「別途」は、内訳と条件を質問で確かめる')});
+
+  S.push({name: '先にものさし', d: 21, draw(t) {
+    plain(); tag('評価項目の例｜運用・サポート', t);
+    [['5点', '窓口・障害対応・操作説明が具体的で、\n発注者の運用負担が増えない', GRN], ['3点', '窓口と操作説明はあるが、\n障害時の対応時間などが一部あいまい', ORG], ['1点', '窓口・障害対応・説明のどれかがない、\nまたは運用作業を発注者に任せる', HOT]].forEach(([a, b, c], i) => {
+      const tt = t - .5 - i * 1; if (tt <= 0) return; const y = 190 + i * 112; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = c; rr(70, y, 110, 96, [14, 0, 0, 14]); ctx.fill(); txt(a, 125, y + 49, 32, 900, '#fff', 'center');
+      ctx.fillStyle = '#fff'; rr(180, y, 520, 96, [0, 14, 14, 0]); ctx.fill(); b.split('\n').forEach((l, k) => txt(l, 200, y + 34 + k * 30, 19, 700, INK)); ctx.globalAlpha = 1; });
+    [['抜け', '頼んだのに答えていない', P2], ['あいまい', '書いてあるが判断できない', ORG], ['不一致', 'RFPの条件と違う', HOT]].forEach(([a, b, c], i) => {
+      const tt = t - 5.5 - i * 1.2; if (tt <= 0) return; const y = 190 + i * 112; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = '#fff'; rr(760, y, 450, 96, 14); ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 4; ctx.stroke();
+      txt(a, 790, y + 34, 26, 900, c); txt(b, 790, y + 70, 19, 700, INK); ctx.globalAlpha = 1; });
+    if (t > 6) txt('論点の3つの種類', 985, 170, 20, 800, P2, 'center');
+    foot('書いていないことは良い方に解釈しない。「満たしていない」として採点し、質問に回す', t - 11);
+    headline('読む前に[ものさし]を決める', t);
+  }});
+
+  S.push({name: '2社の提案', d: 24, draw(t) {
+    plain(); const x0 = 70, ws = [300, 400, 440], y0 = 140, rh = 54;
+    const head = ['確認する条件（架空のRFP）', 'X社｜SaaS', 'Y社｜個別開発'];
+    const rows = [['5年総額（予算内か）', ['1,200万円', GRN], ['2,280万円', INK]], ['運用費 年240万円以内', ['年180万円', GRN], ['年300万円 予算超', HOT]], ['SSO（稼働時から）', ['稼働の半年後', HOT], ['稼働時から', GRN]],
+      ['会計CSV（既存の形式）', ['自社標準の形式', HOT], ['既存の形式に合わせる', GRN]], ['データ移行（3年分）', ['別途見積もり', ORG], ['3年分・リハーサル2回', GRN]], ['稼働率 99.9%以上', ['99.5%', HOT], ['99.9%', GRN]], ['運用の負担', ['事業者が運用', GRN], ['OS更新を発注者へ', HOT]]];
+    let x = x0; ctx.fillStyle = DARK; rr(x0, y0, ws[0] + ws[1] + ws[2], 54, [14, 14, 0, 0]); ctx.fill(); head.forEach((h, k) => { txt(h, x + 20, y0 + 28, 21, 900, '#fff'); x += ws[k]; });
+    rows.forEach((r, i) => { const tt = t - .8 - i * 1.3; if (tt <= 0) return; const y = y0 + 54 + i * rh; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = i % 2 ? '#f6f8fb' : '#fff'; ctx.fillRect(x0, y, ws[0] + ws[1] + ws[2], rh); txt(r[0], x0 + 20, y + rh / 2, 20, 800, INK);
+      txt(r[1][0], x0 + ws[0] + 20, y + rh / 2, 21, 800, r[1][1]); txt(r[2][0], x0 + ws[0] + ws[1] + 20, y + rh / 2, 21, 800, r[2][1]); ctx.globalAlpha = 1; });
+    if (t > 11) { pill('X社：安く早いが、必須条件（SSO・連携形式）に論点', 640, 616, t - 11, {align: 'center', bg: HOT, size: 20}); }
+    if (t > 14) { pill('Y社：条件にほぼ数字で回答。予算超過と運用負担に論点', 640, 666, t - 14, {align: 'center', bg: ORG, size: 20}); }
+    headline('架空の[2社]の提案を比べる', t, 76, 34);
+  }});
+
+  S.push({name: '選び方と伝え方', d: 21, draw(t) {
+    plain(); [['① 合計点', '差は参考にとどめる', P3], ['② 必須条件', '期限・予算・SSO・保存場所', HOT], ['③ 解決できるか', '修正・交渉で直せるか', GRN]].forEach(([a, b, c], i) => {
+      const tt = t - .5 - i * 1; if (tt <= 0) return; ctx.globalAlpha = eo(tt / .3); ctx.fillStyle = '#fff'; rr(70, 180 + i * 100, 470, 84, 14); ctx.fill(); ctx.fillStyle = c; rr(70, 180 + i * 100, 12, 84, [14, 0, 0, 14]); ctx.fill();
+      txt(a, 100, 210 + i * 100, 25, 900, c); txt(b, 100, 245 + i * 100, 19, 700, INK); ctx.globalAlpha = 1; });
+    if (t > 4) box(70, 490, 470, 110, [['条件つきで第一候補を決める', 23, 900, INK], ['例：Y社。運用費の見直しと保守範囲を条件に', 18, 700, '#4a5262']], t - 4);
+    const F = [['良い点', '朝のピークを想定した性能試験が\n計画にある点は心強いです', GRN], ['事実', '運用費が年300万円で、\nRFPの上限（年240万円）を超えています', P2], ['理由', '社内で承認済みの予算の上限です', P2], ['依頼', '範囲や保守内容を見直した案を\n○月○日までにお示しください', ACC]];
+    F.forEach(([a, b, c], i) => { const tt = t - 7 - i * 1.4; if (tt <= 0) return; const y = 170 + i * 112; ctx.globalAlpha = eo(tt / .3);
+      ctx.fillStyle = c; rr(600, y, 120, 96, [14, 0, 0, 14]); ctx.fill(); txt(a, 660, y + 49, 24, 900, '#fff', 'center');
+      ctx.fillStyle = '#fff'; rr(720, y, 490, 96, [0, 14, 14, 0]); ctx.fill(); b.split('\n').forEach((l, k) => txt(l, 740, y + (b.includes('\n') ? 34 : 49) + k * 30, 19, 700, INK)); ctx.globalAlpha = 1; });
+    foot('決めつけない・丸投げしない。何を、いつまでに示してほしいかまで書く', t - 14);
+    headline('合計点だけで決めず、[事実→理由→依頼]で伝える', t, 76, 34);
+  }});
+
+  S.push({name: 'CMに置き換える', d: 20, draw: sc.table('建設CMの仕事に[置き換える]', ['システム発注', '改修工事のCMでは'], [
+    ['RFP（提案依頼書）', '見積要項書・現場説明書'],
+    ['RFI（情報提供依頼）', '事前の業者ヒアリング・参考見積もり'],
+    ['MoSCoW', '必須工事／要望工事／次期へ回す工事'],
+    ['非機能要求', '性能・保証・営業中の制約の特記'],
+    ['受け入れテスト', '竣工検査・試運転の合格基準'],
+    ['提案の評価と配点', '業者選定の評価表・査定の根拠']], '請負と準委任の違いは、工事請負契約とCM業務の委託の違いにも重なる', [380, 720])});
+
+  S.push({name: 'まとめ', d: 12, draw: sc.summary([['業務を図に', '5W1Hと\nフロー図', BLUE], ['数値で書く', '誰がどう\n測るか', ORG], ['先にものさし', '配点と\n5・3・1点', ACC], ['良い点も伝える', '事実→理由\n→依頼', GRN]], '会社・金額・件数はすべて架空例です')});
+
+  if (S.length !== 24) console.error('scene/caption count mismatch', S.length, 24);
+
+  // ---------- narration ----------
+  const CAP = ["DX企画とシステムRFP。業務の見える化から、要求定義、提案依頼書、そして届いた提案の評価まで、システムを発注する側の進め方を解説します。全8日間の研修内容を、建設CMの目線で整理し直しました。", "流れは大きく3つの段階です。まず、業務を見る。現状を図にして、目的と理想の姿を決めます。次に、要求を書く。何が必要かを、数値と条件で確かめられる形にします。最後に、RFPで選ぶ。提案を依頼し、先に決めた物差しで比べて選びます。", "最初に、変化と変革の違いです。今の業務から課題を拾い、少しずつ直していくのが変化。積み上げる考え方です。理想の姿を先に描き、そこから逆算して道筋を決めるのが変革。現状の把握と、理想の言語化。この両方が出発点になります。", "対象の業務を、5W1Hで言葉にします。架空の例として、定例会議の議事録づくりを見ます。誰が、何を、いつ、どこで、なぜ、どのように。書き出したら、その作業は本当に要るか、もっと短くできないかと、自分でツッコミを入れます。目的が分かると、削れる作業が見えてきます。", "次に、業務フロー図です。登場人物を並べ、作業を矢印でつなぎます。注目するのは2か所。差戻しのループと、データが貯まっているのに使われていない所です。1回なら小さな手間でも、年に400回繰り返せば大きな時間になります。図を描く過程で、担当者どうしの認識もそろいます。", "データとデジタル技術の使い方は、集める、まとめる、使う、の3段で考えます。入力の形を決めて集め、ひとつにまとめ、可視化や通知、予測に使います。使う施策が増えると、次のデータも集まります。このサイクルを、安定したデータ収集から速く回すことが鍵です。", "DXの目的は、顧客の体験と従業員の体験を良くして、中長期の利益につなげることです。目的、現状、理想の姿、指標を1枚にそろえます。例えば、月次の集計を2日から半日に。指標は、ビジネスの目線と、現場が嬉しい目線の両方で決めます。", "理想を一度に作ろうとすると、目的も実現性も見えにくくなります。シナリオは大きく、検証は小さく。価値、技術、事業性の3つを、PoCで確かめながら段階的に広げます。現場が恩恵を受ける所から始め、先にシナリオの合意を取っておきます。", "架空の事例です。少額修繕の承認ルートが、金額と施設の組み合わせで10通りありました。それをそのままアプリにしたら、使われませんでした。記録を見ると、少額案件が却下された例はゼロ。承認を事後報告に変えると、仕組みは数日でそろい、手配もすぐになりました。道具の前に、業務そのものを疑います。", "問題は、モレなくダブりなく分けます。例えば、DXが進まない原因を、戦略、人、手段、環境に分けて並べます。次に、影響度と実現性の2つの軸に置くと、すぐやる所と、計画して進める所が見えます。なぜその位置なのかを、根拠で説明できるようにします。", "ここから要求定義です。要求は、何を実現したいかというワット。要件は、それをシステムでどう実現するかというハウです。V字モデルで見ると、要求定義は発注者が主体で、最後の受け入れテストも発注者が行います。下流に行くほど直す費用は大きくなるので、上流で具体化します。", "集めた要求には、MoSCoWで優先度をつけます。マストは、ないと運用できないもの。シュッドは、必要だが代わりがあるもの。クッドは、余裕があれば。ウォントは、今回はやらないもの。ひとつの文に2つの要求が入っていると全部マストになるので、先に分けてから並べます。", "マストの要求から、曖昧な言葉を数値と条件に書き換えます。簡単に、はPCかスマホから3クリック以内で。すぐに、は申請から10秒以内に一覧へ表示。連携する、なら連携元、連携先、方法、タイミングまで。誰がどう測るかに答えられれば、確かめられる要求です。", "機能以外の要求も書きます。使いやすさ、信頼性、性能、保守性、そしてセキュリティや保存場所などの制約です。稼働率は99.9パーセント以上、ピーク時も95パーセントの操作で3秒以内、のように数字で書きます。数字は仮置きでよく、協力企業の提案を受けて現実的な水準にすり合わせます。", "要求ごとに、受け入れテストを用意します。前提条件、手順、期待結果、合否基準。誰がやっても同じ判定になるように書きます。要求とテストを番号で紐づけておくと、遅れが出たときも、マストの要求が動くことを最優先で確かめられます。", "作り方は、主に3つです。SaaSは、設定中心で早く安く、運用も事業者に任せられますが、標準機能の範囲内です。クラウドで個別に開発すれば業務に合わせられますが、費用と期間がかかります。オンプレミスは自由度が高い反面、機器も運用も自社です。期限、予算、運用体制で選びます。", "協力企業は、段階を踏んで選びます。まず候補を広く並べたロングリストを作り、情報提供依頼書、RFIで実績や概算を聞きます。数社に絞ったショートリストに、提案依頼書、RFPを送り、実現方法、費用、スケジュールの提案をもらいます。", "RFPには、最初になぜを書きます。背景、目的、期待する効果を数字で。続いて、機能一覧と業務の流れ、非機能要件、前提と制約、提案してほしいこと、見積もりの条件、そして評価基準と配点です。配点を開示すると、発注者が何を重視しているかが伝わります。", "費用は、初期費用と運用費に分け、5年間の総額で比べます。運用費は会社ごとの差が大きいので、含まれる内容と追加料金の条件まで確認します。契約は、成果物の完成に責任を持つ請負と、作業の遂行を約束する準委任。準委任では、進め方と品質の判断が発注者側に残ります。", "提案書が届いたら、読む前にものさしを決めます。評価項目ごとに、何を満たせば5点か、3点か、1点か。次に論点を探します。頼んだのに答えていない、抜け。書いてあるが判断できない、あいまい。RFPの条件と違う、不一致。書いていないことは、良い方に解釈しません。", "架空の2社で見てみます。X社はSaaSで、5年総額1200万円。安く早い一方、シングルサインオンは稼働の半年後、会計との連携は自社標準の形式、データ移行は別途見積もりです。Y社は個別開発で2280万円。条件にはほぼ数字で答えていますが、運用費が年300万円で予算を超え、サーバーの更新作業を発注者に求めています。", "合計点だけでは決めません。必須条件を満たすか、修正や交渉で解決できるかを見て、条件つきで第一候補を決めます。協力企業には、良い点を認めたうえで、事実、理由、依頼の順に伝えます。決めつけず、丸投げせず、何をいつまでに示してほしいかまで書きます。", "この流れは、建設CMの仕事にそのまま重なります。RFPは見積要項書、RFIは事前の業者ヒアリング。マストの整理は必須工事と要望工事の区分、非機能要求は性能や保証の特記、受け入れテストは竣工検査の合格基準、提案の評価は業者選定と査定の根拠です。", "まとめです。業務を図にする。要求は数値で書く。先にものさしを決める。良い点も伝える。以上、DX企画とシステムRFPでした。"];
+  const tts = s => s.replace(/5W1H/g, "ごダブリューいちエイチ").replace(/MoSCoW/g, "モスクワ").replace(/RFP/g, "アールエフピー").replace(/RFI/g, "アールエフアイ").replace(/PoC/g, "ポック").replace(/MECE/g, "ミーシー").replace(/SaaS/g, "サース").replace(/DX/g, "ディーエックス").replace(/PC/g, "ピーシー").replace(/V字/g, "ブイじ").replace(/99\.9パーセント/g, "きゅうじゅうきゅうてんきゅうパーセント").replace(/95パーセント/g, "きゅうじゅうごパーセント").replace(/3クリック/g, "さんクリック").replace(/10秒/g, "じゅうびょう").replace(/10通り/g, "じゅっとおり").replace(/1200万円/g, "せんにひゃくまんえん").replace(/2280万円/g, "にせんにひゃくはちじゅうまんえん").replace(/300万円/g, "さんびゃくまんえん").replace(/400回/g, "よんひゃっかい").replace(/2か所/g, "にかしょ").replace(/1枚/g, "いちまい").replace(/2日/g, "ふつか").replace(/5年間/g, "ごねんかん").replace(/5年/g, "ごねん").replace(/5点/g, "ごてん").replace(/3点/g, "さんてん").replace(/1点/g, "いってん").replace(/1回/g, "いっかい").replace(/2社/g, "にしゃ").replace(/3段/g, "さんだん").replace(/8日間/g, "ようかかん").replace(/要件/g, "ようけん").replace(/請負/g, "うけおい").replace(/準委任/g, "じゅんいにん").replace(/見積要項書/g, "みつもりようこうしょ").replace(/竣工/g, "しゅんこう").replace(/査定/g, "さてい").replace(/稟議/g, "りんぎ").replace(/架空/g, "かくう").replace(/CM/g, "シーエム").replace(/1つ/g, "ひとつ").replace(/2つ/g, "ふたつ").replace(/3つ/g, "みっつ").replace(/4つ/g, "よっつ").replace(/㎡/g, "平方メートル");
+  const NARR = CAP.map(tts);
+  S.forEach((s, i) => { s.d = Math.max(s.d, Math.ceil(CAP[i].length / 7.2) + 2); });   // 読み上げの長さに合わせる
+  const FANI = -1;
+
+  // ---------- player ----------
+  /* hs-ext v1 */
+  let RATE = 1, bgmOn = true;   // 再生速度・BGMのオン／オフ
+  const starts = []; let total = 0; for (const s of S) { starts.push(total); total += s.d; }
+  const btn = root.querySelector('.hs-btn'), snd = root.querySelector('.hs-snd'), track = root.querySelector('.hs-track'), fill = root.querySelector('.hs-fill');
+  const time = root.querySelector('.hs-time'), chips = root.querySelector('.hs-chips'), cap = root.querySelector('.hs-cap');
+  starts.slice(1).forEach(s => { const k = document.createElement('div'); k.className = 'hs-tick'; k.style.left = (s / total * 100) + '%'; track.appendChild(k); });
+  const chipEls = S.map((s, i) => { const li = document.createElement('li'); const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${s.name}`;
+    b.onclick = () => { unlock(); T = starts[i]; scene = -1; play(); };
+    li.appendChild(b); chips.appendChild(li); return b; });
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let T = 0, playing = false, last = 0, scene = -1;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const sceneAt = T => { let i = starts.findIndex((s, k) => T >= s && T < s + S[k].d); return i < 0 ? S.length - 1 : i; };
+
+  // ---------- sound (Web Audio + Web Speech, 音声ファイル不要) ----------
+  const TTS = 'speechSynthesis' in window;
+  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
+  const voiceSelect = root.querySelector('.hs-voice');
+  const savedVoice = (() => { try { return localStorage.getItem('cmKnowledgeJapaneseVoice') || ''; } catch { return ''; } })();
+  function pickVoice() {
+    const japanese = TTS ? speechSynthesis.getVoices().filter(v => /^ja(?:-|$)/i.test(v.lang)) : [];
+    const voices = japanese.filter(v => /Microsoft/i.test(v.name) && /Haruka|Sayaka|Ayumi|Nanami/i.test(v.name))
+      .sort((a, b) => Number(!/Haruka/i.test(a.name)) - Number(!/Haruka/i.test(b.name)));
+    const preferred = voiceSelect.value || savedVoice;
+    voiceSelect.replaceChildren();
+    for (const voice of voices) voiceSelect.add(new Option(voice.name, voice.voiceURI));
+    jaVoice = voices.find(v => v.voiceURI === preferred) || voices[0] || null;
+    if (jaVoice) voiceSelect.value = jaVoice.voiceURI;
+    else voiceSelect.add(new Option('Microsoft日本語女性音声を利用できません', ''));
+    voiceSelect.disabled = !jaVoice;
+  }
+  voiceSelect.addEventListener('change', () => {
+    jaVoice = speechSynthesis.getVoices().find(v => v.voiceURI === voiceSelect.value) || null;
+    try { localStorage.setItem('cmKnowledgeJapaneseVoice', voiceSelect.value); } catch {}
+    if (playing && soundOn) speak(sceneAt(T));
+  });
+  if (TTS) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } else pickVoice();
+  function unlock() {                       // ユーザー操作の中で一度だけ音を有効化
+    if (soundOn) return;
+    soundOn = true; setSnd();
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      AC.resume();
+      if (!master) { master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+        bgmGain = AC.createGain(); bgmGain.gain.value = 0.0; bgmGain.connect(master); }
+    } catch (e) { AC = null; }
+    if (TTS) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }   // iOSの解錠
+  }
+  function mute() { soundOn = false; setSnd(); stopSpeech(); stopBgm(); fan(false); }
+  function setSnd() { snd.textContent = soundOn ? '🔊' : '🔇'; snd.setAttribute('aria-label', soundOn ? '音声をオフ' : '音声をオン'); snd.setAttribute('aria-pressed', soundOn); }
+
+  // BGM：やわらかいアルペジオ（C–G–Am–F）
+  const CH = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]];
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  function pluck(t, freq, dur, vol, dest) {
+    const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+    o.type = 'triangle'; o.frequency.value = freq; o2.type = 'sine'; o2.frequency.value = freq * 2;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); o2.connect(g); g.connect(dest); o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
+  }
+  const BEAT = 60 / 92 / 2;                  // 8分音符
+  function sched() {
+    while (nextBeat < AC.currentTime + 0.3) {
+      const bar = Math.floor(beatIdx / 8), k = beatIdx % 8, ch = CH[bar % 4];
+      if (k === 0) pluck(nextBeat, hz(ch[0] - 12), 1.8, .5, bgmGain);
+      pluck(nextBeat, hz(ch[[0, 1, 2, 1, 0, 2, 1, 2][k]] + 12), .7, .22, bgmGain);
+      nextBeat += BEAT; beatIdx++;
+    }
+  }
+  function startBgm() {
+    if (!AC || !soundOn || !bgmOn || schedTimer) return;
+    nextBeat = AC.currentTime + .05; sched(); schedTimer = setInterval(sched, 100);
+    duck();
+  }
+  function stopBgm() { if (schedTimer) { clearInterval(schedTimer); schedTimer = null; } if (bgmGain) bgmGain.gain.setTargetAtTime(0, AC.currentTime, .05); }
+  function duck() { if (bgmGain && soundOn) bgmGain.gain.setTargetAtTime(speaking ? 0.05 : 0.12, AC.currentTime, .25); }
+
+  // 効果音
+  function pop() {
+    if (!AC || !soundOn) return; const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(1500, t + .09);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + .15);
+  }
+  function fan(on) {                         // 送風の場面の音
+    if (!AC) return;
+    if (on && soundOn && !fanNode) {
+      const n = AC.sampleRate * 2, buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+      const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
+      const g = AC.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(.07, AC.currentTime, .4);
+      src.connect(lp); lp.connect(g); g.connect(master); src.start(); fanNode = {src, g};
+    } else if (!on && fanNode) {
+      const {src, g} = fanNode; g.gain.setTargetAtTime(0, AC.currentTime, .15); src.stop(AC.currentTime + .6); fanNode = null;
+    }
+  }
+
+  // ナレーション
+  let utt = null;
+  function speak(i) {
+    stopSpeech();
+    if (!TTS || !soundOn || !jaVoice) return;
+    const u = new SpeechSynthesisUtterance(NARR[i]);
+    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = Math.min(2, 1.12 * RATE); u.pitch = 1.0; u.volume = 1;
+    u.onstart = () => { speaking = true; duck(); };
+    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
+    utt = u; speaking = true; duck();
+    speechSynthesis.speak(u);
+  }
+  function stopSpeech() { if (TTS) { utt = null; speaking = false; speechSynthesis.cancel(); duck(); } }
+
+  // ---------- render & loop ----------
+  function frame(T) {
+    const i = sceneAt(T);
+    ctx.save(); ctx.clearRect(0, 0, W, H); S[i].draw(Math.min(T - starts[i], S[i].d)); ctx.restore();
+    for (let k = 0; k < S.length; k++) { ctx.fillStyle = k <= i ? '#6c5ce7' : 'rgba(255,255,255,.55)';
+      ctx.beginPath(); ctx.roundRect(W - 30 - (S.length - k) * 34, 18, 26, 8, 4); ctx.fill(); }
+    if (!soundOn) {                          // 音声オフ時のヒント
+      ctx.font = f(700, 20); const tx = '🔇 タップで音声つき再生'; const w = ctx.measureText(tx).width + 28;
+      ctx.fillStyle = 'rgba(15,20,30,.72)'; rr(18, 14, w, 36, 18); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tx, 32, 33);
+    }
+    fill.style.width = (T / total * 100) + '%'; track.setAttribute('aria-valuenow', Math.round(T / total * 100));
+    time.textContent = `${fmt(T)} / ${fmt(total)}`;
+    chipEls.forEach((c, k) => c.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    if (cap.dataset.i !== String(i)) { cap.dataset.i = i; cap.textContent = CAP[i]; }
+  }
+  function enterScene(i) {
+    scene = i; pop(); speak(i); fan(i === FANI);
+  }
+  function loop(now) {
+    if (!playing) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const i = sceneAt(T), end = starts[i] + S[i].d;
+    // ナレーションが続いている間はシーンの最後で待つ（最大6秒）
+    const holding = soundOn && speaking && T + dt * RATE >= end - 0.02 && (holdT += dt) < 6;
+    if (!holding) { holdT = 0; T += dt * RATE; }
+    if (T >= total) { T = total - 0.001; playing = false; stopBgm(); fan(false); setBtn(); }
+    const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
+    frame(T); if (playing) requestAnimationFrame(loop);
+  }
+  let holdT = 0;
+  function setBtn() { btn.textContent = playing ? '❚❚' : (T >= total - .01 ? '↻' : '▶'); btn.setAttribute('aria-label', playing ? '一時停止' : '再生'); }
+  function play() {
+    if (T >= total - .01) { T = 0; scene = -1; }
+    if (!playing) { playing = true; last = performance.now(); startBgm();
+      const i = sceneAt(T);
+      if (scene !== i || T - starts[i] < 1) enterScene(i); else fan(i === FANI);
+      requestAnimationFrame(loop); }
+    setBtn();
+  }
+  function pause() { playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); frame(T); }
+  btn.onclick = () => { unlock(); playing ? pause() : play(); };
+  cv.onclick = () => {                       // 初回タップ：音声オンにして今のシーンの頭から
+    if (!soundOn) { unlock(); const i = sceneAt(T); T = starts[i]; scene = -1; if (playing) { startBgm(); enterScene(i); } else play(); return; }
+    playing ? pause() : play();
+  };
+  snd.onclick = () => {
+    if (soundOn) { mute(); frame(T); return; }
+    unlock(); const i = sceneAt(T);
+    if (playing) { T = starts[i]; startBgm(); enterScene(i); } else frame(T);
+  };
+  const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === FANI); frame(T); };
+  track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
+  track.addEventListener('pointerup', () => track.onpointermove = null);
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
+  // 再生は利用者の操作で開始します。
+  /* hs-ext v1 */
+  const bgmBtn = root.querySelector('.hs-bgm'), rateSel = root.querySelector('.hs-rate'), fsBtn = root.querySelector('.hs-fs');
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
+  bgmOn = store('hs-bgm') !== 'off';
+  const r0 = parseFloat(store('hs-rate')); if (r0 >= .5 && r0 <= 2) RATE = r0; rateSel.value = String(RATE);
+  function setBgmBtn() { bgmBtn.textContent = bgmOn ? 'BGM オン' : 'BGM オフ'; bgmBtn.setAttribute('aria-pressed', bgmOn); bgmBtn.classList.toggle('hs-off', !bgmOn); }
+  bgmBtn.onclick = () => { bgmOn = !bgmOn; store('hs-bgm', bgmOn ? 'on' : 'off'); setBgmBtn(); if (!bgmOn) stopBgm(); else if (playing && soundOn) startBgm(); };
+  rateSel.onchange = () => { RATE = parseFloat(rateSel.value) || 1; store('hs-rate', String(RATE)); };
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function setFsBtn() { const on = !!fsEl() || root.classList.contains('hs-full'); fsBtn.textContent = on ? '✕' : '⛶'; fsBtn.setAttribute('aria-label', on ? '全画面を終了' : '全画面'); }
+  function fakeFull(on) { root.classList.toggle('hs-full', on); setFsBtn(); }
+  fsBtn.onclick = () => {
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (root.classList.contains('hs-full')) { fakeFull(false); return; }
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!req) { fakeFull(true); return; }
+    try { const p = req.call(root); if (p && p.catch) p.catch(() => fakeFull(true)); } catch (e) { fakeFull(true); }
+  };
+  document.addEventListener('fullscreenchange', setFsBtn); document.addEventListener('webkitfullscreenchange', setFsBtn);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('hs-full')) fakeFull(false); });
+  setBgmBtn(); setFsBtn();
+  setSnd();
+  const readyFonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  readyFonts.then(() => frame(reduce ? starts[1] + 8 : 0));
+  window.__hsdx_rfp = {frame: x => { T = x; frame(x); }, total, starts};   // プレビュー用
+})();
+</script>
+</body>
+</html>
