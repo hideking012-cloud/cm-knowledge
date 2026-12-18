@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#d8cfc2;font-family:"Noto Sans CJK JP","Noto Sans JP",sans-serif}
+#c{position:absolute;inset:0}
+.top{position:absolute;left:0;right:0;top:22px;text-align:center}
+.ttl{display:inline-block;background:#ffd23a;color:#1d1d1d;font-weight:900;font-size:46px;padding:8px 30px;border-radius:14px;letter-spacing:.02em}
+.en{margin-top:8px;font-size:22px;font-weight:700;color:#2b2b2b;text-shadow:0 0 6px rgba(255,255,255,.8)}
+.chips{margin-top:10px;display:flex;gap:12px;justify-content:center}
+.chip{font-size:20px;font-weight:800;padding:4px 14px;border-radius:9px;background:#3a3f47;color:#fff;opacity:.92}
+.chip.on{background:#ffd23a;color:#1d1d1d}
+.chip.done{background:#e9cf74;color:#1d1d1d}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}
+.j1,.j2{font-size:56px;font-weight:900;line-height:1.22;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 4px #000,0 0 10px rgba(0,0,0,.9),3px 3px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000}
+.j2{color:#ff3b30}
+.e{margin-top:6px;font-size:24px;font-weight:700;color:#fff;text-shadow:0 0 4px #000,2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:26px;font-weight:900;color:#fff;padding:4px 16px;border-radius:999px;border:3px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div class="top"><div class="ttl">法令許認可 14のトリガー</div><div class="en">Permits &amp; Approvals: 14 Triggers</div>
+<div class="chips" id="chips"></div></div>
+<div id="labels"></div>
+<div class="sub"><div class="j1" id="j1"></div><div class="j2" id="j2"></div><div class="e" id="e"></div></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const W = 1920, H = 1080;
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#d8cfc2');
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 200);
+scene.add(new THREE.HemisphereLight('#ffffff', '#8a8070', 1.6));
+const sun = new THREE.DirectionalLight('#ffffff', 2.2); sun.position.set(6, 12, 8); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50}); scene.add(sun);
+const M = c => new THREE.MeshStandardMaterial({color: c, roughness: .85, flatShading: true});
+function box(w, h, d, c, x, y, z, parent = scene) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+function cyl(r, h, c, x, y, z, seg = 10, parent = scene, r2) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r2 ?? r, h, seg), M(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+const PINK = '#d6336c', BLUE = '#2f7de1', ORG = '#e09a00', GRN = '#1e9e5a', GRAY = '#8a93a3', RED = '#e0443a';
+
+// ---- hotel room（朝食会場とロビー） ----
+box(30, .2, 22, '#d9cdb8', 0, -.1, 0);                                   // floor
+for (let i = 0; i < 6; i++) box(4.6, .02, 22, i % 2 ? '#d2c5ae' : '#ddd2bf', -12.5 + i * 5, .01, 0); // floor planks
+box(30, 9, .3, '#e3dbcf', 0, 4.5, -8);                                    // back wall
+box(.3, 9, 22, '#d8d0c3', -13, 4.5, 3); box(.3, 9, 22, '#d8d0c3', 13, 4.5, 3);
+[-9.5, 9.5].forEach(x => { box(4.2, 4.6, .12, '#bcd7ee', x, 4.6, -7.82); box(4.4, .2, .3, '#ffffff', x, 2.25, -7.7); box(.12, 4.6, .16, '#ffffff', x, 4.6, -7.74); }); // windows
+function person(x, z, col, face = 0, parent = scene) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = face; parent.add(g);
+  cyl(.5, 1.5, '#2e333b', 0, .75, 0, 6, g); cyl(.4, .9, col, 0, 1.9, 0, 12, g); const hd = new THREE.Mesh(new THREE.IcosahedronGeometry(.34, 0), M('#d8b9a0')); hd.position.y = 2.68; hd.castShadow = true; g.add(hd); return g; }
+function child(x, z, col, face = 0, parent = scene) { const g = person(x, z, col, face, parent); g.scale.setScalar(.62); return g; }
+
+// ---- chapter props ----
+const G = {}; ['act', 'layer', 'grid', 'demo', 'days', 'done'].forEach(k => { G[k] = new THREE.Group(); scene.add(G[k]); });
+// 共通の建物（ホテル）
+function hotel(parent, x, z, floors = 5) { const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g); const fl = [];
+  for (let i = 0; i < floors; i++) { const f = box(4.2, .95, 3.2, i % 2 ? '#efe6d8' : '#e8ddcc', 0, .5 + i * 1, 0, g); fl.push(f); for (let k = 0; k < 4; k++) box(.6, .45, .05, '#8fc1e3', -1.5 + k * 1, .5 + i * 1, 1.62, g); }
+  box(4.5, .2, 3.5, '#6b7280', 0, floors + .05, 0, g); return {g, fl}; }
+// 1 行為で分解
+const H1 = hotel(G.act, -2.5, -1, 4);
+const scaf = new THREE.Group(); G.act.add(scaf); for (let i = 0; i < 6; i++) { box(.08, 4.2, .08, '#c9a227', -4.6 + i * .85, 2.1, .9, scaf); } for (let j = 0; j < 4; j++) box(4.4, .08, .08, '#c9a227', -2.5, .9 + j * 1, .9, scaf);
+const roofUnit = box(1.2, .8, 1, '#9aa3b0', -1.5, 4.6, -1, G.act);
+const acts = [[BLUE, '足場を組む'], [GRN, '窓を替える'], [ORG, '防水を打つ'], [PINK, '機器を更新']].map(([c], i) => box(.9, .9, .9, c, 0, 0, 0, G.act));
+// 2 三層
+const H2 = hotel(G.layer, 0, -1.5, 4);
+const slabs = [[BLUE, 4.8], [RED, 5.5], [GRN, 6.2]].map(([c, y]) => { const m = box(7.5, .25, 5.5, c, 0, y, -1.5, G.layer); m.material.transparent = true; m.material.opacity = .82; return m; });
+// 3 14のトリガー
+const GR = [[BLUE, 8], [RED, 2], [GRN, 3], ['#6c5ce7', 1]]; const tiles = []; let ti = 0;
+GR.forEach(([c, n], g) => { for (let i = 0; i < n; i++) { const col = g === 0 ? i % 4 : i, row = g === 0 ? Math.floor(i / 4) : 0; const x = g === 0 ? -6.6 + col * 1.5 : -6.6 + col * 1.5, z = g === 0 ? -3 + row * 1.5 : [0, 0, 1.6, 3.2][g] + .6;
+  const xx = g === 0 ? x : 1.0 + col * 1.5, zz = g === 0 ? z : -3 + (g - 1) * 1.6;
+  tiles.push({m: box(1.2, .3, 1.2, c, xx, .15, zz, G.grid), g, i, id: ti++}); } });
+const HL = [0, 8 + 2 + 0, 3, 6, 13]; // T1, T9, T4, T7, T13 の位置（並び順の番号）
+// 4 解体
+const H4 = hotel(G.demo, 0, -1, 4);
+const debris = []; for (let i = 0; i < 14; i++) debris.push(box(.5 + (i % 3) * .2, .4, .5, i % 4 ? '#d8cfc2' : '#b9ad99', 0, 0, 0, G.demo));
+const asb = [[-1.2, 2.5], [1.3, 1.5]].map(([x, y]) => box(.7, .5, .1, RED, x, y, .62, G.demo));
+const excav = new THREE.Group(); G.demo.add(excav); box(2, .9, 1.4, '#f0b429', 0, .55, 0, excav); box(.3, 2.4, .3, '#f0b429', .9, 1.8, 0, excav).rotation.z = -.5; excav.position.set(5, 0, 2);
+// 5 法定日数
+const rail = box(15, .12, .5, '#6b7280', 0, .06, 1, G.days);
+const DAYS = [[60, -6.6], [30, -3.8], [14, -1.2], [10, .9], [7, 2.8]];
+const posts = DAYS.map(([d, x]) => cyl(.25, 1.2, ORG, x, .6, 1, 12, G.days));
+const flag = new THREE.Group(); G.days.add(flag); flag.position.set(5, 0, 1); cyl(.08, 3, '#2e333b', 0, 1.5, 0, 8, flag); box(1.2, .7, .06, GRN, .62, 2.6, 0, flag);
+const runner = cyl(.35, .35, '#ffd23a', 5, .3, 1, 16, G.days, .35);
+const after = cyl(.25, 1.2, PINK, 6.8, .6, 1, 12, G.days);
+// 6 竣工後
+const H6 = hotel(G.done, -3, -1.5, 4);
+const docs = ['#ffffff', '#fff1c4', '#d8e6ff', '#d9f2e3', '#ffd9d4'].map((c, i) => box(1.5, .06, 1.9, c, 2.8, 0, 1.5, G.done));
+const check6 = new THREE.Group(); G.done.add(check6); box(.35, 1.0, .35, GRN, -.3, 0, 0, check6).rotation.z = .7; box(.35, 2.0, .35, GRN, .55, .35, 0, check6).rotation.z = -.55; check6.position.set(2.8, 3.4, 1.5);
+
+// ---- labels (DOM overlay projected) ----
+const LBL = []; const lroot = document.getElementById('labels');
+function label(text, color, obj, dy = .8, on = [0, 999]) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = text; d.style.background = color; lroot.appendChild(d); LBL.push({d, obj, dy, on}); }
+label('工事名「外壁改修」', '#4a5262', H1.fl[3], 1.0, [.8, 5]);
+['足場を組む', '窓を替える', '防水を打つ', '機器を更新'].forEach((s, i) => label(s, [BLUE, GRN, ORG, PINK][i], acts[i], .8, [5 + i * .7, 13]));
+label('建築基準法', BLUE, slabs[0], .5, [15, 26]); label('消防法', RED, slabs[1], .5, [16.5, 26]); label('個別法・条例', GRN, slabs[2], .5, [18, 26]);
+label('建物に手を入れる', BLUE, tiles[1].m, .7, [27.5, 39]); label('壊す・建てる', RED, tiles[8].m, .7, [28.3, 39]); label('敷地・外まわり', GRN, tiles[10].m, .7, [29.1, 39]); label('工事のあと', '#6c5ce7', tiles[13].m, .7, [29.9, 39]);
+label('外壁改修＝T1＋T9＋T4＋T7＋T13', '#c96a00', tiles[5].m, 1.6, [33, 39]);
+label('石綿の事前調査は契約前', RED, asb[0], .6, [41, 52]); label('作業届 14日前（発注者）', RED, asb[1], -.8, [44, 52]); label('分別解体等 7日前', ORG, excav, 3.0, [47, 52]);
+DAYS.forEach(([d], i) => label(d + '日前', ORG, posts[i], 1.0, [53.5 + i * .9, 65])); label('着工日', GRN, flag, 3.4, [53, 65]); label('完了後4日以内', PINK, after, 1.0, [60, 65]);
+label('完了検査・消防の設置届 4日以内', BLUE, H6.fl[3], 1.1, [66.5, 78]); label('登記 1か月以内', GRN, docs[2], .9, [69, 78]); label('検査済証・石綿記録・フロン証明・マニフェスト', PINK, docs[4], 2.6, [71.5, 78]);
+const v = new THREE.Vector3();
+function placeLabels(t) { for (const L of LBL) { const show = t >= L.on[0] && t < L.on[1]; L.d.style.display = show ? 'block' : 'none'; if (!show) continue;
+  L.obj.getWorldPosition(v); v.y += L.dy; v.project(cam); L.d.style.left = ((v.x + 1) / 2 * W) + 'px'; L.d.style.top = ((1 - v.y) / 2 * H) + 'px'; L.d.style.opacity = Math.min(1, (t - L.on[0]) / .4); } }
+
+// ---- timeline ----
+const CH = ['行為で引く', '三層の法令', '14のトリガー', '石綿・解体', '着工日から逆算', '竣工後'];
+const SEG = [0, 13, 26, 39, 52, 65, 78];
+const SUBS = [
+  ['工事名ではなく「行為」に分解する', '足場・窓・防水・機器ごとに手続を引く', 'Break the job into actions such as scaffolding, windows, waterproofing and equipment.'],
+  ['建築基準法・消防法・個別法', '確認申請が不要でも下の二層は掛かる', 'Building law, fire law and specific laws apply together, even without a building permit.'],
+  ['14のトリガーを4つのグループで', '1件の工事で3〜6件が該当する', 'Fourteen triggers in four groups. One project usually hits three to six of them.'],
+  ['石綿の事前調査は全工事で義務', '調査は契約前。作業届は発注者が14日前', 'Asbestos surveys are required for all work. Survey before contract; the client files 14 days ahead.'],
+  ['60・30・14・10・7日前を', '契約日ではなく着工日から逆算する', 'Count back 60, 30, 14, 10 and 7 days from the start of work, not from the contract date.'],
+  ['完了後4日以内、登記は1か月以内', '書類を受け取って次の改修に備える', 'File within 4 days of completion, register within a month, and keep the records.']];
+const chips = document.getElementById('chips'); CH.forEach(c => { const d = document.createElement('span'); d.className = 'chip'; d.textContent = c; chips.appendChild(d); });
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), eio = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const eb = x => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const L3 = (a, b, k) => new THREE.Vector3().lerpVectors(new THREE.Vector3(...a), new THREE.Vector3(...b), k);
+const S = x => Math.max(.001, x);
+const CAM = [
+  [[-4, 4.6, 13], [-.5, 2.2, -.5], [5, 5.2, 13], [.5, 2.0, 0]],
+  [[-7, 4.6, 12.5], [0, 3.6, -1.5], [6, 5.4, 13], [0, 3.8, -1.5]],
+  [[0, 11, 9], [-1.5, 0, -1], [3, 9.5, 10], [-1.5, 0, -.8]],
+  [[-6, 5, 12], [0, 2, 0], [6, 5.6, 12.5], [1, 1.8, 0]],
+  [[0, 5.5, 12], [0, 1, 1], [-3, 6.5, 13], [0, 1, 1]],
+  [[-5, 4.6, 13], [0, 2.0, 0], [5, 5.2, 13], [0, 1.8, 0]]];
+let lastCh = -1;
+window.render = function (t) {
+  let ch = SEG.findIndex((s, i) => t >= s && t < SEG[i + 1]); if (ch < 0) ch = 5;
+  const lt = t - SEG[ch], dur = SEG[ch + 1] - SEG[ch], k = eio(lt / dur);
+  const [p0, l0, p1, l1] = CAM[ch]; cam.position.copy(L3(p0, p1, k)); cam.lookAt(L3(l0, l1, k));
+  G.act.visible = ch === 0; G.layer.visible = ch === 1; G.grid.visible = ch === 2; G.demo.visible = ch === 3; G.days.visible = ch === 4; G.done.visible = ch === 5;
+  // 1
+  { const a = eo((lt - 1) / 1); scaf.scale.y = S(a); scaf.position.y = 0; roofUnit.position.y = 4.6 + Math.max(0, 1 - lt) * 2; }
+  acts.forEach((m, i) => { const a = eio((lt - 4.6 - i * .7) / 1.2); const from = [[-4.4, 2.5, 1], [-1.5, 2.5, .7], [-2.5, 4.3, -1], [-1.5, 4.6, -1]][i], to = [1.6 + i * 1.5, .45, -.6]; m.position.copy(L3(from, to, a)); m.scale.setScalar(S(eb((lt - 4.4 - i * .7) / .4))); m.rotation.y = a * Math.PI; });
+  // 2
+  slabs.forEach((m, i) => { const a = eo((lt - 1.5 - i * 1.5) / .8); m.scale.set(S(a), 1, S(a)); m.position.y = [4.8, 5.5, 6.2][i] + (1 - a) * 1.2; });
+  // 3
+  tiles.forEach(o => { const a = eb((lt - .4 - o.g * .8 - o.i * .12) / .4); o.m.scale.set(S(a), 1, S(a)); const on = lt > 7 && HL.includes(o.id); o.m.position.y = .15 + (on ? .35 + .08 * Math.sin(t * 5) : 0); o.m.material.emissive = new THREE.Color(on ? '#ffd23a' : '#000000'); o.m.material.emissiveIntensity = on ? .35 : 0; });
+  // 4
+  { const a = cl((lt - 6) / 5); H4.fl.forEach((f, i) => { const gone = a * 4 > (3 - i) + .5; f.visible = !gone; }); asb.forEach((m, i) => { m.visible = a * 4 < 3 - i * 1.5; m.material.emissive = new THREE.Color(RED); m.material.emissiveIntensity = .3 + .3 * Math.sin(t * 6); });
+    debris.forEach((d, i) => { const b = cl((lt - 6.2 - i * .3) / 1.2); d.position.set(-1.6 + (i % 5) * .8 + b * ((i % 3) - 1) * .6, 4 - b * 3.6 - Math.floor(i / 5) * .0, .2 + (i % 2) * .6); d.visible = b > 0; d.rotation.set(b * 2, b * i, 0); if (b >= 1) d.position.y = .2 + Math.floor(i / 5) * .4; });
+    excav.position.x = 5 - eo((lt - 3) / 2) * 1.5; excav.children[1].rotation.z = -.5 + Math.sin(lt * 1.5) * .25; }
+  // 5
+  posts.forEach((p, i) => { const a = eb((lt - 1.4 - i * .9) / .5); p.scale.set(1, S(a), 1); p.position.y = .6 * a; });
+  { const a = eio(cl((lt - 6) / 4.5)); runner.position.x = 5 - (5 + 6.6) * a; runner.position.y = .3 + Math.abs(Math.sin(lt * 6)) * .3 * (a < 1 && a > 0 ? 1 : 0); flag.scale.setScalar(S(eb((lt - .6) / .5))); after.scale.set(1, S(eb((lt - 8) / .5)), 1); after.position.y = .6 * S(eb((lt - 8) / .5)); }
+  // 6
+  docs.forEach((d, i) => { const a = eo((lt - 1 - i * .5) / .5); d.position.y = .05 + i * .1 + (1 - a) * 3; d.visible = a > 0; d.rotation.y = (1 - a) * 1.5; });
+  { const a = eb((lt - 4.5) / .6); check6.scale.setScalar(S(a)); check6.rotation.y = lt * .6; }
+  renderer.render(scene, cam);
+  placeLabels(t);
+  if (ch !== lastCh) { [...chips.children].forEach((c, i) => c.className = 'chip' + (i === ch ? ' on' : i < ch ? ' done' : '')); const [a, b, e] = SUBS[ch];
+    document.getElementById('j1').textContent = a; document.getElementById('j2').textContent = b; document.getElementById('e').textContent = e; lastCh = ch; }
+  const so = Math.min(1, lt / .35) * Math.min(1, (dur - lt) / .3 + (ch === 5 ? 1 : 0)); document.querySelector('.sub').style.opacity = cl(so);
+};
+window.TOTAL = 78; window.ready = true;
+</script></body></html>
