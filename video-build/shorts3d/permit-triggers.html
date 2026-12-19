@@ -94,23 +94,23 @@ label('工事名「外壁改修」', '#4a5262', H1.fl[3], 1.0, [.8, 5]);
 label('建築基準法', BLUE, slabs[0], .5, [15, 26]); label('消防法', RED, slabs[1], .5, [16.5, 26]); label('個別法・条例', GRN, slabs[2], .5, [18, 26]);
 label('建物に手を入れる', BLUE, tiles[1].m, .7, [27.5, 39]); label('壊す・建てる', RED, tiles[8].m, .7, [28.3, 39]); label('敷地・外まわり', GRN, tiles[10].m, .7, [29.1, 39]); label('工事のあと', '#6c5ce7', tiles[13].m, .7, [29.9, 39]);
 label('外壁改修＝T1＋T9＋T4＋T7＋T13', '#c96a00', tiles[5].m, 1.6, [33, 39]);
-label('石綿の事前調査は契約前', RED, asb[0], .6, [41, 52]); label('作業届 14日前（発注者）', RED, asb[1], -.8, [44, 52]); label('分別解体等 7日前', ORG, excav, 3.0, [47, 52]);
-DAYS.forEach(([d], i) => label(d + '日前', ORG, posts[i], 1.0, [53.5 + i * .9, 65])); label('着工日', GRN, flag, 3.4, [53, 65]); label('完了後4日以内', PINK, after, 1.0, [60, 65]);
-label('完了検査・消防の設置届 4日以内', BLUE, H6.fl[3], 1.1, [66.5, 78]); label('登記 1か月以内', GRN, docs[2], .9, [69, 78]); label('検査済証・石綿記録・フロン証明・マニフェスト', PINK, docs[4], 2.6, [71.5, 78]);
+label('石綿は対象工事で事前調査', RED, asb[0], .6, [41, 52]); label('対象作業の14日前までに届出', RED, asb[1], -.8, [44, 52]); label('分別解体等（対象）7日前', ORG, excav, 3.0, [47, 52]);
+DAYS.forEach(([d], i) => label(d + '日前', ORG, posts[i], 1.0, [53.5 + i * .9, 65])); label('手続ごとの起算日', GRN, flag, 3.4, [53, 65]); label('該当手続は完了後4日以内', PINK, after, 1.0, [60, 65]);
+label('完了検査・消防の設置届 4日以内', BLUE, H6.fl[3], 1.1, [66.5, 78]); label('対象の登記 1か月以内', GRN, docs[2], .9, [69, 78]); label('検査済証・石綿記録・フロン証明・マニフェスト', PINK, docs[4], 2.6, [71.5, 78]);
 const v = new THREE.Vector3();
 function placeLabels(t) { for (const L of LBL) { const show = t >= L.on[0] && t < L.on[1]; L.d.style.display = show ? 'block' : 'none'; if (!show) continue;
   L.obj.getWorldPosition(v); v.y += L.dy; v.project(cam); L.d.style.left = ((v.x + 1) / 2 * W) + 'px'; L.d.style.top = ((1 - v.y) / 2 * H) + 'px'; L.d.style.opacity = Math.min(1, (t - L.on[0]) / .4); } }
 
 // ---- timeline ----
-const CH = ['行為で引く', '三層の法令', '14のトリガー', '石綿・解体', '着工日から逆算', '竣工後'];
+const CH = ['行為で引く', '三層の法令', '14のトリガー', '石綿・解体', '起算日から逆算', '竣工後'];
 const SEG = [0, 13, 26, 39, 52, 65, 78];
 const SUBS = [
   ['工事名ではなく「行為」に分解する', '足場・窓・防水・機器ごとに手続を引く', 'Break the job into actions such as scaffolding, windows, waterproofing and equipment.'],
-  ['建築基準法・消防法・個別法', '確認申請が不要でも下の二層は掛かる', 'Building law, fire law and specific laws apply together, even without a building permit.'],
+  ['建築基準法・消防法・個別法', '確認申請が不要でも他の手続を確認', 'Building law, fire law and specific laws apply together, even without a building permit.'],
   ['14のトリガーを4つのグループで', '1件の工事で3〜6件が該当する', 'Fourteen triggers in four groups. One project usually hits three to six of them.'],
-  ['石綿の事前調査は全工事で義務', '調査は契約前。作業届は発注者が14日前', 'Asbestos surveys are required for all work. Survey before contract; the client files 14 days ahead.'],
-  ['60・30・14・10・7日前を', '契約日ではなく着工日から逆算する', 'Count back 60, 30, 14, 10 and 7 days from the start of work, not from the contract date.'],
-  ['完了後4日以内、登記は1か月以内', '書類を受け取って次の改修に備える', 'File within 4 days of completion, register within a month, and keep the records.']];
+  ['対象工事は石綿を事前調査', '結果報告と作業届の要否は別に判定', 'Survey covered work. Result reporting and work notification have separate requirements.'],
+  ['手続ごとの起算日と期限を確認', '石綿の作業届は対象作業の開始日から', 'Check each deadline separately. Asbestos work notification is timed from the start of the covered operation.'],
+  ['該当する検査申請・設備設置届は4日以内', '書類を受け取って次の改修に備える', 'For applicable filings, check the four-day deadline after completion. Keep the records.']];
 const chips = document.getElementById('chips'); CH.forEach(c => { const d = document.createElement('span'); d.className = 'chip'; d.textContent = c; chips.appendChild(d); });
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), eio = x => { x = cl(x); return x * x * (3 - 2 * x); };
 const eb = x => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
