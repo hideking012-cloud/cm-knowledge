@@ -168,14 +168,14 @@ const $ = id => document.getElementById(id), v = $('v');
 const STUDY={
  'sealing':{lead:'動く目地は、底面の接着を防いで伸縮に追従させる。',who:'施工者・工事監理者',what:'充填前の目地底の写真、採用仕様、材種・塗料の適合性。',when:'充填前・塗装前・既存材撤去前',q:'動く目地で充填前の写真がない。どうする？',a:['仕上がりがきれいなので了承する','施工者の記録を求め、監理者に確認方法を相談する','とりあえず上から塗り足す'],correct:1,why:'底面が接着しているかは、仕上がった表面からは分かりません。'},
  'roof-waterproofing':{lead:'雨染みの真上に原因があるとは限らない。',who:'調査者・施工者・工事監理者',what:'雨水の侵入口候補、区画・時刻・漏水有無の調査記録と補修範囲。',when:'補修工法を決める前',q:'雨染みの真上のひび割れだけ直す提案。最初に確認するのは？',a:['補修材の色','工事開始日','浸入口の根拠となる調査記録'],correct:2,why:'雨水は層の間を横に移動することがあります。散水試験等の調査結果から判断します。'},
- 'tile':{lead:'引張試験は強度だけでなく、破壊位置まで確認。',who:'施工者・工事監理者',what:'下地処理の写真、張付け材、引張強度と破壊位置の記録。',when:'張付け前・所定の試験時',q:'令和7年版公共建築工事標準仕様書を採用したモルタル張り。強度0.5 N/mm²、コンクリート下地界面破壊率70%。判定は？',a:['強度は満たすので合格','両方の条件を満たさず不合格','強度と率を平均して判定'],correct:1,why:'0.4 N/mm²以上、かつ界面破壊率50%以下。接着剤張りは別の判定方法です。'},
+ 'tile':{lead:'引張試験は強度だけでなく、破壊位置まで確認。',who:'施工者・工事監理者',what:'下地処理の写真、張付け材、引張強度と破壊位置の記録。',when:'張付け前・所定の試験時',q:'令和7年版公共建築工事標準仕様書を採用したモルタル張り。強度0.5 N/mm²、コンクリート下地界面破壊率70%。判定は？',a:['強度は満たすので合格','強度は満たすが、界面破壊率が基準を超えるため不合格','強度と率を平均して判定'],correct:1,why:'0.5 N/mm²は0.4 N/mm²以上を満たしますが、界面破壊率70%は50%以下を満たしません。両方への適合が必要です。接着剤張りは別の判定方法です。'},
  'column-base':{lead:'アンカーのずれを現場判断で曲げたり加工したりしない。',who:'施工者・工事監理者・設計者',what:'アンカー位置・高さ等の測定記録と図面・製品施工要領との照合。',when:'コンクリート打設前後、建方前',q:'打設後、アンカーがベースプレートの穴に合わない。どうする？',a:['監理者・設計者に照会し、独断加工はしない','少しなら曲げて合わせる','穴を広げて合わせる'],correct:0,why:'図面・製品要領に基づく適否と対処を確認します。CMは施工者・監理者の確認結果を照合する立場です。'}
 };
 const REVISED=new Set(Object.keys(STUDY));
 const SOURCE={
  'sealing':'https://www.mlit.go.jp/gobuild/content/001888816.pdf',
  'roof-waterproofing':'https://www.mlit.go.jp/gobuild/content/001888823.pdf',
- 'tile':'https://www.mlit.go.jp/gobuild/content/001888816.pdf',
+ 'tile':'https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=142',
  'column-base':'https://www.nikkenren.com/kenchiku/sekou/steel_frame_Q%26A/pdf/b-all_2024.pdf#page=2'
 };
 function showStudy(s){
@@ -207,9 +207,22 @@ refreshSound();
 $('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':''}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 let onlyNew=false;
+// Common field terminology and reading variations, including words omitted from the short titles.
+const SEARCH_ALIASES = {
+  'roof-waterproofing': '雨漏り 雨染み ドレン ルーフドレン 水張り試験 水張試験 散水試験 膨れ ふくれ ウレタン防水',
+  'tile': '外壁タイル 浮き 剥落 目荒らし 目あらし 引張接着試験 引っ張り試験 引張強度 界面破壊率',
+  'sealing': 'コーキング シール 二面接着 2面接着 三面接着 3面接着 バックアップ材 ボンドブレーカー 変成シリコーン',
+  'column-base': 'ちゅうきゃく アンカーボルト ベースプレート 建方 グラウト 鉄骨柱脚'
+};
+function searchMatches(s, query) {
+  const item=STUDY[s.slug];
+  const words=query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const corpus=[s.title,s.slug,s.desc,item?.lead,item?.what,item?.when,item?.q,SEARCH_ALIASES[s.slug]].filter(Boolean).join(' ').normalize('NFKC').toLowerCase();
+  return words.every(word=>corpus.includes(word));
+}
 function applyFilter(){
-  const q=$('filter').value.trim().normalize('NFKC').toLowerCase();let count=0;
-  cards.forEach((c,i)=>{const s=SHORTS[i], item=STUDY[s.slug]; const corpus=[s.title,s.slug,s.desc,item?.lead,item?.what].filter(Boolean).join(' ').normalize('NFKC').toLowerCase();const show=(!onlyNew||REVISED.has(s.slug))&&(!q||corpus.includes(q));c.hidden=!show;if(show)count++;});
+  const q=$('filter').value;let count=0;
+  cards.forEach((c,i)=>{const s=SHORTS[i];const show=(!onlyNew||REVISED.has(s.slug))&&searchMatches(s,q);c.hidden=!show;if(show)count++;});
   $('count').textContent=count+' / '+SHORTS.length+' 本';
 }
 $('filter').addEventListener('input',applyFilter);
