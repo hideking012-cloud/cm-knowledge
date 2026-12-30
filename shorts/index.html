@@ -255,13 +255,13 @@ function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
   v.src = s.slug + '.mp4' + (s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
-  $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
+  $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=long'; $('lrep').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=report'; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
   showStudy(s);
   cards.forEach((c, k) => c.setAttribute('aria-current', k === cur ? 'true' : 'false'));
   history.replaceState(null, '', '#' + s.slug); document.title = s.title + '｜3D短編｜知識の星';
   if (play) v.play().catch(() => {});
 }
-cards.forEach(c => c.addEventListener('click', () => { load(+c.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+cards.forEach(c => c.addEventListener('click', () => { const s=SHORTS[+c.dataset.i]; if(s) location.href='../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=short'; }));
 $('prev').onclick = () => load(cur - 1, true); $('next').onclick = () => load(cur + 1, true);
 $('auto').onclick = e => { const on = e.currentTarget.classList.toggle('on'); e.currentTarget.setAttribute('aria-pressed', on); };
 v.addEventListener('ended', () => { if ($('auto').classList.contains('on')) load(cur + 1, true); });
