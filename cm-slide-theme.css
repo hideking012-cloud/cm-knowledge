@@ -256,3 +256,16 @@ a { color: var(--green); text-underline-offset: .23em; }
 .cm-video-steps button[aria-current=true]{border-color:var(--amber);background:var(--amber-l)}
 .cm-video-note{color:var(--sub);font-size:.8rem;margin:.4rem 0 0}
 @media (max-width:760px){.cm-video{flex-direction:column}.cm-video-frame,.cm-video-steps{flex:none;width:100%}}
+
+
+/* Desktop monitor: keep existing 16:9 fit and fullscreen calculation; expand available canvas. */
+@media screen and (min-width:900px){
+ .topbar .in,.controls .in,.pager .in{max-width:1780px;width:100%;padding-inline:clamp(18px,2vw,36px)}
+ .topbar .in{padding-block:8px}.controls .in{padding-block:6px;gap:6px 12px}
+ .brand{font-size:17px}.nav a{font-size:15px;min-height:40px;display:flex;align-items:center}
+ #deck{max-width:1780px;padding-inline:clamp(18px,2vw,36px);padding-top:10px}
+ .controls select,.controls button,.pager button{font-size:16px;min-height:44px}
+ body.list #deck>.slide h2{font-size:28px}
+ body.list #deck>.slide table{font-size:17px}
+ body.cm-fit-ready .caption{font-size:clamp(16px,1.2vw,22px);max-width:min(92vw,68rem)}
+}

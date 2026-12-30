@@ -86,6 +86,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,vi
 #caption{width:min(100%,56rem);min-height:3.4em;max-height:none;margin-inline:auto;overflow:visible;
  padding:.35em 1em;text-align:center;font-size:clamp(14px,1.4vw,19px);line-height:1.4}
 </style>
+
+<style>/* desktop control legibility; stage's existing native 16:9 fit retained */
+@media screen and (min-width:900px){#bar button,#bar select,#ctrl button,#ctrl select{min-height:42px;font-size:15px}#caption,#cap{font-size:clamp(16px,1.15vw,22px);width:min(100%,72rem)}#top{font-size:16px}}
+@media screen and (max-width:899px){#bar button,#bar select,#ctrl button,#ctrl select{min-height:44px}}
+</style>
 </head>
 <body>
 <div id="app">

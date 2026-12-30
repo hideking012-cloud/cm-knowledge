@@ -1,0 +1,25 @@
+
+/* Shared screen-only reading layout for the 71 detailed reports. Print unchanged. */
+@media screen and (min-width:900px){
+ body{font-size:clamp(18px,1.1vw,21px);line-height:1.7}
+ main#main,main.wrap,main.report{box-sizing:border-box;width:100%;max-width:1500px;margin-inline:auto;padding-inline:clamp(24px,3vw,48px)}
+ header .wrap,footer.wrap,body>footer{max-width:1500px;width:100%;margin-inline:auto;padding-inline:clamp(24px,3vw,48px)}
+ header.top a{font-size:16px}
+ header .nav,nav.report-home{gap:14px;flex-wrap:wrap}
+ nav a,header .nav a{min-height:36px;line-height:1.5}
+ h1,header h1{font-size:clamp(30px,2.4vw,45px);line-height:1.35}
+ h2{font-size:clamp(24px,1.7vw,31px)}h3{font-size:clamp(19px,1.3vw,25px)}
+ section{padding:clamp(18px,2vw,32px)}
+ section p,section li{max-width:110ch}
+ nav.toc ol{font-size:17px;line-height:1.7;column-gap:36px}
+ table,.tw table,.tbl table{font-size:clamp(16px,1.02vw,20px)}
+ th,td{padding:10px 12px;white-space:normal}
+ .note,.warn,.case,.fail,.flow li,.src li{font-size:clamp(17px,1.05vw,20px)}
+ .meta,.kicker,.legend,figcaption,footer{font-size:15px}
+ figure{max-width:1200px;margin-inline:auto}
+ main.report>ol{max-width:112ch}
+ main.report li b{font-size:1.15em}
+}
+@media screen and (min-width:1600px){nav.toc ol{columns:3}}
+@media screen and (max-width:899px){main#main,main.wrap,main.report{max-width:100%;min-width:0}figure{max-width:100%}main img,main svg{max-width:100%;height:auto}.tw,.tbl,.table-wrap{max-width:100%;overflow-x:auto}main a{overflow-wrap:anywhere}}
+@media screen{main img,main svg{max-width:100%;height:auto}.tw,.tbl,.table-wrap{max-width:100%;overflow-x:auto}main a{overflow-wrap:anywhere}}

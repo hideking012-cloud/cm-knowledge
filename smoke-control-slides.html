@@ -127,6 +127,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @keyframes flow{to{stroke-dashoffset:-22}}
 @keyframes pulse{50%{opacity:.35}}
 </style>
+
+<style>/* desktop control legibility; stage's existing native 16:9 fit retained */
+@media screen and (min-width:900px){#bar button,#bar select,#ctrl button,#ctrl select{min-height:42px;font-size:15px}#caption,#cap{font-size:clamp(16px,1.15vw,22px);width:min(100%,72rem)}#top{font-size:16px}}
+@media screen and (max-width:899px){#bar button,#bar select,#ctrl button,#ctrl select{min-height:44px}}
+</style>
 </head>
 <body>
 <!-- 共有図形：架空ホテルの断面（地上10階・地下1階） -->

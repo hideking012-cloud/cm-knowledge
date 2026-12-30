@@ -190,7 +190,49 @@ body.present .sys #present{font-size:16px!important;min-height:44px}
 .actions.has-short{grid-template-columns:1fr 1fr 1fr;gap:6px}.actions.has-short a{font-size:13px;padding:8px 2px;white-space:nowrap}.actions a.short-link{color:#ffd9a0;border-color:rgba(255,181,71,.55)}.actions a.short-link:hover{background:rgba(255,181,71,.14)}
 /* 知識の星：検索を先に、学習の3段階を固定 */
 .hero{min-height:0;grid-template-columns:minmax(0,1.5fr) minmax(0,.65fr);padding:22px 0 24px;gap:20px}.core-wrap{width:min(100%,310px)}.hero h1{font-size:clamp(30px,3vw,42px)}.hero .greet{margin:6px 0}.hero .description{margin:6px 0 12px}.hero .status,.hero .eyebrow{display:none}.quick{margin:12px 0 0}.brand strong{font:900 20px "Noto Sans JP",sans-serif;letter-spacing:.04em}.learning-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;color:var(--sub);font-size:12px}.learning-lanes span{background:var(--panel);border:1px solid var(--line);padding:9px;display:flex;flex-direction:column}.learning-lanes b{font-size:15px;color:var(--text)}.quality-filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.quality-filter button{background:#0a2030;color:var(--cy2);border:1px solid var(--line);padding:8px 12px;border-radius:6px;font-size:14px}.quality-filter button[aria-pressed=true]{background:var(--cy2);color:#02121f}.quality-filter small{color:var(--sub)}.quality-badge{position:absolute;left:90px;bottom:12px;color:var(--sub);background:#081827;border:1px solid var(--line);padding:2px 6px;font-size:10px;line-height:1.1;white-space:nowrap}.quality-badge.refined{color:#ffda9c;border-color:#9b6d30}.actions.has-short{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}.actions.has-short a:first-child{grid-column:1/-1;background:linear-gradient(90deg,var(--cy),var(--cy2));color:#03121f}.actions.has-short a{padding:9px 4px;white-space:normal;min-height:48px;display:flex;flex-direction:column;justify-content:center;font-size:13px;line-height:1.3}.actions.has-short a small{font-size:11px;font-weight:500}.actions.has-short a:first-child{flex-direction:row;gap:12px;align-items:center;font-size:16px}.actions.has-short a:first-child small{font-size:13px}.art:after{display:none}@media(max-width:860px){.hero{display:block;padding:20px 0}.hero .core-wrap{display:none}.hero .tele{display:none}.hero .greet{display:none}.hero .quick{padding:10px}.hero .description{font-size:14px}.learning-lanes{gap:4px}.learning-lanes span{padding:7px 5px;font-size:11px}.learning-lanes b{font-size:12px}}@media(max-width:420px){.quality-badge{left:88px}} 
-.start-search{display:inline-block;background:var(--cy2);color:#02121f;font-weight:800;padding:8px 15px;margin-top:10px;border-radius:6px}.hero .quick{margin-top:10px}.hero .core-wrap{max-height:230px}.quality-filter small{font-size:12px}@media(max-width:860px){.hero .quick{display:none}.hero .description{margin-bottom:4px}.hero{padding:14px 0}.start-search{display:none}} </style></head><body><div id="boot" role="dialog" aria-label="起動中。クリックでスキップ"><div class="bx">
+.start-search{display:inline-block;background:var(--cy2);color:#02121f;font-weight:800;padding:8px 15px;margin-top:10px;border-radius:6px}.hero .quick{margin-top:10px}.hero .core-wrap{max-height:230px}.quality-filter small{font-size:12px}@media(max-width:860px){.hero .quick{display:none}.hero .description{margin-bottom:4px}.hero{padding:14px 0}.start-search{display:none}} </style><style>
+/* 2026-12-30: responsive desktop / presentation layout; original content preserved */
+@media screen and (min-width:900px){
+ .masthead,main,footer{width:100%;max-width:1800px}
+ .masthead{padding:14px clamp(24px,2.5vw,46px)}
+ main{padding-inline:clamp(24px,2.5vw,46px)}
+ .sys{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+ .sys #present{font-size:15px!important;min-height:44px;border-radius:5px}
+ .sys a{font-size:13px;min-height:42px;display:flex;align-items:center}
+ .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);grid-template-rows:auto auto auto auto;gap:8px 28px;align-items:start;padding:18px 0 20px;min-height:0}
+ .hero>div:first-child{display:contents}
+ .hero h1{grid-column:1;grid-row:1;font-size:clamp(30px,2.45vw,46px);line-height:1.23}
+ .hero h1 br{display:none}.hero h1 span{display:block;font-size:.89em;margin-top:4px}
+ .hero .greet,.hero .start-search{display:none}
+ .hero .description{grid-column:1;grid-row:2;font-size:16px;line-height:1.6;max-width:none;margin:0}
+ .hero .tele{grid-column:1;grid-row:3;max-width:none;width:100%;gap:8px}
+ .hero .tile{padding:7px 12px 6px}.hero .tile b{font-size:25px}
+ .hero .quick{grid-column:1;grid-row:4;margin:0;max-width:none;padding:9px 12px}
+ .hero .quick h2{margin:0 0 5px}.hero .qlist{gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero .qlist a{padding:6px 8px;line-height:1.25}
+ .hero .core-wrap{grid-column:2;grid-row:1/5;max-height:250px;width:min(100%,340px);align-self:center}
+ .library{grid-template-columns:minmax(210px,240px) minmax(0,1fr);gap:22px;align-items:start}
+ .category{font-size:16px;min-height:44px}
+ .finder input{font-size:18px}
+ .learning-lanes b{font-size:16px}.learning-lanes span{font-size:13px}
+ .entry h3{font-size:20px}.entry p{font-size:16px;line-height:1.65}
+ .topic-section>h2{font-size:21px}.actions.has-short a{font-size:15px;min-height:44px}.actions.has-short a small{font-size:12px}
+ .actions.has-short a:first-child{font-size:17px}
+ .topic-shortcuts button,.quality-filter button{min-height:42px;font-size:15px}
+ body.present .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:8px}
+ body.present .hero h1{grid-column:1;grid-row:1;font-size:clamp(32px,3vw,48px)}
+ body.present .hero h1 span{display:inline;margin-left:16px}
+ body.present .hero .quick{grid-column:1;grid-row:2;max-width:none}
+ body.present .hero .core-wrap,body.present .hero .description,body.present .hero .tele{display:none}
+ body.present .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.present .entry h3{font-size:clamp(23px,1.6vw,31px)}
+ body.present .entry p{font-size:clamp(18px,1.15vw,22px)}
+ body.present .actions.has-short a{font-size:18px;min-height:50px}
+}
+@media screen and (min-width:1560px){.topics{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .core-wrap{max-height:280px;width:min(100%,400px)}body.present .topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (min-width:900px) and (max-width:1150px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.sys .clock,.sys .stat{display:none}.hero .qlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:899px){.sys #present,.sys a{min-height:44px}.actions.has-short a{min-height:44px}.entry p{overflow-wrap:anywhere}.library{min-width:0}.quality-filter{align-items:flex-start}}
+</style></head><body><div id="boot" role="dialog" aria-label="起動中。クリックでスキップ"><div class="bx">
 <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#39d7ff"><circle cx="100" cy="100" r="90" stroke-opacity=".3"/><circle cx="100" cy="100" r="76" stroke-dasharray="40 10" style="transform-origin:100px 100px;animation:spin 3s linear infinite"/><circle cx="100" cy="100" r="60" stroke-width="6" stroke-opacity=".25"/><path d="M100 40a60 60 0 0 1 52 30" stroke-width="6" style="transform-origin:100px 100px;animation:spin 1.4s linear infinite reverse"/><circle cx="100" cy="100" r="30" fill="rgba(57,215,255,.25)"/></g><text x="100" y="106" text-anchor="middle" fill="#9ff4ff" style="font:700 16px Orbitron,sans-serif">CMIS</text></svg>
 <div class="lines" id="boot-lines"></div><div class="bar"><i id="boot-bar"></i></div><div class="skip2">CLICK TO SKIP</div></div></div>
 <canvas id="fx" aria-hidden="true"></canvas><a class="skip" href="#library">教材一覧へ移動</a><header class="masthead"><a class="brand" href="index.html" aria-label="知識の星 トップ"><span class="brand-mark" aria-hidden="true">CM</span><span><strong>知識の星</strong><small>建設の判断を、確かな知識から。</small></span></a><div class="sys"><span class="stat"><span class="dot"></span>SYSTEM <b>ONLINE</b></span><span class="clock">LOCAL <b id="clock">--:--:--</b></span><button type="button" class="present-btn" id="present" aria-pressed="false" style="font:600 12px var(--hud);letter-spacing:.14em;background:transparent;border:1px solid;padding:7px 14px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">モニター表示</button><a href="https://hideki-multiverse.hideking012.chatgpt.site/" aria-label="知識の宇宙トップへ戻る">宇宙へ戻る</a><a href="#library">教材を探す</a><a href="shorts/index.html">短編動画</a></div></header><main><section class="hero" aria-labelledby="page-title"><div>

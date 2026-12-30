@@ -51,6 +51,11 @@ html,body{margin:0;height:100%;background:var(--bg2);color:var(--tx);font-family
 #src .note{color:var(--sub);font-size:13px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+
+<style>/* desktop control legibility; stage's existing native 16:9 fit retained */
+@media screen and (min-width:900px){#bar button,#bar select,#ctrl button,#ctrl select{min-height:42px;font-size:15px}#caption,#cap{font-size:clamp(16px,1.15vw,22px);width:min(100%,72rem)}#top{font-size:16px}}
+@media screen and (max-width:899px){#bar button,#bar select,#ctrl button,#ctrl select{min-height:44px}}
+</style>
 </head>
 <body>
 <div id="app">
