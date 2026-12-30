@@ -83,14 +83,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
     </aside>
   </section>
   <h3 class="sec" id="list">LIBRARY<small>テーマを選ぶと再生します</small></h3>
-  <div class="library-filter"><label for="filter">テーマ検索</label><input type="search" id="filter" placeholder="例：漏水、柱脚、目地"><button type="button" id="filter-new" aria-pressed="false">現場判断付き4本のみ</button><output id="count" aria-live="polite"></output></div>
+  <div class="library-filter"><label for="filter">テーマ検索</label><input type="search" id="filter" placeholder="例：漏水、柱脚、目地"><button type="button" id="filter-new" aria-pressed="false">高精細改訂4本のみ</button><output id="count" aria-live="polite"></output></div>
   <div class="grid" id="grid"></div>
   <p class="note">※3D短編は要点をつかむための入門編です。数値・手続の根拠は各テーマのレポートと一次資料で確認してください。登場する建物・ホテルは説明用の架空のものです。</p>
 </div>
 <script>
 const SHORTS = [
   { slug: 'asbestos-maintenance', title: '石綿（アスベスト）と改修工事', dur: '3:16', desc: '3つのレベル、事前調査と報告、除去の方法まで。', full: '../asbestos-maintenance-video.html', report: '../asbestos-maintenance-report.html' },
-  { slug: 'roof-waterproofing', title: '屋上防水補修', dur: '1:25', desc: '漏水診断、工法記号の読み方、残すか撤去か、施工と保証。', full: '../roof-waterproofing-video.html', report: '../roof-waterproofing-report.html' },
+  { slug: 'roof-waterproofing', title: '屋上防水補修', dur: '1:32', desc: '漏水診断、工法記号の読み方、残すか撤去か、施工と保証。', full: '../roof-waterproofing-video.html', report: '../roof-waterproofing-report.html' },
   { slug: 'live-hotel-renovation', title: '営業しながらのホテル改修', dur: '1:39', desc: '休館と部分営業の比較、動線、消防設備と停電の管理、再開判定。', full: '../animations/eigyo_kaishu_animation.html', report: '../live-hotel-renovation-report.html' },
   { slug: 'seismic-retrofit', title: '耐震診断・耐震改修', dur: '1:44', desc: '履歴調査、階と方向で読む診断、目標性能、補強案の比較。', full: '../animations/taishin_animation.html', report: '../seismic-retrofit-report.html' },
   { slug: 'building-services-renewal', title: '空調・給排水・受変電設備の更新', dur: '1:29', desc: '記録の整理、影響範囲と優先順位、更新方式、停止計画と試運転。', full: '../animations/setsubi_koshin_animation.html', report: '../building-services-renewal-report.html' },
@@ -143,7 +143,7 @@ const SHORTS = [
   { slug: 'resin', title: '樹脂', dur: '1:09', desc: '樹脂の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../resin-video.html', report: '../resin-report.html' },
   { slug: 'concrete', title: 'コンクリート', dur: '1:09', desc: 'コンクリートの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../concrete-video.html', report: '../concrete-report.html' },
   { slug: 'insulation', title: '断熱材', dur: '1:08', desc: '断熱材の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../insulation-video.html', report: '../insulation-report.html' },
-  { slug: 'tile', title: 'タイル', dur: '1:17', desc: 'タイルの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../tile-video.html', report: '../tile-report.html' },
+  { slug: 'tile', title: 'タイル', dur: '1:31', desc: 'タイルの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../tile-video.html', report: '../tile-report.html' },
   { slug: 'cm-basics', title: 'CMの基本', dur: '1:10', desc: 'CM・PM・FM・BMの役割と発注者を支える仕事。', full: '../animations/cm_kihon_animation.html', report: '../cm-basics-report.html' },
   { slug: 'pmp-cm', title: 'PMPと建設CM', dur: '1:09', desc: '工程・出来高・リスク・変更承認を、架空ホテルの改修で学ぶ。', full: '../animations/pmp_animation.html', report: '../pmp-cm-report.html' },
   { slug: 'pm-jissen', title: '実践型プロジェクトマネジメント', dur: '1:01', desc: '研修内容を整理。未来から目標を決め、4つの道具で見える化し、直しながら進む。', full: '../animations/pm_jissen_animation.html', report: '../pm-jissen-report.html' },
@@ -172,11 +172,17 @@ const STUDY={
  'column-base':{lead:'アンカーのずれを現場判断で曲げたり加工したりしない。',who:'施工者・工事監理者・設計者',what:'アンカー位置・高さ等の測定記録と図面・製品施工要領との照合。',when:'コンクリート打設前後、建方前',q:'打設後、アンカーがベースプレートの穴に合わない。どうする？',a:['監理者・設計者に照会し、独断加工はしない','少しなら曲げて合わせる','穴を広げて合わせる'],correct:0,why:'図面・製品要領に基づく適否と対処を確認します。CMは施工者・監理者の確認結果を照合する立場です。'}
 };
 const REVISED=new Set(Object.keys(STUDY));
+const SOURCE={
+ 'sealing':'https://www.mlit.go.jp/gobuild/content/001888816.pdf',
+ 'roof-waterproofing':'https://www.mlit.go.jp/gobuild/content/001888823.pdf',
+ 'tile':'https://www.mlit.go.jp/gobuild/content/001888816.pdf',
+ 'column-base':'https://www.nikkenren.com/kenchiku/sekou/steel_frame_Q%26A/pdf/b-all_2024.pdf#page=2'
+};
 function showStudy(s){
  const item=STUDY[s.slug];$('study').hidden=!item;
  $('quiz-details').open=false;$('quiz-result').hidden=true;$('quiz-options').replaceChildren();
  if(!item)return;
- $('study-lead').textContent=item.lead;$('study-who').textContent=item.who;$('study-what').textContent=item.what;$('study-when').textContent=item.when;$('quiz-q').textContent=item.q;$('study-source').href=s.report;
+ $('study-lead').textContent=item.lead;$('study-who').textContent=item.who;$('study-what').textContent=item.what;$('study-when').textContent=item.when;$('quiz-q').textContent=item.q;$('study-source').href=SOURCE[s.slug]||s.report;
  item.a.forEach((label,k)=>{const b=document.createElement('button');b.type='button';b.textContent=String.fromCharCode(65+k)+'  '+label;b.addEventListener('click',()=>{const ok=k===item.correct;b.classList.add(ok?'correct':'incorrect');$('quiz-result').hidden=false;$('quiz-result').textContent=ok?'正解。 '+item.why:'惜しいです。もう一度考えてみましょう。';});$('quiz-options').append(b);});
 }
 
@@ -198,7 +204,7 @@ $('sound').onclick = () => {
 v.addEventListener('volumechange', refreshSound);
 refreshSound();
 
-$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${['roof-waterproofing','tile','column-base'].includes(s.slug) ? '?v=cm-20261230' : s.slug === 'sealing' ? '?v=3ai-20261230' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">現場判断・クイズ</small>':''}</div></button>`).join('');
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':''}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 let onlyNew=false;
 function applyFilter(){
@@ -212,7 +218,7 @@ applyFilter();
 
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (['roof-waterproofing','tile','column-base'].includes(s.slug) ? '?v=cm-20261230' : s.slug === 'sealing' ? '?v=3ai-20261230' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (['roof-waterproofing','tile','column-base'].includes(s.slug) ? '?v=cm-20261230' : s.slug === 'sealing' ? '?v=3ai-20261230' : '');
+  v.src = s.slug + '.mp4' + (REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report;
   showStudy(s);
