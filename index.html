@@ -132,7 +132,7 @@ footer{max-width:1360px;margin:auto;padding:22px 0 30px;border-top:1px solid var
 #boot .lines em{color:var(--ok);font-style:normal}
 #boot .bar{height:3px;background:rgba(57,215,255,.15);margin-top:14px;overflow:hidden}
 #boot .bar i{display:block;height:100%;width:0;background:var(--cy);box-shadow:0 0 12px var(--cy);transition:width .25s}
-#boot .skip2{margin-top:12px;font:500 11px var(--hud);letter-spacing:.2em;color:var(--sub)}
+#boot[hidden]{display:none}#boot .skip2{display:flex;gap:12px;justify-content:center;margin-top:16px}#boot .skip2 button{appearance:none;min-height:44px;min-width:88px;border:1px solid var(--cy);color:var(--cy2);background:rgba(57,215,255,.08);padding:8px 18px;font:700 14px "Noto Sans JP",sans-serif;cursor:pointer}#boot .skip2 button:first-child{background:var(--cy);color:#02121d}#boot .skip2 button:focus-visible{outline:3px solid #fff;outline-offset:4px}body.boot-open{overflow:hidden}#boot{overflow:auto;overscroll-behavior:contain}#boot .bx{padding:20px 0}@media(max-height:520px){#boot svg{width:110px;height:110px;margin-bottom:8px}#boot .lines{font-size:11px;min-height:8em}#boot .bx{padding:10px 0}}
 
 .quick{margin:22px 0 0;max-width:640px;padding:14px 16px 12px}
 .quick h2{margin:0 0 10px;font:600 12px var(--hud);letter-spacing:.24em;color:var(--cy);display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -232,9 +232,9 @@ body.present .sys #present{font-size:16px!important;min-height:44px}
 @media screen and (min-width:1560px){.topics{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .core-wrap{max-height:280px;width:min(100%,400px)}body.present .topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media screen and (min-width:900px) and (max-width:1150px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.sys .clock,.sys .stat{display:none}.hero .qlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media screen and (max-width:899px){.sys #present,.sys a{min-height:44px}.actions.has-short a{min-height:44px}.entry p{overflow-wrap:anywhere}.library{min-width:0}.quality-filter{align-items:flex-start}}
-</style></head><body><div id="boot" role="dialog" aria-label="起動中。クリックでスキップ"><div class="bx">
+</style></head><body><div id="boot" role="dialog" aria-modal="true" aria-label="知識の星 起動画面" hidden><div class="bx">
 <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#39d7ff"><circle cx="100" cy="100" r="90" stroke-opacity=".3"/><circle cx="100" cy="100" r="76" stroke-dasharray="40 10" style="transform-origin:100px 100px;animation:spin 3s linear infinite"/><circle cx="100" cy="100" r="60" stroke-width="6" stroke-opacity=".25"/><path d="M100 40a60 60 0 0 1 52 30" stroke-width="6" style="transform-origin:100px 100px;animation:spin 1.4s linear infinite reverse"/><circle cx="100" cy="100" r="30" fill="rgba(57,215,255,.25)"/></g><text x="100" y="106" text-anchor="middle" fill="#9ff4ff" style="font:700 16px Orbitron,sans-serif">CMIS</text></svg>
-<div class="lines" id="boot-lines"></div><div class="bar"><i id="boot-bar"></i></div><div class="skip2">CLICK TO SKIP</div></div></div>
+<div class="lines" id="boot-lines"></div><div class="bar"><i id="boot-bar"></i></div><div class="skip2"><button type="button" id="boot-enter">入る</button><button type="button" id="boot-skip" aria-label="起動画面をスキップ">スキップ</button></div></div></div>
 <canvas id="fx" aria-hidden="true"></canvas><a class="skip" href="#library">教材一覧へ移動</a><header class="masthead"><a class="brand" href="index.html" aria-label="知識の星 トップ"><span class="brand-mark" aria-hidden="true">CM</span><span><strong>知識の星</strong><small>建設の判断を、確かな知識から。</small></span></a><div class="sys"><span class="stat"><span class="dot"></span>SYSTEM <b>ONLINE</b></span><span class="clock">LOCAL <b id="clock">--:--:--</b></span><button type="button" class="present-btn" id="present" aria-pressed="false" style="font:600 12px var(--hud);letter-spacing:.14em;background:transparent;border:1px solid;padding:7px 14px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">モニター表示</button><a href="https://hideki-multiverse.hideking012.chatgpt.site/" aria-label="知識の宇宙トップへ戻る">宇宙へ戻る</a><a href="#library">教材を探す</a><a href="shorts/index.html">短編動画</a></div></header><main><section class="hero" aria-labelledby="page-title"><div>
 <p class="status">CMIS ONLINE</p>
 <p class="eyebrow">CONSTRUCTION MANAGEMENT INTELLIGENCE</p>
@@ -325,13 +325,24 @@ const clk=$('clock');const tick=()=>{const d=new Date();clk.textContent=d.toLoca
 function countUp(){document.querySelectorAll('[data-count]').forEach((el,k)=>{const to=+el.dataset.count;const t0=performance.now()+k*120;const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1400));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);el.parentElement.classList.add('on')})}
 /* あいさつのタイピング */
 /* 起動画面 */
-const boot=$('boot');let started=false;
-function start(){if(started)return;started=true;boot.classList.add('done');try{sessionStorage.setItem('cmisBoot','1')}catch(e){}setTimeout(()=>{countUp()},250)}
-const seen=true; // Search is available immediately; no forced startup overlay.
-if(reduce||seen){boot.style.display='none';started=true;countUp()}else{
+const boot=$('boot');let started=false;const bootTimers=[];
+const navType=performance.getEntriesByType?.('navigation')?.[0]?.type;
+const seen=(()=>{try{return sessionStorage.getItem('cmisEntry20261230')}catch(e){return null}})();
+const skipBoot=Boolean(seen||location.hash||navType==='reload'||navType==='back_forward'||reduce);
+const peers=[...document.body.children].filter(el=>el!==boot&&!['SCRIPT','STYLE','CANVAS'].includes(el.tagName));
+function start(){
+ if(started)return;started=true;bootTimers.forEach(clearTimeout);document.body.classList.remove('boot-open');peers.forEach(el=>el.inert=false);
+ boot.classList.add('done');boot.setAttribute('aria-hidden','true');setTimeout(()=>{boot.hidden=true},700);
+ try{sessionStorage.setItem('cmisEntry20261230','1')}catch(e){}
+ const t=$('page-title');t.setAttribute('tabindex','-1');t.focus({preventScroll:true});countUp();
+}
+if(skipBoot){boot.hidden=true;started=true;countUp()}else{
+ document.body.classList.add('boot-open');peers.forEach(el=>el.inert=true);boot.hidden=false;
  const L=['INITIALIZING CMIS v2.6 ...','LOADING KNOWLEDGE BASE ... <em>'+document.querySelectorAll('article.topic').length+' TOPICS</em>','INDEXING CATEGORIES ... <em>9 OK</em>','SYNCING VIDEO + REPORT MODULES ... <em>OK</em>','CALIBRATING HUD ... <em>OK</em>','ALL SYSTEMS NOMINAL.'];
- const box=$('boot-lines'),bar=$('boot-bar');L.forEach((l,i)=>setTimeout(()=>{const s=document.createElement('span');s.innerHTML='&gt; '+l;box.appendChild(s);bar.style.width=((i+1)/L.length*100)+'%';if(i===L.length-1)setTimeout(start,450)},250+i*260));
- boot.addEventListener('click',start);addEventListener('keydown',e=>{if(e.key==='Escape')start()},{once:true});}
+ const box=$('boot-lines'),bar=$('boot-bar');L.forEach((l,i)=>bootTimers.push(setTimeout(()=>{if(started)return;const node=document.createElement('span');node.innerHTML='&gt; '+l;box.appendChild(node);bar.style.width=((i+1)/L.length*100)+'%';if(i===L.length-1)bootTimers.push(setTimeout(start,450))},250+i*260)));
+ const enter=$('boot-enter'),skip=$('boot-skip');enter.addEventListener('click',start);skip.addEventListener('click',start);enter.focus({preventScroll:true});
+ boot.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();start()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===enter?skip:enter).focus()}});
+}
 /* コアのノード → カテゴリ絞り込み */
 document.querySelectorAll('.node').forEach(n=>{const go=()=>{const b=document.querySelector(`[data-category="${n.dataset.go}"]`);if(b){b.click();document.getElementById('library').scrollIntoView({behavior:reduce?'auto':'smooth'})}};n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 /* 件数をコアの中央にも反映 */
