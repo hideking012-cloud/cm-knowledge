@@ -83,7 +83,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
     </aside>
   </section>
   <h3 class="sec" id="list">LIBRARY<small>テーマを選ぶと再生します</small></h3>
-  <div class="library-filter"><label for="filter">テーマ検索</label><input type="search" id="filter" placeholder="例：漏水、柱脚、目地"><button type="button" id="filter-new" aria-pressed="false">高精細改訂4本のみ</button><output id="count" aria-live="polite"></output></div>
+  <div class="library-filter"><label for="filter">テーマ検索</label><input type="search" id="filter" placeholder="例：漏水、柱脚、目地"><button type="button" id="filter-new" aria-pressed="false">高精細改訂5本のみ</button><output id="count" aria-live="polite"></output></div>
   <div class="grid" id="grid"></div>
   <p class="note">※3D短編は要点をつかむための入門編です。数値・手続の根拠は各テーマのレポートと一次資料で確認してください。登場する建物・ホテルは説明用の架空のものです。</p>
 </div>
@@ -167,6 +167,7 @@ const READINGS_UPDATED = new Set(["asphalt", "cliff-ordinance", "column-base", "
 const $ = id => document.getElementById(id), v = $('v');
 
 const STUDY={
+ 'painting':{lead:'塗膜の変状は外観だけで原因を決めない。',who:'施工者・工事監理者',what:'採用塗装系、旧塗膜調査、素地調整・気象・塗布量・乾燥時間・膜厚等の記録。',when:'着手前・隠れる工程前・引渡し前',q:'塗替え後に塗膜の剥がれが見える。CMが最初に行うことは？',a:['外観だけで下地処理不足と決める','施工者・監理者の素地調整、塗装・気象記録を照合する','上から塗り直せばよい'],correct:1,why:'素地、塗装系、施工条件など複数の可能性があります。原因を断定せず記録と採用仕様を照合します。'},
  'sealing':{lead:'動く目地は、底面の接着を防いで伸縮に追従させる。',who:'施工者・工事監理者',what:'充填前の目地底の写真、採用仕様、材種・塗料の適合性。',when:'充填前・塗装前・既存材撤去前',q:'動く目地で充填前の写真がない。どうする？',a:['仕上がりがきれいなので了承する','施工者の記録を求め、監理者に確認方法を相談する','とりあえず上から塗り足す'],correct:1,why:'底面が接着しているかは、仕上がった表面からは分かりません。'},
  'roof-waterproofing':{lead:'雨染みの真上に原因があるとは限らない。',who:'調査者・施工者・工事監理者',what:'雨水の侵入口候補、区画・時刻・漏水有無の調査記録と補修範囲。',when:'補修工法を決める前',q:'雨染みの真上のひび割れだけ直す提案。最初に確認するのは？',a:['補修材の色','工事開始日','浸入口の根拠となる調査記録'],correct:2,why:'雨水は層の間を横に移動することがあります。散水試験等の調査結果から判断します。'},
  'tile':{lead:'引張試験は強度だけでなく、破壊位置まで確認。',who:'施工者・工事監理者',what:'下地処理の写真、張付け材、引張強度と破壊位置の記録。',when:'張付け前・所定の試験時',q:'令和7年版公共建築工事標準仕様書を採用したモルタル張り。強度0.5 N/mm²、コンクリート下地界面破壊率70%。判定は？',a:['強度は満たすので合格','強度は満たすが、界面破壊率が基準を超えるため不合格','強度と率を平均して判定'],correct:1,why:'0.5 N/mm²は0.4 N/mm²以上を満たしますが、界面破壊率70%は50%以下を満たしません。両方への適合が必要です。接着剤張りは別の判定方法です。'},
@@ -174,6 +175,7 @@ const STUDY={
 };
 const REVISED=new Set(Object.keys(STUDY));
 const SOURCE={
+ 'painting':'https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=254',
  'sealing':'https://www.mlit.go.jp/gobuild/content/001888816.pdf',
  'roof-waterproofing':'https://www.mlit.go.jp/gobuild/content/001888823.pdf',
  'tile':'https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=142',
@@ -205,7 +207,7 @@ $('sound').onclick = () => {
 v.addEventListener('volumechange', refreshSound);
 refreshSound();
 
-$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 let onlyNew=false;
 // Common field terminology and reading variations, including words omitted from the short titles.
@@ -232,7 +234,7 @@ applyFilter();
 
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
+  v.src = s.slug + '.mp4' + (s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; const meta=window.KNOWLEDGE_THEMES?.find(t=>t.slug===s.slug); $('lfull').href = meta?'../'+meta.slide:s.full; $('long-explainer').href=s.full; $('lrep').href = s.report; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
   showStudy(s);
