@@ -7,8 +7,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "asbestos-maintenance-video.html",
     "report": "asbestos-maintenance-report.html",
     "search": "石綿（アスベスト） 事前調査、発注者と元請の手続、追加発見時の対応、完了確認。 改修・維持管理 事前調査 石綿 報告 有資格者 アスベスト",
-    "slide": "asbestos-maintenance-slides.html",
-    "independent": true
+    "slide": "asbestos-maintenance-video.html",
+    "independent": true,
+    "referenceSlide": "asbestos-maintenance-slides.html",
+    "longFormat": "video"
   },
   {
     "slug": "roof-waterproofing",
@@ -18,8 +20,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "roof-waterproofing-video.html",
     "report": "roof-waterproofing-report.html",
     "search": "屋上防水補修 漏水調査から、局部補修・かぶせ・撤去更新の比較と検査まで。 改修・維持管理 雨漏り 雨染み ドレン ルーフドレン 水張り試験 水張試験 散水試験 膨れ ふくれ ウレタン防水",
-    "slide": "roof-waterproofing-slides.html",
-    "independent": true
+    "slide": "roof-waterproofing-video.html",
+    "independent": true,
+    "referenceSlide": "roof-waterproofing-slides.html",
+    "longFormat": "video"
   },
   {
     "slug": "live-hotel-renovation",
@@ -29,8 +33,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/eigyo_kaishu_animation.html",
     "report": "live-hotel-renovation-report.html",
     "search": "営業しながらのホテル改修 休館・部分営業を比較し、宿泊者の安全と工事の進め方を計画する。 改修・維持管理 ホテル 安全 稼働 営業 動線 仮設 騒音",
-    "slide": "live-hotel-renovation-slides.html",
-    "independent": true
+    "slide": "animations/eigyo_kaishu_animation.html",
+    "independent": true,
+    "referenceSlide": "live-hotel-renovation-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "seismic-retrofit",
@@ -40,8 +46,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/taishin_animation.html",
     "report": "seismic-retrofit-report.html",
     "search": "耐震診断・耐震改修 耐震診断の結果を読み、補強・段階改修・建替えを比較する。 改修・維持管理 ",
-    "slide": "seismic-retrofit-slides.html",
-    "independent": true
+    "slide": "animations/taishin_animation.html",
+    "independent": true,
+    "referenceSlide": "seismic-retrofit-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "building-services-renewal",
@@ -51,8 +59,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/setsubi_koshin_animation.html",
     "report": "building-services-renewal-report.html",
     "search": "空調・給排水・受変電設備の更新 設備の状態と故障時の影響から更新順位を決め、停止と切替を管理する。 改修・維持管理 ",
-    "slide": "building-services-renewal-slides.html",
-    "independent": true
+    "slide": "animations/setsubi_koshin_animation.html",
+    "independent": true,
+    "referenceSlide": "building-services-renewal-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "accessibility-renovation",
@@ -62,8 +72,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/barrier_free_animation.html",
     "report": "accessibility-renovation-report.html",
     "search": "バリアフリー改修 入口から客室・浴室・便所まで、途切れず利用できる動線をつくる。 改修・維持管理 ",
-    "slide": "accessibility-renovation-slides.html",
-    "independent": true
+    "slide": "animations/barrier_free_animation.html",
+    "independent": true,
+    "referenceSlide": "accessibility-renovation-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "facade-maintenance",
@@ -73,8 +85,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "facade-maintenance-video.html",
     "report": "facade-maintenance-report.html",
     "search": "外壁点検・外壁補修 外壁の落下リスクを見つけ、診断結果を補修範囲と発注条件に反映。 改修・維持管理 外壁 タイル 打診 十二条 定期報告 外壁 点検",
-    "slide": "facade-maintenance-slides.html",
-    "independent": true
+    "slide": "facade-maintenance-video.html",
+    "independent": true,
+    "referenceSlide": "facade-maintenance-slides.html",
+    "longFormat": "video"
   },
   {
     "slug": "renovation-cost-changes",
@@ -84,8 +98,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/mitsumori_animation.html",
     "report": "renovation-cost-changes-report.html",
     "search": "改修工事の見積比較・追加工事 見積の前提をそろえ、追加工事の工事費と工期を着手前に判断する。 改修・維持管理 ",
-    "slide": "renovation-cost-changes-slides.html",
-    "independent": true
+    "slide": "animations/mitsumori_animation.html",
+    "independent": true,
+    "referenceSlide": "renovation-cost-changes-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "long-term-repair-budget",
@@ -95,8 +111,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/choki_shuzen_animation.html",
     "report": "long-term-repair-budget-report.html",
     "search": "長期修繕計画と予算配分 安全性と営業への影響で修繕を優先し、工事と資金を年度ごとに組む。 改修・維持管理 ",
-    "slide": "long-term-repair-budget-slides.html",
-    "independent": true
+    "slide": "animations/choki_shuzen_animation.html",
+    "independent": true,
+    "referenceSlide": "long-term-repair-budget-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "cliff-ordinance",
@@ -106,8 +124,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/gakechi_animation.html",
     "report": "cliff-ordinance-report.html",
     "search": "崖地条例 崖の現況断面、既存擁壁、造成・防災の指定から建物配置を比較する。 改修・維持管理 がけ がけ条例 擁壁 崖地",
-    "slide": "cliff-ordinance-slides.html",
-    "independent": true
+    "slide": "animations/gakechi_animation.html",
+    "independent": true,
+    "referenceSlide": "cliff-ordinance-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "fire-safety-cm",
@@ -117,8 +137,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "fire-safety-cm-video.html",
     "report": "fire-safety-cm-report.html",
     "search": "防火設備 防火戸とシャッターの性能・閉鎖・点検。 防火・避難 ",
-    "slide": "fire-safety-cm-slides.html",
-    "independent": true
+    "slide": "fire-safety-cm-video.html",
+    "independent": true,
+    "referenceSlide": "fire-safety-cm-slides.html",
+    "longFormat": "video"
   },
   {
     "slug": "fire-compartment",
@@ -128,8 +150,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/fire_compartment_animation.html",
     "report": "fire-compartment-report.html",
     "search": "防火区画 面積・竪穴・異種用途の区画と貫通部。 防火・避難 防火 区画 竪穴 面積区画 異種用途区画 貫通部 スプリンクラー",
-    "slide": "fire-compartment-slides.html",
-    "independent": true
+    "slide": "animations/fire_compartment_animation.html",
+    "independent": true,
+    "referenceSlide": "fire-compartment-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "firefighting-equipment",
@@ -139,8 +163,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "firefighting-equipment-video.html",
     "report": "firefighting-equipment-report.html",
     "search": "消防設備 用途と規模から設備を選び、試験と点検記録へ。 防火・避難 自火報 自動火災報知設備 感知器 消防法 スプリンクラー 設置要否",
-    "slide": "firefighting-equipment-slides.html",
-    "independent": true
+    "slide": "firefighting-equipment-video.html",
+    "independent": true,
+    "referenceSlide": "firefighting-equipment-slides.html",
+    "longFormat": "video"
   },
   {
     "slug": "smoke-control",
@@ -150,8 +176,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/haien_animation.html",
     "report": "smoke-control-report.html",
     "search": "排煙設備 煙の動きから自然排煙・機械排煙と改修の確認まで。 防火・避難 ",
-    "slide": "smoke-control-slides.html",
-    "independent": true
+    "slide": "animations/haien_animation.html",
+    "independent": true,
+    "referenceSlide": "smoke-control-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "interior-fire-limits",
@@ -161,8 +189,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/naiso_seigen_animation.html",
     "report": "interior-fire-limits-report.html",
     "search": "内装制限 建物と室の条件に合わせた壁・天井の仕上げ。 防火・避難 ",
-    "slide": "interior-fire-limits-slides.html",
-    "independent": true
+    "slide": "animations/naiso_seigen_animation.html",
+    "independent": true,
+    "referenceSlide": "interior-fire-limits-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "fire-resistance",
@@ -172,8 +202,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/taika_juntaika_animation.html",
     "report": "fire-resistance-report.html",
     "search": "耐火・準耐火 主要構造部の性能と建物・地域の条件。 防火・避難 ",
-    "slide": "fire-resistance-slides.html",
-    "independent": true
+    "slide": "animations/taika_juntaika_animation.html",
+    "independent": true,
+    "referenceSlide": "fire-resistance-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "steel-bolt",
@@ -183,8 +215,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/bolt_animation.html",
     "report": "steel-bolt-report.html",
     "search": "鉄骨のボルト接合 高力ボルト JIS形 ジス形 トルシア形 F10T S10T 摩擦接合 すべり係数 一次締め 本締め トルク トルク係数 軸力 標準ボルト張力 座金 ワッシャー 面取り ナット回転法 マーキング 共回り 軸回り ピンテール 緩み止め 戻り止め 二重ナット ダブルナット 普通ボルト 施行令67条 ",
-    "slide": "report-slides.html?theme=steel-bolt",
-    "independent": false
+    "slide": "animations/bolt_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=steel-bolt",
+    "longFormat": "animated"
   },
   {
     "slug": "steel-connections",
@@ -194,8 +228,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "steel-connections-video.html",
     "report": "steel-connections-report.html",
     "search": "鉄骨の接合 高力ボルト・溶接・柱脚を分け、施工条件と検査の証拠を照合する。 躯体・基礎・仮設 ",
-    "slide": "report-slides.html?theme=steel-connections",
-    "independent": false
+    "slide": "steel-connections-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=steel-connections",
+    "longFormat": "video"
   },
   {
     "slug": "column-base",
@@ -205,8 +241,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/chukyaku_animation.html",
     "report": "column-base-report.html",
     "search": "鉄骨造の柱脚 既製品露出柱脚 ハイベース アンカーボルト 告示1456号 躯体・基礎・仮設 ちゅうきゃく アンカーボルト ベースプレート 建方 グラウト 鉄骨柱脚",
-    "slide": "report-slides.html?theme=column-base",
-    "independent": false
+    "slide": "animations/chukyaku_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=column-base",
+    "longFormat": "animated"
   },
   {
     "slug": "pile-work",
@@ -216,8 +254,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "pile-work-video.html",
     "report": "pile-work-report.html",
     "search": "杭工事 杭工事の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 躯体・基礎・仮設 ",
-    "slide": "report-slides.html?theme=pile-work",
-    "independent": false
+    "slide": "pile-work-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=pile-work",
+    "longFormat": "video"
   },
   {
     "slug": "ground-investigation",
@@ -227,8 +267,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "ground-investigation-video.html",
     "report": "ground-investigation-report.html",
     "search": "地盤調査 地層・地下水・N値を合わせ、調査の不足と基礎計画の根拠を確認する。 躯体・基礎・仮設 ",
-    "slide": "report-slides.html?theme=ground-investigation",
-    "independent": false
+    "slide": "ground-investigation-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=ground-investigation",
+    "longFormat": "video"
   },
   {
     "slug": "earth-retaining",
@@ -238,8 +280,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "earth-retaining-video.html",
     "report": "earth-retaining-report.html",
     "search": "山留め 掘削段階と土水圧を断面で学び、近隣変位・地下水・計測管理をつなぐ。 躯体・基礎・仮設 ",
-    "slide": "report-slides.html?theme=earth-retaining",
-    "independent": false
+    "slide": "earth-retaining-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=earth-retaining",
+    "longFormat": "video"
   },
   {
     "slug": "scaffolding",
@@ -249,8 +293,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "scaffolding-video.html",
     "report": "scaffolding-report.html",
     "search": "仮設足場 本足場・壁つなぎ・点検の役割を見て、安全対策と見積範囲を確認する。 躯体・基礎・仮設 ",
-    "slide": "report-slides.html?theme=scaffolding",
-    "independent": false
+    "slide": "scaffolding-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=scaffolding",
+    "longFormat": "video"
   },
   {
     "slug": "rebar-work",
@@ -260,8 +306,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "rebar-work-video.html",
     "report": "rebar-work-report.html",
     "search": "鉄筋工事 力の流れとかぶり・定着を図解し、打設前の配筋検査で残す証拠を学ぶ。 躯体・基礎・仮設 ",
-    "slide": "report-slides.html?theme=rebar-work",
-    "independent": false
+    "slide": "rebar-work-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=rebar-work",
+    "longFormat": "video"
   },
   {
     "slug": "formwork",
@@ -271,8 +319,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "formwork-video.html",
     "report": "formwork-report.html",
     "search": "型枠工事 型枠と支保工にかかる力を見て、精度・打設計画・解体条件を判断する。 躯体・基礎・仮設 ",
-    "slide": "report-slides.html?theme=formwork",
-    "independent": false
+    "slide": "formwork-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=formwork",
+    "longFormat": "video"
   },
   {
     "slug": "hvac-renewal",
@@ -282,8 +332,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "hvac-renewal-video.html",
     "report": "hvac-renewal-report.html",
     "search": "空調設備の仕組みと更新 冷温水と冷媒の流れを見て、冷暖房の不満から更新方式・試運転を判断する。 設備の仕組みと更新 ",
-    "slide": "report-slides.html?theme=hvac-renewal",
-    "independent": false
+    "slide": "hvac-renewal-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=hvac-renewal",
+    "longFormat": "video"
   },
   {
     "slug": "fire-zones",
@@ -293,8 +345,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/bouka_chiiki_animation.html",
     "report": "fire-zones-report.html",
     "search": "防火・準防火地域 地域と規模から建物・開口部の性能を確認。 防火・避難 ",
-    "slide": "report-slides.html?theme=fire-zones",
-    "independent": false
+    "slide": "animations/bouka_chiiki_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=fire-zones",
+    "longFormat": "animated"
   },
   {
     "slug": "evacuation-facilities",
@@ -304,8 +358,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/hinan_shisetsu_animation.html",
     "report": "evacuation-facilities-report.html",
     "search": "避難施設 歩行距離、直通階段、避難階段と避難経路。 防火・避難 ホテル 避難 直通階段 歩行距離 二方向避難",
-    "slide": "report-slides.html?theme=evacuation-facilities",
-    "independent": false
+    "slide": "animations/hinan_shisetsu_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=evacuation-facilities",
+    "longFormat": "animated"
   },
   {
     "slug": "emergency-lighting",
@@ -315,8 +371,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/hijo_shomei_animation.html",
     "report": "emergency-lighting-report.html",
     "search": "非常用照明 設置対象と照度・予備電源、誘導灯の役割。 防火・避難 ",
-    "slide": "report-slides.html?theme=emergency-lighting",
-    "independent": false
+    "slide": "animations/hijo_shomei_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=emergency-lighting",
+    "longFormat": "animated"
   },
   {
     "slug": "emergency-elevator",
@@ -326,8 +384,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/hijo_ev_animation.html",
     "report": "emergency-elevator-report.html",
     "search": "非常用EV・進入口 消防活動を支えるエレベーターと進入口。 防火・避難 ",
-    "slide": "report-slides.html?theme=emergency-elevator",
-    "independent": false
+    "slide": "animations/hijo_ev_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=emergency-elevator",
+    "longFormat": "animated"
   },
   {
     "slug": "article-8-12",
@@ -337,8 +397,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/teiki_houkoku_animation.html",
     "report": "article-8-12-report.html",
     "search": "建築基準法8条・12条 定期報告の対象・資格者・周期と是正の記録。 手続き・維持管理 ",
-    "slide": "article-8-12-slides.html",
-    "independent": true
+    "slide": "animations/teiki_houkoku_animation.html",
+    "independent": true,
+    "referenceSlide": "article-8-12-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "building-confirmation",
@@ -348,8 +410,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/kakunin_shinsei_animation.html",
     "report": "building-confirmation-report.html",
     "search": "建築確認申請 申請と中間・完了検査、着工から使用まで。 手続き・維持管理 建築確認 4号特例 四号特例 新2号 新3号 計画変更",
-    "slide": "report-slides.html?theme=building-confirmation",
-    "independent": false
+    "slide": "animations/kakunin_shinsei_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=building-confirmation",
+    "longFormat": "animated"
   },
   {
     "slug": "existing-building-conversion",
@@ -359,8 +423,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/youto_henkou_animation.html",
     "report": "existing-building-conversion-report.html",
     "search": "既存不適格・用途変更 用途変更の確認手続きと建物の履歴。 手続き・維持管理 用途変更 200㎡ 確認申請 ホテル 転用",
-    "slide": "existing-building-conversion-slides.html",
-    "independent": true
+    "slide": "animations/youto_henkou_animation.html",
+    "independent": true,
+    "referenceSlide": "existing-building-conversion-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "development-permission",
@@ -370,8 +436,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/kaihatsu_koui_animation.html",
     "report": "development-permission-report.html",
     "search": "開発行為・開発許可 規模・技術・立地の条件と造成後の建築。 土地・まちづくり ",
-    "slide": "report-slides.html?theme=development-permission",
-    "independent": false
+    "slide": "animations/kaihatsu_koui_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=development-permission",
+    "longFormat": "animated"
   },
   {
     "slug": "development-certificate",
@@ -381,8 +449,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/tekigou_shoumei_animation.html",
     "report": "development-certificate-report.html",
     "search": "開発の適合証明 都市計画法の60条証明と建築確認。 土地・まちづくり ",
-    "slide": "report-slides.html?theme=development-certificate",
-    "independent": false
+    "slide": "animations/tekigou_shoumei_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=development-certificate",
+    "longFormat": "animated"
   },
   {
     "slug": "earthworks-development",
@@ -392,8 +462,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/morido_kisei_animation.html",
     "report": "earthworks-development-report.html",
     "search": "盛土規制法・開発許可 区域と規模、許可・届出・検査の確認。 土地・まちづくり ",
-    "slide": "earthworks-development-slides.html",
-    "independent": true
+    "slide": "animations/morido_kisei_animation.html",
+    "independent": true,
+    "referenceSlide": "earthworks-development-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "farmland-conversion",
@@ -403,8 +475,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/nouchi_tenyou_animation.html",
     "report": "farmland-conversion-report.html",
     "search": "農地転用 農地法4条・5条、届出と許可の条件。 土地・まちづくり ",
-    "slide": "report-slides.html?theme=farmland-conversion",
-    "independent": false
+    "slide": "animations/nouchi_tenyou_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=farmland-conversion",
+    "longFormat": "animated"
   },
   {
     "slug": "natural-parks",
@@ -414,8 +488,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/shizen_koen_animation.html",
     "report": "natural-parks-report.html",
     "search": "自然公園法 地域区分と許可・届出、計画上の条件。 土地・まちづくり ",
-    "slide": "natural-parks-slides.html",
-    "independent": true
+    "slide": "animations/shizen_koen_animation.html",
+    "independent": true,
+    "referenceSlide": "natural-parks-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "landscape-ordinance",
@@ -425,8 +501,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/keikan_animation.html",
     "report": "landscape-ordinance-report.html",
     "search": "景観法・景観条例 景観計画の届出、着手制限と地域の条件。 土地・まちづくり ",
-    "slide": "landscape-ordinance-slides.html",
-    "independent": true
+    "slide": "animations/keikan_animation.html",
+    "independent": true,
+    "referenceSlide": "landscape-ordinance-slides.html",
+    "longFormat": "animated"
   },
   {
     "slug": "road-access",
@@ -436,8 +514,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/setsudo_douro_animation.html",
     "report": "road-access-report.html",
     "search": "接道・道路 道路種別と接道、セットバックを敷地図で確認。 土地・まちづくり ",
-    "slide": "report-slides.html?theme=road-access",
-    "independent": false
+    "slide": "animations/setsudo_douro_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=road-access",
+    "longFormat": "animated"
   },
   {
     "slug": "building-area-ratios",
@@ -447,8 +527,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/kenpei_yoseki_animation.html",
     "report": "building-area-ratios-report.html",
     "search": "建蔽率・容積率 敷地・建築・延べ面積と道路による容積率の制限。 土地・まちづくり 建ぺい率 建坪 建蔽率 容積率",
-    "slide": "report-slides.html?theme=building-area-ratios",
-    "independent": false
+    "slide": "animations/kenpei_yoseki_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=building-area-ratios",
+    "longFormat": "animated"
   },
   {
     "slug": "plating",
@@ -458,8 +540,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "plating-video.html",
     "report": "plating-report.html",
     "search": "めっき めっきの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=plating",
-    "independent": false
+    "slide": "plating-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=plating",
+    "longFormat": "video"
   },
   {
     "slug": "aluminum",
@@ -469,8 +553,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "aluminum-video.html",
     "report": "aluminum-report.html",
     "search": "アルミニウム アルミニウムの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=aluminum",
-    "independent": false
+    "slide": "aluminum-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=aluminum",
+    "longFormat": "video"
   },
   {
     "slug": "steel-material",
@@ -480,8 +566,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "steel-material-video.html",
     "report": "steel-material-report.html",
     "search": "鉄 鉄の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=steel-material",
-    "independent": false
+    "slide": "steel-material-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=steel-material",
+    "longFormat": "video"
   },
   {
     "slug": "wood",
@@ -491,8 +579,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "wood-video.html",
     "report": "wood-report.html",
     "search": "木材 木材の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=wood",
-    "independent": false
+    "slide": "wood-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=wood",
+    "longFormat": "video"
   },
   {
     "slug": "stone",
@@ -502,8 +592,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "stone-video.html",
     "report": "stone-report.html",
     "search": "石材 石材の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=stone",
-    "independent": false
+    "slide": "stone-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=stone",
+    "longFormat": "video"
   },
   {
     "slug": "glass",
@@ -513,8 +605,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "glass-video.html",
     "report": "glass-report.html",
     "search": "ガラス ガラスの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=glass",
-    "independent": false
+    "slide": "glass-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=glass",
+    "longFormat": "video"
   },
   {
     "slug": "painting",
@@ -524,8 +618,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "painting-video.html",
     "report": "painting-report.html",
     "search": "塗装 塗装の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ 塗替え 旧塗膜 素地ごしらえ 錆 結露 膜厚 塗布量",
-    "slide": "report-slides.html?theme=painting",
-    "independent": false
+    "slide": "painting-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=painting",
+    "longFormat": "video"
   },
   {
     "slug": "sealing",
@@ -535,8 +631,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "sealing-video.html",
     "report": "sealing-report.html",
     "search": "シーリング シーリングの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ コーキング シール 二面接着 2面接着 三面接着 3面接着 バックアップ材 ボンドブレーカー 変成シリコーン",
-    "slide": "report-slides.html?theme=sealing",
-    "independent": false
+    "slide": "sealing-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=sealing",
+    "longFormat": "video"
   },
   {
     "slug": "asphalt",
@@ -546,8 +644,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "asphalt-video.html",
     "report": "asphalt-report.html",
     "search": "アスファルト アスファルトの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=asphalt",
-    "independent": false
+    "slide": "asphalt-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=asphalt",
+    "longFormat": "video"
   },
   {
     "slug": "stainless",
@@ -557,8 +657,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "stainless-video.html",
     "report": "stainless-report.html",
     "search": "ステンレス ステンレスの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=stainless",
-    "independent": false
+    "slide": "stainless-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=stainless",
+    "longFormat": "video"
   },
   {
     "slug": "resin",
@@ -568,8 +670,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "resin-video.html",
     "report": "resin-report.html",
     "search": "樹脂 樹脂の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=resin",
-    "independent": false
+    "slide": "resin-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=resin",
+    "longFormat": "video"
   },
   {
     "slug": "concrete",
@@ -579,8 +683,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "concrete-video.html",
     "report": "concrete-report.html",
     "search": "コンクリート コンクリートの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=concrete",
-    "independent": false
+    "slide": "concrete-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=concrete",
+    "longFormat": "video"
   },
   {
     "slug": "insulation",
@@ -590,8 +696,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "insulation-video.html",
     "report": "insulation-report.html",
     "search": "断熱材 断熱材の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ ",
-    "slide": "report-slides.html?theme=insulation",
-    "independent": false
+    "slide": "insulation-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=insulation",
+    "longFormat": "video"
   },
   {
     "slug": "tile",
@@ -601,8 +709,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "tile-video.html",
     "report": "tile-report.html",
     "search": "タイル タイルの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。 材料・仕上げ 外壁タイル 浮き 剥落 目荒らし 目あらし 引張接着試験 引っ張り試験 引張強度 界面破壊率",
-    "slide": "report-slides.html?theme=tile",
-    "independent": false
+    "slide": "tile-video.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=tile",
+    "longFormat": "video"
   },
   {
     "slug": "cm-basics",
@@ -612,8 +722,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/cm_kihon_animation.html",
     "report": "cm-basics-report.html",
     "search": "CMの基本 CM・PM・FM・BMの役割と発注者を支える仕事。 CMの基本 ",
-    "slide": "report-slides.html?theme=cm-basics",
-    "independent": false
+    "slide": "animations/cm_kihon_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=cm-basics",
+    "longFormat": "animated"
   },
   {
     "slug": "pmp-cm",
@@ -623,8 +735,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/pmp_animation.html",
     "report": "pmp-cm-report.html",
     "search": "PMP PMBOK プロジェクトマネジメント 工程 WBS 出来高 EVM リスク 変更管理 CMの基本 ",
-    "slide": "report-slides.html?theme=pmp-cm",
-    "independent": false
+    "slide": "animations/pmp_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=pmp-cm",
+    "longFormat": "animated"
   },
   {
     "slug": "pm-jissen",
@@ -634,8 +748,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/pm_jissen_animation.html",
     "report": "pm-jissen-report.html",
     "search": "実践型プロジェクトマネジメント 研修 3つのステージ 目標設定 ビジョン 憲章 WBS ガント RACI コスト リスク マヌーバリング タックマン CMの基本 ",
-    "slide": "report-slides.html?theme=pm-jissen",
-    "independent": false
+    "slide": "animations/pm_jissen_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=pm-jissen",
+    "longFormat": "animated"
   },
   {
     "slug": "time-management",
@@ -645,8 +761,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/time_animation.html",
     "report": "time-management-report.html",
     "search": "タイムマネジメント 時間ログと優先順位で、重要な仕事の時間と余白を確保する。 CMの実務スキル ",
-    "slide": "report-slides.html?theme=time-management",
-    "independent": false
+    "slide": "animations/time_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=time-management",
+    "longFormat": "animated"
   },
   {
     "slug": "facilitation",
@@ -656,8 +774,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/facilitation_animation.html",
     "report": "facilitation-report.html",
     "search": "ファシリテーション 会議を設計し、多様な意見を判断と次の行動につなぐ。 CMの実務スキル ",
-    "slide": "report-slides.html?theme=facilitation",
-    "independent": false
+    "slide": "animations/facilitation_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=facilitation",
+    "longFormat": "animated"
   },
   {
     "slug": "task-management",
@@ -667,8 +787,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/task_animation.html",
     "report": "task-management-report.html",
     "search": "タスクマネジメント 担当・期限・完了条件と依存関係を、ボードで見えるようにする。 CMの実務スキル ",
-    "slide": "report-slides.html?theme=task-management",
-    "independent": false
+    "slide": "animations/task_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=task-management",
+    "longFormat": "animated"
   },
   {
     "slug": "communication",
@@ -678,8 +800,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/communication_animation.html",
     "report": "communication-report.html",
     "search": "コミュニケーション 事実と推測を分け、復唱と記録で認識のずれを防ぐ。 CMの実務スキル ",
-    "slide": "report-slides.html?theme=communication",
-    "independent": false
+    "slide": "animations/communication_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=communication",
+    "longFormat": "animated"
   },
   {
     "slug": "negotiation",
@@ -689,8 +813,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/negotiation_animation.html",
     "report": "negotiation-report.html",
     "search": "交渉術 利益・代替案・客観的な基準をそろえ、条件を組み合わせて交渉する。 CMの実務スキル ",
-    "slide": "report-slides.html?theme=negotiation",
-    "independent": false
+    "slide": "animations/negotiation_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=negotiation",
+    "longFormat": "animated"
   },
   {
     "slug": "vecd",
@@ -700,8 +826,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/vecd_animation.html",
     "report": "vecd-report.html",
     "search": "VE・CD（VECD） VE CD VECD バリューエンジニアリング コストダウン LCC 減額 提案 審査 CMの実務スキル ",
-    "slide": "report-slides.html?theme=vecd",
-    "independent": false
+    "slide": "animations/vecd_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=vecd",
+    "longFormat": "animated"
   },
   {
     "slug": "presentation",
@@ -711,8 +839,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/presentation_animation.html",
     "report": "presentation-report.html",
     "search": "プレゼンテーション 結論・比較・根拠を図で示し、相手が判断できる説明を組み立てる。 CMの実務スキル ",
-    "slide": "report-slides.html?theme=presentation",
-    "independent": false
+    "slide": "animations/presentation_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=presentation",
+    "longFormat": "animated"
   },
   {
     "slug": "priority",
@@ -722,8 +852,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/priority_animation.html",
     "report": "priority-report.html",
     "search": "優先順位の決め方 12の型 カエルを食べる アイゼンハワー マトリクス 緊急 重要 アイビー・リー 2分ルール パレート 80:20 狩野モデル 当たり前品質 ペイオフ ドット投票 RICE 制約理論 TOC MoSCoW やらないこと 一方通行のドア 意思決定 CMの実務スキル ",
-    "slide": "report-slides.html?theme=priority",
-    "independent": false
+    "slide": "animations/priority_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=priority",
+    "longFormat": "animated"
   },
   {
     "slug": "dx-rfp",
@@ -733,8 +865,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/dx_rfp_animation.html",
     "report": "dx-rfp-report.html",
     "search": "DX企画とシステムRFP テクノロジー活用実践研修 研修 DX 業務改善 業務変革 AsIs ToBe 5W1H 業務フロー図 データ活用 PoC 概念実証 クリティカルシンキング MECE ロジックツリー 仮説思考 要求定義 要件定義 V字モデル MoSCoW SMART 非機能要求 FURPS 非機能要求グレード 受け入れテスト 要求定義書 SaaS クラウド オンプレミス ユースケース図 機能一覧 RFI RFP 提案依頼書 ロングリスト ショートリスト 見積もり 請負 準委任 評価基準 配点 提案評価 フィードバック システム発注 CMの実務スキル ",
-    "slide": "report-slides.html?theme=dx-rfp",
-    "independent": false
+    "slide": "animations/dx_rfp_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=dx-rfp",
+    "longFormat": "animated"
   },
   {
     "slug": "ux-design",
@@ -744,8 +878,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/ux_design_animation.html",
     "report": "ux-design-report.html",
     "search": "UXデザインと顧客理解 UX UI ユーザー体験 顧客体験 CX EX 人間中心設計 HCD ISO 9241-210 JIS Z 8530 デザイン思考 共感 問題定義 プロトタイプ 顧客理解 ユーザーインタビュー デプスインタビュー 半構造化インタビュー 行動観察 エスノグラフィ ユーザビリティテスト 調査設計 リクルーティング 質問設計 予期的UX 瞬間的UX エピソード的UX 累積的UX 上位下位関係分析 ラダリング バリュープロポジションキャンバス VPC ペイン ゲイン ジョブ UXコンセプト ペルソナ カスタマージャーニー 9コマシナリオ シナリオ 3つのフィット ホテル 店舗 改修 ヒアリング CMの実務スキル ",
-    "slide": "report-slides.html?theme=ux-design",
-    "independent": false
+    "slide": "animations/ux_design_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=ux-design",
+    "longFormat": "animated"
   },
   {
     "slug": "permit-triggers",
@@ -755,8 +891,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/permit_triggers_animation.html",
     "report": "permit-triggers-report.html",
     "search": "改修・解体の法令許認可 14のトリガー 法令 許認可 手続 届出 許可 トリガー 行為 三層 建築基準法 消防法 個別法 条例 確認申請 大規模の修繕 模様替 過半 主要構造部 新2号 新3号 用途変更 特殊建築物 200㎡ 類似用途 既存不適格 遡及 特定防火対象物 消防用設備 着工届 設置届 防火区画 内装制限 石綿 アスベスト 事前調査 作業届 レベル1 レベル2 解体 分別解体 建設リサイクル法 除却届 滅失登記 フロン PCB 水質汚濁防止法 特定施設 厨房 保健所 盛土規制法 開発許可 埋蔵文化財 土壌汚染 林地開発 農地転用 道路占用 道路使用 足場 設置届 景観 自然公園 屋外広告物 昇降機 航空法 完了検査 検査済証 登記 10㎡ 市街化調整区域 法定日数 逆算 60日前 30日前 14日前 10日前 7日前 4日以内 建築確認・法定報告 ",
-    "slide": "report-slides.html?theme=permit-triggers",
-    "independent": false
+    "slide": "animations/permit_triggers_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=permit-triggers",
+    "longFormat": "animated"
   },
   {
     "slug": "drainage-pipe",
@@ -766,8 +904,10 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/haisui_animation.html",
     "report": "drainage-pipe-report.html",
     "search": "汚水・雑排水と塩ビ管（VP・VU） 排水 汚水 雑排水 雨水 通気 合流 分流 合流式 分流式 下水道 誤接続 トラップ 封水 間接排水 グリーストラップ 阻集器 厨房 塩ビ管 塩ビパイプ 硬質ポリ塩化ビニル管 VP管 VU管 HIVP HT管 DV継手 VU継手 JIS K 6741 呼び径 外径 内径 厚さ 勾配 防火区画 貫通 告示1422号 耐火二層管 満水試験 通水試験 トイレ改修 設備の仕組みと更新 ",
-    "slide": "report-slides.html?theme=drainage-pipe",
-    "independent": false
+    "slide": "animations/haisui_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=drainage-pipe",
+    "longFormat": "animated"
   },
   {
     "slug": "retroactive-application",
@@ -777,7 +917,9 @@ window.KNOWLEDGE_THEMES = [
     "full": "animations/sokyu_animation.html",
     "report": "retroactive-application-report.html",
     "search": "既存遡及と法改正の変遷 既存不適格 遡及適用 既存不適格調書 現況調査 検査済証 着工 違反建築 不明 容積率 用途地域 建替え 9条の4 10条 類似の用途 エレベーター 基準時 法3条 法86条の7 86条の8 87条 令137条 増築 改築 大規模の修繕 大規模の模様替 用途変更 緩和 全体計画認定 竪穴区画 排煙 非常用照明 新耐震 耐震診断 耐震改修促進法 シックハウス 石綿 特定天井 消防法 17条の2の5 特定防火対象物 千日デパート 大洋デパート 年表 歴史 法律改正 建築確認 法定報告 ",
-    "slide": "report-slides.html?theme=retroactive-application",
-    "independent": false
+    "slide": "animations/sokyu_animation.html",
+    "independent": false,
+    "referenceSlide": "report-slides.html?theme=retroactive-application",
+    "longFormat": "animated"
   }
 ];

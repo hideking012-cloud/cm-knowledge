@@ -91,7 +91,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
       <div class="lbl">NOW PLAYING</div>
       <h2 id="ttl"></h2>
       <p id="dsc"></p>
-      <div class="links"><a id="lfull" href="#">02 説明スライド</a><a id="lrep" href="#">03 詳細レポート（根拠・手順）</a><a id="long-explainer" href="#" style="font-size:13px">長編・音声付き図解動画</a></div>
+      <div class="links"><a id="lfull" href="#">02 説明スライド（長編）</a><a id="lrep" href="#">03 詳細レポート（根拠・手順）</a></div>
       <section class="study" id="study" hidden aria-label="現場で使えるポイント">
         <h3>現場で覚える1つの判断</h3><p class="lead" id="study-lead"></p>
         <dl><div><dt>誰の確認か</dt><dd id="study-who"></dd></div><div><dt>何を確認するか</dt><dd id="study-what"></dd></div><div><dt>いつ確認するか</dt><dd id="study-when"></dd></div></dl>
@@ -255,7 +255,7 @@ function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
   v.src = s.slug + '.mp4' + (s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
-  $('ttl').textContent = s.title; $('dsc').textContent = s.desc; const meta=window.KNOWLEDGE_THEMES?.find(t=>t.slug===s.slug); $('lfull').href = meta?'../'+meta.slide:s.full; $('long-explainer').href=s.full; $('lrep').href = s.report; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
+  $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
   showStudy(s);
   cards.forEach((c, k) => c.setAttribute('aria-current', k === cur ? 'true' : 'false'));
   history.replaceState(null, '', '#' + s.slug); document.title = s.title + '｜3D短編｜知識の星';
