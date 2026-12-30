@@ -39,6 +39,22 @@ h3.sec{margin:34px 0 12px;font:800 16px var(--hud);letter-spacing:.1em;color:var
 body.monitor{font-size:19px}body.monitor .info h2{font-size:30px}body.monitor .card b{font-size:18px}
 @media (max-width:900px){.stage{grid-template-columns:1fr}}
 button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+
+.study{margin-top:16px;border:1px solid rgba(57,215,255,.35);padding:16px;border-radius:12px;background:#061a2a}
+.study[hidden]{display:none}
+.study h3{margin:0 0 10px;color:var(--cy2);font-size:18px}
+.study .lead{font-weight:900;color:#fff;font-size:16px;line-height:1.5;margin:0 0 12px}
+.study dl{margin:0 0 12px;display:grid;gap:8px}.study dt{color:var(--am);font-size:12px;font-weight:900;margin:0}.study dd{margin:0 0 3px;font-size:14px;line-height:1.6}
+.study details{border-top:1px solid var(--line);padding-top:9px}.study summary{cursor:pointer;color:var(--cy2);font-weight:900}
+.study .quiz-q{color:var(--text);font-size:14px;margin:12px 0 6px}
+.study .quiz-options{display:grid;gap:6px}.study button{color:var(--text);background:#0b2334;border:1px solid rgba(57,215,255,.3);text-align:left;border-radius:7px;font:700 14px/1.5 "Noto Sans JP",sans-serif;padding:9px;cursor:pointer}
+.study button.correct{background:#0f4b41;border-color:#83e3d3}.study button.incorrect{border-color:#ff9d8c}
+.study .quiz-result{margin-top:8px;color:#e4f6ff;font-size:14px}.study .quiz-result[hidden]{display:none}
+.study .basis{display:block;margin-top:10px;font-size:12px;color:var(--sub)}
+.library-filter{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.library-filter input{flex:1;min-width:min(210px,100%);border:1px solid var(--line);border-radius:8px;padding:11px 14px;background:#0b2334;color:var(--text);font:inherit}
+.library-filter button{font:700 14px "Noto Sans JP",sans-serif;background:#061626;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}.library-filter button[aria-pressed=true]{background:#105164;border-color:var(--cy)}.library-filter output{color:var(--sub);font-size:14px}
+.card[hidden]{display:none}.card .newbadge{color:#91eed6;font:700 11px/1.35 "Noto Sans JP";display:inline-block;background:#113c3e;padding:3px 7px;margin-top:6px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -57,10 +73,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
       <h2 id="ttl"></h2>
       <p id="dsc"></p>
       <div class="links"><a id="lfull" href="#">詳しい動画を見る</a><a id="lrep" href="#">レポートを読む</a></div>
+      <section class="study" id="study" hidden aria-label="現場で使えるポイント">
+        <h3>現場で覚える1つの判断</h3><p class="lead" id="study-lead"></p>
+        <dl><div><dt>誰の確認か</dt><dd id="study-who"></dd></div><div><dt>何を確認するか</dt><dd id="study-what"></dd></div><div><dt>いつ確認するか</dt><dd id="study-when"></dd></div></dl>
+        <details id="quiz-details"><summary>理解度チェック（1問）</summary><p class="quiz-q" id="quiz-q"></p><div class="quiz-options" id="quiz-options"></div><div class="quiz-result" id="quiz-result" role="status" hidden></div></details>
+        <a class="basis" id="study-source" href="#" target="_blank" rel="noopener">根拠・適用条件を確認</a>
+      </section>
       <div class="meta" id="voice-note"></div><div class="meta" id="listen-hint">映像内の字幕でも視聴できます。BGM：オリジナル。</div>
     </aside>
   </section>
   <h3 class="sec" id="list">LIBRARY<small>テーマを選ぶと再生します</small></h3>
+  <div class="library-filter"><label for="filter">テーマ検索</label><input type="search" id="filter" placeholder="例：漏水、柱脚、目地"><button type="button" id="filter-new" aria-pressed="false">現場判断付き4本のみ</button><output id="count" aria-live="polite"></output></div>
   <div class="grid" id="grid"></div>
   <p class="note">※3D短編は要点をつかむための入門編です。数値・手続の根拠は各テーマのレポートと一次資料で確認してください。登場する建物・ホテルは説明用の架空のものです。</p>
 </div>
@@ -141,8 +164,24 @@ const SHORTS = [
 const RECORDED = new Set(["ux-design", "permit-triggers", "dx-rfp", "accessibility-renovation", "aluminum", "article-8-12", "asbestos-maintenance", "asphalt", "building-area-ratios", "building-confirmation", "building-services-renewal", "cliff-ordinance", "cm-basics", "column-base", "communication", "concrete", "development-certificate", "development-permission", "drainage-pipe", "earth-retaining", "earthworks-development", "emergency-elevator", "emergency-lighting", "evacuation-facilities", "existing-building-conversion", "facade-maintenance", "facilitation", "farmland-conversion", "fire-compartment", "fire-resistance", "fire-safety-cm", "fire-zones", "firefighting-equipment", "formwork", "glass", "ground-investigation", "hvac-renewal", "insulation", "interior-fire-limits", "landscape-ordinance", "live-hotel-renovation", "long-term-repair-budget", "natural-parks", "negotiation", "painting", "pile-work", "plating", "pm-jissen", "pmp-cm", "presentation", "priority", "rebar-work", "renovation-cost-changes", "resin", "retroactive-application", "road-access", "roof-waterproofing", "scaffolding", "sealing", "seismic-retrofit", "smoke-control", "stainless", "steel-bolt", "steel-connections", "steel-material", "stone", "task-management", "tile", "time-management", "vecd", "wood"]);
 const READINGS_UPDATED = new Set(["asphalt", "cliff-ordinance", "column-base", "earth-retaining", "earthworks-development", "facade-maintenance", "formwork", "rebar-work", "scaffolding", "steel-bolt", "steel-connections", "tile"]);
 const $ = id => document.getElementById(id), v = $('v');
+
+const STUDY={
+ 'sealing':{lead:'動く目地は、底面の接着を防いで伸縮に追従させる。',who:'施工者・工事監理者',what:'充填前の目地底の写真、採用仕様、材種・塗料の適合性。',when:'充填前・塗装前・既存材撤去前',q:'動く目地で充填前の写真がない。どうする？',a:['仕上がりがきれいなので了承する','施工者の記録を求め、監理者に確認方法を相談する','とりあえず上から塗り足す'],correct:1,why:'底面が接着しているかは、仕上がった表面からは分かりません。'},
+ 'roof-waterproofing':{lead:'雨染みの真上に原因があるとは限らない。',who:'調査者・施工者・工事監理者',what:'雨水の侵入口候補、区画・時刻・漏水有無の調査記録と補修範囲。',when:'補修工法を決める前',q:'雨染みの真上のひび割れだけ直す提案。最初に確認するのは？',a:['補修材の色','工事開始日','浸入口の根拠となる調査記録'],correct:2,why:'雨水は層の間を横に移動することがあります。散水試験等の調査結果から判断します。'},
+ 'tile':{lead:'引張試験は強度だけでなく、破壊位置まで確認。',who:'施工者・工事監理者',what:'下地処理の写真、張付け材、引張強度と破壊位置の記録。',when:'張付け前・所定の試験時',q:'令和7年版公共建築工事標準仕様書を採用したモルタル張り。強度0.5 N/mm²、コンクリート下地界面破壊率70%。判定は？',a:['強度は満たすので合格','両方の条件を満たさず不合格','強度と率を平均して判定'],correct:1,why:'0.4 N/mm²以上、かつ界面破壊率50%以下。接着剤張りは別の判定方法です。'},
+ 'column-base':{lead:'アンカーのずれを現場判断で曲げたり加工したりしない。',who:'施工者・工事監理者・設計者',what:'アンカー位置・高さ等の測定記録と図面・製品施工要領との照合。',when:'コンクリート打設前後、建方前',q:'打設後、アンカーがベースプレートの穴に合わない。どうする？',a:['監理者・設計者に照会し、独断加工はしない','少しなら曲げて合わせる','穴を広げて合わせる'],correct:0,why:'図面・製品要領に基づく適否と対処を確認します。CMは施工者・監理者の確認結果を照合する立場です。'}
+};
+const REVISED=new Set(Object.keys(STUDY));
+function showStudy(s){
+ const item=STUDY[s.slug];$('study').hidden=!item;
+ $('quiz-details').open=false;$('quiz-result').hidden=true;$('quiz-options').replaceChildren();
+ if(!item)return;
+ $('study-lead').textContent=item.lead;$('study-who').textContent=item.who;$('study-what').textContent=item.what;$('study-when').textContent=item.when;$('quiz-q').textContent=item.q;$('study-source').href=s.report;
+ item.a.forEach((label,k)=>{const b=document.createElement('button');b.type='button';b.textContent=String.fromCharCode(65+k)+'  '+label;b.addEventListener('click',()=>{const ok=k===item.correct;b.classList.add(ok?'correct':'incorrect');$('quiz-result').hidden=false;$('quiz-result').textContent=ok?'正解。 '+item.why:'惜しいです。もう一度考えてみましょう。';});$('quiz-options').append(b);});
+}
+
 const allRecorded = SHORTS.every(s => RECORDED.has(s.slug));
-$('listen-hint').textContent = (allRecorded ? '全短編に男性ナレーションを収録。' : '音声の有無は各動画に表示しています。') + '消音時も映像内の字幕で視聴できます。BGM：オリジナル。';
+$('listen-hint').textContent = (allRecorded ? '全短編に男性ナレーションを収録。' : '音声の有無は各動画に表示しています。') + '消音時も映像内の字幕で視聴できます。';
 let cur = 0;
 function refreshSound() {
   const off = v.muted || v.volume === 0;
@@ -159,13 +198,24 @@ $('sound').onclick = () => {
 v.addEventListener('volumechange', refreshSound);
 refreshSound();
 
-$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${['roof-waterproofing','tile','column-base'].includes(s.slug) ? '?v=cm-20261230' : s.slug === 'sealing' ? '?v=3ai-20261230' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span></div></button>`).join('');
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${['roof-waterproofing','tile','column-base'].includes(s.slug) ? '?v=cm-20261230' : s.slug === 'sealing' ? '?v=3ai-20261230' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">現場判断・クイズ</small>':''}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
+let onlyNew=false;
+function applyFilter(){
+  const q=$('filter').value.trim().normalize('NFKC').toLowerCase();let count=0;
+  cards.forEach((c,i)=>{const s=SHORTS[i], item=STUDY[s.slug]; const corpus=[s.title,s.slug,s.desc,item?.lead,item?.what].filter(Boolean).join(' ').normalize('NFKC').toLowerCase();const show=(!onlyNew||REVISED.has(s.slug))&&(!q||corpus.includes(q));c.hidden=!show;if(show)count++;});
+  $('count').textContent=count+' / '+SHORTS.length+' 本';
+}
+$('filter').addEventListener('input',applyFilter);
+$('filter-new').onclick=()=>{onlyNew=!onlyNew;$('filter-new').setAttribute('aria-pressed',String(onlyNew));applyFilter();};
+applyFilter();
+
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
   v.src = s.slug + '.mp4' + (['roof-waterproofing','tile','column-base'].includes(s.slug) ? '?v=cm-20261230' : s.slug === 'sealing' ? '?v=3ai-20261230' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (['roof-waterproofing','tile','column-base'].includes(s.slug) ? '?v=cm-20261230' : s.slug === 'sealing' ? '?v=3ai-20261230' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report;
+  showStudy(s);
   cards.forEach((c, k) => c.setAttribute('aria-current', k === cur ? 'true' : 'false'));
   history.replaceState(null, '', '#' + s.slug); document.title = s.title + '｜3D短編｜CM知識一覧';
   if (play) v.play().catch(() => {});
