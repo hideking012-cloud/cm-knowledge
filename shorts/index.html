@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D短編動画｜CM知識一覧</title>
+<title>3D短編動画｜知識の星</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -60,8 +60,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>3D SHORTS<small>3D短編動画：要点を約1〜3分で</small></h1>
-    <nav><a href="../index.html">CM知識一覧へ戻る</a><a href="#list">一覧</a></nav>
+    <h1>知識の星｜短編動画<small>STEP 01　要点を約1〜3分で</small></h1>
+    <nav><a href="../index.html">知識の星へ戻る</a><a href="#list">一覧</a></nav>
   </header>
   <section class="stage">
     <div>
@@ -72,7 +72,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
       <div class="lbl">NOW PLAYING</div>
       <h2 id="ttl"></h2>
       <p id="dsc"></p>
-      <div class="links"><a id="lfull" href="#">詳しい動画を見る</a><a id="lrep" href="#">レポートを読む</a></div>
+      <div class="links"><a id="lfull" href="#">02 説明スライド</a><a id="lrep" href="#">03 詳細レポート（根拠・手順）</a><a id="long-explainer" href="#" style="font-size:13px">長編・音声付き図解動画</a></div>
       <section class="study" id="study" hidden aria-label="現場で使えるポイント">
         <h3>現場で覚える1つの判断</h3><p class="lead" id="study-lead"></p>
         <dl><div><dt>誰の確認か</dt><dd id="study-who"></dd></div><div><dt>何を確認するか</dt><dd id="study-what"></dd></div><div><dt>いつ確認するか</dt><dd id="study-when"></dd></div></dl>
@@ -87,6 +87,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
   <div class="grid" id="grid"></div>
   <p class="note">※3D短編は要点をつかむための入門編です。数値・手続の根拠は各テーマのレポートと一次資料で確認してください。登場する建物・ホテルは説明用の架空のものです。</p>
 </div>
+<script src="../knowledge-data.js"></script>
 <script>
 const SHORTS = [
   { slug: 'asbestos-maintenance', title: '石綿（アスベスト）と改修工事', dur: '3:16', desc: '3つのレベル、事前調査と報告、除去の方法まで。', full: '../asbestos-maintenance-video.html', report: '../asbestos-maintenance-report.html' },
@@ -204,7 +205,7 @@ $('sound').onclick = () => {
 v.addEventListener('volumechange', refreshSound);
 refreshSound();
 
-$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':''}</div></button>`).join('');
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 let onlyNew=false;
 // Common field terminology and reading variations, including words omitted from the short titles.
@@ -217,7 +218,7 @@ const SEARCH_ALIASES = {
 function searchMatches(s, query) {
   const item=STUDY[s.slug];
   const words=query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const corpus=[s.title,s.slug,s.desc,item?.lead,item?.what,item?.when,item?.q,SEARCH_ALIASES[s.slug]].filter(Boolean).join(' ').normalize('NFKC').toLowerCase();
+  const corpus=[s.title,s.slug,s.desc,item?.lead,item?.what,item?.when,item?.q,SEARCH_ALIASES[s.slug],window.KNOWLEDGE_THEMES?.find(t=>t.slug===s.slug)?.search].filter(Boolean).join(' ').normalize('NFKC').toLowerCase();
   return words.every(word=>corpus.includes(word));
 }
 function applyFilter(){
@@ -233,18 +234,18 @@ function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
   v.src = s.slug + '.mp4' + (REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
-  $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report;
+  $('ttl').textContent = s.title; $('dsc').textContent = s.desc; const meta=window.KNOWLEDGE_THEMES?.find(t=>t.slug===s.slug); $('lfull').href = meta?'../'+meta.slide:s.full; $('long-explainer').href=s.full; $('lrep').href = s.report; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
   showStudy(s);
   cards.forEach((c, k) => c.setAttribute('aria-current', k === cur ? 'true' : 'false'));
-  history.replaceState(null, '', '#' + s.slug); document.title = s.title + '｜3D短編｜CM知識一覧';
+  history.replaceState(null, '', '#' + s.slug); document.title = s.title + '｜3D短編｜知識の星';
   if (play) v.play().catch(() => {});
 }
 cards.forEach(c => c.addEventListener('click', () => { load(+c.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
 $('prev').onclick = () => load(cur - 1, true); $('next').onclick = () => load(cur + 1, true);
 $('auto').onclick = e => { const on = e.currentTarget.classList.toggle('on'); e.currentTarget.setAttribute('aria-pressed', on); };
 v.addEventListener('ended', () => { if ($('auto').classList.contains('on')) load(cur + 1, true); });
-$('mon').onclick = e => { const on = document.body.classList.toggle('monitor'); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on); try { localStorage.setItem('cmShortsMonitor', on ? '1' : ''); } catch (_) {} };
-try { if (localStorage.getItem('cmShortsMonitor')) $('mon').click(); } catch (_) {}
+$('mon').onclick = e => { const on = document.body.classList.toggle('monitor'); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on); try { localStorage.setItem('cmShortsMonitor', on ? '1' : '');localStorage.setItem('cmPresent',on?'1':''); } catch (_) {} };
+try { if (localStorage.getItem('cmPresent')||localStorage.getItem('cmShortsMonitor')) $('mon').click(); } catch (_) {}
 $('full').onclick = () => { (v.requestFullscreen || v.webkitEnterFullscreen || (() => {})).call(v); };
 const h = location.hash.slice(1); const start = SHORTS.findIndex(s => s.slug === h);
 load(start >= 0 ? start : 0, false);
