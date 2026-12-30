@@ -114,7 +114,7 @@ const SHORTS = [
   { slug: 'stone', title: '石材', dur: '0:59', desc: '石材の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../stone-video.html', report: '../stone-report.html' },
   { slug: 'glass', title: 'ガラス', dur: '1:09', desc: 'ガラスの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../glass-video.html', report: '../glass-report.html' },
   { slug: 'painting', title: '塗装', dur: '1:09', desc: '塗装の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../painting-video.html', report: '../painting-report.html' },
-  { slug: 'sealing', title: 'シーリング', dur: '1:09', desc: 'シーリングの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../sealing-video.html', report: '../sealing-report.html' },
+  { slug: 'sealing', title: 'シーリング', dur: '1:21', desc: 'シーリングの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../sealing-video.html', report: '../sealing-report.html' },
   { slug: 'asphalt', title: 'アスファルト', dur: '1:08', desc: 'アスファルトの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../asphalt-video.html', report: '../asphalt-report.html' },
   { slug: 'stainless', title: 'ステンレス', dur: '1:09', desc: 'ステンレスの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../stainless-video.html', report: '../stainless-report.html' },
   { slug: 'resin', title: '樹脂', dur: '1:09', desc: '樹脂の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../resin-video.html', report: '../resin-report.html' },
@@ -163,7 +163,7 @@ $('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" d
 const cards = [...document.querySelectorAll('.card')];
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg';
+  v.src = s.slug + '.mp4' + (s.slug === 'sealing' ? '?v=3ai-20261230' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug === 'sealing' ? '?v=3ai-20261230' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = s.full; $('lrep').href = s.report;
   cards.forEach((c, k) => c.setAttribute('aria-current', k === cur ? 'true' : 'false'));
@@ -182,3 +182,4 @@ load(start >= 0 ? start : 0, false);
 </script>
 </body>
 </html>
+
