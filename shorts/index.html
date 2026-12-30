@@ -163,7 +163,7 @@ const SHORTS = [
   { slug: 'resin', title: '樹脂', dur: '1:09', desc: '樹脂の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../resin-video.html', report: '../resin-report.html' },
   { slug: 'concrete', title: 'コンクリート', dur: '1:09', desc: 'コンクリートの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../concrete-video.html', report: '../concrete-report.html' },
   { slug: 'insulation', title: '断熱材', dur: '1:08', desc: '断熱材の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../insulation-video.html', report: '../insulation-report.html' },
-  { slug: 'tile', title: 'タイル', dur: '1:31', desc: 'タイルの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../tile-video.html', report: '../tile-report.html' },
+  { slug: 'tile', title: 'タイル', dur: '1:40', desc: 'タイルの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。', full: '../tile-video.html', report: '../tile-report.html' },
   { slug: 'cm-basics', title: 'CMの基本', dur: '1:10', desc: 'CM・PM・FM・BMの役割と発注者を支える仕事。', full: '../animations/cm_kihon_animation.html', report: '../cm-basics-report.html' },
   { slug: 'pmp-cm', title: 'PMPと建設CM', dur: '1:09', desc: '工程・出来高・リスク・変更承認を、架空ホテルの改修で学ぶ。', full: '../animations/pmp_animation.html', report: '../pmp-cm-report.html' },
   { slug: 'pm-jissen', title: '実践型プロジェクトマネジメント', dur: '1:01', desc: '研修内容を整理。未来から目標を決め、4つの道具で見える化し、直しながら進む。', full: '../animations/pm_jissen_animation.html', report: '../pm-jissen-report.html' },
@@ -226,7 +226,7 @@ $('sound').onclick = () => {
 v.addEventListener('volumechange', refreshSound);
 refreshSound();
 
-$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 let onlyNew=false;
 // Common field terminology and reading variations, including words omitted from the short titles.
@@ -253,7 +253,7 @@ applyFilter();
 
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
+  v.src = s.slug + '.mp4' + (s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=long'; $('lrep').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=report'; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
   showStudy(s);
