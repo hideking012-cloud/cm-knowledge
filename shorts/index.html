@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
     </aside>
   </section>
   <h3 class="sec" id="list">LIBRARY<small>テーマを選ぶと再生します</small></h3>
-  <div class="library-filter"><label for="filter">テーマ検索</label><input type="search" id="filter" placeholder="例：漏水、柱脚、目地"><button type="button" id="filter-new" aria-pressed="false">高精細改訂5本のみ</button><output id="count" aria-live="polite"></output></div>
+  <div class="library-filter"><label for="filter">テーマ検索</label><input type="search" id="filter" placeholder="例：漏水、柱脚、目地"><button type="button" id="filter-new" aria-pressed="false">高精細改訂のみ</button><output id="count" aria-live="polite"></output></div>
   <div class="grid" id="grid"></div>
   <p class="note">※3D短編は要点をつかむための入門編です。数値・手続の根拠は各テーマのレポートと一次資料で確認してください。登場する建物・ホテルは説明用の架空のものです。</p>
 </div>
@@ -132,8 +132,8 @@ const SHORTS = [
   { slug: 'ground-investigation', title: '地盤調査', dur: '1:20', desc: '地層・地下水・N値を合わせ、調査の不足と基礎計画の根拠を確認する。', full: '../ground-investigation-video.html', report: '../ground-investigation-report.html' },
   { slug: 'earth-retaining', title: '山留め', dur: '1:27', desc: '掘削段階と土水圧を断面で学び、近隣変位・地下水・計測管理をつなぐ。', full: '../earth-retaining-video.html', report: '../earth-retaining-report.html' },
   { slug: 'scaffolding', title: '仮設足場', dur: '1:25', desc: '本足場・壁つなぎ・点検の役割を見て、安全対策と見積範囲を確認する。', full: '../scaffolding-video.html', report: '../scaffolding-report.html' },
-  { slug: 'rebar-work', title: '鉄筋工事', dur: '1:16', desc: '力の流れとかぶり・定着を図解し、打設前の配筋検査で残す証拠を学ぶ。', full: '../rebar-work-video.html', report: '../rebar-work-report.html' },
-  { slug: 'formwork', title: '型枠工事', dur: '1:08', desc: '型枠と支保工にかかる力を見て、精度・打設計画・解体条件を判断する。', full: '../formwork-video.html', report: '../formwork-report.html' },
+  { slug: 'rebar-work', title: '鉄筋工事', dur: '2:06', desc: '力の流れとかぶり・定着を図解し、打設前の配筋検査で残す証拠を学ぶ。', full: '../rebar-work-video.html', report: '../rebar-work-report.html' },
+  { slug: 'formwork', title: '型枠工事', dur: '2:13', desc: '型枠と支保工にかかる力を見て、精度・打設計画・解体条件を判断する。 施工中の荷重及び外力について構造計算で安全を確認し、片持梁・長大スパン等は必要に応じて存置期間を延長（公共建築工事標準仕様書R7 6.8.4）。', full: '../formwork-video.html', report: '../formwork-report.html' },
   { slug: 'hvac-renewal', title: '空調設備の仕組みと更新', dur: '1:18', desc: '冷温水と冷媒の流れを見て、冷暖房の不満から更新方式・試運転を判断する。', full: '../hvac-renewal-video.html', report: '../hvac-renewal-report.html' },
   { slug: 'fire-zones', title: '防火・準防火地域', dur: '1:26', desc: '地域と規模から建物・開口部の性能を確認。', full: '../animations/bouka_chiiki_animation.html', report: '../fire-zones-report.html' },
   { slug: 'evacuation-facilities', title: '避難施設', dur: '1:21', desc: '歩行距離、直通階段、避難階段と避難経路。', full: '../animations/hinan_shisetsu_animation.html', report: '../evacuation-facilities-report.html' },
@@ -192,7 +192,7 @@ const STUDY={
  'tile':{lead:'引張試験は強度だけでなく、破壊位置まで確認。',who:'施工者・工事監理者',what:'下地処理の写真、張付け材、引張強度と破壊位置の記録。',when:'張付け前・所定の試験時',q:'令和7年版公共建築工事標準仕様書を採用したモルタル張り。強度0.5 N/mm²、コンクリート下地界面破壊率70%。判定は？',a:['強度は満たすので合格','強度は満たすが、界面破壊率が基準を超えるため不合格','強度と率を平均して判定'],correct:1,why:'0.5 N/mm²は0.4 N/mm²以上を満たしますが、界面破壊率70%は50%以下を満たしません。両方への適合が必要です。接着剤張りは別の判定方法です。'},
  'column-base':{lead:'アンカーのずれを現場判断で曲げたり加工したりしない。',who:'施工者・工事監理者・設計者',what:'アンカー位置・高さ等の測定記録と図面・製品施工要領との照合。',when:'コンクリート打設前後、建方前',q:'打設後、アンカーがベースプレートの穴に合わない。どうする？',a:['監理者・設計者に照会し、独断加工はしない','少しなら曲げて合わせる','穴を広げて合わせる'],correct:0,why:'図面・製品要領に基づく適否と対処を確認します。CMは施工者・監理者の確認結果を照合する立場です。'}
 };
-const REVISED=new Set([...Object.keys(STUDY),'asbestos-maintenance','facade-maintenance']);
+const REVISED=new Set([...Object.keys(STUDY),'asbestos-maintenance','facade-maintenance','formwork','rebar-work']);
 const SOURCE={
  'painting':'https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=254',
  'sealing':'https://www.mlit.go.jp/gobuild/content/001888816.pdf',
@@ -226,7 +226,7 @@ $('sound').onclick = () => {
 v.addEventListener('volumechange', refreshSound);
 refreshSound();
 
-$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='facade-maintenance'?'?v=facade-20261231-v4':s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='formwork'?'?v=formwork-20261231-v4':s.slug==='rebar-work'?'?v=rebar-20261231-v2b':s.slug==='facade-maintenance'?'?v=facade-20261231-v4':s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 let onlyNew=false;
 // Common field terminology and reading variations, including words omitted from the short titles.
@@ -253,7 +253,7 @@ applyFilter();
 
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (s.slug==='facade-maintenance'?'?v=facade-20261231-v4':s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='facade-maintenance'?'?v=facade-20261231-v4':s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
+  v.src = s.slug + '.mp4' + (s.slug==='formwork'?'?v=formwork-20261231-v4':s.slug==='rebar-work'?'?v=rebar-20261231-v2b':s.slug==='facade-maintenance'?'?v=facade-20261231-v4':s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='formwork'?'?v=formwork-20261231-v4':s.slug==='rebar-work'?'?v=rebar-20261231-v2b':s.slug==='facade-maintenance'?'?v=facade-20261231-v4':s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=long'; $('lrep').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=report'; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
   showStudy(s);
