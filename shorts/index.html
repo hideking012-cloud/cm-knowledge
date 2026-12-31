@@ -110,7 +110,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
 <script>
 const SHORTS = [
   { slug: 'asbestos-maintenance', title: '石綿（アスベスト）と改修工事', dur: '3:16', desc: '3つのレベル、事前調査と報告、除去の方法まで。', full: '../asbestos-maintenance-video.html', report: '../asbestos-maintenance-report.html' },
-  { slug: 'roof-waterproofing', title: '屋上防水補修', dur: '1:32', desc: '漏水診断、工法記号の読み方、残すか撤去か、施工と保証。', full: '../roof-waterproofing-video.html', report: '../roof-waterproofing-report.html' },
+  { slug: 'roof-waterproofing', title: '屋上防水補修', dur: '1:40', desc: '漏水診断、工法記号の読み方、残すか撤去か、施工と保証。', full: '../roof-waterproofing-video.html', report: '../roof-waterproofing-report.html' },
   { slug: 'live-hotel-renovation', title: '営業しながらのホテル改修', dur: '1:39', desc: '休館と部分営業の比較、動線、消防設備と停電の管理、再開判定。', full: '../animations/eigyo_kaishu_animation.html', report: '../live-hotel-renovation-report.html' },
   { slug: 'seismic-retrofit', title: '耐震診断・耐震改修', dur: '1:44', desc: '履歴調査、階と方向で読む診断、目標性能、補強案の比較。', full: '../animations/taishin_animation.html', report: '../seismic-retrofit-report.html' },
   { slug: 'building-services-renewal', title: '空調・給排水・受変電設備の更新', dur: '1:29', desc: '記録の整理、影響範囲と優先順位、更新方式、停止計画と試運転。', full: '../animations/setsubi_koshin_animation.html', report: '../building-services-renewal-report.html' },
@@ -226,7 +226,7 @@ $('sound').onclick = () => {
 v.addEventListener('volumechange', refreshSound);
 refreshSound();
 
-$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 let onlyNew=false;
 // Common field terminology and reading variations, including words omitted from the short titles.
@@ -253,7 +253,7 @@ applyFilter();
 
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
+  v.src = s.slug + '.mp4' + (s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=long'; $('lrep').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=report'; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
   showStudy(s);
