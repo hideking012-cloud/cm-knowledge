@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
 <script src="../knowledge-data.js"></script>
 <script>
 const SHORTS = [
-  { slug: 'asbestos-maintenance', title: '石綿（アスベスト）と改修工事', dur: '3:16', desc: '3つのレベル、事前調査と報告、除去の方法まで。', full: '../asbestos-maintenance-video.html', report: '../asbestos-maintenance-report.html' },
+  { slug: 'asbestos-maintenance', title: '石綿（アスベスト）と改修工事', dur: '2:00', desc: '事前調査、発注者・元請の法定手続、調査結果に応じた対応、完了確認。', full: '../asbestos-maintenance-video.html', report: '../asbestos-maintenance-report.html' },
   { slug: 'roof-waterproofing', title: '屋上防水補修', dur: '1:40', desc: '漏水診断、工法記号の読み方、残すか撤去か、施工と保証。', full: '../roof-waterproofing-video.html', report: '../roof-waterproofing-report.html' },
   { slug: 'live-hotel-renovation', title: '営業しながらのホテル改修', dur: '1:39', desc: '休館と部分営業の比較、動線、消防設備と停電の管理、再開判定。', full: '../animations/eigyo_kaishu_animation.html', report: '../live-hotel-renovation-report.html' },
   { slug: 'seismic-retrofit', title: '耐震診断・耐震改修', dur: '1:44', desc: '履歴調査、階と方向で読む診断、目標性能、補強案の比較。', full: '../animations/taishin_animation.html', report: '../seismic-retrofit-report.html' },
@@ -192,7 +192,7 @@ const STUDY={
  'tile':{lead:'引張試験は強度だけでなく、破壊位置まで確認。',who:'施工者・工事監理者',what:'下地処理の写真、張付け材、引張強度と破壊位置の記録。',when:'張付け前・所定の試験時',q:'令和7年版公共建築工事標準仕様書を採用したモルタル張り。強度0.5 N/mm²、コンクリート下地界面破壊率70%。判定は？',a:['強度は満たすので合格','強度は満たすが、界面破壊率が基準を超えるため不合格','強度と率を平均して判定'],correct:1,why:'0.5 N/mm²は0.4 N/mm²以上を満たしますが、界面破壊率70%は50%以下を満たしません。両方への適合が必要です。接着剤張りは別の判定方法です。'},
  'column-base':{lead:'アンカーのずれを現場判断で曲げたり加工したりしない。',who:'施工者・工事監理者・設計者',what:'アンカー位置・高さ等の測定記録と図面・製品施工要領との照合。',when:'コンクリート打設前後、建方前',q:'打設後、アンカーがベースプレートの穴に合わない。どうする？',a:['監理者・設計者に照会し、独断加工はしない','少しなら曲げて合わせる','穴を広げて合わせる'],correct:0,why:'図面・製品要領に基づく適否と対処を確認します。CMは施工者・監理者の確認結果を照合する立場です。'}
 };
-const REVISED=new Set(Object.keys(STUDY));
+const REVISED=new Set([...Object.keys(STUDY),'asbestos-maintenance']);
 const SOURCE={
  'painting':'https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=254',
  'sealing':'https://www.mlit.go.jp/gobuild/content/001888816.pdf',
@@ -226,7 +226,7 @@ $('sound').onclick = () => {
 v.addEventListener('volumechange', refreshSound);
 refreshSound();
 
-$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
+$('grid').innerHTML = SHORTS.map((s, i) => `<button class="card" type="button" data-i="${i}"><img src="${s.slug}.jpg${s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ''}" alt="" loading="lazy"><div class="t"><b>${s.title}</b><span>${s.dur} · ${RECORDED.has(s.slug) ? '男性音声' : '字幕・BGM'}</span>${REVISED.has(s.slug)?'<small class="newbadge">高精細・現場判断</small>':'<small style="color:var(--sub)">既存版</small>'}</div></button>`).join('');
 const cards = [...document.querySelectorAll('.card')];
 let onlyNew=false;
 // Common field terminology and reading variations, including words omitted from the short titles.
@@ -253,7 +253,7 @@ applyFilter();
 
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
-  v.src = s.slug + '.mp4' + (s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
+  v.src = s.slug + '.mp4' + (s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=long'; $('lrep').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=report'; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
   showStudy(s);

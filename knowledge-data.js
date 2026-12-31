@@ -2,8 +2,8 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "asbestos-maintenance",
     "title": "石綿（アスベスト）と改修工事",
-    "duration": "3:16",
-    "desc": "3つのレベル、事前調査と報告、除去の方法まで。",
+    "duration": "2:00",
+    "desc": "事前調査、発注者・元請の法定手続、調査結果に応じた対応、完了確認。",
     "full": "asbestos-maintenance-video.html",
     "report": "asbestos-maintenance-report.html",
     "search": "石綿（アスベスト） 事前調査、発注者と元請の手続、追加発見時の対応、完了確認。 改修・維持管理 事前調査 石綿 報告 有資格者 アスベスト",
@@ -15,7 +15,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "roof-waterproofing",
     "title": "屋上防水補修",
-    "duration": "1:32",
+    "duration": "1:40",
     "desc": "漏水診断、工法記号の読み方、残すか撤去か、施工と保証。",
     "full": "roof-waterproofing-video.html",
     "report": "roof-waterproofing-report.html",
@@ -236,7 +236,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "column-base",
     "title": "鉄骨造の柱脚",
-    "duration": "1:41",
+    "duration": "1:40",
     "desc": "既製品露出柱脚（ハイベース等）の形式・告示・アンカーの施工と検査を見る。",
     "full": "animations/chukyaku_animation.html",
     "report": "column-base-report.html",
@@ -626,7 +626,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "sealing",
     "title": "シーリング",
-    "duration": "1:21",
+    "duration": "1:40",
     "desc": "シーリングの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。",
     "full": "sealing-video.html",
     "report": "sealing-report.html",
@@ -704,7 +704,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "tile",
     "title": "タイル",
-    "duration": "1:31",
+    "duration": "1:40",
     "desc": "タイルの仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。",
     "full": "tile-video.html",
     "report": "tile-report.html",
