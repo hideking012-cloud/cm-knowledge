@@ -75,7 +75,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
  body.monitor .ctl button{font-size:17px;min-height:48px}
 }
 @media screen and (max-width:899px){.ctl button,.library-filter button{min-height:44px}.top nav{flex-wrap:wrap}.info{min-width:0}.stage{min-width:0}}
-</style></head>
+</style><style>.fire-review-notice{box-sizing:border-box;background:#3b2714;color:#fff5d6;border:2px solid #e6a74d;border-radius:6px;padding:6px 9px;font:600 14px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;flex:0 0 auto;margin:0;position:relative;text-align:left}.fire-review-notice strong{color:#ffe29b;font-weight:800}.fire-review-notice[hidden]{display:none!important}@media(max-width:600px),(max-height:500px){.fire-review-notice{font-size:13px;padding:4px 7px;line-height:1.35}}.player.fire-review-active{display:flex!important;flex-direction:column;align-items:stretch;justify-content:stretch}.player.fire-review-active>video,.player.one-tap.fire-review-active>video{flex:1 1 auto;min-height:0;height:auto!important;object-fit:contain}.player.fire-review-active>#fire-short-note{order:-1;flex:0 0 auto}.player.fire-review-active.one-tap>.short-return{position:relative;inset:auto;order:-2;flex:0 0 auto;align-self:start}.player.fire-review-active:not(.one-tap)>.short-return{display:none}</style></head>
 <body>
 <div class="wrap">
   <header class="top">
@@ -84,7 +84,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
   </header>
   <section class="stage">
     <div>
-      <div class="player"><video id="v" controls playsinline preload="metadata"></video></div>
+      <div class="player"><aside id="fire-short-note" class="fire-review-notice" role="note" aria-label="消防設備教材の注意" hidden><strong>重要：法令条件確認中</strong> 消防設備の法令条件・面積判定・届出／点検条件を再確認中です。旧教材の数値を実案件の適用判断に使わないでください。訂正版準備中。</aside><video id="v" controls playsinline preload="metadata"></video></div>
       <div class="ctl"><button type="button" id="prev">◀ 前へ</button><button type="button" id="next">次へ ▶</button><button type="button" id="auto" aria-pressed="false">連続再生</button><button type="button" id="mon" aria-pressed="false">モニター表示</button><button type="button" id="sound" aria-pressed="false" aria-label="短編の消音を切り替える">消音する</button><button type="button" id="full">全画面</button></div>
     </div>
     <aside class="info" aria-live="polite">
@@ -253,6 +253,7 @@ applyFilter();
 
 function load(i, play) {
   cur = (i + SHORTS.length) % SHORTS.length; const s = SHORTS[cur];
+  const fireReview=s.slug==='firefighting-equipment';$('fire-short-note').hidden=!fireReview;v.closest('.player').classList.toggle('fire-review-active',fireReview);
   v.src = s.slug + '.mp4' + (s.slug==='ground-investigation'?'?v=ground-20270101-v5b':s.slug==='pile-work'?'?v=pile-20270101-v6b':s.slug==='live-hotel-renovation'?'?v=hotel-20270101-g4v3':s.slug==='steel-connections'?'?v=steel-20270101-v5':s.slug==='formwork'?'?v=formwork-20261231-v4':s.slug==='rebar-work'?'?v=rebar-20261231-v2b':s.slug==='facade-maintenance'?'?v=facade-20270101-v5b':s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20270101-v4b':REVISED.has(s.slug) ? '?v=ux-20261230-2' : ['ux-design', 'permit-triggers'].includes(s.slug) ? '?v=voice-and-permits-20261219' : s.slug === 'dx-rfp' ? '?v=dx-rfp-narration-20261218' : READINGS_UPDATED.has(s.slug) ? '?v=readings-20261218' : RECORDED.has(s.slug) ? '?v=all-shorts-voice-20261217' : ''); v.poster = s.slug + '.jpg' + (s.slug==='formwork'?'?v=formwork-20261231-v4':s.slug==='rebar-work'?'?v=rebar-20261231-v2b':s.slug==='facade-maintenance'?'?v=facade-20270101-v5b':s.slug==='asbestos-maintenance'?'?v=asbestos-20261231-v3b':s.slug==='tile'?'?v=tile-20261231-v4':s.slug==='sealing'?'?v=sealing-20261231-v3':s.slug==='roof-waterproofing'?'?v=roof-20261231-v3':s.slug==='column-base'?'?v=column-20261231-v5':s.slug==='painting'?'?v=painting-20261230':REVISED.has(s.slug) ? '?v=ux-20261230-2' : '');
   $('voice-note').textContent = RECORDED.has(s.slug) ? '男性ナレーション付き｜VOICEVOX:玄野武宏' : 'ナレーションなし｜字幕・BGMのみ';
   $('ttl').textContent = s.title; $('dsc').textContent = s.desc; $('lfull').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=long'; $('lrep').href = '../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=report'; try {const h='shorts/index.html#'+s.slug;let recent=JSON.parse(localStorage.getItem('cmRecent')||'[]').filter(r=>r.h!==h);recent.unshift({n:s.title,h,t:'v'});localStorage.setItem('cmRecent',JSON.stringify(recent.slice(0,12)));}catch(_){}
