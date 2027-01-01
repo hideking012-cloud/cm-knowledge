@@ -249,7 +249,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "pile-work",
     "title": "杭工事",
-    "duration": "1:26",
+    "duration": "1:54",
     "desc": "杭工事の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。",
     "full": "pile-work-video.html",
     "report": "pile-work-report.html",
