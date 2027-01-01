@@ -261,7 +261,14 @@ function load(i, play) {
   history.replaceState(null, '', '#' + s.slug); document.title = s.title + '｜3D短編｜知識の星';
   if (play) v.play().catch(() => {});
 }
-cards.forEach(c => c.addEventListener('click', () => { const s=SHORTS[+c.dataset.i]; if(s) location.href='../viewer.html?theme='+encodeURIComponent(s.slug)+'&mode=short'; }));
+// Legacy short library: play from the actual click rather than navigating away and losing the gesture.
+const player=v.closest('.player');let cardPlayback=false,priorScroll=0;
+const exitCard=()=>{if(!cardPlayback)return;cardPlayback=false;player.classList.remove('one-tap');v.pause();try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen?.();if(document.fullscreenElement===player)document.exitFullscreen?.().catch(()=>{})}catch(e){}window.scrollTo({top:priorScroll,behavior:'instant'})};
+const returnButton=document.createElement('button');returnButton.className='short-return';returnButton.type='button';returnButton.textContent='← 一覧へ戻る';returnButton.onclick=exitCard;player.append(returnButton);
+const directStyle=document.createElement('style');directStyle.textContent='.player.one-tap{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;z-index:900;background:#000;display:flex;justify-content:center;align-items:center;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}.player.one-tap video{width:100%!important;height:100%!important;object-fit:contain!important;max-height:none!important}.short-return{display:none;position:absolute;top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));z-index:5;color:#eefaff;background:#092b3c;border:1px solid #3184a0;border-radius:6px;padding:8px 12px;min-height:42px}.player.one-tap .short-return{display:block}';document.head.append(directStyle);
+cards.forEach(c=>c.addEventListener('click',()=>{const i=+c.dataset.i;if(!SHORTS[i])return;priorScroll=window.scrollY;cardPlayback=true;player.classList.add('one-tap');v.defaultMuted=false;v.muted=false;load(i,true);const req=player.requestFullscreen||player.webkitRequestFullscreen;if(req)try{Promise.resolve(req.call(player)).catch(()=>{})}catch(e){}else if(v.webkitEnterFullscreen&&v.readyState>0)try{v.webkitEnterFullscreen()}catch(e){}}));
+v.addEventListener('ended',()=>{if(cardPlayback&&!$('auto').classList.contains('on'))exitCard()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cardPlayback&&!document.fullscreenElement)exitCard()});
 $('prev').onclick = () => load(cur - 1, true); $('next').onclick = () => load(cur + 1, true);
 $('auto').onclick = e => { const on = e.currentTarget.classList.toggle('on'); e.currentTarget.setAttribute('aria-pressed', on); };
 v.addEventListener('ended', () => { if ($('auto').classList.contains('on')) load(cur + 1, true); });
@@ -269,7 +276,7 @@ $('mon').onclick = e => { const on = document.body.classList.toggle('monitor'); 
 try { if ((localStorage.getItem('cmPresent')??localStorage.getItem('cmShortsMonitor'))==='1') $('mon').click(); } catch (_) {}
 $('full').onclick = () => { (v.requestFullscreen || v.webkitEnterFullscreen || (() => {})).call(v); };
 const h = location.hash.slice(1); const start = SHORTS.findIndex(s => s.slug === h);
-load(start >= 0 ? start : 0, false);
+load(start >= 0 ? start : 0, start >= 0);
 </script>
 </body>
 </html>
