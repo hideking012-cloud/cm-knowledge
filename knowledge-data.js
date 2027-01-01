@@ -28,7 +28,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "live-hotel-renovation",
     "title": "営業しながらのホテル改修",
-    "duration": "1:39",
+    "duration": "1:52",
     "desc": "休館と部分営業の比較、動線、消防設備と停電の管理、再開判定。",
     "full": "animations/eigyo_kaishu_animation.html",
     "report": "live-hotel-renovation-report.html",
@@ -223,7 +223,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "steel-connections",
     "title": "鉄骨の接合",
-    "duration": "1:27",
+    "duration": "1:50",
     "desc": "高力ボルト・溶接・柱脚を分け、施工条件と検査の証拠を照合する。",
     "full": "steel-connections-video.html",
     "report": "steel-connections-report.html",
