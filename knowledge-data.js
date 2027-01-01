@@ -262,7 +262,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "ground-investigation",
     "title": "地盤調査",
-    "duration": "1:20",
+    "duration": "1:52",
     "desc": "地層・地下水・N値を合わせ、調査の不足と基礎計画の根拠を確認する。",
     "full": "ground-investigation-video.html",
     "report": "ground-investigation-report.html",
