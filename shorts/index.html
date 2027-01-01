@@ -192,7 +192,7 @@ const STUDY={
  'tile':{lead:'引張試験は強度だけでなく、破壊位置まで確認。',who:'施工者・工事監理者',what:'下地処理の写真、張付け材、引張強度と破壊位置の記録。',when:'張付け前・所定の試験時',q:'令和7年版公共建築工事標準仕様書を採用したモルタル張り。強度0.5 N/mm²、コンクリート下地界面破壊率70%。判定は？',a:['強度は満たすので合格','強度は満たすが、界面破壊率が基準を超えるため不合格','強度と率を平均して判定'],correct:1,why:'0.5 N/mm²は0.4 N/mm²以上を満たしますが、界面破壊率70%は50%以下を満たしません。両方への適合が必要です。接着剤張りは別の判定方法です。'},
  'column-base':{lead:'アンカーのずれを現場判断で曲げたり加工したりしない。',who:'施工者・工事監理者・設計者',what:'アンカー位置・高さ等の測定記録と図面・製品施工要領との照合。',when:'コンクリート打設前後、建方前',q:'打設後、アンカーがベースプレートの穴に合わない。どうする？',a:['監理者・設計者に照会し、独断加工はしない','少しなら曲げて合わせる','穴を広げて合わせる'],correct:0,why:'図面・製品要領に基づく適否と対処を確認します。CMは施工者・監理者の確認結果を照合する立場です。'}
 };
-const REVISED=new Set([...Object.keys(STUDY),'asbestos-maintenance','facade-maintenance','formwork','rebar-work']);
+const REVISED=new Set([...Object.keys(STUDY),'asbestos-maintenance','facade-maintenance','formwork','rebar-work','live-hotel-renovation','steel-connections','pile-work','ground-investigation']);
 const SOURCE={
  'painting':'https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=254',
  'sealing':'https://www.mlit.go.jp/gobuild/content/001888816.pdf',

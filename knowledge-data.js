@@ -80,7 +80,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "facade-maintenance",
     "title": "外壁の改修工法",
-    "duration": "2:58",
+    "duration": "1:58",
     "desc": "打診・赤外線調査から、補修、ピンニング、複合改修、張替え、シーリングまで。",
     "full": "facade-maintenance-video.html",
     "report": "facade-maintenance-report.html",
@@ -301,7 +301,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "rebar-work",
     "title": "鉄筋工事",
-    "duration": "1:16",
+    "duration": "2:06",
     "desc": "力の流れとかぶり・定着を図解し、打設前の配筋検査で残す証拠を学ぶ。",
     "full": "rebar-work-video.html",
     "report": "rebar-work-report.html",
@@ -314,7 +314,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "formwork",
     "title": "型枠工事",
-    "duration": "1:08",
+    "duration": "2:13",
     "desc": "型枠と支保工にかかる力を見て、精度・打設計画・解体条件を判断する。",
     "full": "formwork-video.html",
     "report": "formwork-report.html",
