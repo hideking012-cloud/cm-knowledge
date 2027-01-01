@@ -613,7 +613,7 @@ window.KNOWLEDGE_THEMES = [
   {
     "slug": "painting",
     "title": "塗装",
-    "duration": "1:09",
+    "duration": "1:58",
     "desc": "塗装の仕組み・種類・施工と、CMが確認する品質の証拠を図解で学ぶ。",
     "full": "painting-video.html",
     "report": "painting-report.html",
